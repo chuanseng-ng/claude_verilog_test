@@ -1,7 +1,7 @@
 // replay_main.cpp -- C++ harness of the scan replay (bead j41m.19).  Same protocol as the intent of replay_tb.sv, but a separate
 // compile unit: the Verilated gate netlist (replay_top) takes ~45 min to build, a harness change takes seconds.
 //
-// usage: Vreplay +dir=<vec dir> +mode=pat|flush|impulse +tap=0|1 +fault=<k> +npat=N +dbg=1
+// usage: Vreplay +dir=<vec dir> +mode=pat|flush|impulse|tapid|tapentry +tap=0|1 +scan_ir=<opcode> +fault=<k> +npat=N +dbg=1
 // Entry (TM 14.14): pin mode = scan_mode_i=1, TAP in reset (the ATPG cut's conditions); TAP mode = scan_mode from IR=SCAN with
 // SCAN_SEL.PARALLEL=1, shift pins still scan_*.  3 wipe edges + spare with scan_en=0, then scan_en=1.
 // Output: one `RESULT ...` line parsed by run_replay.py.
@@ -20,7 +20,7 @@
 static Vreplay_top* d;
 static int dbg = 0;
 
-static int flushpat = 0, tms1 = 5, trstn = 3, dump_n = 0, dump = -1, bypass = 1, freeval = 1, flushones = 0, seen_en_drop = -1;
+static int scan_ir = 4, flushpat = 0, tms1 = 5, trstn = 3, dump_n = 0, dump = -1, bypass = 1, freeval = 1, flushones = 0, seen_en_drop = -1;
 // The free pseudo-inputs of the cut (unscanned latches/flops, replay_netlist.py `free`) cannot be set by scan.  The one in the
 // fabric is the clock-switch enable latch en_b_q (dft_clk_switch.sv): in pin mode it settles to 1 and its value never reaches a
 // data endpoint of the cut (pattern_map.py cone check), so the pattern's value is replaced by `freeval` (default 1).
@@ -70,7 +70,7 @@ static void enter_scan(int tap) {
         for (int i = 0; i < tms1; i++) tck(1, 0);
         tck(0, 0);
         tap_ir(3); tap_dr3(1);
-        tap_ir(4);
+        tap_ir(scan_ir);
         for (int i = 0; i < 12; i++) sclk();
     } else {
         d->trst_ni = 0; d->scan_mode_i = 1; ev();
@@ -94,6 +94,7 @@ int main(int argc, char** argv) {
         else if (!strncmp(argv[i], "+fault=", 7)) fault = atoi(argv[i] + 7);
         else if (!strncmp(argv[i], "+npat=", 6)) npat = atoi(argv[i] + 6);
         else if (!strncmp(argv[i], "+dbg=", 5)) dbg = atoi(argv[i] + 5);
+        else if (!strncmp(argv[i], "+scan_ir=", 9)) scan_ir = atoi(argv[i] + 9);
         else if (!strncmp(argv[i], "+freeval=", 9)) freeval = atoi(argv[i] + 9);
         else if (!strncmp(argv[i], "+dump=", 6)) dump = atoi(argv[i] + 6);
         else if (!strncmp(argv[i], "+tms1=", 6)) tms1 = atoi(argv[i] + 6);
@@ -139,6 +140,11 @@ int main(int argc, char** argv) {
             for (int i = 0; i < 6; i++) tck(0, 0);
             printf("TAPID   after 6 idle TCK: dbg=%02x\n", d->dbg_o);
         }
+        return 0;
+    }
+    if (mode == "tapentry") {  // TAP entry only: dft_scan_mode must follow IR=SCAN (opcode +scan_ir=, default 4); the pins stay at scan_mode_i=0
+        enter_scan(1);
+        printf("TAPENTRY scan_ir=%d dft_scan_mode=%d dft_scan_en=%d wipe_done=%d dbg=%02x\n", scan_ir, d->dbg_o & 1, (d->dbg_o >> 1) & 1, (d->dbg_o >> 2) & 1, d->dbg_o);
         return 0;
     }
     enter_scan(tap);
