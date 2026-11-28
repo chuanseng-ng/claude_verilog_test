@@ -154,3 +154,37 @@ def test_simulated_latency(tmp_path):
     assert "fx" in names
     fixed, _ = race_free.shadow(NETLIST, names)
     assert latency(fixed, "fixed") == 4
+
+
+LATCH_NETLIST = """module soc_top(clk, rn, q0, o0);
+  input clk, rn;
+  output q0, o0;
+  wire d0, ld, lq, gclk;
+  sky130_fd_sc_hd__inv_1 i0 (.A(q0), .Y(d0));
+  sky130_fd_sc_hd__dfrtp_1 s0 (.CLK(clk), .D(d0), .RESET_B(rn), .Q(q0));
+  sky130_fd_sc_hd__buf_1 b0 (.A(q0), .X(ld));
+  sky130_fd_sc_hd__dlxtn_1 lat (.D(ld), .GATE_N(clk), .Q(lq));
+  sky130_fd_sc_hd__and2_1 ac (.A(clk), .B(lq), .X(gclk));
+  sky130_fd_sc_hd__dfrtp_1 g (.CLK(gclk), .D(d0), .RESET_B(rn), .Q(o0));
+endmodule
+"""
+
+
+def _pin(text: str, cell: str, pin: str) -> str:
+    body = text.split(cell)[1].split(";")[0]
+    return body.split(f".{pin}(")[1].split(")")[0]
+
+
+def test_clock_latch_d_stays_on_original_net():
+    out, info = race_free.shadow(
+        LATCH_NETLIST, ["s0"], keep_clock_latch_d=True, keep_own_inputs=True
+    )
+    assert info["clock_latch_d_kept"] == 1
+    assert _pin(out, "dlxtn_1 lat ", "D") == "ld"  # trigger load: original net
+    assert _pin(out, "dfrtp_1 s0 ", "D") == "d0"  # the act-only flop keeps its own input cone
+
+
+def test_negative_control_default_moves_the_latch_d():
+    out, info = race_free.shadow(LATCH_NETLIST, ["s0"])
+    assert info["clock_latch_d_kept"] == 0
+    assert _pin(out, "dlxtn_1 lat ", "D").startswith("rf_net")
