@@ -1,6 +1,6 @@
-run_id:      pd_20261107_quantus_crosscheck
-design_name: rv32i_cpu_top
+run_id:      pd_20261128_j41m27_sky130_soc_scan_entry_exclude
+design_name: soc_top
 pdk:         sky130A
-tool:        Quantus 23.1.1 / Techgen (cell flow), pt_shell
-start_time:  2026-11-07T09:02:00+08:00
-last_stage:  complete (nom/min/max Techgen + Quantus + correlation + report + compare.py; chain finished 18:57)
+tool:        LibreLane CVTClassicScan, unit j41m27-harden, run RUN_2026-11-27_21-14-46
+start_time:  2026-11-27T21:14:39+07:00
+last_stage:  relaunched fresh: RUN_2026-11-28_02-25-03 (unit j41m27-harden), post unit j41m27-post queued
