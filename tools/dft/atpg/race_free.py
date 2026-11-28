@@ -66,7 +66,7 @@ def shadow(
     seq = {i for i, (t, _) in cells.items() if SEQ_RE.match(t)}
     latches = {i for i, (t, _) in cells.items() if LATCH_RE.match(t)}
     # nets that reach a clock, gate, set or reset pin through gates and transparent latches
-    tmemo: Dict[str, bool] = {}
+    tmemo: dict[str, bool] = {}
 
     def reaches_trigger(n: str) -> bool:
         if n in tmemo:
@@ -82,7 +82,7 @@ def shadow(
         tmemo[n] = r
         return r
 
-    clock_latch_d: Set[Tuple[str, str]] = set()
+    clock_latch_d: set[tuple[str, str]] = set()
     if keep_clock_latch_d:
         for inst in latches:
             if any(reaches_trigger(n) for p, n in cells[inst][1] if p in OUT_PINS and n):
