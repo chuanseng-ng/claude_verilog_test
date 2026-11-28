@@ -184,7 +184,95 @@ def test_clock_latch_d_stays_on_original_net():
     assert _pin(out, "dfrtp_1 s0 ", "D") == "d0"  # the act-only flop keeps its own input cone
 
 
-def test_negative_control_default_moves_the_latch_d():
-    out, info = race_free.shadow(LATCH_NETLIST, ["s0"])
+def test_negative_control_old_behaviour_moves_the_latch_d():
+    out, info = race_free.shadow(LATCH_NETLIST, ["s0"], keep_clock_latch_d=False)
     assert info["clock_latch_d_kept"] == 0
     assert _pin(out, "dlxtn_1 lat ", "D").startswith("rf_net")
+
+
+FSM_NETLIST = """module soc_top(clk, rn, q0, q1, q2, gq, o0, o1, o2);
+  input clk, rn;
+  output q0, q1, q2, gq, o0, o1, o2;
+  wire d0, d1, d2, a10, ld, lq, gclk, gd, e0, e1, e2;
+  sky130_fd_sc_hd__inv_1 i0 (.A(q0), .Y(d0));
+  sky130_fd_sc_hd__xor2_1 x1 (.A(q1), .B(q0), .X(d1));
+  sky130_fd_sc_hd__and2_1 a1 (.A(q1), .B(q0), .X(a10));
+  sky130_fd_sc_hd__xor2_1 x2 (.A(q2), .B(a10), .X(d2));
+  sky130_fd_sc_hd__dfrtp_1 s0 (.CLK(clk), .D(d0), .RESET_B(rn), .Q(q0));
+  sky130_fd_sc_hd__dfrtp_1 s1 (.CLK(clk), .D(d1), .RESET_B(rn), .Q(q1));
+  sky130_fd_sc_hd__dfrtp_1 s2 (.CLK(clk), .D(d2), .RESET_B(rn), .Q(q2));
+  sky130_fd_sc_hd__or3_1 o3 (.A(q0), .B(q1), .C(q2), .X(ld));
+  sky130_fd_sc_hd__dlxtn_1 lat (.D(ld), .GATE_N(clk), .Q(lq));
+  sky130_fd_sc_hd__and2_1 ac (.A(clk), .B(lq), .X(gclk));
+  sky130_fd_sc_hd__inv_1 ig (.A(gq), .Y(gd));
+  sky130_fd_sc_hd__dfrtp_1 g (.CLK(gclk), .D(gd), .RESET_B(rn), .Q(gq));
+  sky130_fd_sc_hd__and2_1 ae0 (.A(q0), .B(rn), .X(e0));
+  sky130_fd_sc_hd__and2_1 ae1 (.A(q1), .B(rn), .X(e1));
+  sky130_fd_sc_hd__and2_1 ae2 (.A(q2), .B(rn), .X(e2));
+  sky130_fd_sc_hd__dfrtp_1 ob0 (.CLK(clk), .D(e0), .RESET_B(rn), .Q(o0));
+  sky130_fd_sc_hd__dfrtp_1 ob1 (.CLK(clk), .D(e1), .RESET_B(rn), .Q(o1));
+  sky130_fd_sc_hd__dfrtp_1 ob2 (.CLK(clk), .D(e2), .RESET_B(rn), .Q(o2));
+endmodule
+"""
+
+FSM_TB = """#include "Vmini.h"
+#include "verilated.h"
+#include <cstdio>
+int main(int argc, char** argv) {
+  Verilated::commandArgs(argc, argv); Vmini* d = new Vmini;
+  d->rn = 0; d->clk = 0; d->eval(); d->clk = 1; d->eval(); d->clk = 0; d->eval();
+  d->rn = 1; d->eval();
+  for (int t = 0; t < 8; t++) {
+    d->clk = 1; d->eval();
+    printf("S%d/O%d ", d->q0 | d->q1 << 1 | d->q2 << 2, d->o0 | d->o1 << 1 | d->o2 << 2);
+    d->clk = 0; d->eval();
+  }
+  return 0; }
+"""
+
+
+def _build_run(vb: str, pdk: str, d: Path, netlist: str) -> str:
+    d.mkdir()
+    (d / "n.v").write_text(netlist)
+    (d / "tb.cpp").write_text(FSM_TB)
+    cmd = [
+        vb,
+        "--cc",
+        "--exe",
+        "--build",
+        "-Wno-fatal",
+        "-Wno-lint",
+        "-Wno-style",
+        "-Wno-TIMESCALEMOD",
+    ]
+    cmd += ["--timing", "-DFUNCTIONAL", "-DUNIT_DELAY=", "--Mdir", str(d / "obj")]
+    cmd += ["--top-module", "soc_top", "--prefix", "Vmini", "-o", "Vmini"]
+    cmd += [f"{pdk}/primitives.v", f"{pdk}/sky130_fd_sc_hd.v", str(d / "n.v"), str(d / "tb.cpp")]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-500:]
+    return subprocess.run([str(d / "obj" / "Vmini")], capture_output=True, text=True).stdout.strip()
+
+
+@pytest.mark.skipif(
+    not _tools()[0] or not Path(_tools()[1], "sky130_fd_sc_hd.v").exists(),
+    reason="Verilator or Sky130 models missing",
+)
+def test_fsm_behind_clock_gate_latch(tmp_path):
+    """A counter whose state feeds a clock-gate enable latch, read by a flop through a gate."""
+    vb, pdk = _tools()
+    want = "S1/O0 S2/O1 S3/O2 S4/O3 S5/O4 S6/O5 S7/O6 S0/O7"
+    base = _build_run(vb, pdk, tmp_path / "base", FSM_NETLIST)
+    assert base.startswith("S1/O1 S2/O2")  # the race: the observer sees the new state
+    r = subprocess.run(
+        [sys.executable, str(ATPG / "act_only_flops.py"), str(tmp_path / "base" / "obj"), "--json"],
+        capture_output=True,
+        text=True,
+    )
+    names = json.loads(r.stdout)["act_only"]
+    assert {"s0", "s1", "s2"} <= set(names)
+    old, _ = race_free.shadow(FSM_NETLIST, names, keep_clock_latch_d=False)
+    old_run = _build_run(vb, pdk, tmp_path / "old", old)
+    assert old_run != want and old_run.startswith("S2/")  # negative control: the counter mis-steps
+    fixed, info = race_free.shadow(FSM_NETLIST, names)
+    assert info["clock_latch_d_kept"] == 1
+    assert _build_run(vb, pdk, tmp_path / "fixed", fixed) == want

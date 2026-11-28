@@ -17,11 +17,11 @@ Fix in the replay copy only: for every act-only flop X
 The shadow flop sees the same inputs on the same clock and reset as X, so it holds the same value as X in every cycle after
 the first edge.  Gates and wires that are not in the forward cone of an act-only Q are untouched.
 
-Two opt-in refinements (default off, so existing builds do not change):
-  keep_clock_latch_d   the D pin of a latch whose output reaches a clock or reset pin (a clock-gate enable latch) stays on the
+Two refinements:
+  keep_clock_latch_d   (default on)   the D pin of a latch whose output reaches a clock or reset pin (a clock-gate enable latch) stays on the
                        original net.  Verilator evaluates the whole input cone of such a latch in its Active region, so a shadow
                        flop behind that D pin is evaluated in the Active region too and races with the ordinary flops.
-  keep_own_inputs      the act-only flops keep their own input cone, so the shadow cone feeds no trigger.
+  keep_own_inputs      (default off) the act-only flops keep their own input cone, so the shadow cone feeds no trigger.
 """
 
 import argparse
@@ -45,7 +45,7 @@ def shadow(
     text: str,
     act_only: List[str],
     top: str = "soc_top",
-    keep_clock_latch_d: bool = False,
+    keep_clock_latch_d: bool = True,
     keep_own_inputs: bool = False,
 ) -> Tuple[str, dict]:
     cells: Dict[str, Tuple[str, List[Tuple[str, str]]]] = {}
@@ -150,10 +150,16 @@ def shadow(
         if not outs:
             continue
         new_cells.append(f"  {typ} rf_{g} ({subst(pins, False, outs)});")
+
     def movable(inst: str, p: str, n: str) -> bool:
         if inst in act_set and keep_own_inputs:
             return False
-        return n in sh and p not in TRIGGER_PINS and p not in OUT_PINS and (inst, p) not in clock_latch_d
+        return (
+            n in sh
+            and p not in TRIGGER_PINS
+            and p not in OUT_PINS
+            and (inst, p) not in clock_latch_d
+        )
 
     # move the data loads of cone nets to the shadow nets (text edit of the original cell bodies)
     edits: List[Tuple[int, int, str]] = []
