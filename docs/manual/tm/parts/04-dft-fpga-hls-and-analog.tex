@@ -7092,6 +7092,73 @@ proposed.
 
 \textbf{Not run yet.} The re-harden waits, because the cell-pin ATPG of
 18.16 uses the same 15 GiB host.
+
+\subsection{TAP scan entry in the replay (bead \code{j41m.30},
+2026-11-29)}\label{tm:ch:dft-architecture:1818-tap-entry}
+
+\textbf{Purpose.} Show that the JTAG TAP puts the race-free replay of
+\code{RUN_2026-11-28_02-25-03} in scan mode, and that the scan flush is
+clean after this TAP entry. Before this, the replay had to force
+\code{scan_mode_i}.
+
+\textbf{Fault in the replay {[}M{]}.} On the race-free build of 18.15,
+\code{+mode=tapid} read IDCODE \code{0x0ae00800}, not
+\code{0x15C01001}. A cycle probe of the TAP state flops showed the FSM
+go from Select-DR with TMS 0 to Shift-DR (\code{0010}), not to
+Capture-DR (\code{0110}). Bit 2 was wrong, so the IDCODE register
+loaded one edge early. Cause: \src{tools/dft/atpg/race_free.py} moved
+the D pin of the TCK clock-gate enable latch onto the shadow net.
+Verilator then put the shadow TAP state flops in its Active region
+with the latch. They updated at once, and \code{tap_state[2]}, still in
+the NBA region, sampled the new bits. This is a fault of the replay
+tool. It is not an RTL or netlist fault. That this alone caused the
+missing \code{dft_scan_mode} on the old build is inferred {[}A{]}.
+
+\textbf{Change.} \code{race_free.py} keeps the D pin of each latch
+that reaches a clock pin or a reset pin on the original net
+(\code{keep_clock_latch_d}, on by default; 3 pins on the SoC).
+\src{tb/tests/test_dft_race_free.py} has a small model: a 3-bit counter
+behind a clock-gate latch, read by a flop through a gate. Without
+shadow flops the observer sees the new state (the race). With the old
+tool the counter steps twice on its first edge, the same fault as the
+TAP (negative control). With the change the sequence is correct. A
+static check of the new replay netlist finds 13 shadow flops; none
+reaches a clock pin, a reset pin or a latch D. The harness has two new
+options: \code{+mode=tapentry} prints \code{dft_scan_mode} after the
+TAP sequence, and \code{+scan_ir=<opcode>} sets the instruction for
+the negative control.
+
+\textbf{Result {[}M{]}.} Scan bypass off; chain lengths 3624, 3624,
+3624, 3624, 3621 and 1028.
+
+\begin{longtable}{ll}
+\toprule
+Test & Result \\
+\midrule
+\endhead
+\code{+mode=tapid} & IDCODE \code{0x15c01001} \\
+\code{+mode=tapentry}, scan instruction & \code{dft_scan_mode} 1 \\
+\code{+mode=tapentry}, \code{+scan_ir=6} & \code{dft_scan_mode} 0 \\
+Flush after TAP entry, pattern 0011 & 0 errors on each chain \\
+Flush after TAP entry, period-7 pattern & 0 errors on each chain \\
+Flush after TAP entry, random pattern & 0 errors on each chain \\
+Flush with forced \code{scan_mode_i} (regression) & 0 errors on each chain \\
+Flush after TAP entry, \code{+scan_ir=6} & 20, 20, 20, 20, 21, 1318 errors \\
+\bottomrule
+\end{longtable}
+
+\code{tools/dft/atpg/act_only_flops.py} on the new build lists the same
+16 Active-region flops as before. These are the original flops; their
+shadow copies are in the NBA region.
+
+\textbf{Limits.} The TAP serial scan path is still a 1-bit stub; chain
+data moves on \code{scan_in_i} and \code{scan_out_o}. A flop whose Q
+drives another flop's D with no gate between them still races in the
+Sky130 flop model, and Verilator removes a buffer put between them.
+None is in the TAP. Their absence from the rest of the SoC is not
+shown. That the shadow model is equivalent to silicon is inferred
+{[}A{]}. The pattern replay with ATPG patterns and the fault sample
+wait for the cell-pin ATPG of 18.16.
 \end{relocated}
 
 

@@ -8304,6 +8304,13 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   excludes the TAP, TDR, clock-switch, CDC and key flops. The owner
   counts them against test coverage, so the estimated test coverage is
   98.97 \%, below the 99.0 \% gate; the gate is open again.
+  \textbf{TAP entry 2026-11-29} (\code{j41m.30},
+  \cref{tm:ch:dft-architecture:1818-tap-entry}): the JTAG TAP now puts
+  the race-free replay in scan mode (IDCODE \code{0x15c01001},
+  \code{dft_scan_mode} 1), and the flush after TAP entry is clean on
+  all 6 chains. A wrong instruction leaves scan mode off. The old wrong
+  IDCODE was a race in the replay tool, which moved the D pin of the TCK
+  clock-gate latch onto a shadow net; the tool now keeps it.
   \textbf{Setup analysis 2026-11-28} (\code{j41m.31},
   \cref{tm:ch:dft-architecture:1817-setup-analysis}): the slow-corner
   setup loss of the j41m.27 re-harden is on the MBIST first-fail mask
