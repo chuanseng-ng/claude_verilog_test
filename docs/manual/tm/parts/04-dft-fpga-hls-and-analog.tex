@@ -7027,6 +7027,71 @@ count them separately.
 \textbf{Next.} When the ATPG ends: fault sample from its patterns
 (\src{tools/dft/atpg/fault_sample.py}), a replay build with the sampled
 fault sites, and the replay with \code{+bypass=0}.
+
+\subsection{Setup loss of the re-harden (bead \code{j41m.31},
+2026-11-28)}\label{tm:ch:dft-architecture:1817-setup-analysis}
+
+\textbf{Purpose.} Find the cause of the slow-corner setup loss of
+\code{RUN_2026-11-28_02-25-03} (18.13). Analysis only; no flow ran.
+
+\textbf{Method.} Replica STA with \src{pnr/scripts/sta_load_sky130_soc.tcl},
+the analysis SDC, Liberty and SPEF of each run. The replica gives the
+flow numbers: max\_ss $-0.376$ ns (TNS $-4.19$ ns), nom\_ss $-0.125$ ns;
+baseline \code{RUN_2026-10-28_05-14-30} max\_ss $-0.055$ ns (TNS
+$-0.23$ ns).
+
+\textbf{Failing paths {[}M{]}.} All 23 failing endpoints at max\_ss and
+all 11 at nom\_ss are the MBIST first-fail mask flops
+(\code{u_mbist.u_ctrl_core.mask_q}). All top-20 paths share one trunk:
+SRAM \code{dout0} to the compare XNOR, the 32-bit mismatch reduction,
+the mask event and the \code{mask_q} enable and data mux. The SRAM
+launches on the falling edge of \code{core_clk}, so the budget is a half
+cycle. The CPU macro is not on these paths.
+
+\begin{longtable}{lll}
+\toprule
+Worst path, max\_ss & New run & Baseline \\
+\midrule
+\endhead
+Slack & $-0.376$ ns & $-0.055$ ns \\
+Data delay & 12.30 ns & 12.34 ns \\
+Logic gates & 10, 6.11 ns & 7, 4.20 ns \\
+Repeater buffers & 15, 5.59 ns & 25, 7.55 ns \\
+Launch / capture clock latency & 4.24 / 4.62 ns & 4.37 / 4.74 ns \\
+\bottomrule
+\end{longtable}
+
+The repeaters drive wires of 550 to 670 µm: the SRAM pins are
+about 900 µm from the compare logic. Over the 32 \code{mask_q}
+bits, the slack change from the baseline is $-0.19$ ns on average at
+max\_ss ($-0.61$ to $+0.35$ ns) and $-0.24$ ns at nom\_ss. Some bits
+are better and some are worse on the same logic. The macro placement is
+the same in the two runs. The post-route resizer of the new run ended at
+an estimated WNS of 0.000 ns with 4 resized cells; detailed routing and
+extraction then moved the path by about 0.40 ns (baseline about
+0.08 ns).
+
+\textbf{Classification.} A placement, repair and routing difference on
+logic that did not change {[}M{]}. The MBIST controller, the collars,
+the memory wrappers and the SDC paths are the same as at the baseline.
+The 345 new flops are in the bus fabric, the PMU and the CDC bridges.
+The scan exclusion is in a different cone. Mechanism {[}A{]}: a
+netlist change elsewhere moves global placement and the resizer
+result. This half-cycle path is near zero slack at max\_ss in both
+runs.
+
+\textbf{Proposed fix (not run).} One PD variable:
+\code{GRT_RESIZER_SETUP_SLACK_MARGIN} from 0.025 to 0.5 in
+\src{pnr/sky130/soc/config_rccal.json}, so that the resizer covers the
+estimate-to-extraction gap. Expected result {[}A{]}: max\_ss and
+nom\_ss near 0 to $+0.1$ ns, with more buffers. A structural fallback
+needs owner approval and MBIST re-verification: remove the mismatch
+reduction from the \code{mask_q} data path in \code{mbist_ctrl}, or
+add a capture stage. A multicycle path or an SDC relaxation is not
+proposed.
+
+\textbf{Not run yet.} The re-harden waits, because the cell-pin ATPG of
+18.16 uses the same 15 GiB host.
 \end{relocated}
 
 
