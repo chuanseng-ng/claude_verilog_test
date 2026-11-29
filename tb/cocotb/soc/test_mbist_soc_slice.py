@@ -208,6 +208,9 @@ async def obs_monitor(dut, scope, nets, errors, seen):
 
 @cocotb.test()
 async def test_sram_obs_taps_collar_outputs(dut):
+    # The fault tests end with the disarm write still pending, so the last armed fault can stay live: disarm both first.
+    arm(dut, "sram", Fault())
+    arm(dut, "npu", Fault())
     m, drv = await setup(dut)
     npu_wmem = hsub(dut.u_npu, "g_on", "u_wmem")
     err_s, err_n, seen_s, seen_n = [], [], set(), set()
