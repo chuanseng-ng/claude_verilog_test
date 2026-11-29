@@ -6,6 +6,7 @@ Doc: cr:suite:test-dft-atpg-prep
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,8 +15,10 @@ import pytest
 ATPG_DIR = Path(__file__).resolve().parents[2] / "tools" / "dft" / "atpg"
 sys.path.insert(0, str(ATPG_DIR))
 
+import audit_graph  # type: ignore[import-not-found]  # noqa: E402
 import mk_cut  # type: ignore[import-not-found]  # noqa: E402
 import netlist_prep as npp  # type: ignore[import-not-found]  # noqa: E402
+import pattern_map  # type: ignore[import-not-found]  # noqa: E402
 
 NETLIST = r"""module soc_top (tck_i, scan_clk_i, clk_i, d_i, q_o);
  input tck_i;
@@ -42,9 +45,9 @@ endmodule
 KEY = r"u_crypto\.(key_q|g_aes\.u_aes\.rk_q)\["
 
 
-def run(tmp_path, **kw):
+def run(tmp_path, netlist=NETLIST, **kw):
     src = tmp_path / "n.v"
-    src.write_text(NETLIST)
+    src.write_text(netlist)
     out = tmp_path / "p.v"
     man = npp.prep(
         src,
@@ -54,6 +57,7 @@ def run(tmp_path, **kw):
         kw.get("hold_mask", True),
         kw.get("keep_unscanned", False),
         kw.get("full_scan", False),
+        kw.get("tie1_qrx"),
     )
     return man, out.read_text()
 
@@ -151,3 +155,113 @@ def test_dce_drops_logic_that_reaches_no_output_or_flop_d():
     )
     assert out2[3] == ["sky130_fd_sc_hd__sdlclkp_4"] and ".gate" not in out2[0]
     assert json.dumps(out)
+
+
+# ---- the fabric cut model of run_rung.sh -------------------------------------------------------------------------------------
+
+STUB_PY = """#!/usr/bin/env bash
+# stands in for python3: records "script arg arg ..." one call per line, runs nothing
+printf '%s\\n' "$*" >> "$STUB_LOG"
+"""
+
+
+def fabric_calls(tmp_path):
+    """Run `run_rung.sh fabric` with every Python step stubbed; returns {script name: argument list} of the calls."""
+    stub = tmp_path / "stub_py"
+    stub.write_text(STUB_PY)
+    stub.chmod(0o755)
+    out = tmp_path / "fabric"
+    (out / "q").mkdir(parents=True)
+    (out / "q" / "metrics.json").write_text("{}")  # the capped Quaigh step is up to date
+    log = tmp_path / "calls.log"
+    r = subprocess.run(
+        ["bash", str(ATPG_DIR / "run_rung.sh"), "fabric"],
+        env={
+            "PATH": "/usr/bin:/bin",
+            "W": str(tmp_path),
+            "PY": str(stub),
+            "STUB_LOG": str(log),
+            "FAB_NL": str(tmp_path / "nl.v"),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stderr
+    calls = {}
+    for ln in log.read_text().splitlines():
+        words = ln.split()
+        calls[Path(words[0]).name] = words[1:]
+    return calls
+
+
+def test_fabric_cut_keeps_scan_rst_ni_a_primary_input(tmp_path):
+    cut = fabric_calls(tmp_path)["mk_cut.py"]
+    consts = [cut[i + 1] for i, a in enumerate(cut) if a == "--const"]
+    assert set(consts) == {"scan_mode_i=1", "scan_en_i=0", "trst_ni=0", "tck_i=0"}
+    assert not any("scan_rst_ni" in a for a in cut)
+
+
+def test_scan_rst_ni_is_not_a_default_cut_constant():
+    assert "scan_rst_ni" not in pattern_map.DEFAULT_CONSTS
+    assert "scan_rst_ni" not in audit_graph.ROOT_CONSTS
+
+
+def test_cut_wrapper_leaves_an_unlisted_pin_as_a_port():
+    ports = mk_cut.read_ports(NETLIST, "soc_top")
+    w = mk_cut.wrapper("soc_top", ports, {"tck_i": 0})
+    assert "module cut_top(scan_clk_i, clk_i, d_i, q_o);" in w
+    cls = pattern_map.classify_pi(
+        "scan_rst_ni",
+        clocks=(),
+        consts={"tck_i": 0},
+        blackboxes={},
+        top_inputs={"scan_rst_ni"},
+        scan_in_re=re.compile(r"^scan_in_i\[(\d+)\]$"),
+        clock_hits={},
+    )
+    assert cls["kind"] == "pin" and cls["port"] == "scan_rst_ni"
+
+
+# ---- the wipe-done (scan-entry) flops are tied 1 -----------------------------------------------------------------------------
+
+WIPE_NETLIST = r"""module soc_top (clk_i, d_i, q_o);
+ input clk_i;
+ input d_i;
+ output q_o;
+ sky130_fd_sc_hd__dfxtp_1 _w1_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.scan_s1_q ));
+ sky130_fd_sc_hd__dfxtp_1 _w2_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.scan_s2_q ), .Q_N(w2_n));
+ sky130_fd_sc_hd__dfrtp_1 _wp_ (.CLK(clk_i), .D(d_i), .RESET_B(rstn), .Q(\u_crypto.scan_prev_q ));
+ sky130_fd_sc_hd__dfxtp_1 _key_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.key_q[3] ));
+endmodule
+"""
+WIPE_QRX = r"u_crypto\.scan_(s1|s2|prev)_q$"
+
+
+def test_wipe_done_flops_are_tied_to_one(tmp_path):
+    man, txt = run(tmp_path, WIPE_NETLIST, key_qrx=KEY, hold_mask=False, tie1_qrx=WIPE_QRX)
+    for q in ("scan_s1_q", "scan_s2_q", "scan_prev_q"):
+        assert re.search(rf"assign \\u_crypto\.{q}\s+= 1'b1;", txt), q
+    assert re.search(r"assign w2_n\s+= 1'b0;", txt)  # an inverted output follows the tie
+    assert re.search(r"assign \\u_crypto\.key_q\[3\]\s+= 1'b0;", txt)  # the key stays 0
+    assert (
+        man["tied_one_flops"] == 3
+        and man["crypto_key_flops"] == 4
+        and man["other_unscanned_flops"] == 0
+    )
+
+
+def test_without_tie1_qrx_nothing_is_tied_one(tmp_path):
+    man, txt = run(tmp_path, WIPE_NETLIST, key_qrx=KEY, hold_mask=False)
+    assert man["tied_one_flops"] == 0 and man["other_unscanned_flops"] == 3
+    assert "= 1'b1;" not in txt
+
+
+def test_fabric_rung_ties_the_wipe_done_flops_one(tmp_path):
+    prep = fabric_calls(tmp_path)["netlist_prep.py"]
+    assert prep.count("--tie1-qrx") == 1
+    rx = re.compile(prep[prep.index("--tie1-qrx") + 1])
+    for q in ("u_crypto.scan_s1_q", "u_crypto.scan_s2_q", "u_crypto.scan_prev_q"):
+        assert rx.search(q), q
+    for q in ("u_crypto.key_q[3]", "u_crypto.scan_s1_q_x", "u_crypto.scan_s3_q"):
+        assert not rx.search(q), q

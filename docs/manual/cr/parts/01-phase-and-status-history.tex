@@ -8304,6 +8304,14 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   excludes the TAP, TDR, clock-switch, CDC and key flops. The owner
   counts them against test coverage, so the estimated test coverage is
   98.97 \%, below the 99.0 \% gate; the gate is open again.
+  \textbf{Cut reset pin 2026-11-29} (\code{j41m.26},
+  \cref{tm:ch:dft-architecture:1820-cut-reset-pin}): the reset-tree
+  faults of 18.11 are untestable because the ATPG cut tied the pin
+  \code{scan_rst_ni} to 1, not because of the RTL. The cut now keeps
+  the pin as an input, and ties the crypto wipe-done flops to 1. A
+  sampled SAT estimate gives about 4,728 recovered faults and a test
+  coverage of about 99.49 \%. This is a correction of the cut model; no
+  ATPG has measured it yet.
   \textbf{Reset audit 2026-11-29} (\code{j41m.28},
   \cref{tm:ch:dft-architecture:1819-reset-audit}): the claim that 16
   scan flops can assert resets during shift is not reproduced. Only 5

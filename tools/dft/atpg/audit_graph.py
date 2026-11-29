@@ -471,7 +471,7 @@ def random_detect(b: Blif, site: int, v: int, fv: Dict[int, int], width: int = 1
 
 # ---- cell-level view (Verilog netlist + Liberty models) --------------------------------------------------------------------
 
-ROOT_CONSTS = {"scan_mode_i": 1, "scan_en_i": 0, "trst_ni": 0, "tck_i": 0, "scan_rst_ni": 1}
+ROOT_CONSTS = {"scan_mode_i": 1, "scan_en_i": 0, "trst_ni": 0, "tck_i": 0}
 LIT_RE = re.compile(r"^\d*'[bBhHdD]([01xXzZ])$")
 ANON_RE = re.compile(r"^(_\d+_|net\d+|\d+)$")
 GATE_RE = re.compile(r"\\\$_(AND|OR|NOT)_\s+\S+\s*\((.*?)\);", re.S)

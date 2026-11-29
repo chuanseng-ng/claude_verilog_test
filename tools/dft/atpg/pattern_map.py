@@ -43,7 +43,7 @@ LATCH_TYPE_RE = re.compile(r"sky130_fd_sc_hd__dlx\w*")
 Q_RE = re.compile(r"^u_dut\.(?P<inst>.+)\.cvtpin_Q$")
 BIT_RE = re.compile(r"^(?P<base>.+)\[(?P<bit>\d+)\]$")
 DEFAULT_CLOCKS = ("clk_i", "cpu_clk_i", "scan_clk_i")
-DEFAULT_CONSTS = {"scan_mode_i": 1, "scan_en_i": 0, "trst_ni": 0, "tck_i": 0, "scan_rst_ni": 1}
+DEFAULT_CONSTS = {"scan_mode_i": 1, "scan_en_i": 0, "trst_ni": 0, "tck_i": 0}
 
 
 class Blif:
