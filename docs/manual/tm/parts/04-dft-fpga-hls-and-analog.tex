@@ -1214,7 +1214,9 @@ shadowing}\label{tm:ch:dft-architecture:63-collar-placement-scan-interaction-sra
   controller\textquotesingle s own flops (\textasciitilde150-300 per
   domain {[}A{]}) go on the chains. Without (a)/(b) the SRAM
   fan-in/\allowbreak{}fan-out cones are X-blocked and the coverage
-  target of section 2.1 is not reachable.
+  target of section 2.1 is not reachable. \textbf{Update (18.21):}
+  (b) is built as \code{sram_obs}; (a) is not built, because most
+  output-side sites are PD buffer chains that scan cannot reach.
 \item
   \textbf{Timing risk}: the collar mux lands on exactly the pins that
   \code{e45j} lists as max-slew residue. In
@@ -7277,6 +7279,81 @@ coverage values above are estimates. The replay harness still holds
 driven from the pattern. The tester must pulse \code{scan_rst_ni} in
 capture for these faults to count on silicon. The change from 98.97 \%
 is a correction of the cut model, not a change of the silicon.
+
+\subsection{SRAM input observe flops (bead \code{j41m.21},
+2026-11-29)}\label{tm:ch:dft-architecture:1821-sram-obs}
+
+\textbf{Purpose.} The Tessent run of \cref{tm:flow:tessent-atpg} put
+1.05 \% of the faults (6,915) in the class AU.BB: untestable at a
+black box. Section 6.3 proposed shadow flops on the SRAM outputs and
+observe flops on the SRAM inputs. The owner approved RTL for this work.
+
+\textbf{Where the faults are {[}R{]}.} Of the 5,729 AU.BB faults that
+the triage report (\src{dft/tessent/atpg/reports/stuck_fault_triage.txt})
+gives an owner: CPU boundary 3,217 (56 \%), SRAM 855 (15 \%; SoC SRAM
+460, NPU weight memory 395), MBIST 105, and 1,536 in glue and ports.
+The CPU part is a choice of the model: the flow makes
+\code{rv32i_cpu_top} a black box, but the CPU macro has its own scan
+chains.
+
+\textbf{Census on the current cut {[}M{]}.} A graph census of the cut
+of \code{RUN_2026-11-28_02-25-03} (482,443 cell-pin sites, no ATPG):
+
+\begin{longtable}{lll}
+\toprule
+Class & CPU macro & SRAM macros \\
+\midrule
+\endhead
+Macro inputs not observable & 1,161 sites & 1,055 sites \\
+Macro outputs not controllable & 1,243 sites & 3,095 sites \\
+\bottomrule
+\end{longtable}
+
+Of the SRAM output sites, 2,740 are PD buffer chains of about 22
+buffers on each \code{dout} bit. Scan cannot recover them with any
+RTL. Before this change, scan mode did nothing at the SRAM boundary:
+\code{mem_collar} is only a \code{bist_en} mux. When the CPU macro
+netlist goes into the cut, its 10 cache SRAMs add 5,210 input sites
+and 3,442 output sites, so a flat cut does not make the class smaller.
+
+\textbf{Change.} New module \src{rtl/soc/dft/sram_obs.sv}, instance
+\code{u_sram_obs} in the \code{SRAM_SKY130} arm of
+\src{rtl/soc/sram_controller.sv} (59 input bits) and of
+\src{rtl/npu/npu_weight_mem.sv} (48 input bits). Each instance has 12
+flops. Each macro input bit, taken at the collar output, goes through
+XOR trees to a different pair of flops. Thus each error on one bit or on
+two bits changes the flops. The pair table is a constant function, so
+there is no runtime-indexed mux; elaboration stops if there are fewer
+pairs than bits. The flops have no output port, so they carry
+\code{(* keep *)}. The module has no reset and only \code{core_clk}. No
+output-side shadow flop and no \code{dout} bypass mux are built: the
+mux would add faults on its own macro leg and would be on the
+half-cycle \code{dout} path of 18.17. Cost {[}A{]}: 24 flops, about
+190 XOR2, about 2.3 k µm\textsuperscript{2}.
+
+\textbf{Verification {[}M{]}.} A new cocotb unit suite
+(\code{make -C tb/cocotb/soc sram_obs}) checks the pair code against
+\src{tb/models/sram_obs_model.py}: 4 of 4 tests pass, lint is clean,
+and the elaboration guard fails as expected for 67 bits on 12 flops.
+\src{tools/verif/mutate_sram_obs.py} kills 9 of 9 mutants (two bits on
+one pair, a tap removed, OR in place of XOR, and others). A new test in
+\src{tb/cocotb/soc/test_mbist_soc_slice.py} checks that each instance
+taps the collar outputs. Yosys on the sv2v netlist keeps exactly 12
+flops in each wrapper; without \code{(* keep *)} it keeps none
+(negative control). Of the SoC regression, 55 of 66 suites ran with 995
+passes and 0 failures; the other 11 did not run on this host because of
+low memory. \code{PASS_FLOOR} is 1087 (the floor of main plus 5 new
+tests).
+
+\textbf{Not done.} A wiring negative control at SoC level (a tap
+removed or two taps exchanged in a wrapper) did not run. No new cut, no
+census and no ATPG measured the gain; the expected recovery is the
+1,055 SRAM input sites, about 0.15 to 0.2 points of coverage {[}A{]}.
+Quaigh has no X, so it cannot show the gain; an X-aware cut option is
+proposed. The CPU boundary is not changed: the proposal is a flat ATPG
+with the CPU macro netlist. Observe flops in the CPU caches need a CPU
+macro harden and owner approval. PD risk: each tap adds two XOR2 loads
+to 18 SRAM input pins that already fail max slew at max\_ss.
 
 \end{relocated}
 
