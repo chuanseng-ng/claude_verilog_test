@@ -27,7 +27,7 @@ RUN       := $(HERE)/scripts/run_tessent.sh
 # Tessent reads lib/*.v_interface, simulation reads the model (sim/ or tb/).
 SV2V_DEFS := --define=__pnr__ --define=SRAM_SKY130
 EVAL_SV   := $(ROOT)/rtl/soc/axi_pkg.sv $(ROOT)/rtl/soc/soc_addr_map_pkg.sv $(ROOT)/rtl/soc/soc_periph_map_pkg.sv \
-             $(ROOT)/rtl/soc/dft/mem_collar.sv $(ROOT)/rtl/soc/sram_controller.sv $(ROOT)/rtl/npu/npu_weight_mem.sv \
+             $(ROOT)/rtl/soc/dft/mem_collar.sv $(ROOT)/rtl/soc/dft/sram_obs.sv $(ROOT)/rtl/soc/sram_controller.sv $(ROOT)/rtl/npu/npu_weight_mem.sv \
              $(HERE)/rtl/mbist_eval_top.sv
 EVAL_V    := $(BUILD)/mbist_eval_top_sv2v.v
 

@@ -53,7 +53,7 @@ export PYTHONPATH := $(TB):$(SOC_DIR):$(PYTHONPATH)
 #   make sram_controller SRAM_TARGET=sky130   # sky130_sram_4kbyte_1rw1r_32x1024_8
 SRAM_TARGET ?= freepdk45
 ifeq ($(SRAM_TARGET),sky130)
-    SRAM_CTRL_SIM_MODEL := $(SIM_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8.sv $(RTL)/soc/dft/mem_collar.sv
+    SRAM_CTRL_SIM_MODEL := $(SIM_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8.sv $(RTL)/soc/dft/mem_collar.sv $(RTL)/soc/dft/sram_obs.sv
     COMPILE_ARGS += +define+SRAM_SKY130
 else
     SRAM_CTRL_SIM_MODEL :=
@@ -381,6 +381,7 @@ MBIST_SOC_SLICE_SOURCES = \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
 	$(RTL)/soc/dft/mem_collar.sv \
+	$(RTL)/soc/dft/sram_obs.sv \
 	$(RTL)/soc/dft/soc_mbist.sv \
 	$(RTL)/soc/sram_controller.sv \
 	$(RTL)/npu/npu_mac_array.sv \
@@ -565,6 +566,7 @@ PLL_SOURCES = \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
 	$(RTL)/soc/dft/mem_collar.sv \
+	$(RTL)/soc/dft/sram_obs.sv \
 	$(RTL)/soc/dft/soc_mbist.sv \
 	$(RTL)/soc/cdc/cdc_sync.sv \
 	$(RTL)/soc/cdc/cdc_reset_sync.sv \
@@ -661,6 +663,7 @@ SOC_BOOT_SOURCES = \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
 	$(RTL)/soc/dft/mem_collar.sv \
+	$(RTL)/soc/dft/sram_obs.sv \
 	$(RTL)/soc/dft/soc_mbist.sv \
 	$(RTL)/soc/cdc/cdc_sync.sv \
 	$(RTL)/soc/cdc/cdc_reset_sync.sv \

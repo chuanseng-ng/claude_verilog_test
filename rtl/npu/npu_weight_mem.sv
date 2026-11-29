@@ -114,6 +114,15 @@ module npu_weight_mem #(
         .addr1_m_o  (mb_addr1_m)
     );
 
+    // Observe flops on the macro input nets, after the collar. Port 1 is a tie-off and is not observed.
+    sram_obs #(
+        .N (48),
+        .K (12)
+    ) u_sram_obs (
+        .clk_i (clk),
+        .obs_i ({mb_csb0_m, mb_web0_m, mb_wmask0_m, mb_addr0_m, mb_din0_m})
+    );
+
     sky130_sram_4kbyte_1rw1r_32x1024_8 u_sram_macro (
         .clk0   (clk),
         .csb0   (mb_csb0_m),
