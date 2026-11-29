@@ -6,6 +6,7 @@ Doc: cr:suite:test-dft-atpg-prep
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,8 +15,10 @@ import pytest
 ATPG_DIR = Path(__file__).resolve().parents[2] / "tools" / "dft" / "atpg"
 sys.path.insert(0, str(ATPG_DIR))
 
+import audit_graph  # type: ignore[import-not-found]  # noqa: E402
 import mk_cut  # type: ignore[import-not-found]  # noqa: E402
 import netlist_prep as npp  # type: ignore[import-not-found]  # noqa: E402
+import pattern_map  # type: ignore[import-not-found]  # noqa: E402
 
 NETLIST = r"""module soc_top (tck_i, scan_clk_i, clk_i, d_i, q_o);
  input tck_i;
@@ -151,3 +154,69 @@ def test_dce_drops_logic_that_reaches_no_output_or_flop_d():
     )
     assert out2[3] == ["sky130_fd_sc_hd__sdlclkp_4"] and ".gate" not in out2[0]
     assert json.dumps(out)
+
+
+# ---- the fabric cut model of run_rung.sh -------------------------------------------------------------------------------------
+
+STUB_PY = """#!/usr/bin/env bash
+# stands in for python3: records "script arg arg ..." one call per line, runs nothing
+printf '%s\\n' "$*" >> "$STUB_LOG"
+"""
+
+
+def fabric_calls(tmp_path):
+    """Run `run_rung.sh fabric` with every Python step stubbed; returns {script name: argument list} of the calls."""
+    stub = tmp_path / "stub_py"
+    stub.write_text(STUB_PY)
+    stub.chmod(0o755)
+    out = tmp_path / "fabric"
+    (out / "q").mkdir(parents=True)
+    (out / "q" / "metrics.json").write_text("{}")  # the capped Quaigh step is up to date
+    log = tmp_path / "calls.log"
+    r = subprocess.run(
+        ["bash", str(ATPG_DIR / "run_rung.sh"), "fabric"],
+        env={
+            "PATH": "/usr/bin:/bin",
+            "W": str(tmp_path),
+            "PY": str(stub),
+            "STUB_LOG": str(log),
+            "FAB_NL": str(tmp_path / "nl.v"),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert r.returncode == 0, r.stderr
+    calls = {}
+    for ln in log.read_text().splitlines():
+        words = ln.split()
+        calls[Path(words[0]).name] = words[1:]
+    return calls
+
+
+def test_fabric_cut_keeps_scan_rst_ni_a_primary_input(tmp_path):
+    cut = fabric_calls(tmp_path)["mk_cut.py"]
+    consts = [cut[i + 1] for i, a in enumerate(cut) if a == "--const"]
+    assert set(consts) == {"scan_mode_i=1", "scan_en_i=0", "trst_ni=0", "tck_i=0"}
+    assert not any("scan_rst_ni" in a for a in cut)
+
+
+def test_scan_rst_ni_is_not_a_default_cut_constant():
+    assert "scan_rst_ni" not in pattern_map.DEFAULT_CONSTS
+    assert "scan_rst_ni" not in audit_graph.ROOT_CONSTS
+
+
+def test_cut_wrapper_leaves_an_unlisted_pin_as_a_port():
+    ports = mk_cut.read_ports(NETLIST, "soc_top")
+    w = mk_cut.wrapper("soc_top", ports, {"tck_i": 0})
+    assert "module cut_top(scan_clk_i, clk_i, d_i, q_o);" in w
+    cls = pattern_map.classify_pi(
+        "scan_rst_ni",
+        clocks=(),
+        consts={"tck_i": 0},
+        blackboxes={},
+        top_inputs={"scan_rst_ni"},
+        scan_in_re=re.compile(r"^scan_in_i\[(\d+)\]$"),
+        clock_hits={},
+    )
+    assert cls["kind"] == "pin" and cls["port"] == "scan_rst_ni"

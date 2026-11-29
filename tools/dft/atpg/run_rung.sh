@@ -17,6 +17,7 @@ CPU_HDR=$root/pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz
 FAB_NL=${FAB_NL:-$W/in/fabric_1028.nl.v}   # symlink to .../runs/RUN_2026-10-28_05-14-30/49-openroad-fillinsertion/soc_top.nl.v (run dirs are untracked)
 mkdir -p "$out"
 
+# scan_rst_ni is a chip pin and stays a primary input of the fabric cut: tying it makes core_rst_n constant.
 prep_args=(--full-scan); cut_args=(); netlist=""
 case $rung in
   npu)    top=npu_top;       cut_args=(--const rst_n=1 --bbox "sky130_sram_4kbyte_1rw1r_32x1024_8=$SRAM_HDR") ;;
@@ -25,7 +26,7 @@ case $rung in
   dma)    top=dma_engine;    cut_args=(--const rst_n=1) ;;
   fabric) top=soc_top;       netlist=$FAB_NL
           prep_args=(--hold-mask --key-qrx 'u_crypto\.(key_q|g_aes\.u_aes\.rk_q)\[')
-          cut_args=(--const scan_mode_i=1 --const scan_en_i=0 --const trst_ni=0 --const tck_i=0 --const scan_rst_ni=1
+          cut_args=(--const scan_mode_i=1 --const scan_en_i=0 --const trst_ni=0 --const tck_i=0
                     --bbox "rv32i_cpu_top=$CPU_HDR" --bbox "sky130_sram_4kbyte_1rw1r_32x1024_8=$SRAM_HDR") ;;
   *) echo "unknown rung $rung" >&2; exit 64 ;;
 esac
