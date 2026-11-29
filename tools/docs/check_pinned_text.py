@@ -228,7 +228,7 @@ def check_mutants(ctx: Ctx) -> None:
             return p.relative_to(Path(mod.ROOT)).as_posix() if p.is_absolute() else p.as_posix()
 
         try:
-            if sp.name == "mutate_cdc_gray_fifo.py":
+            if sp.name in ("mutate_cdc_gray_fifo.py", "mutate_sram_obs.py"):
                 target = rtl_rel(mod.SRC)
                 for name, _why, edits in mutants:
                     _apply_edits(ctx, "a", rel, name, target, ctx.read(target, rel), edits)
