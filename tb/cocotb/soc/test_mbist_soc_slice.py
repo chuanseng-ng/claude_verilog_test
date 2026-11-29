@@ -217,9 +217,14 @@ async def test_sram_obs_taps_collar_outputs(dut):
     mon_s = cocotb.start_soon(obs_monitor(dut, dut.u_sram, OBS_SRAM_NETS, err_s, seen_s))
     mon_n = cocotb.start_soon(obs_monitor(dut, npu_wmem, OBS_NPU_NETS, err_n, seen_n))
     await axi_roundtrip(dut, m, 0x40, [0xDEADBEEF, 0x01234567, 0xFFFF0000, 5])
-    st = await run(drv, alg=0, mask_sel=0)  # BIST legs of both collars
-    assert st["core"]["done"] == 1 and st["core"]["fail_any"] == 0
-    await stop(dut, drv)
+    # BIST legs of both collars. Solid data alone never separates two data bits, and
+    # March C- drives all four byte enables together, so a swap of two wrapper taps would
+    # pass: sweep the six backgrounds (each pair of data bits differs in one of them) and
+    # run the byte-lane algorithm (one write mask bit at a time).
+    for bist in (dict(alg=0, mask_sel=0, bg_sweep=1), dict(alg=4)):
+        st = await run(drv, **bist)
+        assert st["core"]["done"] == 1 and st["core"]["fail_any"] == 0, (bist, st["core"])
+        await stop(dut, drv)
     await axi_roundtrip(dut, m, 0x80, [0xA5A5A5A5, 0x5A5A5A5A])
     mon_s.kill()
     mon_n.kill()

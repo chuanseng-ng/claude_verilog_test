@@ -7345,8 +7345,17 @@ passes and 0 failures; the other 11 did not run on this host because of
 low memory. \code{PASS_FLOOR} is 1087 (the floor of main plus 5 new
 tests).
 
-\textbf{Not done.} A wiring negative control at SoC level (a tap
-removed or two taps exchanged in a wrapper) did not run. No new cut, no
+\textbf{Wiring negative control {[}M{]}.} 29 mutants of the
+\code{obs_i} connection in the two wrappers (a tap tied to 0, two taps
+exchanged, a wrong net): the first version of the SoC-slice test killed
+25. The 4 survivors were exchanges of two write-mask taps or two data
+taps. The BIST leg ran March C- with a solid background and all byte
+enables at 1, so no two data bits and no two mask bits ever differed.
+The test now runs the background sweep and the byte-lane algorithm. It
+kills the 4 former survivors and 2 spot checks; the other 22 mutants
+were not run again on the new test.
+
+\textbf{Not done.} No new cut, no
 census and no ATPG measured the gain; the expected recovery is the
 1,055 SRAM input sites, about 0.15 to 0.2 points of coverage {[}A{]}.
 Quaigh has no X, so it cannot show the gain; an X-aware cut option is
