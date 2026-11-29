@@ -6714,6 +6714,9 @@ same, no SCD/SCE credit & 98.90 \% (98.69 to 99.08) \\
 scan-shift buffers not credited & 97.80 \% (97.61 to 97.99) \\
 \end{tabular}
 
+\textbf{Update (18.20).} A correction of the cut model is estimated to
+raise this value to about 99.49 \%. No ATPG has measured it yet.
+
 \textbf{Verdict against 2.1.} The headline value 98.97 \% is below the
 99.0 \% gate, and its interval includes the gate. Condition (1) of 2.1
 is \textbf{open} again. Recovery of the exclusion faults (for example,
@@ -7209,6 +7212,72 @@ No RTL changed. A hand-placed \code{mux2} for the last reset mux in
 \code{dft_rst_mux}, as \code{dft_clk_mux} already does, would remove
 the residue. It would change every reset path and need a new harden and
 a new ATPG. It was not done.
+\subsection{Reset-tree faults and the cut model (bead \code{j41m.26},
+2026-11-29)}\label{tm:ch:dft-architecture:1820-cut-reset-pin}
+
+\textbf{Purpose.} 18.11 found about 9,068 faults that are untestable
+only because the ATPG cut ties excluded nets to constants. The main
+class is the reset tree: \code{core_rst_n} is constant in the cut, so
+the \code{RESET_B} pins of the reset tree cannot change. The owner
+approved an RTL change. This analysis checks the cause first.
+
+\textbf{Cause {[}M{]}.} \code{dft_ctrl} makes the scan reset as
+\code{scan_rst_ni} AND NOT \code{tap_rst_assert}. The cut of
+\code{RUN_2026-11-28_02-25-03} ties both terms: the chip pin
+\code{scan_rst_ni} to 1 (an argument of \src{tools/dft/atpg/run_rung.sh})
+and the TAP flop \code{tap_rst_assert} to 0 (an excluded flop). Each
+term alone makes \code{core_rst_n} controllable. The RTL already routes
+every reset through \code{dft_rst_mux} or the scan bypass of
+\code{cdc_reset_sync}, so no RTL change is necessary. In the cut,
+44,919 of 482,443 fault sites are constant. Freeing only the two load
+pins of \code{scan_rst_ni} removes the constant from 10,778 sites.
+
+\textbf{Recovered faults {[}M{]}.} Exact SAT per fault on a seeded
+sample of 400 faults for each variant; each test vector is simulated
+again. This is a sample, not a full ATPG.
+
+\begin{longtable}{lll}
+\toprule
+Variant & Sample & Estimate \\
+\midrule
+\endhead
+\code{scan_rst_ni} free & 171 of 400 testable & 4,728 (4,202 to 5,269) \\
+\code{tap_rst_assert} free & the same 171 & the same \\
+Both free & the same 171 & the same \\
+All cut ties free (upper bound) & 106 of 400 more & about 4,431 more \\
+\bottomrule
+\end{longtable}
+
+Each vector for the first variant pulses \code{scan_rst_ni} to 0 in
+capture. Recall check: all 120 faults that the filter did not select
+stay untestable. With the first variant, the estimated test coverage
+is 99.49 \% (99.44 \% at the low end of the interval) {[}A{]}; the
+baseline is the proxy of 18.11, because the cut has no ATPG status
+yet. Freeing all cut ties gives about 99.98 \%, but that is not
+correct for silicon (JTAG-only and key nets), so it is an upper bound
+only.
+
+\textbf{Change.} \code{scan_rst_ni} is a tester pin; the Tessent setup
+already declares it as a clock. The cut now keeps it as a primary
+input: \src{tools/dft/atpg/run_rung.sh}, the default constants of
+\src{tools/dft/atpg/pattern_map.py} and the root constants of
+\src{tools/dft/atpg/audit_graph.py}. \code{tap_rst_assert} stays tied
+0, because the TAP is idle in capture. In the same change, the three
+crypto scan-entry flops (wipe-done) are tied to 1, as on silicon after
+scan entry (owner decision, 18.16): \src{tools/dft/atpg/netlist_prep.py}
+has a new option \code{--tie1-qrx}, and \code{run_rung.sh} passes it.
+Before this change they were tied 0 by a script outside the
+repository. \src{tb/tests/test_dft_atpg_prep.py} checks both changes.
+Each test fails when its change is reverted.
+
+\textbf{Not done.} No new cut and no ATPG ran: the cut needs about
+7 GiB and the cell-pin ATPG of 18.16 uses the host. Thus the test
+coverage values above are estimates. The replay harness still holds
+\code{scan_rst_ni} at 1; a replay of the reset-pulse patterns needs it
+driven from the pattern. The tester must pulse \code{scan_rst_ni} in
+capture for these faults to count on silicon. The change from 98.97 \%
+is a correction of the cut model, not a change of the silicon.
+
 \end{relocated}
 
 
