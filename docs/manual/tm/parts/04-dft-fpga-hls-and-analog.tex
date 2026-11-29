@@ -6907,7 +6907,9 @@ skip too many) give 629 and 629 errors on chain 2. The tool
 by STA and is clean. The scan netlist and the chain order are not
 changed by this finding. The 16 scan flops that drive asynchronous
 resets or clocks remain a real shift hazard (bead \code{j41m.28}),
-which the zero-delay replay does not show. The earlier what-if result
+which the zero-delay replay does not show. \textbf{Correction (18.19):}
+the audit of 18.19 finds no such hazard; only 5 of the 16 are scan
+flops, and scan mode already gates the resets that they reach. The earlier what-if result
 (chains 3 and 5 lose every 1) is not explained by this finding.
 
 \textbf{Credit status.} The scan-shift credit of 18.11 and the SCD/SCE
@@ -6980,7 +6982,7 @@ about 38 h and 6.4 GiB, not 50 min. No probe compares each shadow output with it
 the exact latencies and the state probes agree with the inference. The
 16 scan flops that drive asynchronous resets or clocks remain a shift
 hazard on silicon (bead \code{j41m.28}); the zero-delay replay cannot
-show it.
+show it. \textbf{Correction (18.19):} not a hazard; see 18.19.
 
 \subsection{Capture replay, good machine (bead \code{j41m.19},
 2026-11-28)}\label{tm:ch:dft-architecture:1816-capture-replay}
@@ -7016,8 +7018,9 @@ the cut. On silicon these flops are 1 after scan entry. In the cut the
 expected value of each \code{scan_out_o} pin is therefore 0 in capture.
 Logic that \code{crypto_wipe_done} gates is modelled differently in the
 cut. The \code{scan_out_o} gates are the only effect seen in the 64
-patterns. \textbf{Open owner question:} tie the three flops to 1 in the
-cut.
+patterns. \textbf{Owner decision (2026-11-29):} the running ATPG keeps the
+three flops at 0. The next cut ties them to 1, and the ATPG runs again
+on that cut.
 
 \textbf{Limits.} Random patterns give no fault coverage claim. Faults
 that Quaigh observes only at the masked \code{scan_out_o} pins or at the
@@ -7159,6 +7162,53 @@ None is in the TAP. Their absence from the rest of the SoC is not
 shown. That the shadow model is equivalent to silicon is inferred
 {[}A{]}. The pattern replay with ATPG patterns and the fault sample
 wait for the cell-pin ATPG of 18.16.
+\subsection{Scan-mode reset audit (bead \code{j41m.28},
+2026-11-29)}\label{tm:ch:dft-architecture:1819-reset-audit}
+
+\textbf{Purpose.} 18.14 and 18.15 said that 16 scan flops drive
+asynchronous resets or clocks, and that shifting them can assert a
+reset during shift on silicon. The owner approved an RTL change to gate
+these resets with scan mode. This audit checks the claim first.
+
+\textbf{The 16 flops {[}M{]}.} The list comes from
+\src{tools/dft/atpg/act_only_flops.py}. It lists the flops that
+Verilator evaluates only in its Active region, because their Q drives
+only an asynchronous reset or a clock. It is not a list of scan flops
+that drive resets. Only 5 of the 16 are on a scan chain: the CPU PLL
+lock flag, the CPU PLL \code{pll_enable}, \code{pmu_cpu_rst_n}, the
+output flop of \code{u_cpu_pmu_rst_sync} and the output flop of
+\code{u_cpu_clk_dis_sync}. Scan mode already gates each of them:
+\code{dft_rst_mux} (\code{u_core_rm}, \code{u_pll_rm}), the scan-mode
+mux of \code{cdc_reset_sync}, or the \code{SCE} pin of the CPU clock
+gate. The other 11 are TAP-domain cells outside the scan chains
+(TAP state, mode and reset flops, the clock-switch latch and the TCK
+clock-gate latch). Their outputs are the test controls and the test
+clock, which the tester owns.
+
+\textbf{Audit {[}M{]}.} \code{make -C pnr dft-scan-check} on the RTL:
+0 violations (2133 sequential cells, 681 asynchronous pins, 47
+scan-mode muxes, 4 of 4 reset synchronisers). A ternary audit of the
+RTL with scan mode 1: no asynchronous pin depends on a flop outside
+the TAP. An exact truth-table audit of the hardened scan netlist of
+\code{RUN_2026-11-28_02-25-03}: 1814 asynchronous pins on 87 nets. 63
+nets have a flop outside the TAP in their structural support. None of
+them depends on it functionally, with scan entry on the pin and with
+scan entry through the TAP. Negative control: with scan mode 0, all 63
+nets depend on such flops. On the clock side, the CPU clock gate and
+the two reference clock muxes select on \code{dft_scan_mode}, and no
+clock cone has a flop outside the TAP.
+
+\textbf{Residue {[}A{]}.} On \code{core_rst_n}, ABC left a redundant
+term of the form $(L \lor s) \land s$, which equals $s$. A 3-valued
+DRC tool can therefore report that the main PLL lock flag reaches 355
+reset pins. This is probably the origin of the claim. No Tessent DRC
+run checked it.
+
+\textbf{Decision.} The owner closed \code{j41m.28} as not reproduced.
+No RTL changed. A hand-placed \code{mux2} for the last reset mux in
+\code{dft_rst_mux}, as \code{dft_clk_mux} already does, would remove
+the residue. It would change every reset path and need a new harden and
+a new ATPG. It was not done.
 \end{relocated}
 
 

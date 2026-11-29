@@ -8304,6 +8304,12 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   excludes the TAP, TDR, clock-switch, CDC and key flops. The owner
   counts them against test coverage, so the estimated test coverage is
   98.97 \%, below the 99.0 \% gate; the gate is open again.
+  \textbf{Reset audit 2026-11-29} (\code{j41m.28},
+  \cref{tm:ch:dft-architecture:1819-reset-audit}): the claim that 16
+  scan flops can assert resets during shift is not reproduced. Only 5
+  are scan flops, and scan mode already gates their resets. An exact
+  audit of the scan netlist finds no reset pin that depends on a flop
+  outside the TAP in scan mode. The bead is closed; no RTL changed.
   \textbf{TAP entry 2026-11-29} (\code{j41m.30},
   \cref{tm:ch:dft-architecture:1818-tap-entry}): the JTAG TAP now puts
   the race-free replay in scan mode (IDCODE \code{0x15c01001},
