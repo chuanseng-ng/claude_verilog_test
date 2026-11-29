@@ -25,7 +25,9 @@ case $rung in
           prep_args=(--full-scan --key-qrx '^(key_q|g_aes\.u_aes\.rk_q)\[') ;;
   dma)    top=dma_engine;    cut_args=(--const rst_n=1) ;;
   fabric) top=soc_top;       netlist=$FAB_NL
-          prep_args=(--hold-mask --key-qrx 'u_crypto\.(key_q|g_aes\.u_aes\.rk_q)\[')
+          # the three crypto scan-entry flops are excluded and tied 1, the value silicon holds after scan entry
+          prep_args=(--hold-mask --key-qrx 'u_crypto\.(key_q|g_aes\.u_aes\.rk_q)\['
+                     --tie1-qrx 'u_crypto\.scan_(s1|s2|prev)_q$')
           cut_args=(--const scan_mode_i=1 --const scan_en_i=0 --const trst_ni=0 --const tck_i=0
                     --bbox "rv32i_cpu_top=$CPU_HDR" --bbox "sky130_sram_4kbyte_1rw1r_32x1024_8=$SRAM_HDR") ;;
   *) echo "unknown rung $rung" >&2; exit 64 ;;

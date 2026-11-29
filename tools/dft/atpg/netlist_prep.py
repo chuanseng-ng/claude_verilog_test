@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """Pre-pass on a Sky130 gate netlist before the ATPG cut (bead j41m.15): declare and apply the exclusions.
 
-usage: netlist_prep.py NETLIST OUT.v --exclusions OUT.json [--key-qrx REGEX] [--clock-roots tck_i,scan_clk_i]
-                       [--hold-mask] [--keep-unscanned]
+usage: netlist_prep.py NETLIST OUT.v --exclusions OUT.json [--key-qrx REGEX] [--tie1-qrx REGEX]
+                       [--clock-roots tck_i,scan_clk_i] [--hold-mask] [--keep-unscanned]
 
 What it does (each item is counted in the exclusions manifest, nothing is silent):
   1. deletes physical-only instances: fill, decap, tap, antenna diode (no logic);
   2. UNSCANNED flops = flop cells that are not sdf*/sedf* scan cells.  Each is classified:
        tck      clock root (through buffers/inverters) is tck_i      -> TAP and MBIST TDR flops, tested through JTAG
        scan_clk clock root is scan_clk_i                             -> clock switch
-       key      Q net matches --key-qrx                              -> crypto key registers, masked in scan mode
+       key      Q net matches --key-qrx or --tie1-qrx                -> crypto key registers, masked in scan mode;
+                                                                        crypto scan-entry flops (--tie1-qrx)
        other    anything else (an error to be reported, never hidden)
      A reset-type flop (RESET_B / SET_B pin) is removed and its Q tied to the reset value: with trst_ni = 0 and
      tck_i = 0 the flop sits in reset.  A flop without a reset keeps an unknown power-up value: it becomes a FREE
      pseudo-input (every non-clock input tied constant, so its D cone is not observed) and is counted as `free_init_x`.
      Key flops are always removed with Q tied 0 (their cone is masked by scan_mode, so the value is irrelevant).
+     Flops that match --tie1-qrx (the crypto scan-entry flops) are removed with Q tied 1: silicon holds 1 after scan entry.
   3. --hold-mask: the 94 flops from derive_hold_mask.py keep their Q (still shift-controllable) but their D pin is
      tied 0, so the capture value is not observed.
 With --keep-unscanned (A/B estimate only) steps 2 is skipped and the unscanned flops stay ordinary full-scan flops.
@@ -61,7 +63,7 @@ def const_sub(body: str, pin: str, val: int) -> str:
 
 
 def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str], hold_mask: bool,
-         keep_unscanned: bool, full_scan: bool = False) -> dict:
+         keep_unscanned: bool, full_scan: bool = False, tie1_qrx: Optional[str] = None) -> dict:
     text = Path(netlist).read_text(encoding="utf-8", errors="replace")
     matches = list(CELL_RE.finditer(text))
     driver: Dict[str, tuple] = {}
@@ -73,6 +75,8 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
             if o:
                 driver[o] = (m.group(2), pins.get("A", ""))
     qrx = re.compile(key_qrx) if key_qrx else None
+    qrx1 = re.compile(tie1_qrx) if tie1_qrx else None
+    tied_one: List[str] = []
 
     # flop census and classification
     classes: Dict[str, List[str]] = {"tck": [], "scan_clk": [], "key": [], "other": []}
@@ -106,13 +110,14 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
             if inst in mask_insts:
                 action[idx] = ("tie_d",)
             continue
-        if full_scan and not (qrx and qrx.search(pins.get("Q", ""))):
+        if full_scan and not ((qrx and qrx.search(pins.get("Q", ""))) or (qrx1 and qrx1.search(pins.get("Q", "")))):
             n_scan += 1  # standalone module: every flop is a scan flop by assumption (the cut is full-scan)
             continue
         n_unscanned += 1
         root = clock_root(pins.get("CLK", ""), driver)
         q = pins.get("Q", "")
-        if qrx and qrx.search(q):
+        is_one = bool(qrx1 and qrx1.search(q))
+        if is_one or (qrx and qrx.search(q)):
             cls = "key"
         elif root == "tck_i" and "tck_i" in clock_roots:
             cls = "tck"
@@ -125,7 +130,9 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
             continue
         has_reset = ("RESET_B" in pins) or ("SET_B" in pins)
         if cls == "key" or has_reset:
-            val = 1 if SET_TYPE_RE.match(typ) and cls != "key" else 0
+            val = 1 if is_one or (SET_TYPE_RE.match(typ) and cls != "key") else 0
+            if is_one:
+                tied_one.append(inst)
             raw_q = re.search(r"\.Q\(([^()]*)\)", body)
             action[idx] = ("remove", raw_q.group(1).strip() if raw_q else None, val, "Q_N" in pins)
         else:
@@ -175,6 +182,7 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
         "tck_flops": len(classes["tck"]),
         "scan_clk_flops": len(classes["scan_clk"]),
         "crypto_key_flops": len(classes["key"]),
+        "tied_one_flops": len(tied_one),
         "other_unscanned_flops": len(classes["other"]),
         "other_unscanned_examples": classes["other"][:10],
         "free_init_x_flops": len(free_init_x),
@@ -195,6 +203,8 @@ def main(argv=None) -> int:
     ap.add_argument("out")
     ap.add_argument("--exclusions", required=True)
     ap.add_argument("--key-qrx")
+    ap.add_argument("--tie1-qrx",
+                    help="like --key-qrx (an excluded flop, counted with the key flops) but the Q is tied to 1: the value the flop holds on silicon")
     ap.add_argument("--clock-roots", default="tck_i,scan_clk_i")
     ap.add_argument("--hold-mask", action="store_true")
     ap.add_argument("--keep-unscanned", action="store_true")
@@ -202,7 +212,7 @@ def main(argv=None) -> int:
                     help="standalone module netlist: all flops are scanned by assumption; only --key-qrx flops are excluded")
     a = ap.parse_args(argv)
     man = prep(Path(a.netlist), Path(a.out), a.key_qrx, a.clock_roots.split(","), a.hold_mask, a.keep_unscanned,
-               a.full_scan)
+               a.full_scan, a.tie1_qrx)
     Path(a.exclusions).write_text(json.dumps(man, indent=1))
     print(json.dumps({k: v for k, v in man.items() if k not in ("flop_types", "other_unscanned_examples")}))
     return 1 if man["other_unscanned_flops"] and not a.keep_unscanned else 0

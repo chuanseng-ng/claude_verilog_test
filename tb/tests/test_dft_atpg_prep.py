@@ -45,9 +45,9 @@ endmodule
 KEY = r"u_crypto\.(key_q|g_aes\.u_aes\.rk_q)\["
 
 
-def run(tmp_path, **kw):
+def run(tmp_path, netlist=NETLIST, **kw):
     src = tmp_path / "n.v"
-    src.write_text(NETLIST)
+    src.write_text(netlist)
     out = tmp_path / "p.v"
     man = npp.prep(
         src,
@@ -57,6 +57,7 @@ def run(tmp_path, **kw):
         kw.get("hold_mask", True),
         kw.get("keep_unscanned", False),
         kw.get("full_scan", False),
+        kw.get("tie1_qrx"),
     )
     return man, out.read_text()
 
@@ -220,3 +221,47 @@ def test_cut_wrapper_leaves_an_unlisted_pin_as_a_port():
         clock_hits={},
     )
     assert cls["kind"] == "pin" and cls["port"] == "scan_rst_ni"
+
+
+# ---- the wipe-done (scan-entry) flops are tied 1 -----------------------------------------------------------------------------
+
+WIPE_NETLIST = r"""module soc_top (clk_i, d_i, q_o);
+ input clk_i;
+ input d_i;
+ output q_o;
+ sky130_fd_sc_hd__dfxtp_1 _w1_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.scan_s1_q ));
+ sky130_fd_sc_hd__dfxtp_1 _w2_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.scan_s2_q ), .Q_N(w2_n));
+ sky130_fd_sc_hd__dfrtp_1 _wp_ (.CLK(clk_i), .D(d_i), .RESET_B(rstn), .Q(\u_crypto.scan_prev_q ));
+ sky130_fd_sc_hd__dfxtp_1 _key_ (.CLK(clk_i), .D(d_i), .Q(\u_crypto.key_q[3] ));
+endmodule
+"""
+WIPE_QRX = r"u_crypto\.scan_(s1|s2|prev)_q$"
+
+
+def test_wipe_done_flops_are_tied_to_one(tmp_path):
+    man, txt = run(tmp_path, WIPE_NETLIST, key_qrx=KEY, hold_mask=False, tie1_qrx=WIPE_QRX)
+    for q in ("scan_s1_q", "scan_s2_q", "scan_prev_q"):
+        assert re.search(rf"assign \\u_crypto\.{q}\s+= 1'b1;", txt), q
+    assert re.search(r"assign w2_n\s+= 1'b0;", txt)  # an inverted output follows the tie
+    assert re.search(r"assign \\u_crypto\.key_q\[3\]\s+= 1'b0;", txt)  # the key stays 0
+    assert (
+        man["tied_one_flops"] == 3
+        and man["crypto_key_flops"] == 4
+        and man["other_unscanned_flops"] == 0
+    )
+
+
+def test_without_tie1_qrx_nothing_is_tied_one(tmp_path):
+    man, txt = run(tmp_path, WIPE_NETLIST, key_qrx=KEY, hold_mask=False)
+    assert man["tied_one_flops"] == 0 and man["other_unscanned_flops"] == 3
+    assert "= 1'b1;" not in txt
+
+
+def test_fabric_rung_ties_the_wipe_done_flops_one(tmp_path):
+    prep = fabric_calls(tmp_path)["netlist_prep.py"]
+    assert prep.count("--tie1-qrx") == 1
+    rx = re.compile(prep[prep.index("--tie1-qrx") + 1])
+    for q in ("u_crypto.scan_s1_q", "u_crypto.scan_s2_q", "u_crypto.scan_prev_q"):
+        assert rx.search(q), q
+    for q in ("u_crypto.key_q[3]", "u_crypto.scan_s1_q_x", "u_crypto.scan_s3_q"):
+        assert not rx.search(q), q
