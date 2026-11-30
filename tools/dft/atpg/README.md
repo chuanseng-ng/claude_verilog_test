@@ -48,6 +48,14 @@ Fabric result (B3, 944,122 faults): test coverage 99.96 %, fault coverage 88.94 
 interactive session (the scope ends with the session); start it as a user service:
 `systemd-run --user --unit=<name> --collect -p WorkingDirectory=$PWD --setenv=MEM_MAX=12G --setenv=WALL_MAX=72h bash tools/dft/atpg/run_capped.sh <out> -- <cmd>`.
 
+**Bit-packed patterns (`0.0.6+cvt3`, `quaigh/0003-bit-packed-patterns.patch`, on top of 0001 and 0002).** Quaigh stored every pattern as a
+`Vec<bool>`, one byte per cut input, and the SAT loop expands each SAT pattern to 64 stored patterns, so the pattern store grew as
+`patterns x inputs` bytes.  `+cvt3` stores `ceil(inputs/64)` `u64` words per pattern, packs in `extend_vec` / `add_single_pattern`, and
+unpacks only the kept patterns when the pattern file is written.  No behaviour change: the `.test` files are byte-identical to `+cvt2`
+(`cmp -s`) on the timer, NPU and crypto cuts and on the DMA cell-pin cut, where the peak RSS drops from 860 MB to 287 MB.  The
+`--fault-report` output was not compared.  Build: `PW=<dir> tools/dft/build_quaigh.sh patched` (default `PW`
+`/nobackup/claude_sim_build/quaigh_cvt3`).
+
 **Yosys SAT trap (fixed in `regrade_vl.yosys_sat_equiv`, j41m.20).** A net in both `.inputs` and `.outputs` of the comb view (a flop
 Q feeding the next flop's D) makes Yosys `miter -equiv` + `sat -prove` report EQUIVALENT for a detectable fault (`y = a & q` vs
 `y = 0` with `q` dual, Yosys 0.46).  `dealias_dual_ports` gives such outputs their own net; the regression test is in
