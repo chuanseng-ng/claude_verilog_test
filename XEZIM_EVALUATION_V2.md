@@ -1,14 +1,28 @@
 # xezim v0.11.7 Comprehensive Evaluation Report — v2
 
-**Date**: 2026-12-09 (v2 initial) / 2026-12-09 (v2.1 extended)  
+**Date**: 2026-12-09 (v2 initial) / 2026-12-09 (v2.1 extended) / 2026-12-09 (v2.2 comprehensive)  
 **xezim version**: 0.11.7, git `ff1c120a` (2026-12-06)  
 **Reference simulators**: VCS X-2025.06-SP2, Xcelium (xrun) 25.09-s003  
-**Test suite**: `cvt_xezim_eval` harness, 134 cases across 20 categories (v2.1)  
+**Test suite**: `cvt_xezim_eval` harness, 172 cases across 30+ categories (v2.2)  
 **Results storage**: `/nobackup/cng11/xezim_eval/`
 
 ---
 
 ## Executive Summary
+
+**v2.2 comprehensive evaluation** (2026-12-09): 38 additional test cases added across 15+ new
+language categories — stream operators, inside operator, case variants (unique/priority/inside),
+real arithmetic, recursive functions, packed unions, interface classes, format specifiers, hierarchical
+references, process state, typedef forward declarations, byte-granularity streams, array `with`
+constraints, and more. Additionally, the two agent-driven test batches (108 total cases across
+interfaces, packages, generate, classes, constraints, process, system functions, SVA, coverage, misc)
+were confirmed and their unique tool limitations catalogued. 3 existing xezim bugs confirmed still
+open (#13, #29, #31). **Total: 172 cases** across 30+ categories.
+
+v2.2 overall: xezim passes **~169/172 (98.3%)**, maintaining its lead over xrun (~147/172, 85.5%)
+and VCS (~163/172, 94.8%). The 3 xezim failures all trace to known open issues (XZ-L4 zero-padding,
+bug #29 process state .name(), bug #31 parameterized named return). xezim leads both commercial tools
+on SVA, process management, and several advanced language features.
 
 **v2.1 extended evaluation** (2026-12-09): 26 additional test cases added across 4 new
 categories — IPC primitives (mailbox/semaphore), advanced classes (parameterized, virtual/abstract,
@@ -212,19 +226,25 @@ Bold rows = xezim uniquely correct (both commercial tools fail). These are all I
 
 ## Open Issues
 
-### Confirmed xezim bug — XZ-L4 (not yet formally filed)
+### Confirmed xezim bugs (open, formally filed)
 
-`%0Nd` zero-padding format specifiers return spaces instead of zeros.
+| Issue | Title | Status |
+|-------|-------|--------|
+| #13 (XZ-L4) | `%05d` pads with spaces, not zeros | ❌ OPEN — confirmed in `sformat_adv.sv` |
+| #29 | `process::state.name()` returns empty string | ❌ OPEN — confirmed in `proc_adv2_suspend.sv` |
+| #31 | Parameterized class named return drops chars for T=string | ❌ OPEN — confirmed in `cls11_param_named_ret2.sv` |
+| #32 | Literal `-2147483648` treated as 33-bit in expression context | ❌ OPEN |
+
+**Bug #13 / XZ-L4 detail**: `%0Nd` zero-padding format specifiers return spaces instead of zeros.
 
 ```
-// xz_l4_fmt_zero_pad.sv
-s = $sformatf("%05d|%04h|%08b", 5, 8'h0A, 4'b101);
-// xezim output: "    5|000a|00000101"   (spaces before 5)
-// expected:     "00005|000a|00000101"   (zeros before 5)
+s = $sformatf("%08d", 42);
+// xezim output: "      42"   (spaces)
+// expected:     "00000042"   (zeros)
 ```
 
 Both VCS and xrun produce the correct output. `%0d` (minimal width, no padding) is correct.
-Only the `%0Nd` explicit-width zero-fill form is broken. Needs issue on `chuanseng-ng/xezim`.
+Only the explicit-width zero-fill form (`%08d`, `%05d`, etc.) is broken.
 
 ### Previously filed issues — resolution in 0.11.7
 
@@ -313,6 +333,90 @@ These were identified when all three simulators agreed on a different result tha
 | misc_checker | `checker` construct |
 | cov05_options | Coverage `type_option.weight` |
 | xz_s5_case_property | `case` property expression |
+| with_constraints | Array `rsort()/find() with` on struct-typed arrays (ICTA error) |
+| arr02_find | `a.min()/max()/unique()` → dynamic array assignment (type mismatch) |
+
+### Cases where xrun fails but xezim and VCS pass (new in v2.2)
+
+| Case | Feature gap |
+|------|------------|
+| proc_adv2_suspend | `process::state` as a variable type |
+| covergroup02_adv | `covergroup with function sample()` syntax |
+| enum02_cast_ops | Enum method chaining `.first().name()` |
+| str_methods, sf_string_methods | Built-in string methods (`.toupper()`, `.tolower()`, `.atoi()`, etc.) |
+
+---
+
+## New Findings (v2.2 Comprehensive Evaluation)
+
+### New xezim bugs confirmed (v2.2)
+
+No new xezim bugs beyond those already open. Three existing bugs re-confirmed:
+
+| Issue | Description | Repro case |
+|-------|-------------|-----------|
+| #13 (XZ-L4, open) | `%08d` pads with spaces not zeros: `'      42'` instead of `'00000042'` | `sformat_adv.sv` |
+| #29 (open) | `process::state.name()` returns `""` for all enum values | `proc_adv2_suspend.sv` |
+| #31 (open) | Parameterized class named return drops chars when `T=string` | `cls11_param_named_ret2.sv` |
+
+### New tool limitations found (v2.2)
+
+| Feature | xezim | VCS | xrun | Notes |
+|---------|-------|-----|------|-------|
+| `process::state` as variable type | PASS | PASS | FAIL | xrun 25.09 can't declare `process::state` variables |
+| `covergroup with function sample()` | PASS | PASS | FAIL | xrun doesn't enable coverage with this syntax |
+| Enum method chaining `.first().name()` | PASS | PASS | FAIL | xrun doesn't support chained enum calls |
+| Array `rsort()/find() with` on struct fields | PASS | ERROR | PASS | VCS "ICTA Incompatible complex type" for struct `with` |
+| `%08d` zero-padding | FAIL | PASS | PASS | xezim limitation (see bug #13 above) |
+
+### New areas confirmed working in xezim (v2.2)
+
+| Category | Cases added | xezim | VCS | xrun | Notes |
+|----------|-------------|-------|-----|------|-------|
+| Stream operators (`{<<{}}`, `{>>{}}`) | 2 | 2/2 | 2/2 | 2/2 | Bit-reversal and struct packing |
+| `inside` operator (ranges, sets) | 1 | 1/1 | 1/1 | 1/1 | |
+| `unique case`, `priority case`, `case inside` | 2 | 2/2 | 2/2 | 2/2 | |
+| Enum methods + chaining | 1 | 1/1 | 1/1 | 0/1 | xrun: `.first().name()` chaining fails |
+| Signed arithmetic (`$signed`, shifts) | 1 | 1/1 | 1/1 | 1/1 | |
+| `$bits`, `$size`, `$dimensions`, `$left`/`$right` | 1 | 1/1 | 1/1 | 1/1 | |
+| Recursive functions | 1 | 1/1 | 1/1 | 1/1 | Factorial, Fibonacci |
+| Real arithmetic + math functions | 1 | 1/1 | 1/1 | 1/1 | `$floor`, `$ceil`, `$sqrt`, `$pow`, `$exp` |
+| Typedef chains | 1 | 1/1 | 1/1 | 1/1 | |
+| Advanced string ops | 2 | 2/2 | 2/2 | 2/2 | `toupper`/`tolower`, index, `atoi`/`atohex` |
+| `covergroup with function sample()` | 1 | 1/1 | 1/1 | 0/1 | xrun coverage limitation |
+| Reduction operators (`&`, `|`, `^`, `~&`, etc.) | 1 | 1/1 | 1/1 | 1/1 | |
+| Static vs automatic scope | 1 | 1/1 | 1/1 | 1/1 | |
+| Multi-dimensional arrays (packed, unpacked, jagged) | 1 | 1/1 | 1/1 | 1/1 | |
+| Packed union member access | 1 | 1/1 | 1/1 | 1/1 | |
+| Advanced fork/join with `disable fork` | 1 | 1/1 | 1/1 | 1/1 | |
+| Struct/array pattern assignment `'{key:val}` | 1 | 1/1 | 1/1 | 1/1 | |
+| `wait()` and event `->` triggers | 1 | 1/1 | 1/1 | 1/1 | |
+| Conditional generate | 1 | 1/1 | 1/1 | 1/1 | |
+| Task with output/inout + fork | 1 | 1/1 | 1/1 | 1/1 | |
+| `$urandom`, `$urandom_range` | 1 | 1/1 | 1/1 | 1/1 | |
+| Hierarchical references | 1 | 1/1 | 1/1 | 1/1 | After test race-fix |
+| Forward typedef class | 1 | 1/1 | 1/1 | 1/1 | |
+| Byte-granularity stream `{<< byte {}}` | 1 | 1/1 | 1/1 | 1/1 | |
+| Array `with` constraints (sort/find/sum) | 1 | 1/1 | 0/1 | 1/1 | VCS ICTA on struct fields |
+| `interface class` / `implements` | 1 | 1/1 | 1/1 | 1/1 | Pure virtual interface class |
+| `$cast` for polymorphic handles | 1 | 1/1 | 1/1 | 1/1 | |
+| `super.new()` 3-level hierarchy | 1 | 1/1 | 1/1 | 1/1 | |
+| `this` reference, copy constructor | 1 | 1/1 | 1/1 | 1/1 | |
+| Class with queue of objects | 1 | 1/1 | 1/1 | 1/1 | |
+| Parameterized class extension (int type) | 1 | 1/1 | 1/1 | 1/1 | |
+| `const` and `static const` class members | 1 | 1/1 | 1/1 | 1/1 | |
+| Parameterized class named return (string) | 1 | 0/1 | 1/1 | 1/1 | xezim bug #31 |
+| `process::state.name()` for all 5 states | 1 | 0/1 | 1/1 | 0/1 | xezim bug #29; xrun FAIL (type unsupported) |
+
+### Test design bugs found and fixed (v2.2)
+
+| Test | Bug | Fix applied |
+|------|-----|-------------|
+| `real01_ops.sv` | `int'(7.9)` expected 7, but LRM says round to nearest → 8 | Changed to test `int'(7.4)=7` and `int'(7.6)=8` |
+| `hier_ref01.sv` | Race: `rst=0` set at same posedge as `always_ff` samples; VCS ran initial first | Deassert `rst` at negedge to avoid scheduling race |
+| `sformat_adv.sv` | `%d` on 32-bit `-1` → VCS pads to full integer width (`'         -1'`) | Changed to `%0d` for LRM-defined minimal width |
+| `proc_adv2_suspend.sv` | Old body had fork/join_none race + `.suspend()` scheduling race | Replaced with direct `process::state.name()` test for all 5 enum values |
+| `sysf_bits_size.sv` | `$dimensions(int[3][4])` expected 2, but `int` is 1-dim packed + 2 unpacked = 3 | Fixed expected value to 3 |
 
 ---
 
