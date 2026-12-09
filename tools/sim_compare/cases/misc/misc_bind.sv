@@ -1,37 +1,38 @@
 // SIMCASE top=tb expect=pass
-// Tests: bind directive for assertion/checker insertion
-// If bind is unsupported the tool will produce a compile ERROR — that is the data point.
-
-module dut(input logic clk, input logic in_sig, output logic out_sig);
-  always_ff @(posedge clk)
-    out_sig <= in_sig;
+// bind directive: attach an assertion module to a DUT without modifying it
+module dut(input logic [7:0] data, input logic valid, input logic clk);
+  logic [7:0] reg_data;
+  always_ff @(posedge clk) if (valid) reg_data <= data;
 endmodule
 
-// Checker module to be bound into dut
-module chk(input logic clk, input logic sig);
-  logic prev;
-  always_ff @(posedge clk)
-    prev <= sig;
-  // Just record that we were connected — no failing assertion
+module dut_assertions(input logic [7:0] data, input logic valid, input logic clk);
+  int capture_count;
+  initial capture_count = 0;
+  always @(posedge clk) if (valid) capture_count++;
 endmodule
 
-// Bind chk into every instance of dut
-bind dut chk chk_inst(.clk(clk), .sig(out_sig));
+bind dut dut_assertions u_assert(.data(data), .valid(valid), .clk(clk));
 
 module tb;
-  logic clk = 0, in_v = 0, out_v;
+  logic clk;
+  logic [7:0] data;
+  logic valid;
+  dut u_dut(.data(data), .valid(valid), .clk(clk));
 
-  dut u(.clk(clk), .in_sig(in_v), .out_sig(out_v));
-
+  initial clk = 0;
   always #5 clk = ~clk;
 
   initial begin
-    @(posedge clk); in_v = 1;
-    @(posedge clk); @(posedge clk);
-    if (out_v !== 1'b1)
-      $display("TEST FAIL: out_v expected 1 got %b", out_v);
-    else
+    data = 8'hAA; valid = 1'b0;
+    @(posedge clk); #1; valid = 1'b1;
+    @(posedge clk); #1; valid = 1'b1;
+    @(posedge clk); #1; valid = 1'b0;
+    @(posedge clk); #1;
+    // the bound module saw 2 valid cycles
+    if (u_dut.u_assert.capture_count === 2)
       $display("TEST PASS");
+    else
+      $display("TEST FAIL: capture_count=%0d", u_dut.u_assert.capture_count);
     $finish;
   end
 endmodule

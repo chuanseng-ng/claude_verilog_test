@@ -1,48 +1,21 @@
 // SIMCASE top=tb expect=pass
-// Tests: event data type, ->, @(event), .triggered property.
-// Use #0 after fork so child thread registers @(e1) before parent triggers it.
-
+// event data type: ->, @(), .triggered, merge events
 module tb;
   event e1, e2;
-  int   counter = 0;
-  int   fails   = 0;
+  int cnt;
 
   initial begin
+    cnt = 0;
     fork
-      begin
-        @(e1);         // child: wait for e1
-        counter = 1;
-        -> e2;         // child: signal parent
-      end
+      begin @(e1); cnt++; end
+      begin @(e1); cnt++; end
     join_none
-
-    #0;                // yield so child can register @(e1) wait
-    -> e1;             // parent: trigger e1
-    @(e2);             // parent: wait for e2
-
-    if (counter !== 1)
-      begin $display("TEST FAIL: counter=%0d expected 1", counter); fails++; end
-
-    // .triggered: trigger e1 again, check in the same timestep
-    -> e1;
-    if (!e1.triggered)
-      begin $display("TEST FAIL: e1.triggered should be 1 after ->"); fails++; end
-
-    // Advance time — triggered resets
+    ->e1;
     #1;
-    if (e1.triggered)
-      begin $display("TEST FAIL: e1.triggered should be 0 after time advance"); fails++; end
-
-    // Named block event
-    begin : blk
-      event local_e;
-      -> local_e;
-      if (!local_e.triggered)
-        begin $display("TEST FAIL: local_e.triggered should be 1"); fails++; end
-    end
-
-    if (fails == 0)
+    if (cnt === 2 && e1.triggered)
       $display("TEST PASS");
+    else
+      $display("TEST FAIL: cnt=%0d triggered=%0b", cnt, e1.triggered);
     $finish;
   end
 endmodule

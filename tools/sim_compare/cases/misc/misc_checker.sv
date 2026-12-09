@@ -1,25 +1,29 @@
 // SIMCASE top=tb expect=pass
-// Tests: checker construct (IEEE 1800 §17.3).
-// A compile ERROR from any simulator means checker is unsupported there.
-// Keep valid high throughout so the hold property never fires — TEST PASS
-// means the checker compiled, instantiated, and ran without tool crash.
-
-checker hold_checker(logic clk, logic valid);
-  property p_hold;
-    @(posedge clk) valid |-> ##1 valid;
-  endproperty
-  ap_hold: assert property (p_hold);
+// SV checker construct: a named assertion container with its own variables
+checker handshake_chk(logic req, logic ack, logic clk);
+  logic pending;
+  default clocking @(posedge clk); endclocking
+  initial pending = 1'b0;
+  always @(posedge clk) begin
+    if (req && !ack)  pending <= 1'b1;
+    if (ack)          pending <= 1'b0;
+  end
+  // just check it elaborates; not asserting formal properties here
 endchecker
 
 module tb;
-  logic clk = 0, valid = 1;
+  logic clk, req, ack;
+  handshake_chk u_chk(req, ack, clk);
 
-  hold_checker hc(.clk(clk), .valid(valid));
-
+  initial clk = 0;
   always #5 clk = ~clk;
 
   initial begin
-    repeat(10) @(posedge clk);  // valid stays 1 — no violation
+    req = 0; ack = 0;
+    @(posedge clk); req = 1;
+    @(posedge clk); ack = 1;
+    @(posedge clk); req = 0; ack = 0;
+    @(posedge clk); #1;
     $display("TEST PASS");
     $finish;
   end

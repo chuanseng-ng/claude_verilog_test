@@ -1,23 +1,25 @@
 // SIMCASE top=tb expect=pass
-package pkgA;
-  typedef logic [7:0] byte_t;
+// Wildcard package import and package-qualified access
+package math_pkg;
+  parameter int PI_INT = 3;
+  typedef int signed_t;
+  function automatic int abs_val(int x);
+    return (x < 0) ? -x : x;
+  endfunction
 endpackage
 
-package pkgB;
-  parameter int BW = 8;
-endpackage
+import math_pkg::*;
 
 module tb;
-  import pkgA::*;
-  import pkgB::*;
-
   initial begin
-    byte_t b = 8'hAB;
-    if ($bits(b) !== BW) begin
-      $display("TEST FAIL: $bits(byte_t)=%0d BW=%0d mismatch", $bits(b), BW);
-      $finish;
-    end
-    if (b !== 8'hAB) begin $display("TEST FAIL: b value"); $finish; end
-    $display("TEST PASS");
+    signed_t v;
+    int r;
+    v = -5;
+    r = abs_val(v);
+    if (r === 5 && PI_INT === 3)
+      $display("TEST PASS");
+    else
+      $display("TEST FAIL: abs=%0d pi=%0d", r, PI_INT);
+    $finish;
   end
 endmodule

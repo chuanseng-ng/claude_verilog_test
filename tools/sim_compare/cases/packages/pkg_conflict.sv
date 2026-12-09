@@ -1,19 +1,22 @@
 // SIMCASE top=tb expect=pass
-// Qualified import resolves name collision: when two packages export the same
-// identifier, using pkg::name explicitly (not wildcard) must succeed.
-package p1;
-  parameter int FOO = 1;
+// Two packages with the same identifier name; explicit qualification resolves conflict
+package pkgA;
+  parameter int VAL = 10;
 endpackage
 
-package p2;
-  parameter int FOO = 2;
+package pkgB;
+  parameter int VAL = 20;
 endpackage
 
 module tb;
-  // Use qualified access to disambiguate -- no wildcard import
   initial begin
-    if (p1::FOO !== 1) begin $display("TEST FAIL: p1::FOO=%0d", p1::FOO); $finish; end
-    if (p2::FOO !== 2) begin $display("TEST FAIL: p2::FOO=%0d", p2::FOO); $finish; end
-    $display("TEST PASS");
+    int a, b;
+    a = pkgA::VAL;
+    b = pkgB::VAL;
+    if (a === 10 && b === 20)
+      $display("TEST PASS");
+    else
+      $display("TEST FAIL: a=%0d b=%0d", a, b);
+    $finish;
   end
 endmodule

@@ -1,31 +1,27 @@
 // SIMCASE top=tb expect=pass
-package classlib;
-  class counter;
-    int val;
-    function new(int init = 0);
-      val = init;
+// Class defined in a package; instantiation across package boundary
+package item_pkg;
+  class Item;
+    int value;
+    function new(int v);
+      value = v;
     endfunction
-    function automatic void increment(int by = 1);
-      val += by;
-    endfunction
-    function automatic int get();
-      return val;
+    function int doubled();
+      return value * 2;
     endfunction
   endclass
 endpackage
 
-module tb;
-  import classlib::counter;
+import item_pkg::Item;
 
+module tb;
   initial begin
-    counter c;
-    c = new(10);
-    c.increment();
-    c.increment(5);
-    if (c.get() !== 16) begin
-      $display("TEST FAIL: counter=%0d != 16", c.get());
-      $finish;
-    end
-    $display("TEST PASS");
+    Item it;
+    it = new(21);
+    if (it.doubled() === 42)
+      $display("TEST PASS");
+    else
+      $display("TEST FAIL: doubled=%0d", it.doubled());
+    $finish;
   end
 endmodule
