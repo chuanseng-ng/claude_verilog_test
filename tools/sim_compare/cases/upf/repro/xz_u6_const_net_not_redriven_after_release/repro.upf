@@ -1,0 +1,9 @@
+set_design_top core
+create_power_domain PD -elements {.}
+create_supply_port VDD -domain PD -direction in
+create_supply_net VDD -domain PD
+connect_supply_net VDD -ports {VDD}
+create_supply_port VSS -domain PD -direction in
+create_supply_net VSS -domain PD
+connect_supply_net VSS -ports {VSS}
+set_domain_supply_net PD -primary_power_net VDD -primary_ground_net VSS
