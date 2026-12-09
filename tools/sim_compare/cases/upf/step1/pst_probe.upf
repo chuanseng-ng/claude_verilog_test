@@ -1,0 +1,15 @@
+set_design_top pst_top
+create_power_domain PD_TOP -elements {.}
+create_supply_port VDD -direction in
+create_supply_port VSS -direction in
+create_supply_net VDD
+create_supply_net VSS
+connect_supply_net VDD -ports {VDD}
+connect_supply_net VSS -ports {VSS}
+set_domain_supply_net PD_TOP -primary_power_net VDD -primary_ground_net VSS
+add_power_state PD_TOP -state {P1 -logic_expr {scan_mode_i == 1'b1}}
+add_power_state PD_TOP -state {P2 -logic_expr {scan_mode_i}}
+add_power_state PD_TOP -state {P3 -logic_expr {scan_mode_i == 1}}
+add_power_state PD_TOP -state {P4 -logic_expr {mode == 2'b01}}
+add_power_state PD_TOP -state {P5 -logic_expr {u_x/mode == 2'b01}}
+add_power_state PD_TOP -state {P6 -logic_expr {scan_mode_i == 1'b0 && mode == 2'b01}}

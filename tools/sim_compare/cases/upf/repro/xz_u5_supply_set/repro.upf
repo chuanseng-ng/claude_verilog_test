@@ -1,0 +1,14 @@
+set_design_top top
+create_supply_port VDD -direction in
+create_supply_port VSS -direction in
+create_supply_port VDD_SW -direction in
+create_supply_net VDD
+create_supply_net VSS
+create_supply_net VDD_SW
+connect_supply_net VDD -ports {VDD}
+connect_supply_net VSS -ports {VSS}
+connect_supply_net VDD_SW -ports {VDD_SW}
+create_supply_set SS_AON -function {power VDD} -function {ground VSS}
+create_supply_set SS_SW  -function {power VDD_SW} -function {ground VSS}
+create_power_domain PD_AON -elements {.} -exclude_elements {u_sw} -supply {primary SS_AON}
+create_power_domain PD_SW  -elements {u_sw} -supply {primary SS_SW}
