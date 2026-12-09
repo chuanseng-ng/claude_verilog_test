@@ -1,28 +1,34 @@
 # xezim v0.11.7 Comprehensive Evaluation Report — v2
 
-**Date**: 2026-12-09  
+**Date**: 2026-12-09 (v2 initial) / 2026-12-09 (v2.1 extended)  
 **xezim version**: 0.11.7, git `ff1c120a` (2026-12-06)  
 **Reference simulators**: VCS X-2025.06-SP2, Xcelium (xrun) 25.09-s003  
-**Test suite**: `cvt_xezim_eval` harness, 108 cases across 16 categories  
+**Test suite**: `cvt_xezim_eval` harness, 134 cases across 20 categories (v2.1)  
 **Results storage**: `/nobackup/cng11/xezim_eval/`
 
 ---
 
 ## Executive Summary
 
-108 test cases were run across all major SystemVerilog language feature areas. xezim passes
-**106/108 (98.1%)**, significantly ahead of xrun (80.6%) and ahead of VCS (92.6%) for this
-test suite. The 2 test-case failures both trace to a single known bug (XZ-L4: `%0Nd`
+**v2.1 extended evaluation** (2026-12-09): 26 additional test cases added across 4 new
+categories — IPC primitives (mailbox/semaphore), advanced classes (parameterized, virtual/abstract,
+static members), array methods (sort/find/min/max/sum/unique), and language semantics. 2 new
+xezim-specific bugs found and filed (#31, #32). Additionally: 1 new VCS limitation found (array
+method return type). Total: **134 cases**.
+
+108 test cases were run across all major SystemVerilog language feature areas in the initial v2.
+xezim passes **106/108 (98.1%)**, significantly ahead of xrun (80.6%) and ahead of VCS (92.6%)
+for this test suite. The 2 test-case failures both trace to a single known bug (XZ-L4: `%0Nd`
 zero-padding format specifier). Notably, xezim **leads both commercial tools in advanced SVA
 support**, passing 4 test cases that both VCS 2025.06-SP2 and xrun 25.09 fail outright.
 
 Of the 19 issues filed in the prior evaluation, **11 are fixed in 0.11.7**.
 
-| Simulator | PASS | FAIL/ERROR | Pass Rate |
-|-----------|------|------------|-----------|
-| **xezim 0.11.7** | **106** | **2** | **98.1%** |
-| VCS 2025.06-SP2 | 100 | 8 | 92.6% |
-| xrun 25.09-s003 | 87 | 21 | 80.6% |
+| Simulator | v2 PASS (108 cases) | v2.1 PASS (134 cases) | v2.1 Pass Rate |
+|-----------|---------------------|----------------------|----------------|
+| **xezim 0.11.7** | **106** | **130** | **97.0%** |
+| VCS 2025.06-SP2 | 100 | 123 | 91.8% |
+| xrun 25.09-s003 | 87 | 109 | 81.3% |
 
 ---
 
@@ -310,18 +316,77 @@ These were identified when all three simulators agreed on a different result tha
 
 ---
 
+## New Findings (v2.1 Extended Evaluation)
+
+### New xezim-specific bugs found
+
+| Issue | Category | Description | Severity |
+|-------|----------|-------------|----------|
+| #31 (open) | Parameterized class | Named return (`func_name = val`) drops first char when `T = string` | Medium |
+| #32 (open) | Integer literals | Literal `-2147483648` treated as 33-bit in expression context; `b+1 !== -2147483648` gives wrong result when `b=INT_MAX` | Low |
+
+**Bug #31 detail**: In `class C #(type T = string)`, using the function's own name as the return
+variable (SV named return pattern) drops the first character from the string. `return str;` works
+correctly. Affects `Stack #(string)`, `Queue #(string)`, and any other parameterized type
+instantiated with `string`. Repro: `cases/lang/param_cls_named_return.sv`.
+
+**Bug #32 detail**: `b + 1 !== -2147483648` evaluates incorrectly when `b = INT_MAX` (2147483647).
+The literal `-2147483648` is computed as a 33-bit value in xezim (`0x1_8000_0000`), causing the
+comparison to fail even though both sides have the same mathematical value. Storing the expression
+result in an `int` variable first and then comparing works correctly. Workaround: use
+`int'(-2147483648)` to force 32-bit width. Repro: `cases/lang/int_expr_cmp.sv`.
+
+### New VCS limitations found (not xezim bugs)
+
+| Feature | xezim | VCS | xrun |
+|---------|-------|-----|------|
+| `a.min()`, `a.max()`, `a.unique()` on `int[]` → `int[]` | PASS | ERROR (type mismatch) | PASS |
+
+VCS 2025.06-SP2 rejects assigning the queue-typed return value of `min()`/`max()`/`unique()` to a
+dynamic array variable. xezim and xrun correctly accept this implicit queue-to-dynamic-array
+conversion. Repro: `cases/arr_meth/arr02_find.sv`.
+
+### New categories confirmed working in xezim (v2.1)
+
+| Category | Cases | xezim | VCS | xrun |
+|----------|-------|-------|-----|------|
+| IPC: mailbox, semaphore | 3 | 3/3 | 3/3 | 3/3 |
+| Parameterized class (int type) | 1 | 1/1 | 1/1 | 1/1 |
+| Parameterized class (string, named return) | 1 | 0/1 (bug #31) | 1/1 | 1/1 |
+| Virtual/abstract class, pure virtual | 1 | 1/1 | 1/1 | 1/1 |
+| Static class members/methods | 1 | 1/1 | 1/1 | 1/1 |
+| sort, rsort, reverse, sort-with-key | 1 | 1/1 | 1/1 | 1/1 |
+| find, find_first, min/max, sum, unique | 1 | 1/1 | 0/1 (VCS type) | 1/1 |
+| sum-with, product, sort-by-struct-field | 1 | 1/1 | 1/1 | 1/1 |
+| Associative array first/next iteration | 1 | 1/1 | 1/1 | 1/1 |
+| String comparison, $typename, wait fork | ✓ | ✓ | ✓ | ✓ |
+| Tagged unions, program blocks | ✓ | ✓ | ✓ | ✓ |
+| String conversion methods (itoa/atoi/etc.) | ✓ | ✓ | ✓ | ✓ |
+| Parameterized interface with typedef | ✓ | ✓ | ✓ | ✓ |
+| randsequence (correct syntax) | ✓ | ✓ | ✓ | ✓ |
+| foreach on multidimensional arrays | ✓ | ✓ | ✓ | ✓ |
+| std::randomize with constraints | ✓ | ✓ | ✓ | ✓ |
+| Hierarchical reference into generate blocks | ✓ | ✓ | ✓ | ✓ |
+
+---
+
 ## Areas Recommended for Further Investigation
 
-1. **XZ-L4 fix**: File the `%0Nd` zero-padding issue on `chuanseng-ng/xezim` and implement.
+1. **XZ-L4 fix** (issue #13/#30): `%0Nd` zero-padding. File on `chuanseng-ng/xezim` and implement.
    The fix is straightforward — handle the `0` flag in the format-string parser.
-2. **DPI-C**: Not tested in this evaluation. DPI-C (`import "DPI-C"`) calling C functions
-   is a common use-case that should be tested separately.
-3. **`process::state.name()`**: Returns empty string instead of enum member name.
-   Cosmetic but affects debug output; worth filing as a minor issue.
-4. **UPF and cocotb/VPI**: XZ-U1, XZ-U2, XZ-C2, C4, C5, C7 require harness enhancements
+2. **Issue #31**: Named return in parameterized class with string type parameter. Medium priority.
+3. **Issue #32**: Integer literal `-2147483648` width mismatch in expression context. Low priority.
+4. **DPI-C**: Not tested. DPI-C (`import "DPI-C"`) calling C functions is a common use-case that
+   should be tested separately with actual C runtime linkage.
+5. **`process::state.name()`** (issue #29): Returns empty string instead of enum member name.
+   Cosmetic but affects debug output.
+6. **UPF and cocotb/VPI**: XZ-U1, XZ-U2, XZ-C2, C4, C5, C7 require harness enhancements
    (UPF file support, VPI/cocotb framework) to retest in this evaluation environment.
-5. **Clocking block drive semantics**: `@(cb)` synchronization tested; not tested:
-   `cb.signal <=` drive and clocking block skew parameters.
+7. **Error detection quality**: xezim silently accepts constructs that VCS/xrun reject as errors:
+   - `assign` to an `input` port (should be error)
+   - Declaration initializer + `always_ff` write on the same variable (VCS: `Error-[ICPD_INIT]`)
+   These are not filed as issues yet since xezim does not explicitly state its error-checking
+   strictness level in its documentation.
 
 ---
 
