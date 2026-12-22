@@ -255,7 +255,7 @@ export PATH=$HOME/.local/bin:$PATH
   - Duplicate helper classes removed
   - All active tests use pyuvm infrastructure
 
-**Documentation**: `docs/pyuvm_migration/` for complete migration history
+**Documentation**: `Doc: cr:status:pyuvm-migration` for the migration history
 
 ---
 
@@ -273,7 +273,7 @@ export PATH=$HOME/.local/bin:$PATH
 
 - **pyuvm Infrastructure**: `tb/cpu_uvm/README.md`
 - **Verification Plan**: `Doc: ds:ch:verification-plan`
-- **Migration Documentation**: `docs/pyuvm_migration/`
+- **Migration Documentation**: `Doc: cr:status:pyuvm-migration`
 - **Legacy Tests**: `legacy/README.md`
 - **Makefile Help**: `make usage`
 

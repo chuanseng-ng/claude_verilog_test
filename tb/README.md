@@ -1,23 +1,31 @@
 # Testbench and Reference Models
 
-This directory contains Python reference models and unit tests for the RV32I CPU and GPU verification.
+This directory contains the Python reference models, the unit tests and the RTL test benches.
 
 ## Directory Structure
 
 ```
 tb/
 ├── models/                  # Python reference models
-│   ├── __init__.py
-│   ├── memory_model.py      # Sparse memory model with alignment checking
-│   ├── rv32i_model.py       # RV32I CPU instruction-accurate model
-│   └── gpu_kernel_model.py  # GPU SIMT kernel execution model
-├── tests/                   # Unit tests for reference models
-│   ├── __init__.py
-│   ├── test_memory_model.py
-│   ├── test_rv32i_model.py
-│   └── test_gpu_model.py
+│   ├── rv32i_model.py       # CPU, instruction-accurate
+│   ├── gpu_kernel_model.py  # GPU SIMT kernel execution
+│   ├── memory_model.py      # Sparse memory with alignment checks
+│   ├── cache_model.py       # Direct-mapped L1 cache
+│   ├── csr_model.py         # Zicsr machine-mode registers
+│   ├── soc_model.py         # SoC
+│   ├── aes128_model.py      # AES-128 datapath
+│   ├── npu_model.py         # INT8 NPU arithmetic
+│   ├── trng_lfsr_model.py   # TRNG entropy source
+│   └── sram_obs_model.py    # SRAM observe flops
+├── tests/                   # pytest: models, tools, flows and documents
+├── cocotb/                  # cocotb benches: cpu, gpu, mem, soc (see cocotb/README.md)
+├── cpu_uvm/                 # pyuvm environment of the CPU
+├── generators/              # Test generators
+├── common/                  # Shared bench files
 └── README.md                # This file
 ```
+
+The sections below describe the three base models. The header of each other model file gives its contract.
 
 ## Reference Models
 
@@ -114,7 +122,7 @@ print(f"Completed in {result['cycles']} cycles")
 
 ### Run all tests:
 ```bash
-cd C:\Users\waele\Documents\Github\claude_verilog_test
+# From the repository root
 python -m pytest tb/tests/ -v
 ```
 
@@ -137,11 +145,13 @@ python -m pytest tb/tests/ --cov=tb.models --cov-report=html
 
 ## Test Statistics
 
-Current test coverage:
+Tests of the three base models:
 - **Memory Model**: 15 tests - All passing ✅
 - **RV32I CPU Model**: 31 tests - All passing ✅
-- **GPU Kernel Model**: 20 tests - All passing ✅
-- **Total**: 66 tests - All passing ✅
+- **GPU Kernel Model**: 40 tests - All passing ✅
+- **Total**: 86 tests - All passing ✅
+
+The directory `tb/tests/` has more than 1,850 tests in total. The other tests cover the scripts, the flows and the documents.
 
 ## Implementation Notes
 
@@ -197,12 +207,13 @@ See `Doc: ds:ch:verification-plan` for complete verification strategy.
 
 Required Python packages:
 - Python 3.10+
-- pytest >= 7.0
-- numpy >= 1.24 (for GPU model numerical operations)
+- pytest >= 8.0
+
+The models use only the Python standard library. The other tests need the packages in `requirements.txt`.
 
 Install dependencies:
 ```bash
-pip install pytest numpy
+pip install -r requirements.txt
 ```
 
 ## References

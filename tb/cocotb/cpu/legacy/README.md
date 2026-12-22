@@ -85,10 +85,7 @@ See `../../cpu_uvm/tests/` for full test implementations.
 ## Migration Documentation
 
 Full migration documentation available at:
-- **Migration Plan**: `docs/pyuvm_migration/MIGRATION_PLAN.md`
 - **Migration Status**: `Doc: cr:status:pyuvm-migration`
-- **Lessons Learned**: `docs/pyuvm_migration/LESSONS_LEARNED.md`
-- **Phase Summaries**: `docs/pyuvm_migration/PHASES_A_E_SUMMARY.md`
 
 ## Removal Timeline
 
@@ -103,4 +100,4 @@ These tests will remain archived for historical reference:
 
 ---
 
-**For Questions**: See `docs/pyuvm_migration/` or `Doc: ds:ch:verification-plan`
+**For Questions**: See `Doc: cr:status:pyuvm-migration` or `Doc: ds:ch:verification-plan`

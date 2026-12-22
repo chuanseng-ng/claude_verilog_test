@@ -1,19 +1,21 @@
 # Physical Design (Place & Route) Directory
 
-This directory contains all artifacts related to the OpenROAD physical design flow.
+This directory contains the physical design flows. The live flows use LibreLane. An older flow of OpenROAD scripts remains.
 
 ## Directory Structure
 
 ```text
 pnr/
-├── config/         # PDK and tool configuration files
-├── constraints/    # Timing (SDC) and power (UPF) constraints
-├── scripts/        # TCL scripts for each flow stage
-├── logs/           # Log files from each run (gitignored)
-├── reports/        # Reports: timing, power, area (gitignored)
-├── results/        # Final outputs: netlist, DEF, GDS (gitignored)
-├── work/           # Intermediate files (gitignored)
-└── Makefile        # Flow automation
+├── sky130/              # Sky130 CPU macro and SoC: the only node with real DRC and LVS
+├── asap7/               # ASAP7 CPU, GPU and SoC (predictive)
+├── freepdk45/           # FreePDK45 flow (predictive, dormant)
+├── commercial/          # Commercial flow comparison (indicative)
+├── constraints/         # SDC and UPF files, UPF facts
+├── plugins/             # Project LibreLane plugins: synthesis gate, scan insertion
+├── librelane_patches/   # Patches for the external LibreLane install
+├── scripts/, config/    # OpenROAD script flow and timing helper scripts
+├── librelane/, openlane1/  # Old flows, kept as a fallback
+└── Makefile             # All targets
 ```
 
 ## Flow Overview
@@ -36,6 +38,15 @@ The physical design flow consists of these stages:
 See `Doc: tm:pd:openroad-flow` for complete flow documentation.
 
 ### Quick Start
+
+```bash
+# LibreLane flows, from the repository root
+make -C pnr help
+make -C pnr librelane-sky130-cpu
+make -C pnr librelane-sky130-soc
+```
+
+The OpenROAD script flow, from this directory:
 
 ```bash
 # Run full flow
@@ -75,26 +86,24 @@ LibreLane is the OL2-lineage tool this project uses.
 > **Two flows coexist here.** The *Usage* / *Quick Start* section above drives the standalone
 > Yosys + OpenROAD + OpenSTA script flow (`pnr/scripts/0*.tcl`, reading `pnr/config/` and
 > `pnr/constraints/`) — those targets are real and still work. The per-node directories in the
-> table below are the LibreLane flows, invoked through the `librelane-*` targets instead. Run
+> table above are the LibreLane flows, invoked through the `librelane-*` targets instead. Run
 > `make -C pnr help` for the authoritative target list.
 
-## Phase-Specific Flows
+## Current results
 
-- **Phase 1**: Single-cycle CPU core
-- **Phase 2**: Pipelined CPU with interrupt controller
-- **Phase 3**: Cache system (I-cache + D-cache)
-- **Phase 4**: GPU-lite compute unit
-- **Phase 5**: Full SoC integration
+| Design | State |
+| :----- | :---- |
+| Sky130 SoC | `RUN_2026-11-28_02-25-03`: hold, LVS and routing DRC are clean. **Setup fails** at max_ss (−0.376 ns) and nom_ss (−0.125 ns) at 40 MHz. |
+| Sky130 CPU macro | Meets 75 MHz at the typical and fast corners. The slow corners fail. |
+| ASAP7 CPU, GPU, SoC | **Unvalidated.** The macro views come from a frontend that produced wrong logic, and the power grid was empty. |
+| FreePDK45 | Dormant |
 
-Each phase has its own constraints and configuration files in the `constraints/` directory.
-
-ASAP7 GPU block (`gpu_top`) is signed off at **571 MHz / 262 mW / 115,600 µm²**
-(`asap7/gpu/runs/RUN_2026-05-28_06-29-48`); see `Doc: cr:run:asap7-gpu`.
-CPU (`rv32i_cpu_top`) is signed off at 1418 MHz (`Doc: cr:run:asap7-cpu`).
+"Nine corners" on Sky130 means nine labels on one SRAM model. Read `Doc: tm:ch:standing-caveats` before you quote a figure.
+The run histories are in `Doc: tm:pd:sky130-real-drc-lvs`, `Doc: cr:run:asap7-cpu` and `Doc: cr:run:asap7-gpu`.
 
 ## Hard-Macro Views (Phase-5 SoC hand-off)
 
-Export a signed-off ASAP7 block as LEF + LIB + netlist for hierarchical SoC P&R:
+Export an ASAP7 block as LEF + LIB + netlist for hierarchical SoC P&R:
 
 ```bash
 make macro-views-asap7 BLOCK=gpu     # latest GPU run → asap7/gpu/macro/
@@ -120,27 +129,28 @@ is an escape hatch for experiments only. Direct `python3 -m librelane` runs outs
 
 ## Quality Gates
 
-Before advancing to the next phase, the design must pass:
+These are the targets of a sign-off run. No present design meets all of them. See "Current results".
 
-- [x] Synthesis: WNS > -0.5ns, area within budget
-- [x] Place & Route: Zero DRC violations, routing converges
-- [x] Timing: WNS = 0, TNS = 0 (all corners)
-- [x] Power: IR drop < 5%, power within budget
-- [x] Physical Verification: DRC = 0, LVS clean
-- [x] Gate-Level Sim: 100% functional match with RTL
+- Setup and hold: no violation at any corner
+- Routing DRC: 0, and the router committed wires
+- LVS: 0 errors
+- Magic and KLayout DRC: 0 after the recorded waivers
+- Netlist simulation: agrees with the RTL
+- CDC timing check: passes at each corner
 
 ## Target Technologies
 
-- **Sky130**: 130nm open-source PDK (primary)
-- **ASAP7**: 7nm predictive PDK (alternate)
+- **Sky130**: 130 nm open-source PDK (main target)
+- **ASAP7**: 7 nm predictive PDK
+- **FreePDK45**: 45 nm predictive PDK (dormant)
 
 ## Tools Required
 
-- Yosys (synthesis)
-- OpenROAD (place & route)
-- OpenSTA (timing analysis)
-- KLayout (physical verification)
-- Verilator (gate-level simulation)
+- LibreLane (external install, `LIBRELANE_DIR`)
+- sv2v and Yosys (synthesis)
+- OpenROAD (place and route) and OpenSTA (timing)
+- Magic, KLayout and Netgen (Sky130 DRC and LVS)
+- Verilator (netlist simulation)
 
 ## References
 

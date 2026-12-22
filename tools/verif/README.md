@@ -1,5 +1,54 @@
 # `tools/verif` — static verification-infrastructure checks
 
+## Script index
+
+Run each script with `--help` for its options. The sections after the index describe three scripts in detail.
+
+### Gates
+
+| Script | It fails when |
+| :----- | :------------ |
+| `check_source_closure.py` | a source list does not hold each package that it imports |
+| `check_struct_member_select.py` | RTL takes a select on a struct member |
+| `check_elab_strict.py` | strict elaboration rejects the RTL, for example a use before the declaration |
+| `check_periph_filelists.py` | a peripheral or NPU module is absent from one of the five file lists |
+| `gen_filelist.py --check` | a committed file in `rtl/filelist/` is not in sync with its Makefile |
+| `check_registered_outputs.py` | a named output port does not come directly from a flop |
+| `check_upf.py` | the UPF file does not agree with the elaborated SoC |
+| `check_synth_undef.py` | the synthesis frontend replaced logic with undefined values |
+| `check_cpu_netlist_census.py` | the forwarding-select flops are absent from the CPU netlist |
+| `check_asap7_routing.py` | the detailed router committed no wires |
+| `check_cocotb_results.py` | a cocotb result file is empty or has a failure |
+| `pin_lock.py check` | the pins of a hard macro moved |
+| `soc_shards.py` | the CI shards do not cover the full suite list |
+
+### Coverage
+
+| Script | Use |
+| :----- | :-- |
+| `coverage_report.py` | line and toggle coverage for each module, with waivers |
+| `functional_coverage_report.py` | merge and gate of the functional coverage |
+| `proven_const_bits.py` | list the uncovered toggle points that are constant |
+| `stuck_bits_formal.py`, `stuck_bits_waivers.py` | prove that a bit is stuck, then write the waiver lines |
+
+### Equivalence and mutation
+
+| Script | Use |
+| :----- | :-- |
+| `equiv_sv2v_module.sh` | formal equivalence of one sv2v module with its RTL |
+| `equiv_cdc_gray_fifo_depth.sh` | formal equivalence of the deep FIFO with its earlier version |
+| `compare_hazard_traces.py` | compare two traces of the hazard unit |
+| `mutate_cdc_gray_fifo.py`, `mutate_crypto_scan_wipe.py`, `mutate_pmu_iso_ack.py`, `mutate_sram_obs.py` | mutation campaigns for one test suite each |
+| `gls/` | gate-level simulation against the RTL |
+
+### Physical design helpers
+
+| Script | Use |
+| :----- | :-- |
+| `lef_pin_diff.py` | compare the pins of two LEF files |
+| `odb_pins_to_lef.py` | write the pins of an OpenROAD database as a LEF file |
+| `collect_r8r_ppa.py` | collect the area and timing of the HLS comparison blocks |
+
 ## `check_source_closure.py`
 
 Checks that a Verilog/SystemVerilog source list — a PD `config.json`'s
@@ -70,6 +119,9 @@ nightly.
   `template/`), not a runnable list on its own. Known, not a bug.
 
 ### Repo-wide status as of 2026-08-11
+
+This table is a record. The directory `pnr/openlane/` was removed later. Run the script for the present status.
+The lists that name a generated sv2v netlist report a missing file until you generate the netlist.
 
 | List | Status |
 | ---- | ------ |
