@@ -14,8 +14,8 @@ xezim v0.11.7 is functionally solid for the core SystemVerilog language, OOP, in
 packages, generate constructs, advanced randomization, and functional coverage (basic
 bins). It passes every construct that VCS passes across 50 new B-tier test cases (6 new
 categories). Between v0.11.5 and v0.11.7, 9 previously-identified issues were fixed
-upstream. Three issues remain: a zero-padding format bug (cosmetic), a hang on a specific
-for-loop pattern, and a regression in undeclared-method acceptance. The UVM-factory null
+upstream. Two issues remain: a zero-padding format bug (cosmetic) and a hang on a specific
+for-loop pattern. xezim now also rejects a call to an undeclared method, as VCS and xrun do. The UVM-factory null
 return fix is pending via PR `chuanseng-ng/xezim#28`.
 
 Relative to VCS, xezim is ahead on two constructs: the `checker` module and
@@ -40,7 +40,7 @@ Retest run tag: `retest_ff1c120a`
 | XZ-L2 | Scope `randomize with` | FAIL | PASS | **Fixed upstream** |
 | XZ-L3 | `wait fork` grandchild | FAIL | PASS | **Fixed upstream** |
 | XZ-L4 | Zero-padding `%05d` format specifier | FAIL | FAIL | Still failing (cosmetic) |
-| XZ-L5 | Undeclared method acceptance | PASS | ERROR | **Regression** |
+| XZ-L5 | Undeclared method acceptance | PASS | ERROR | **Fixed upstream** (ERROR is the correct result: the code is illegal) |
 | XZ-L6 | Queue-of-queues `push_back` | FAIL | PASS | **Fixed upstream** |
 | XZ-L7 | `disable` block label | PASS | PASS | Was passing |
 | XZ-S1 | `accept_on` parse | ERROR | PASS | **Fixed upstream** |
@@ -51,7 +51,7 @@ Retest run tag: `retest_ff1c120a`
 | XZ-S6 | Illegal deferred action | PASS | ERROR | Changed behavior |
 | XZ-001 | Init + always_ff | PASS | PASS | Was passing |
 
-**Summary**: 9 issues fixed between v0.11.5 and v0.11.7. 3 remain open: XZ-L4, XZ-C3, XZ-L8. XZ-L5 is a regression.
+**Summary**: 9 issues fixed between v0.11.5 and v0.11.7. 3 remain open: XZ-L4, XZ-C3, XZ-L8. XZ-L5 is also fixed: xezim now rejects the illegal call.
 
 ---
 
@@ -180,7 +180,6 @@ Symbol: ✓ = all 3 pass | ! = at least one fails
 | Issue ID | Construct | Severity | Status |
 |----------|-----------|----------|--------|
 | XZ-L4 | `%05d` zero-padding | Minor (cosmetic) | Open |
-| XZ-L5 | Undeclared method acceptance (regression) | Moderate | Open, regression from v0.11.5 |
 | XZ-C3 | For-loop variable shadow hang | Major (simulation hangs) | Open |
 | XZ-L8 | UVM factory null class handle return | Major (UVM breaks) | PR #28 pending |
 
@@ -239,9 +238,8 @@ Symbol: ✓ = all 3 pass | ! = at least one fails
 
 ## Open Questions / Future Work
 
-1. **XZ-L5 regression**: undeclared method now produces an ERROR where it was previously
-   silently accepted. Need to determine whether this is intentional strictness improvement
-   or a regression.
+1. **XZ-L5 (closed)**: a call to an undeclared method now produces an ERROR where it was previously
+   silently accepted. This is a fix, not a regression: the code is illegal, and VCS and xrun reject it too.
 
 2. **XZ-C3 hang**: for-loop variable shadowing. The hang prevents normal simulation from
    completing. Root cause not yet isolated.
