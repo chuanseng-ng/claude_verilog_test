@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Sky130 SoC setup slack at the max_ss corner</title>
+<desc>Worst setup slack in ns: Oct 25 +0.134, Oct 26 +0.002, Oct 27 -0.153, Oct 28 -0.055, Nov 28 -0.376.</desc>
+<rect width="1200" height="460" rx="12" fill="#191919"/>
+<text x="30" y="40" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">Sky130 SoC: worst setup slack at the slowest corner (max_ss)</text>
+<text x="30" y="64" font-size="13" fill="#a8a8a8" text-anchor="start">ns, core_clk at 40 MHz, selected hardens of 2026. Below zero fails timing.</text>
+<line x1="90" y1="122" x2="1170" y2="122" stroke="#444444" stroke-width="1"/>
+<text x="78" y="126" font-size="12" fill="#a8a8a8" text-anchor="end">+0.1</text>
+<line x1="90" y1="170" x2="1170" y2="170" stroke="#a8a8a8" stroke-width="1"/>
+<text x="78" y="174" font-size="12" fill="#a8a8a8" text-anchor="end">0</text>
+<line x1="90" y1="218" x2="1170" y2="218" stroke="#444444" stroke-width="1"/>
+<text x="78" y="222" font-size="12" fill="#a8a8a8" text-anchor="end">-0.1</text>
+<line x1="90" y1="266" x2="1170" y2="266" stroke="#444444" stroke-width="1"/>
+<text x="78" y="270" font-size="12" fill="#a8a8a8" text-anchor="end">-0.2</text>
+<line x1="90" y1="314" x2="1170" y2="314" stroke="#444444" stroke-width="1"/>
+<text x="78" y="318" font-size="12" fill="#a8a8a8" text-anchor="end">-0.3</text>
+<path d="M186 170V109.68Q186 105.68 190 105.68H206Q210 105.68 210 109.68V170z" fill="#338ced"/>
+<text x="198" y="96.68" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">+0.134</text>
+<text x="198" y="412" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Oct 25</text>
+<text x="198" y="432" font-size="13" fill="#a8a8a8" text-anchor="middle">Before scan</text>
+<path d="M402 170V170Q402 169.04 402.96 169.04H425.04Q426 169.04 426 170V170z" fill="#338ced"/>
+<text x="414" y="160.04" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">+0.002</text>
+<text x="414" y="412" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Oct 26</text>
+<text x="414" y="432" font-size="13" fill="#a8a8a8" text-anchor="middle">Scan inserted</text>
+<path d="M618 170V239.44Q618 243.44 622 243.44H638Q642 243.44 642 239.44V170z" fill="#eb6263"/>
+<text x="630" y="262.44" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">-0.153</text>
+<text x="630" y="412" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Oct 27</text>
+<text x="630" y="432" font-size="13" fill="#a8a8a8" text-anchor="middle">Crypto scan gate</text>
+<path d="M834 170V192.4Q834 196.4 838 196.4H854Q858 196.4 858 192.4V170z" fill="#eb6263"/>
+<text x="846" y="215.4" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">-0.055</text>
+<text x="846" y="412" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Oct 28</text>
+<text x="846" y="432" font-size="13" fill="#a8a8a8" text-anchor="middle">Wire-length limit</text>
+<path d="M1050 170V346.48Q1050 350.48 1054 350.48H1070Q1074 350.48 1074 346.48V170z" fill="#eb6263"/>
+<text x="1062" y="369.48" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">-0.376</text>
+<text x="1062" y="412" font-size="14" fill="#efefef" text-anchor="middle" font-weight="600">Nov 28</text>
+<text x="1062" y="432" font-size="13" fill="#a8a8a8" text-anchor="middle">Newer RTL, scan fix</text>
+</svg>

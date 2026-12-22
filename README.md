@@ -1,154 +1,276 @@
-# RV32I RISC-V Microprocessor + GPU-Lite SoC
+# RV32I RISC-V Microprocessor and GPU-Lite SoC
 
 [![QA Checks](https://github.com/chuanseng-ng/claude_verilog_test/actions/workflows/qa-checks.yml/badge.svg)](https://github.com/chuanseng-ng/claude_verilog_test/actions/workflows/qa-checks.yml)
 [![Tests](https://github.com/chuanseng-ng/claude_verilog_test/actions/workflows/tests.yml/badge.svg)](https://github.com/chuanseng-ng/claude_verilog_test/actions/workflows/tests.yml)
 
-Multi-phase project building a complete SoC with RV32I RISC-V CPU, GPU-lite compute engine, memory system, and peripherals.
+A complete SoC in SystemVerilog: a pipelined RISC-V CPU with L1 caches, a SIMT compute engine, crypto and
+neural-network accelerators, and a full set of peripherals. The repository also holds the reference models, the tests,
+the physical design flows down to GDS, and the documentation.
 
-## Project Vision
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/project-status-dark.svg">
+  <img alt="Project status. Phases 0 to 7 are complete. The DFT and FPGA tracks are in progress." src="docs/assets/project-status-light.svg">
+</picture>
 
-This project incrementally builds a fully functional SoC:
+**Contents:** [Architecture](#architecture) · [Status](#status) · [Physical design](#physical-design) ·
+[Verification](#verification) · [Design for test](#design-for-test) · [FPGA](#fpga-prototype) ·
+[Quick start](#quick-start) · [Repository map](#repository-map) · [Documentation](#documentation) ·
+[Contributing](#contributing)
 
-1. **Phase 0**: Specification & Reference Models ✅ **COMPLETE** (2026-01-18)
-2. **Phase 1**: Minimal RV32I CPU (single-cycle) ✅ **COMPLETE** (2026-02-13)
-3. **Phase 2**: Pipelined CPU (5-stage + interrupts) ✅ **COMPLETE** (2026-03-08)
-4. **Phase 3**: Memory System (I-cache + D-cache) ✅ **COMPLETE** (2026-05-21)
-5. **Phase 4**: GPU-Lite Compute Engine (SIMT) ✅ **COMPLETE** (2026-05-27)
-6. **Phase 5**: SoC Integration (peripherals, boot ROM) ✅ **COMPLETE** (2026-06-24)
-7. **Phase 6**: IP expansion — GPIO/I2C/PWM/WDT/TRNG/AES-SHA, INT8 NPU ✅ **complete** (Sky130 Gate B harden closed 2026-10-05)
-8. **Phase 7**: Mixed-signal charge-pump PLL (dual-PDK, AMS RNM) ✅ M-a–M-c complete
+## Architecture
 
-## Current Status
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/soc-architecture-dark.svg">
+  <img alt="SoC block diagram. The CPU, the GPU and the DMA engine are masters of an AXI4 crossbar, which leads to the boot ROM, the SRAM and 14 APB slots." src="docs/assets/soc-architecture-light.svg">
+</picture>
 
-Phases 0–5 complete. **Phase 6 complete** (epic `f7vs` closed 2026-10-05): **6a** (GPIO — also hardened on Sky130 — plus PWM, WDT, TRNG, I2C), **6b** (AES-128 + SHA-256 crypto accelerator) and **6c** (INT8 4×4 NPU with a 4 KB hard-macro weight SRAM). Two tracks are open: **DFT** (scan + JTAG + MBIST for the Sky130 SoC, epic `j41m`) and **FPGA prototyping** (epic `hlrm`, Stage 0 done, no hardware yet).
+| Block | Main facts |
+| :---- | :--------- |
+| CPU | RV32I + Zicsr, machine mode, 5-stage in-order pipeline, two 4 KB direct-mapped L1 caches, APB3 debug port with 2 breakpoints |
+| GPU-lite | One compute unit, 8 lanes, up to 8 warps, 16 KB shared memory |
+| Fabric | AXI4 crossbar with 4 masters and 3 slaves, AXI4-Lite interconnect, APB bridge |
+| Accelerators | AES-128 and SHA-256 block, INT8 4×4 NPU with a 4 KB weight SRAM |
+| Peripherals | UART, SPI, timer, interrupt controller, GPIO, PWM, watchdog, TRNG, I2C, DMA |
+| Clocks and power | Separate CPU and core clocks, two PLL register blocks, PMU that sequences the CPU and GPU domains |
 
-**The strongest result in this project is the Sky130 SoC**, because Sky130 is the only node here with
-genuine physical verification (ASAP7 and FreePDK45 skip Magic/KLayout/Netgen entirely). As of
-2026-09-26, `RUN_2026-09-26_00-07-59` onward:
+<details>
+<summary><b>Address map and interrupt lines</b></summary>
 
-| Sky130 SoC gate | Result |
-| :-------------- | :----- |
-| Netgen LVS | **PASSED** — "Circuits match uniquely", 0 errors |
-| Setup, all 9 corners | **0 violations** (worst +7.08 ns) |
-| Hold, all 9 corners | **0 violations** (worst +0.14 ns) |
-| Routing DRC | **0** |
-| Frequency / power / util | 40 MHz · ~48 mW · ~39 % |
+| Address | Block | IRQ bit |
+| :------ | :---- | :------ |
+| `0x0000_1000` | Boot ROM | |
+| `0x0000_2000` | SRAM | |
+| `0x2000_1000` | GPU control | 4 |
+| `0x2000_2000` | UART | 0 |
+| `0x2000_3000` | SPI | 1 |
+| `0x2000_4000` | Timer | Direct to the CPU (bit 2 is tied to 0) |
+| `0x2000_5000` | DMA control | 3 |
+| `0x2000_6000` | Interrupt controller | |
+| `0x2000_7000` | PLL | |
+| `0x2000_8000` | PMU | |
+| `0x2000_9000` | PLL2 (CPU clock) | |
+| `0x2000_A000` | GPIO | 5 |
+| `0x2000_B000` | PWM | 6 |
+| `0x2000_C000` | Watchdog | 7 |
+| `0x2000_D000` | TRNG | 8 |
+| `0x2000_E000` | I2C | 9 |
+| `0x2000_F000` | AES-128 and SHA-256 | 10 |
+| `0x2001_0000` | NPU | 11 |
 
-⚠️ Caveats that matter: the SRAM macro is characterized at **TT only**, so "9 corners" means 9 corner
-*labels* backed by one macro model; Magic DRC reports 9,081 violations, a waived PDK artifact
-(bead `45a`); and KLayout DRC is currently **deferred, not waived** (it OOM-killed an 8.5 GB step on a
-15 GB host). Detail → Doc: tm:pd:sky130-real-drc-lvs.
+The registers of each block: `Doc: ds:mm:memory-map`.
 
-**Latest batched Sky130 SoC harden (Gate B, `RUN_2026-10-05_06-50-11`, bead `f7vs.15`, PR #214)** covers all Phase 6 IP: setup met at all 9 corners (worst is max_ss **+0.579 ns**, the thin corner to watch), hold 0 violators at all 9, Netgen LVS clear, routing DRC 0, 81.0 mW total, 44.8 % utilisation, 1 703 620 µm² stdcell. KLayout DRC skipped, not waived. Antenna 210 nets / 305 pins accepted by user decision (2026-10-05); the `e45j` slew/cap counts are recorded, not gating. Source: Doc: ds:ch:phase6-ip-expansion-plan:8-physical-design-two-gates-not-one.
+</details>
 
-⚠️ **Every ASAP7 figure below is unvalidated**, and the ASAP7 CPU/GPU macros additionally rest on a
-netlist with a **proven frontend miscompile** (beads `u99`/`ma7` — a Synlig-built netlist mis-executes
-a branch). Those are shelved pending a ≥32 GB host. See `CLAUDE.md` for the full exposure.
+## Status
 
-| Phase | Status | Date | Headline result |
-| :---- | :----- | :--- | :-------------- |
-| 0 — Specs & reference models | ✅ | 2026-01-18 | 66/66 model tests passing |
-| 1 — Minimal RV32I CPU | ✅ | 2026-02-13 | 9/9 exit criteria; 37/37 ISA; 10k random, 0 fail |
-| 2 — Pipelined CPU + interrupts | ✅ | 2026-03-08 | 111/111 tests; 50k random; 75 MHz Sky130 |
-| 3 — L1 I/D caches | ✅ | 2026-05-21 | 139/139 regression; ASAP7 **1418 MHz / 27.27 mW / 3,844 µm²** ⚠️ unvalidated (bead `8f3`/`0p6`) |
-| 4 — GPU-Lite SIMT | ✅ | 2026-05-27 | GPU+CPU regression green; ASAP7 **571 MHz / 262 mW** ⚠️ unvalidated (bead `8f3`/`0p6`) |
-| 5 — SoC integration | ✅ | 2026-06-24 | M1–M12 done; ASAP7 SoC 571 MHz / 62.9 mW ⚠️ unvalidated (bead `8f3`/`0p6`). Current RTL re-measured on the fixed flow (bead `0d0`): −727 ps / 781 violators / hold clean / 283.6 mW — not closed |
-| 6a — GPIO controller | ✅ | 2026-09-26 | APB4, 32-pin, `0x2000_A000`; `test_gpio` 16/16, `soc_all` 217/217. **Sky130: LVS PASSED, setup + hold both clean at all 9 corners** |
-| 6b — CRYPTO (AES-128 + SHA-256) | ✅ | 2026-10-03 | APB4 index 12, IRQ 10; `test_crypto` 41/41 (FIPS-197 + SP 800-38A vectors); Gate A 277 875 µm² |
-| 6c — INT8 NPU (4×4) | ✅ | 2026-10-04 | APB4 index 13, IRQ 11; `test_npu` 39/39, `test_soc_npu` 1/1; Gate A 203 179 µm² stdcell + 4 KB macro |
-| 6 — Gate B (batched Sky130 harden) | ✅ | 2026-10-05 | `RUN_2026-10-05_06-50-11`: setup met 9/9 corners, hold 0, LVS clear, routing DRC 0 (`f7vs.15`, PR #214) |
-| DFT — scan + MBIST + JTAG (`j41m`) | 🚧 | — | Stage 0 architecture (PR #250); Stage 1a fabric RTL (PR #258, bead open); Stage 1b JTAG TAP (PR #270). MBIST not built |
-| FPGA prototype (`hlrm`) | 🚧 | — | Stage 0 open-tool resource counts, no hardware (PR #279); board recommendation Nexys Video XC7A200T (PR #283); ECP5 fmax lower bound ~48–52 MHz CPU |
+| Phase | State | Date | Result |
+| :---- | :---- | :--- | :----- |
+| 0 Specifications and reference models | ✅ Done | 2026-01-18 | CPU, GPU and memory models in Python |
+| 1 Single-cycle RV32I CPU | ✅ Done | 2026-02-13 | Archived in `micro_p/` |
+| 2 Pipelined CPU with interrupts | ✅ Done | 2026-03-08 | 75 MHz on Sky130 at the typical corner |
+| 3 L1 caches | ✅ Done | 2026-05-21 | I-cache and D-cache, 4 KB each |
+| 4 GPU-lite engine | ✅ Done | 2026-05-27 | All GPU tests pass |
+| 5 SoC integration | ✅ Done | 2026-06-24 | Firmware boots on the full SoC in simulation |
+| 6 Peripherals, crypto, NPU | ✅ Done | 2026-10-05 | Six IP blocks and the NPU, on APB |
+| 7 Mixed-signal PLL | ✅ Done | 2026-06-20 | Sky130 and ASAP7 variants, SoC integration |
+| Design for test | 🚧 In progress | | Scan, MBIST and JTAG work. The coverage gate is open. |
+| FPGA prototype | 🚧 In progress | | The Vivado build meets timing at the board clocks. Nothing has run on hardware. |
 
-Full per-phase records and feature lists → Doc: cr:status:phase-history.
+**Read these limits before you quote a result:**
 
-## Project Structure
+- **Sky130 is the only node with real DRC and LVS.** The latest SoC harden does not close setup timing at two slow corners.
+- **Every ASAP7 frequency, power and area figure is unvalidated.** The CPU and GPU views come from a frontend that
+  produced wrong logic, and the power grid was empty. The re-harden waits for a host with more memory.
+- **The Sky130 SoC results from before 2026-10-11 wrapped a faulty CPU macro.** The macro was hardened again with a
+  different frontend. This README does not repeat the older numbers.
 
-Top level: `rtl/` (CPU, GPU, caches, peripherals, SoC), `tb/` (Python models + cocotb),
-`docs/` (specs), `pnr/` (physical design), `sim/`, `micro_p/` (archived Phase 1).
+The full list is in the Technical Manual (`Doc: tm:ch:standing-caveats`). The record of each phase is in
+`Doc: cr:status:phase-history`.
 
-Full directory tree → Doc: um:guide:project-structure.
+## Physical design
 
-## Requirements
-
-### Reference Models & Tests
-
-- **Python** 3.8+ with pytest
-- **cocotb** (for test infrastructure setup)
-
-### RTL Simulation & Backend
-
-- **Verilator** (5.x recommended)
-- **GCC/G++** with C++17 support
-- **Make**
-- **WSL** (Windows Subsystem for Linux) if running on Windows
-
-## Quick Start
-
-Phase 0 reference-model tests (canonical entry point):
-
-```bash
-cd tb/tests
-pytest -v        # 66 reference-model unit tests
+```mermaid
+flowchart LR
+    RTL["SystemVerilog<br/>RTL"] --> SV2V["sv2v"] --> YOSYS["Yosys<br/>synthesis"] --> SCAN["Scan<br/>insertion"]
+    SCAN --> PNR["OpenROAD<br/>place and route"] --> GDS["GDS"]
+    PNR --> STA["OpenSTA<br/>9 corners"]
+    GDS --> LVS["Netgen<br/>LVS"]
+    GDS --> DRC["Magic<br/>DRC"]
 ```
 
-Per-phase build/run commands (cocotb CPU suites, cache sims, random regression) →
-Doc: um:guide:quick-start.
+Latest Sky130 SoC harden, `RUN_2026-11-28_02-25-03`, at a 40 MHz target:
+
+| Check | Result |
+| :---- | :----- |
+| Setup | ❌ Fails at max_ss (−0.376 ns) and nom_ss (−0.125 ns). ✅ Meets at the other 7 corners. |
+| Hold | ✅ Meets at all 9 corners, worst +0.228 ns |
+| LVS (Netgen) | ✅ 0 errors |
+| Routing DRC | ✅ 0 |
+| Magic DRC | ⚠️ 11,022 reports, under the SRAM macro waiver |
+| KLayout DRC | ⚠️ Not part of this result |
+| Antenna | ⚠️ 236 nets, 290 pins |
+| Power and utilisation | 100.7 mW, 46.73 % |
+
+The nine corners are nine labels on one SRAM timing model, because the SRAM macro has typical-corner data only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sky130-setup-slack-dark.svg">
+  <img alt="Worst setup slack at max_ss: +0.134 ns on Oct 25, +0.002 on Oct 26, -0.153 on Oct 27, -0.055 on Oct 28 and -0.376 on Nov 28." src="docs/assets/sky130-setup-slack-light.svg">
+</picture>
+
+The RTL and the placement also changed between most of these runs, so the chart shows the history and not the cost of one
+change. The worst paths of the latest run are in the memory self-test logic. A higher repair margin is the proposed next
+step, and it has not been run. Detail: `Doc: tm:ch:dft-architecture`.
+
+| Node | Use | Physical checks |
+| :--- | :-- | :-------------- |
+| Sky130 | Main target | Magic DRC, KLayout DRC, Netgen LVS |
+| ASAP7 | Predictive 7 nm study | None. Figures are unvalidated. |
+| FreePDK45 | Predictive 45 nm study, dormant | None |
+
+## Verification
+
+```mermaid
+flowchart LR
+    SPEC["157 requirements<br/>Design Specification"] --> MODELS["Python<br/>reference models"]
+    SPEC --> RTL["RTL"]
+    MODELS --> BENCH["cocotb and pyuvm<br/>test benches"]
+    RTL --> BENCH
+    RTL --> STATIC["Static checks<br/>elaboration, CDC, UPF, filelists"]
+    RTL --> FORMAL["Formal equivalence<br/>sv2v output against RTL"]
+    RTL --> GLS["Gate-level simulation<br/>netlist against RTL"]
+    BENCH --> CI["CI gates"]
+    STATIC --> CI
+```
+
+| Layer | Size |
+| :---- | :--- |
+| CPU, GPU and memory model tests | 86 tests |
+| All Python tests in `tb/tests` | more than 1,850 tests |
+| SoC regression in CI | 66 suites, and the job fails below 1,087 passed tests |
+| Traced requirements | 157, each with a check, a test or a review |
+
+The strategy for each block: `Doc: ds:ch:verification-strategy`.
+
+## Design for test
+
+```mermaid
+flowchart LR
+    TAP["JTAG TAP<br/>done"] --> MBIST["Memory self-test<br/>done"] --> SCAN["Scan insertion<br/>done"]
+    SCAN --> REPLAY["Chain test and<br/>capture replay<br/>done on the new netlist"]
+    REPLAY --> ATPG["ATPG on the<br/>new netlist<br/>open"] --> DELAY["Delay faults and<br/>CPU macro ATPG<br/>open"]
+```
+
+- The SoC fabric has 19,145 scan flops in 6 chains. The CPU macro has 2 more chains.
+- All 12 SRAM macros have a self-test collar. The TAP starts the self-test.
+- The stuck-at coverage gate is 99.0 % test coverage. ATPG on the earlier netlist reported 99.96 %, but an audit of the
+  faults that it called untestable lowers the estimate to **98.97 %** (98.78 % to 99.14 %). The gate stays **open**.
+- A correction of the ATPG model should raise the estimate to about 99.49 %. No ATPG run has measured this yet.
+- The SRAM observe flops are newer than the latest harden, so no netlist result includes them.
+
+Detail: `Doc: tm:ch:dft-architecture`.
+
+## FPGA prototype
+
+The target board is the Digilent Nexys Video (Artix-7 XC7A200T). The top level, the constraints, the build flow and a
+UART bootloader are in [`fpga/nexys_video/`](fpga/nexys_video/). **No result here comes from hardware.**
+
+| Full SoC with GPU in Vivado | Estimated maximum | Board clock |
+| :-------------------------- | :---------------- | :---------- |
+| System clock | about 74 MHz | 50 MHz |
+| CPU clock | about 98 MHz | 75 MHz |
+| LUT | 40,586 (30.3 %) | |
+| Flip-flops | 17,988 | |
+| Block RAM tiles / DSP | 28 / 26 | |
+
+The estimates and the resource counts come from a frequency experiment, which had a hold violation of −0.112 ns at 8
+endpoints. The later board build met setup and hold at the board clocks. Detail: `Doc: tm:dec:fpga-board-selection`.
+
+## Quick start
+
+You need Python 3.10 or later for the models, and [Nix](https://nixos.org/download/) for the pinned simulation tools.
+
+```bash
+# 1. Reference models: no EDA tools necessary
+pip install -r requirements.txt
+cd tb/tests && pytest -v test_rv32i_model.py test_gpu_model.py test_memory_model.py
+cd ../..
+
+# 2. Set up the clone, then prove that the setup took effect
+make setup
+make verify-tooling
+
+# 3. RTL simulation with the pinned Verilator
+nix develop --command make -C tb/cocotb/soc soc_boot        # boot firmware on the SoC
+nix develop --command make -C tb/cocotb/soc soc_all_ci      # full SoC regression, long
+
+# 4. Physical design: also needs a LibreLane install and the Sky130 PDK
+make -C pnr librelane-sky130-soc
+
+# 5. Documentation: needs LuaLaTeX
+python tools/docs/build_books.py
+```
+
+Commands for each phase: `Doc: um:guide:quick-start`.
+
+## Repository map
+
+| Path | Content |
+| :--- | :------ |
+| [`rtl/`](rtl/) | CPU, GPU, caches, peripherals, NPU, SoC fabric, DFT, FPGA memories |
+| [`tb/`](tb/README.md) | Reference models, pytest suites, [cocotb benches](tb/cocotb/README.md) |
+| [`sim/`](sim/) | Verilator simulation Makefile |
+| [`pnr/`](pnr/README.md) | Physical design flows for Sky130, ASAP7 and FreePDK45 |
+| [`dft/`](dft/), [`tools/dft/`](tools/dft/) | Tessent evaluation flows, scan checks and ATPG |
+| [`fpga/`](fpga/) | Nexys Video build |
+| [`analog/`](analog/) | PLL circuits, simulation and layout |
+| [`hls/`](hls/) | High-level synthesis experiments |
+| [`sw/`](sw/) | Boot loader, drivers and benchmarks |
+| [`tools/`](tools/) | [Checks](tools/verif/README.md), document tools, EDA wrappers, setup |
+| [`docs/`](docs/README.md) | The four books and the README figures |
 
 ## Documentation
 
-Core documents (labels in the books in `docs/manual/`):
+```mermaid
+flowchart TB
+    README["README.md<br/>start here"] --> AGENTS["AGENTS.md<br/>rules for contributors"]
+    README --> BOOKS["docs/manual/<br/>four LaTeX books"]
+    BOOKS --> DS["Design Specification<br/>what the design must do"]
+    BOOKS --> TM["Technical Manual<br/>how it works, results, caveats"]
+    BOOKS --> UM["User Manual<br/>how to use the project"]
+    BOOKS --> CR["Changes record<br/>history"]
+```
 
-| Document | Purpose |
-| :------- | :------ |
-| `Doc: cr:status:roadmap` | Project phases and overall plan |
-| `Doc: cr:status:phase-status` | Current phase status and next steps |
-| `Doc: ds:ch:phase0-architecture` | CPU architectural requirements |
-| `Doc: ds:ch:phase1-architecture` | Phase 1 CPU spec (single-cycle) ✅ Complete |
-| `Doc: ds:ch:phase2-architecture` | Phase 2 CPU spec (5-stage pipeline) ✅ Complete |
-| `Doc: ds:ch:phase3-architecture` | Phase 3 cache spec (I-cache + D-cache) ✅ Complete |
-| `Doc: ds:ch:phase4-gpu-architecture` | GPU architecture specification (Phase 4) |
-| `Doc: ds:ch:rtl-definition` | Interface signal definitions |
-| `Doc: ds:mm:memory-map` | Address space and register map |
-| `Doc: ds:ch:reference-model` | Python reference model API |
-| `Doc: tm:pd:sky130-real-drc-lvs` | Sky130 real DRC/LVS sign-off — the only genuinely verified node |
-| `Doc: tm:pd:librelane-patching` | Whether/how to patch the shared LibreLane install |
-| `Doc: ds:ch:verification-plan` | Verification strategy by phase |
-| `Doc: tm:ch:dft-architecture` | DFT scan + MBIST + JTAG architecture for the Sky130 SoC (epic `j41m`) |
-| `Doc: tm:dec:fpga-stage0-evaluation` | FPGA Stage 0 feasibility: yosys resource counts, no hardware (epic `hlrm`) |
-| `Doc: tm:dec:fpga-board-selection` | FPGA board recommendation and measured ECP5 fmax lower bound (epic `hlrm`) |
-| `Doc: um:guide:coding-guidelines` | Coding practices & style guidelines (RTL + Python + shell) |
-| `Doc: um:guide:coding-compliance-audit` | Guidelines compliance audit and remediation backlog |
+A reference such as `Doc: ds:mm:memory-map` is a label in one of the books. To find it, search
+[`docs/manual/common/labels.tsv`](docs/manual/common/labels.tsv). To build the PDFs, see [`docs/README.md`](docs/README.md).
 
-The README detail set is in the User Manual and the Changes record
-(`docs/manual/`). To build the PDFs, see [`docs/README.md`](docs/README.md).
-
-| Document | Purpose |
-| :------- | :------ |
-| `Doc: cr:status:phase-history` | Per-phase completion records and feature lists |
-| `Doc: um:guide:quick-start` | Build/run commands for every phase |
-| `Doc: um:guide:supported-instructions` | RV32I + Zicsr instruction tables |
-| `Doc: um:guide:debug-interface` | APB3 debug register map |
-| `Doc: um:guide:project-structure` | Full repository directory tree |
-
-## Supported Instructions
-
-RV32I base (Phase 1, 37 instructions) + Zicsr/interrupts (Phase 2) — full tables in
-Doc: um:guide:supported-instructions.
-
-## Debug Interface
-
-APB3 slave: halt/resume/step, register and PC access, 2 hardware breakpoints. Register
-map in Doc: um:guide:debug-interface;
-complete definitions in Doc: ds:mm:memory-map.
+| Topic | Label |
+| :---- | :---- |
+| Roadmap and phase status | `cr:status:roadmap`, `cr:status:phase-status` |
+| Interface signals | `ds:ch:rtl-definition` |
+| Memory map and registers | `ds:mm:memory-map` |
+| CPU pipeline and caches | `ds:ch:phase2-architecture`, `ds:ch:phase3-architecture` |
+| GPU architecture | `ds:ch:phase4-gpu-architecture` |
+| Phase 6 blocks | `ds:ch:phase6-ip-expansion-plan` |
+| Supported instructions | `um:guide:supported-instructions` |
+| Debug interface | `um:guide:debug-interface` |
+| Verification plan | `ds:ch:verification-plan` |
+| Sky130 DRC and LVS | `tm:pd:sky130-real-drc-lvs` |
+| Known tool defects and caveats | `tm:ch:standing-caveats` |
+| FPGA feasibility and board choice | `tm:dec:fpga-stage0-evaluation`, `tm:dec:fpga-board-selection` |
+| Coding guidelines | `um:guide:coding-guidelines` |
 
 ## Contributing
 
-This is a specification-driven project with clear phase boundaries. Contributions should:
+Read [`AGENTS.md`](AGENTS.md) first. In short:
 
-1. Follow the current phase's scope (Phase 6 — IP expansion — is complete; current tracks are DFT `j41m` and FPGA `hlrm`)
-2. Maintain consistency with specifications in `docs/`
-3. Include appropriate tests (pytest for Phase 0, cocotb for Phase 1+)
+1. Work on a branch and open a pull request. A person approves each merge.
+2. Write the test before the fix, and compare RTL with the reference models.
+3. Run the checks of `AGENTS.md` section 5 that apply to your change.
+4. Update the books when behaviour changes.
+
+The figures in this README come from [`tools/docs/gen_readme_figures.py`](tools/docs/gen_readme_figures.py). Edit that
+script and run it. Do not edit the SVG files.
 
 ## License
 
