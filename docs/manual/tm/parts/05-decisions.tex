@@ -1628,6 +1628,56 @@ Open human decisions:
 \end{itemize}
 \end{relocated}
 
+\section{Xezim: evaluations of later versions}\label{tm:dec:xezim-later-evaluations}
+
+\Cref{tm:dec:xezim} describes Xezim 0.11.4. Three later reports are Markdown files in the repository.
+This section summarises them. The project did not repeat the measurements for this section.
+
+\begin{itemize}
+\tightlist
+\item \src{docs/verification/XEZIM_EVALUATION.md} covers version 0.11.5. It says that it is in progress and that it gives no final verdict.
+\item \src{docs/verification/XEZIM_EVALUATION_V2.md} covers version 0.11.7, with a retest of known issues and 50 new cases.
+\item \src{XEZIM_EVALUATION_V2.md} covers version 0.11.7 with 172 cases. It is the latest report.
+\end{itemize}
+
+\subsection{Result of the latest report}\label{tm:dec:xezim-later-evaluations:result}
+
+The report gives these approximate pass counts for its 172 language cases.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Simulator & Passed & Rate \\
+\midrule
+Xezim 0.11.7 & 169 & 98.3 \% \\
+VCS X-2025.06-SP2 & 163 & 94.8 \% \\
+Xcelium 25.09-s003 & 147 & 85.5 \% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cases are small language tests. They do not show how the simulators behave on the SoC regression.
+The report lists four open Xezim defects:
+
+\begin{itemize}
+\tightlist
+\item A format such as \texttt{\%08d} pads with spaces and not with zeros.
+\item \code{process::state.name()} returns an empty string.
+\item A named return in a parameterized class drops characters when the type is \code{string}.
+\item The literal \texttt{-2147483648} is treated as a 33-bit value in an expression.
+\end{itemize}
+
+\subsection{Open questions}\label{tm:dec:xezim-later-evaluations:open-questions}
+
+\begin{itemize}
+\tightlist
+\item The two reports on version 0.11.7 disagree on the call of an undeclared method (XZ-L5). The latest report calls the new error correct and the issue fixed. The other report calls it a regression.
+\item The latest report did not retest UPF, cocotb and VPI, the UVM factory and the loop-variable hang (XZ-C3). The other report says that XZ-C3 still hangs.
+\item No report runs the full cocotb regression of the SoC on Xezim.
+\end{itemize}
+
+The decision of \cref{tm:dec:xezim} does not change: Xezim is not a tool of the regression or of CI. A change is a decision of the owner.
+
 \begin{relocated}{docs/AGENT_IMPROVEMENT_PROPOSAL.md}
 % Converted from docs/AGENT_IMPROVEMENT_PROPOSAL.md by tools/docs/md2tex.py; edit this file, not the original.
 \section{\texorpdfstring{Proposed improvements to

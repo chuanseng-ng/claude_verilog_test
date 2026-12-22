@@ -541,13 +541,14 @@ Xezim 0.11.4 gives a wrong value for \texttt{\textasciitilde f(x) || y} and for 
 There is no error. The record found the idiom at three sites of \src{rtl/soc/sram_controller.sv}. On Xezim a legal SRAM write returns an error response. The record judges that this is not an RTL bug, because Verilator is correct and the RTL is legal. A similar fault that hides a failure instead of raising one would pass without notice.
 
 \subsection*{Guard}
-There is none. The record did not sweep other forms.
+The project has no check for it. The record did not sweep other forms.
+Upstream fixed the defect after version 0.11.4. The record measured the fix on commit \code{d20039e4}, where the reproducer passes. Check the version before you use Xezim.
 
 \subsection*{Work-around}
 Do not use a Xezim result as the only evidence for a result.
 
 \subsection*{Evidence}
-\Cref{tm:dec:xezim:4-silent-miscompile-measured-reproduced-twice-independently} gives the measurement.
+\Cref{tm:dec:xezim:4-silent-miscompile-measured-reproduced-twice-independently} gives the measurement. \Cref{tm:dec:xezim-later-evaluations} summarises the later versions.
 
 \section{The CDC gate that is informational by default}\label{tm:defect:cdc-gate-informational}
 \subsection*{Tool and defect}

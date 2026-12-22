@@ -27,8 +27,8 @@ The books in `docs/manual/` are the source of truth. Refer to them. Do not rely 
 | Phase 5 SoC | Done (2026-06-24) | The latest ASAP7 timing point does not close at 1750 ps (see caveats). |
 | Phase 6 IP | Done (2026-10-05) | Sky130 batched harden passed. |
 | Phase 7 PLL | Done | Stages M-a to M-c. |
-| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP and MBIST merged. Scan insertion is open. |
-| FPGA prototype | In progress | No board and no vendor toolchain on the host. |
+| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. The ATPG coverage gate and the delay faults are open. |
+| FPGA prototype | In progress | The Vivado flow for the Nexys Video board exists. Nothing has run on hardware. |
 
 These caveats always apply. Read them before you quote any result.
 
@@ -45,6 +45,10 @@ These caveats always apply. Read them before you quote any result.
 - The latest ASAP7 SoC point is setup WNS -727.37 ps at 1750 ps. Hold is clean.
   The point predates the Phase 6 and DFT RTL. It is not a measurement of the present RTL.
 - The old ASAP7 SoC power figures count zero power for the two hard macros.
+- The latest Sky130 SoC harden (`RUN_2026-11-28_02-25-03`) does not close setup: max_ss is -0.376 ns and nom_ss is
+  -0.125 ns at 40 MHz. Hold, LVS and routing DRC are clean. KLayout DRC is not part of this result.
+- Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
+- The stuck-at coverage gate is 99.0 % test coverage. The audited estimate is 98.97 %, so the gate is open.
 - Sky130 timing uses one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
@@ -63,8 +67,8 @@ and the run histories in `docs/manual/cr/`.
 | `tb/` | Tests: `cocotb/`, `models/` (Python reference models), `tests/` (pytest), `cpu_uvm/`, `generators/`, `common/` |
 | `sim/` | Simulation Makefile and sim support |
 | `pnr/` | Physical design: `sky130/`, `asap7/`, `freepdk45/`, `constraints/`, `commercial/`, `config/` |
-| `tools/` | Scripts: `verif/`, `docs/`, `eda/`, `setup/`, `cdc/`, `dft/`, `formal/`, `fpga/`, `fw/`, `hls/` |
-| `docs/` | Documents: the four books in `docs/manual/`, and `docs/README.md` |
+| `tools/` | Scripts: `verif/`, `docs/`, `eda/`, `setup/`, `cdc/`, `dft/`, `formal/`, `fpga/`, `fw/`, `hls/`, `sim_compare/` |
+| `docs/` | Documents: the four books in `docs/manual/`, `docs/README.md`, the README figures in `docs/assets/`, simulator reports in `docs/verification/` |
 | `dft/` | Tessent flows for scan and MBIST evaluation |
 | `fpga/` | FPGA board files (`nexys_video/`) |
 | `hls/` | High-level synthesis flows |
@@ -210,7 +214,8 @@ bd prime                 # full command reference
 ## 10. Documentation rules
 
 Project documentation is in four LaTeX books in `docs/manual/`. Each book builds to a PDF.
-No Markdown file remains in `docs/` except `docs/README.md`. Local `README.md` files next to the code stay Markdown.
+Do not add Markdown files to `docs/`. The files there are `docs/README.md` and two Xezim reports in
+`docs/verification/`. `Doc: tm:dec:xezim-later-evaluations` summarises the reports. Local `README.md` files next to the code stay Markdown.
 
 | Book | Directory | Content |
 | :--- | :-------- | :------ |
@@ -233,6 +238,7 @@ No Markdown file remains in `docs/` except `docs/README.md`. Local `README.md` f
   Run `python tools/docs/check_requirements.py` and `python tools/docs/gen_fact_tables.py --check`.
   Never edit files under `docs/manual/*/generated/` or `common/generated/`.
 - After you edit `docs/manual/common/dictionary.yaml`, run `python tools/docs/gen_glossary.py`.
+- The figures in the root `README.md` are generated. Edit `tools/docs/gen_readme_figures.py`, then run it.
 - To move text from a comment into a book, copy it verbatim first. Then run `python tools/docs/prose_preserve.py` to find lost text.
   Run `python tools/docs/code_equiv.py` to show that no code changed.
 
