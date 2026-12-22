@@ -199,6 +199,32 @@ map and current status, see the root \src{README.md} and
 
 \end{record}
 
+\subsection{In Progress: DFT and FPGA (status 2026-12-22)}\label{cr:status:phase-history:in-progress-dft-and-fpga-status-2026-12-22}
+
+This status replaces the status of 2026-10-15 below. The details are in \cref{tm:ch:dft-architecture} and \cref{tm:dec:fpga-board-selection}.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{DFT.} The JTAG TAP, the memory self-test and the scan insertion for Sky130 are done.
+  The self-test covers the two SRAM macros of the SoC fabric and the ten SRAM macros in the CPU macro.
+  The SoC fabric has 6 scan chains with 19,145 scan flops.
+  On the race-free replay, all 6 chains shift correctly and 64 random capture patterns agree with the ATPG simulator.
+\item
+  \textbf{DFT coverage.} The gate is a stuck-at test coverage of 99.0 \%.
+  The ATPG run on the earlier netlist reports 99.96 \%.
+  The audit of the untestable faults lowers the estimate to 98.97 \% (98.78 \% to 99.14 \%). The gate is open.
+  The ATPG run on the new netlist, the ATPG of the CPU macro and the delay faults are also open.
+\item
+  \textbf{Sky130 SoC harden.} \code{RUN_2026-11-28_02-25-03} has clean hold, LVS and routing DRC.
+  Setup fails at max\_ss ($-0.376$ ns) and at nom\_ss ($-0.125$ ns) at 40 MHz.
+  A higher setup margin for the repair step is proposed. It has not been run.
+\item
+  \textbf{FPGA.} The board top, the constraints, the Vivado build and the UART boot image for the Nexys Video board exist.
+  In the frequency experiment, the full SoC with the GPU reached about 74 MHz on the system clock and about 98 MHz on the CPU clock.
+  Nothing has run on hardware.
+\end{itemize}
+
 \subsection{In Progress: DFT and FPGA (status 2026-10-15)}\label{cr:status:phase-history:in-progress-dft-and-fpga-status-2026-10-15}
 
 \begin{record}
@@ -5494,6 +5520,24 @@ All previous specification issues have been resolved:
 \end{record}
 
 \subsection{Next Actions}\label{cr:status:phase-status:next-actions}
+
+\subsubsection{Open work on DFT, timing and FPGA (2026-12-22)}\label{cr:status:phase-status:open-work-2026-12-22}
+
+This list replaces the list of October 2026 in the next section. The bead database has the full list.
+
+\begin{itemize}
+\tightlist
+\item Close setup timing of the Sky130 SoC at max\_ss and nom\_ss.
+\item Run the ATPG on the new scan netlist and decide the coverage gate.
+\item Run the ATPG on the scan netlist of the CPU macro.
+\item Select a route for delay-fault coverage.
+\item Harden the ASAP7 CPU macro again with the scan boundary. This waits for a host with more memory.
+\item Bring up the Nexys Video board when it is available.
+\item Continue the Xezim evaluation as new versions appear (\cref{tm:dec:xezim-later-evaluations}). Xezim is still in development.
+\end{itemize}
+
+The \code{soc} job of \src{.github/workflows/cocotb.yml} now fails below 1,087 passed tests.
+The requirement list has 157 entries, and each entry names its verification.
 
 \subsubsection{\texorpdfstring{Immediate --- DFT (\code{j41m}) and FPGA
 (\code{hlrm})}{Immediate --- DFT () and FPGA ()}}\label{cr:status:phase-status:immediate-dft-j41m-and-fpga-hlrm}

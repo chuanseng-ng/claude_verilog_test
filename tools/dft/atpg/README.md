@@ -1,5 +1,10 @@
 # tools/dft/atpg - DFT Stage 3 ATPG spike (bead j41m.15)
 
+**Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
+capture patterns agree with Quaigh. The coverage gate (99.0 % test coverage) is open: the audited estimate is 98.97 %. The ATPG
+run on the new cut has no recorded result. Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.21. The sections below
+keep the history of each step. Where they disagree with this paragraph, this paragraph is correct.
+
 Time-boxed open-tool ATPG spike: Quaigh 0.0.6 on a ladder `npu -> crypto -> dma -> fabric`. Findings, tables and caveats:
 `Doc: tm:ch:dft-architecture` section 18. Heavy outputs go to `/nobackup/claude_sim_build/j41m15/` (never into git).
 
@@ -22,10 +27,14 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `cellpin_report.py` | (j41m.20) cell-pin coverage from a Quaigh `--fault-report`: raw, scan-path pins (SCD/SCE) credited, by pin, whole-cut estimate |
 | `untestable_audit.py`, `audit_graph.py` | (j41m.25) sample audit of the SAT-proven untestable cell-pin faults: seeded sample per pin class, cause per fault (tie-off / constant from logic / redundant / cut artifact), independent SAT (python-sat Glucose, not Quaigh), exclusion counterfactual, negative control on detected faults, Wilson extrapolation; `sample` / `analyse` / `report` subcommands |
 | `act_only_flops.py` | (j41m.29) flops that Verilator evaluates only in the Active region (they make a scan chain look shorter in the zero-delay replay); `Vreplay +mode=impulse` measures the chain latency |
+| `race_free.py` | adds shadow copies of the act-only flops to the replay netlist, so that the zero-delay simulation has no race (TM 18.15, 18.18) |
+| `random_patterns.py` | seeded random scan patterns in the Quaigh `.test` format |
+| `idle_clocks.py` | holds the clock inputs of a pattern file at 0, the idle value on the tester |
 | `run_rung.sh`, `Makefile` | the ladder |
 
 Tools: Yosys 0.46 (the flow's), sv2v 0.0.13.1, Quaigh 0.0.6 (pinned external binary, `tools/dft/build_quaigh.sh`).
-**Use the patched Quaigh `0.0.6+cvt1` for the fabric** (bead j41m.18, DFT_ARCHITECTURE 18.9): `tools/dft/build_quaigh.sh patched`
+`build_quaigh.sh patched` now builds `0.0.6+cvt3`, which includes the three patches. Use it for new runs.
+**The fabric needs a patched Quaigh. The first one was `0.0.6+cvt1`** (bead j41m.18, DFT_ARCHITECTURE 18.9): `tools/dft/build_quaigh.sh patched`
 applies `quaigh/*.patch` (sparse pattern-detection rows; pattern files byte-identical to stock on timer/npu/crypto/dma,
 dma peak 11.42 -> 0.94 GiB) and installs to `/nobackup/claude_sim_build/j41m18/qroot`. Run with
 `QUAIGH=/nobackup/claude_sim_build/j41m18/qroot/bin/quaigh W=/nobackup/claude_sim_build/j41m18 make rung-fabric` (5.1 GiB, 50 min). The `dft` devshell in
@@ -93,8 +102,14 @@ gives the per-fault status of a pattern prefix.
 Protocol (TM 14.14): scan_mode, three `scan_clk_i` edges with `scan_en=0`, spare edges, then shift; capture = `scan_en=0`, apply PIs, compare POs, one edge,
 `scan_en=1`, unload overlapped with the next load.  Pin mode uses the cut's own conditions (scan_mode_i=1, TAP held in reset).
 
-Findings on the shipped netlist (all measured, see the experience record `j41m19-final`):
+Findings on the **old** netlist `RUN_2026-10-28_05-14-30` (all measured, see the experience record `j41m19-final`):
 - the three scan-entry edge-detect flops (`scan_s1_q`, `scan_s2_q`, `scan_prev_q`, chain 3) are scan flops, so `crypto_wipe_done` (and with it `dft_scan_en` and the six `scan_out_o` gates) falls at shift edge 1: no chain shifts;
 - the replay therefore holds the wipe-done pins and the async reset gates (80 gate outputs) at 1 during shift phases only (`+bypass=0` turns that off): a what-if, not the shipped design.  With it, chains 0, 1, 2, 4 flush `0011...` exactly; chains 3 and 5 still lose every 1 (cause not found).
 - the clock-switch enable latch `_155911_` (`dft_clk_switch.en_b_q`) is the cut's only free pseudo-input; the harness forces it to 1 (its pin-mode value; it reaches no data endpoint).
 - TAP entry (`+tap=1`, `+mode=tapid`) is NOT demonstrated: the harness reads IDCODE shifted by one bit and no IR value raised `dft_scan_mode`; the TAP serial path to the chains is a 1-bit stub (STAGE2_CHAIN) anyway, so only the PARALLEL entry exists.
+
+What changed after these findings:
+- The crypto scan-entry flops are no longer scan flops, and the SoC was hardened again (`RUN_2026-11-28_02-25-03`). `dft_scan_en` stays high during shift (TM 18.13).
+- The flush errors came from a race in the zero-delay replay, not from the netlist. `replay_netlist.py --race-free` removes the race. All 6 chains flush cleanly with the scan bypass off (TM 18.14, 18.15).
+- 64 random capture patterns agree with `quaigh simulate` (TM 18.16).
+- TAP entry works: the replay reads the correct IDCODE and the flush is clean after TAP entry (TM 18.18).

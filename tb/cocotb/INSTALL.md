@@ -1,20 +1,20 @@
 # cocotb Installation Guide
 
-Quick guide to install cocotb and simulators for testing.
+This guide is for a host without Nix. With Nix, use `nix develop` for the simulators (see `README.md`).
 
 ## Prerequisites
 
-- Python 3.10+ (✅ Already installed: Python 3.13.2)
-- cocotb (✅ Already installed: 2.0.1)
+- Python 3.10+
+- cocotb 1.8 or later, below 2.0. The benches use arguments that cocotb 2.0 removed.
 - A Verilog/SystemVerilog simulator
 
-## Step 1: cocotb Installation (Already Complete ✅)
+## Step 1: cocotb Installation
+
+Run from the repository root:
 
 ```bash
-pip install cocotb cocotb-bus
+pip install -r requirements.txt cocotb-bus cocotbext-axi
 ```
-
-**Status**: ✅ Installed (cocotb 2.0.1)
 
 ## Step 2: Install a Simulator
 
@@ -22,7 +22,7 @@ You need one of the following simulators. Choose the easiest for your platform.
 
 ### Option A: Icarus Verilog (Easiest for Windows)
 
-**Recommended for**: Quick setup, learning, initial testing
+**Use for**: the counter example
 
 #### Windows Installation
 
@@ -63,7 +63,7 @@ iverilog -v
 
 ### Option B: Verilator (Best Performance)
 
-**Recommended for**: Large designs, performance, Phase 1+ testing
+**Necessary for**: all project RTL. Use Verilator 5.x. The package of an older distribution can be too old.
 
 #### Windows Installation (via WSL)
 
@@ -86,15 +86,9 @@ sudo apt-get install verilator
 verilator --version
 ```
 
-### Option C: Vivado (If You Have Xilinx Tools)
+### Option C: VCS or Xcelium
 
-**Status**: ✅ Detected in PATH: `C:/Xilinx/Vivado/2024.1/bin`
-
-You can use Vivado simulator (xsim):
-
-```bash
-make SIM=xcelium  # Cadence Xcelium, not Vivado xsim. See Doc: um:flow:proprietary-sim
-```
+Setup for the licensed simulators: `Doc: um:flow:proprietary-sim`.
 
 ## Step 3: Verify Installation
 
@@ -134,7 +128,7 @@ Results:
 ### "cocotb not found"
 
 ```bash
-pip install --upgrade cocotb cocotb-bus
+pip install -r requirements.txt cocotb-bus
 python -c "import cocotb; print(cocotb.__version__)"
 ```
 
@@ -189,13 +183,15 @@ python -c "import sys; print(sys.path)"
 
 2. **Explore examples**:
    - Look at `test_example_counter.py` for basic cocotb structure
-   - Look at `test_smoke.py` for CPU smoke tests
-   - Look at `test_isa_compliance.py` for comprehensive ISA testing
+   - Look at `test_smoke_uvm.py` for the CPU smoke tests
+   - Look at `test_isa_uvm.py` for the ISA tests
 
-3. **Phase 1 RTL Complete**:
-   - CPU RTL implemented (8/8 modules)
-   - Smoke tests passing (6/6)
-   - ISA compliance tests (33/37 passing)
+3. **Run the CPU smoke tests**:
+
+   ```bash
+   cd tb/cocotb/cpu
+   make smoke_uvm
+   ```
 
 4. **Read documentation**:
    - `tb/cocotb/README.md` - Complete cocotb infrastructure guide
@@ -203,34 +199,14 @@ python -c "import sys; print(sys.path)"
 
 ## Recommended Setup for This Project
 
-**For Windows users**:
-
-1. ✅ Install cocotb (done)
-2. Install Icarus Verilog via Chocolatey
-3. Test with example: `make -f Makefile.example SIM=icarus`
-4. For Phase 1+: Consider using WSL + Verilator for better performance
-
-**For Linux/WSL users**:
-
-1. ✅ Install cocotb (done)
-2. Install both Icarus and Verilator: `sudo apt-get install iverilog verilator`
-3. Use Icarus for quick tests, Verilator for performance
-
-## Installation Status Checklist
-
-- [x] Python 3.10+ installed
-- [x] cocotb installed (2.0.1)
-- [ ] Icarus Verilog installed
-- [x] Verilator installed (optional)
-- [ ] Waveform viewer installed (GTKWave recommended)
-- [x] cocotb infrastructure created
-- [x] Example tests ready
+- **Linux and WSL**: use Nix and `nix develop`. Local results then match CI.
+- **Windows**: use WSL. The native Icarus installation runs only the counter example.
 
 ## Quick Commands Reference
 
 ```bash
-# Install cocotb
-pip install cocotb cocotb-bus
+# Install cocotb (from the repository root)
+pip install -r requirements.txt cocotb-bus cocotbext-axi
 
 # Install Icarus (Linux/WSL)
 sudo apt-get install iverilog

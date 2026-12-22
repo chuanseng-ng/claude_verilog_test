@@ -50,6 +50,7 @@ The ASAP7 figures of the GPU are unvalidated. Read \cref{tm:ch:standing-caveats}
 \begin{logblock}
 ├── docs/                         # Documentation
 │   ├── README.md                 # How to build and read the books
+│   ├── assets/                   # Generated figures of the root README
 │   └── manual/                   # The four LaTeX books
 │       ├── ds/                   # Design Specification
 │       ├── tm/                   # Technical Manual
@@ -60,14 +61,20 @@ The ASAP7 figures of the GPU are unvalidated. Read \cref{tm:ch:standing-caveats}
 │   ├── models/                   # Python reference models (Phase 0)
 │   │   ├── rv32i_model.py        # CPU instruction-accurate model
 │   │   ├── gpu_kernel_model.py   # GPU SIMT execution model
-│   │   └── memory_model.py       # Memory system model
-│   ├── tests/                    # Unit tests for reference models
+│   │   ├── memory_model.py       # Memory system model
+│   │   ├── cache_model.py        # L1 cache model
+│   │   ├── csr_model.py          # Zicsr register model
+│   │   ├── soc_model.py          # SoC model
+│   │   └── ...                   # aes128, npu, trng_lfsr and sram_obs models
+│   ├── tests/                    # Unit tests for the models, the tools and the flows
 │   │   ├── test_rv32i_model.py
 │   │   ├── test_gpu_model.py
-│   │   └── test_memory_model.py
-│   └── cocotb/                   # cocotb testbenches (Phase 1+)
+│   │   ├── test_memory_model.py
+│   │   └── ...
+│   ├── cpu_uvm/                  # pyuvm environment of the CPU
+│   └── cocotb/                   # cocotb testbenches: cpu, gpu, mem, soc
 ├── rtl/                          # RTL source files
-│   ├── cpu/                      # ✅ Phase 2 CPU (14 modules, ~3000 lines)
+│   ├── cpu/                      # ✅ Phase 2 CPU (22 files)
 │   │   ├── core/                 # Pipeline stages, hazard/forward units, CSR
 │   │   │   ├── pipeline/         # IF, ID, EX, MEM, WB stages
 │   │   │   ├── rv32i_hazard_unit.sv
@@ -77,21 +84,30 @@ The ASAP7 figures of the GPU are unvalidated. Read \cref{tm:ch:standing-caveats}
 │   │   │   └── ...
 │   │   ├── rv32i_cpu_top.sv      # Top-level with AXI4-Lite + APB3
 │   │   └── rv32i_axi_arbiter.sv  # IF/MEM priority arbiter
-│   ├── gpu/                      # ✅ Phase 4 GPU-Lite (9 modules; ASAP7 figures unvalidated)
-│   ├── mem/                      # ✅ Phase 3 caches (~1,424 lines)
+│   ├── gpu/                      # ✅ Phase 4 GPU-Lite (10 files; ASAP7 figures unvalidated)
+│   ├── mem/                      # ✅ Phase 3 caches
 │   │   ├── rv32i_cache_pkg.sv    # Cache parameters and types
 │   │   ├── rv32i_icache.sv       # I-cache (4 KB, direct-mapped, FENCE.I)
 │   │   ├── rv32i_dcache.sv       # D-cache (4 KB, write-back + write-allocate)
 │   │   └── rv32i_cache_arbiter.sv # D$ priority AXI arbiter
 │   ├── periph/                   # ✅ Phase 5 UART, SPI, timer, IRQ ctrl, DMA (M4/M5); Phase 6 GPIO, PWM, WDT, TRNG, I2C, CRYPTO
 │   ├── npu/                      # ✅ Phase 6c INT8 4×4 NPU (npu_top, npu_mac_array, npu_weight_mem)
-│   ├── fpga/                     # 🚧 FPGA Stage 0: block-RAM arms behind the FPGA define (epic hlrm)
+│   ├── fpga/                     # 🚧 Block-RAM memory arms behind the FPGA define
 │   └── soc/                      # ✅ Phase 5 SoC: AXI4 crossbar, AXI-Lite/APB fabric, SRAM ctrl, PMU, PLL, async bridge, soc_top
-│       ├── cdc/                  # cdc_sync, cdc_reset_sync, cdc_gray_fifo (cdc_2ff_sync renamed to cdc_sync, PR #277)
-│       └── dft/                  # 🚧 DFT Stage 1a/1b: jtag_tap, dft_ctrl, dft_clk_switch, dft_clk_mux, dft_rst_mux, dft_ctrl_ports
-├── tools/                        # Helper scripts: fpga/ (Stage 0 synthesis), dft/ (scan checks), cdc/, verif/, eda/
+│       ├── cdc/                  # cdc_sync, cdc_reset_sync, cdc_gray_fifo
+│       ├── pll/                  # PLL subsystem, register block and clock-generator models
+│       └── dft/                  # 🚧 JTAG TAP, scan control, clock and reset muxes, MBIST, SRAM observe flops
+├── pnr/                          # Physical design: sky130, asap7, freepdk45, commercial
+├── fpga/                         # Nexys Video board top, constraints and Vivado flow
+├── dft/                          # Tessent evaluation flows
+├── dqc/                          # SpyGlass and HAL flows
+├── hls/                          # High-level synthesis experiments
+├── analog/                       # Analog PLL flow
+├── sw/                           # Bootloader, drivers and benchmarks
+├── tools/                        # Helper scripts: verif, docs, eda, dft, cdc, formal, fpga, fw, hls, setup, sim_compare
 ├── micro_p/                      # Phase 1 single-cycle CPU (archived)
 ├── sim/                          # Simulation scripts (Phase 1+)
+├── AGENTS.md                     # Guide for all contributors and agents
 └── CLAUDE.md                     # Claude Code instructions
 \end{logblock}
 
@@ -133,13 +149,16 @@ Synthesis / PnR uses the nix environment of the external librelane, through \src
 # Navigate to test directory
 cd tb/tests
 
-# Run all reference model unit tests (66 tests)
-pytest -v
+# Run the reference model unit tests (86 tests)
+pytest -v test_rv32i_model.py test_gpu_model.py test_memory_model.py
+
+# Run every test in the directory, with the tests of the tools and the flows
+pytest
 
 # Run specific model tests
-pytest test_rv32i_model.py -v      # CPU model (33 tests)
-pytest test_gpu_model.py -v        # GPU model (12 tests)
-pytest test_memory_model.py -v     # Memory model (21 tests)
+pytest test_rv32i_model.py -v      # CPU model (31 tests)
+pytest test_gpu_model.py -v        # GPU model (40 tests)
+pytest test_memory_model.py -v     # Memory model (15 tests)
 
 # Run with coverage
 pytest --cov=tb.models --cov-report=html
@@ -324,10 +343,19 @@ nix develop --command make -C tb/cocotb/soc cdc_reset_sync_scan
 nix develop --command make -C tb/cocotb/soc jtag_tap
 nix develop --command make -C tb/cocotb/soc dft_ctrl
 nix develop --command make -C tb/cocotb/soc soc_dft_scan
+nix develop --command make -C tb/cocotb/soc soc_scan_en_gate   # scan enable waits for the crypto wipe
+
+# DFT: memory self-test and SRAM observe flops
+nix develop --command make -C tb/cocotb/soc mbist_ctrl
+nix develop --command make -C tb/cocotb/soc mbist_tap
+nix develop --command make -C tb/cocotb/soc mbist_soc_slice
+nix develop --command make -C tb/cocotb/soc mbist_cpu_macro
+nix develop --command make -C tb/cocotb/soc sram_obs
 
 # Netlist scan checks (CI passes pinned YOSYS and SV2V; see .github/workflows/rtl-checks.yml)
 nix develop --command make -C pnr dft-scan-check
 nix develop --command make -C pnr dft-scan-check-asap7
+nix develop --command make -C pnr dft-scan-check-cpu-macro
 
 # FPGA Stage 0 (epic hlrm): FPGA=1 selects the block-RAM-inferable memory arms
 nix develop --command make -C tb/cocotb/soc FPGA=1 soc_all_ci
@@ -6835,8 +6863,8 @@ architecture for the Sky130 SoC (epic \code{j41m}) \\
 Tessent MBIST evaluation (\cref{tm:dec:tessent-mbist-evaluation}) & Parallel evaluation of
 Siemens Tessent MemoryBIST vs the in-house MBIST (flow in
 \src{dft/tessent/mbist/}; epic \code{j41m}) \\
-FPGA board selection (\cref{tm:dec:fpga-board-selection}) & FPGA board recommendation and
-measured ECP5 fmax lower bound (epic \code{hlrm}) \\
+FPGA board selection (\cref{tm:dec:fpga-board-selection}) & FPGA board selection, measured
+Vivado results on Artix-7 and ECP5 fmax lower bound (epic \code{hlrm}) \\
 RTL interface definitions (\cref{ds:ch:rtl-definition}) & Interface signal definitions \\
 Memory map specification (\cref{ds:mm:memory-map}) & Address space and register map \\
 DFT architecture (\cref{tm:ch:dft-architecture}) & Sky130 DFT (scan + MBIST) Stage
@@ -6917,6 +6945,8 @@ secondary compile/\allowbreak{}sim tool vs
 Verilator/\allowbreak{}VCS/\allowbreak{}Xcelium/\allowbreak{}slang: not
 adopted for regression; pyslang recommended for use-before-declare (bead
 \bead{qd9l}) \\
+Later Xezim evaluations (\cref{tm:dec:xezim-later-evaluations}) \wip{} & Summary of the reports on
+Xezim 0.11.5 and 0.11.7, with the open questions \\
 \cref{cr:status:random-tests-status} & Random instruction test results and
 guide \\
 \cref{cr:fix:fixes-index} & \textbf{*} Central reference for all RTL

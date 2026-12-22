@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Project status</title>
+<desc>Phases 0 to 7 are complete. The DFT and FPGA tracks are in progress. Snapshot of 2026-12-22.</desc>
+<rect width="1200" height="610" rx="12" fill="#ffffff"/>
+<rect x="30" y="30" width="276" height="116" rx="8" fill="#f6f6f6" stroke="#d9d9d9" stroke-width="1.5"/>
+<text x="48" y="58" font-size="14" fill="#5c5c5c" text-anchor="start">Planned phases complete</text>
+<text x="48" y="100" font-size="34" fill="#191919" text-anchor="start" font-weight="600">8 of 8</text>
+<text x="48" y="128" font-size="13" fill="#5c5c5c" text-anchor="start">Phase 0 to Phase 7</text>
+<rect x="318" y="30" width="276" height="116" rx="8" fill="#f6f6f6" stroke="#d9d9d9" stroke-width="1.5"/>
+<text x="336" y="58" font-size="14" fill="#5c5c5c" text-anchor="start">SoC regression floor in CI</text>
+<text x="336" y="100" font-size="34" fill="#191919" text-anchor="start" font-weight="600">1,087</text>
+<text x="336" y="128" font-size="13" fill="#5c5c5c" text-anchor="start">cocotb tests that must pass</text>
+<rect x="606" y="30" width="276" height="116" rx="8" fill="#f6f6f6" stroke="#d9d9d9" stroke-width="1.5"/>
+<text x="624" y="58" font-size="14" fill="#5c5c5c" text-anchor="start">Traced requirements</text>
+<text x="624" y="100" font-size="34" fill="#191919" text-anchor="start" font-weight="600">157</text>
+<text x="624" y="128" font-size="13" fill="#5c5c5c" text-anchor="start">each has a check, a test or a review</text>
+<rect x="894" y="30" width="276" height="116" rx="8" fill="#f6f6f6" stroke="#d9d9d9" stroke-width="1.5"/>
+<text x="912" y="58" font-size="14" fill="#5c5c5c" text-anchor="start">Sky130 LVS / routing DRC</text>
+<text x="912" y="100" font-size="34" fill="#191919" text-anchor="start" font-weight="600">0 / 0</text>
+<text x="912" y="128" font-size="13" fill="#5c5c5c" text-anchor="start">errors, latest SoC harden</text>
+<line x1="330" y1="200" x2="330" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="334" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Jan</text>
+<line x1="398.795" y1="200" x2="398.795" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="402.795" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Feb</text>
+<line x1="460.932" y1="200" x2="460.932" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="464.932" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Mar</text>
+<line x1="529.726" y1="200" x2="529.726" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="533.726" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Apr</text>
+<line x1="596.301" y1="200" x2="596.301" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="600.301" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">May</text>
+<line x1="665.096" y1="200" x2="665.096" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="669.096" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Jun</text>
+<line x1="731.671" y1="200" x2="731.671" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="735.671" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Jul</text>
+<line x1="800.466" y1="200" x2="800.466" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="804.466" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Aug</text>
+<line x1="869.26" y1="200" x2="869.26" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="873.26" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Sep</text>
+<line x1="935.836" y1="200" x2="935.836" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="939.836" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Oct</text>
+<line x1="1004.63" y1="200" x2="1004.63" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="1008.63" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Nov</text>
+<line x1="1071.21" y1="200" x2="1071.21" y2="546" stroke="#d9d9d9" stroke-width="1"/>
+<text x="1075.21" y="192" font-size="12" fill="#5c5c5c" text-anchor="start">Dec</text>
+<text x="30" y="192" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Milestones, 2026</text>
+<text x="30" y="225" font-size="14" fill="#191919" text-anchor="start">Phase 0  Specs and reference models</text>
+<line x1="330" y1="220" x2="1140" y2="220" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="367.7" cy="220" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="379.726" y="217" font-size="12" fill="#5c5c5c" text-anchor="start">Done Jan 18</text>
+<text x="30" y="259" font-size="14" fill="#191919" text-anchor="start">Phase 1  Single-cycle RV32I CPU</text>
+<line x1="330" y1="254" x2="1140" y2="254" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="425.4" cy="254" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="437.425" y="251" font-size="12" fill="#5c5c5c" text-anchor="start">Done Feb 13</text>
+<text x="30" y="293" font-size="14" fill="#191919" text-anchor="start">Phase 2  Pipelined CPU, interrupts</text>
+<line x1="330" y1="288" x2="1140" y2="288" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="476.5" cy="288" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="488.466" y="285" font-size="12" fill="#5c5c5c" text-anchor="start">Done Mar 8</text>
+<text x="30" y="327" font-size="14" fill="#191919" text-anchor="start">Phase 3  L1 caches</text>
+<line x1="330" y1="322" x2="1140" y2="322" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="640.7" cy="322" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="652.685" y="319" font-size="12" fill="#5c5c5c" text-anchor="start">Done May 21</text>
+<text x="30" y="361" font-size="14" fill="#191919" text-anchor="start">Phase 4  GPU-lite SIMT engine</text>
+<line x1="330" y1="356" x2="1140" y2="356" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="654.0" cy="356" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="666" y="353" font-size="12" fill="#5c5c5c" text-anchor="start">Done May 27</text>
+<text x="30" y="395" font-size="14" fill="#191919" text-anchor="start">Phase 7  Mixed-signal PLL</text>
+<line x1="330" y1="390" x2="1140" y2="390" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="707.3" cy="390" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="719.26" y="387" font-size="12" fill="#5c5c5c" text-anchor="start">Done Jun 20</text>
+<text x="30" y="429" font-size="14" fill="#191919" text-anchor="start">Phase 5  SoC integration</text>
+<line x1="330" y1="424" x2="1140" y2="424" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="716.1" cy="424" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="728.137" y="421" font-size="12" fill="#5c5c5c" text-anchor="start">Done Jun 24</text>
+<text x="30" y="463" font-size="14" fill="#191919" text-anchor="start">Phase 6  Peripherals, crypto, NPU</text>
+<line x1="330" y1="458" x2="1140" y2="458" stroke="#d9d9d9" stroke-width="1"/>
+<circle cx="944.7" cy="458" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="956.712" y="455" font-size="12" fill="#5c5c5c" text-anchor="start">Done Oct 5</text>
+<text x="30" y="497" font-size="14" fill="#191919" text-anchor="start">DFT  Scan, MBIST, JTAG</text>
+<rect x="955.8" y="484" width="162.0" height="16" rx="4" fill="#f47230"/>
+<text x="945.808" y="497" font-size="13" fill="#5c5c5c" text-anchor="end">In progress</text>
+<text x="30" y="531" font-size="14" fill="#191919" text-anchor="start">FPGA  Nexys Video prototype</text>
+<rect x="955.8" y="518" width="162.0" height="16" rx="4" fill="#f47230"/>
+<text x="945.808" y="531" font-size="13" fill="#5c5c5c" text-anchor="end">In progress</text>
+<text x="30" y="578" font-size="12" fill="#5c5c5c" text-anchor="start">Snapshot 2026-12-22. A dot is a completion date. A bar starts when the track opened.</text>
+</svg>

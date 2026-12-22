@@ -6,85 +6,56 @@ cocotb-based verification environment for RV32I CPU and GPU RTL.
 
 This directory contains the cocotb testbench infrastructure for verifying the CPU and GPU RTL implementations. cocotb allows writing testbenches in Python while simulating Verilog/SystemVerilog RTL.
 
-**Current Status**: Infrastructure ready, waiting for Phase 1 RTL implementation.
+**Current status**: the benches cover the CPU, the caches, the GPU and the full SoC. The SoC regression runs in CI.
 
 ## Directory Structure
 
 ```text
 tb/cocotb/
-├── bfm/                        # Bus Functional Models
-│   ├── axi4lite_master.py      # AXI4-Lite master BFM
-│   └── apb3_master.py          # APB3 master BFM + debug interface
-├── common/                     # Common utilities
-│   ├── clock_reset.py          # Clock and reset helpers
-│   └── scoreboard.py           # Reference model comparison
-├── cpu/                        # CPU testbenches
-│   ├── test_smoke.py           # Smoke tests (6 tests, Phase 1)
-│   ├── test_isa_compliance.py  # ISA compliance tests (37 tests, Phase 1)
-│   ├── test_example_counter.py # Example test (works now)
-│   ├── example_counter.sv      # Example RTL module
-│   ├── Makefile                # CPU test makefile (Phase 1+)
-│   └── Makefile.example        # Example test makefile
-├── gpu/                        # GPU testbenches (Phase 4+)
-└── README.md                   # This file
+├── bfm/        # AXI4, AXI4-Lite, APB3 and APB4 masters, I2C slave
+├── common/     # Clock and reset helpers, coverage, scoreboard, simulator portability
+├── cpu/        # CPU suites: smoke, ISA, hazards, interrupts, debug, random, stress
+│   └── legacy/ # Archived Phase 1 tests
+├── gpu/        # GPU suites: units, kernels, divergence, CPU-GPU handoff
+├── mem/        # I-cache, D-cache and cache arbiter suites
+├── soc/        # Fabric, peripherals, NPU, PMU, PLL, CDC, DFT, MBIST and firmware suites
+├── INSTALL.md  # Installation without Nix
+└── README.md   # This file
 ```
 
 ## Quick Start
 
-### Prerequisites
+The Nix shell gives the pinned Verilator. The Python packages come from pip.
 
 ```bash
-# Install cocotb and simulator
-pip install cocotb cocotb-bus
-
-# Install Icarus Verilog (easiest option for Windows)
-# Download from: https://bleyer.org/icarus/
-# Or use Chocolatey: choco install iverilog
-
-# Alternatively, install Verilator (more performant)
-# WSL: sudo apt-get install verilator
+pip install -r requirements.txt cocotb-bus cocotbext-axi
 ```
 
-### Run Example Test (Available Now)
+Run these commands from the repository root:
 
-Test the cocotb infrastructure with a simple counter:
+```bash
+# CPU
+nix develop --command make -C tb/cocotb/cpu smoke_uvm     # short CPU check
+nix develop --command make -C tb/cocotb/cpu phase2_all    # all directed CPU suites
+
+# Caches and GPU
+nix develop --command make -C sim phase3_all              # cache suites
+nix develop --command make -C sim gpu_all                 # GPU suites
+
+# SoC
+nix develop --command make -C tb/cocotb/soc soc_boot      # one suite
+nix develop --command make -C tb/cocotb/soc soc_all_ci    # the CI regression, long
+```
+
+`make -C tb/cocotb/cpu usage` lists the CPU targets. The targets for DFT and CDC are in `Doc: um:guide:quick-start`.
+
+The SoC job in CI splits the 66 suites into shards. It fails when a suite fails, or when fewer than 1,087 tests pass.
+
+To test only the cocotb installation, run the counter example. It needs no project RTL:
 
 ```bash
 cd tb/cocotb/cpu
-
-# Run with Icarus Verilog
 make -f Makefile.example SIM=icarus
-
-# Or with Verilator (if installed)
-make -f Makefile.example SIM=verilator
-```
-
-Expected output:
-
-```text
-TEST PASSED: test_counter_basic
-TEST PASSED: test_counter_disable
-TEST PASSED: test_counter_reset
-```
-
-### Run CPU Tests (Phase 1+)
-
-Once Phase 1 RTL is implemented:
-
-```bash
-cd tb/cocotb/cpu
-
-# Run all tests
-make
-
-# Run specific test module
-make MODULE=test_smoke
-
-# Run specific test within a module
-make MODULE=test_isa_compliance TESTCASE=test_isa_add
-
-# Generate waveforms
-make WAVES=1
 ```
 
 ## Bus Functional Models (BFMs)
@@ -270,39 +241,25 @@ async def test_with_model(dut):
 
 ## Simulation Options
 
-### Icarus Verilog (Recommended for Windows)
-
-```bash
-make SIM=icarus
-```
-
-**Pros:**
-
-- Easy to install on Windows
-- Fast compilation
-- Good waveform support
-
-**Cons:**
-
-- Slower simulation than Verilator
-- Less strict about SystemVerilog compliance
-
-### Verilator (Recommended for Performance)
+### Verilator (default)
 
 ```bash
 make SIM=verilator WAVES=1
 ```
 
-**Pros:**
+The project supports Verilator 5.x. The Nix shell pins the version that CI uses.
 
-- Very fast simulation
-- Excellent for large designs
-- Strict linting
+### Icarus Verilog
 
-**Cons:**
+```bash
+make -f Makefile.example SIM=icarus
+```
 
-- Harder to install on Windows (use WSL)
-- Limited waveform support
+Use Icarus for the counter example only.
+
+### VCS and Xcelium
+
+Setup and portability rules: `Doc: um:flow:proprietary-sim`.
 
 ### Running in WSL (Windows)
 
@@ -363,39 +320,20 @@ The cocotb testbenches integrate with Python reference models:
 
 ## Verification Strategy (Per Doc: ds:ch:verification-plan)
 
-### Phase 0 (Current)
-
-- ✅ cocotb infrastructure setup
-- ✅ BFMs implemented (AXI4-Lite, APB3)
-- ✅ Scoreboard implemented
-- ✅ Example test working
-
-### Phase 1 (Next)
-
-- Test all 37 RV32I instructions
-- Test debug interface (halt/resume/step/breakpoints)
-- Test AXI4-Lite interface
-- Random instruction sequences (10k+ instructions)
-- Compare against reference model
-
-### Phase 2-3
-
-- Pipeline hazard testing
-- Cache coherence testing
-- Interrupt testing
-
-### Phase 4
-
-- GPU kernel testing
-- SIMT execution verification
-- Divergence testing
+| Area | Directory | Main content |
+| :--- | :-------- | :----------- |
+| CPU | `cpu/` | All instructions, hazards, interrupts, debug, random programs against the reference model |
+| Caches | `mem/` | Hits, misses, write-back, FENCE.I, arbitration |
+| GPU | `gpu/` | Units, kernels, divergence, random kernels, interrupt handoff to the CPU |
+| SoC | `soc/` | Fabric, each peripheral, firmware on the full SoC, clock ratios, reset, power sequences |
+| DFT | `soc/` | JTAG TAP, scan control, memory self-test with injected faults |
 
 ## Troubleshooting
 
 ### cocotb not found
 
 ```bash
-pip install --upgrade cocotb cocotb-bus
+pip install -r requirements.txt cocotb-bus   # cocotb must stay below 2.0
 ```
 
 ### Simulator not found
@@ -404,9 +342,8 @@ pip install --upgrade cocotb cocotb-bus
 # Check simulator is in PATH
 which iverilog  # or verilator
 
-# Install if missing
-# Windows: choco install iverilog
-# Linux: sudo apt-get install iverilog
+# The Nix shell has both
+nix develop
 ```
 
 ### Import errors in tests
@@ -422,14 +359,6 @@ export PYTHONPATH=$PYTHONPATH:/path/to/claude_verilog_test
 # Increase timeout in test
 @cocotb.test(timeout_time=1000, timeout_unit="us")
 ```
-
-## Next Steps
-
-1. ✅ **Phase 0 Complete**: Infrastructure ready
-2. ✅ **Phase 1 RTL**: CPU RTL implemented (8/8 modules)
-3. ✅ **Phase 1 Tests**: Smoke tests (6/6 passing), ISA tests (33/37 passing)
-4. **Run verification**: Execute tests with `make`
-5. **Debug**: Use waveforms and scoreboard for debugging
 
 ## References
 

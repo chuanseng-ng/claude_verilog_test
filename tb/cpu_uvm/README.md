@@ -366,14 +366,14 @@ This infrastructure was created during Phase A-G migration (2026-01-30 to 2026-0
 - **Phase F**: Integration and validation
 - **Phase G**: Cleanup and finalization
 
-**Migration Documentation**: See `docs/pyuvm_migration/`
+**Migration Documentation**: See `Doc: cr:status:pyuvm-migration`
 
 ---
 
 ## References
 
 - **Verification Plan**: `Doc: ds:ch:verification-plan`
-- **Migration Plan**: `docs/pyuvm_migration/MIGRATION_PLAN.md`
+- **Migration Status**: `Doc: cr:status:pyuvm-migration`
 - **pyuvm Documentation**: https://github.com/pyuvm/pyuvm
 - **UVM 1.2 Standard**: IEEE 1800.2-2017
 - **Legacy Tests**: `tb/cocotb/cpu/legacy/` (archived)

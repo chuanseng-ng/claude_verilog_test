@@ -40,6 +40,16 @@ Use `#` in place of `//` in Python, Tcl and shell files. Labels do not change wh
 move. Search `docs/manual/common/labels.tsv` to find a label. The chapter "Documentation
 system" in the User Manual has the full rules.
 
+## README figures
+
+The directory `docs/assets/` holds the figures of the root `README.md`, each in a light and a dark variant.
+Do not edit the SVG files. Edit the generator and run it:
+
+```bash
+python tools/docs/gen_readme_figures.py          # write the figures
+python tools/docs/gen_readme_figures.py --check  # fail when a figure is not in sync
+```
+
 ## Where the old Markdown files went
 
 No other Markdown file remains in `docs/`. The content of each one is in a book.
