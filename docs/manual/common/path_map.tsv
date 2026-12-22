@@ -98,3 +98,5 @@ docs/M10_L2_DECISION_ANALYSIS.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:m1
 docs/PERIPHERAL_BUS_EVALUATION.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:peripheral-bus
 docs/XEZIM_EVALUATION.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:xezim
 docs/AGENT_IMPROVEMENT_PROPOSAL.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:agent-improvement-proposal
+docs/verification/XEZIM_EVALUATION.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:xezim-0-11-5
+docs/verification/XEZIM_EVALUATION_V2.md	docs/manual/tm/parts/05-decisions.tex	tm:dec:xezim-0-11-7

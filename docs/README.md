@@ -50,17 +50,9 @@ python tools/docs/gen_readme_figures.py          # write the figures
 python tools/docs/gen_readme_figures.py --check  # fail when a figure is not in sync
 ```
 
-## Markdown reports that are not in a book
-
-Two simulator evaluation reports are still Markdown files in `docs/`:
-[`XEZIM_EVALUATION.md`](verification/XEZIM_EVALUATION.md) and
-[`XEZIM_EVALUATION_V2.md`](verification/XEZIM_EVALUATION_V2.md). The latest report is
-[`XEZIM_EVALUATION_V2.md`](../XEZIM_EVALUATION_V2.md) in the repository root. The Technical Manual summarises all three
-and lists where they disagree (`Doc: tm:dec:xezim-later-evaluations`).
-
 ## Where the old Markdown files went
 
-The content of each earlier Markdown file is in a book.
+No other Markdown file remains in `docs/`. The content of each one is in a book.
 `docs/manual/common/path_map.tsv` has one row for each old path: the old path, the new
 file and the label. Use it to find the new place of a path that an old note or a git commit
 cites. Local `README.md` files next to the code (`pnr/`, `tools/`, `tb/`, `hls/`, `fpga/`,

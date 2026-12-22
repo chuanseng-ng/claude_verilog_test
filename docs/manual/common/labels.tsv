@@ -765,11 +765,11 @@ cr:run:phase5:run-campaign	docs/manual/cr/parts/02-run-histories.tex	192	Run cam
 cr:run:phase5:sign-off-result-run-14-accepted	docs/manual/cr/parts/02-run-histories.tex	125	Sign-off result (run 14 --- accepted)
 cr:run:phase5:the-synthesis-blocker-and-fix-the-central-m11-problem	docs/manual/cr/parts/02-run-histories.tex	500	The synthesis blocker and fix (the central M11 problem)
 cr:run:phase5:what-made-cpu-clk-hard-measured-not-inferred	docs/manual/cr/parts/02-run-histories.tex	462	\texorpdfstring{What made \code{cpu_clk} hard (measured, not inferred)}{What made hard (measured, not inferred)}
-cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8457	AI/Human Boundaries
-cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8459	AI MAY assist with
-cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8476	Human MUST
-cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7221	Project Overview
-cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7507	Project Phases
+cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8458	AI/Human Boundaries
+cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8460	AI MAY assist with
+cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8477	Human MUST
+cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7222	Project Overview
+cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7508	Project Phases
 cr:status:phase-history	docs/manual/cr/parts/01-phase-and-status-history.tex	8	Phase History
 cr:status:phase-history:implemented-features	docs/manual/cr/parts/01-phase-and-status-history.tex	254	Implemented Features
 cr:status:phase-history:in-progress-dft-and-fpga-status-2026-10-15	docs/manual/cr/parts/01-phase-and-status-history.tex	228	In Progress: DFT and FPGA (status 2026-10-15)
@@ -799,17 +799,17 @@ cr:status:phase-status:2026-02-27-phase-2-comprehensive-verification-complete	do
 cr:status:phase-status:2026-03-08-phase-3-rtl-implementation-started	docs/manual/cr/parts/01-phase-and-status-history.tex	5093	2026-03-08: Phase 3 RTL Implementation Started
 cr:status:phase-status:2026-05-21-phase-3-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	5049	\texorpdfstring{2026-05-21: Phase 3 COMPLETE \ok{}}{2026-05-21: Phase 3 COMPLETE }
 cr:status:phase-status:2026-06-20-phase-7-mixed-signal-pll-m-am-c-complete-m-d-docs	docs/manual/cr/parts/01-phase-and-status-history.tex	5008	2026-06-20: Phase 7 Mixed-Signal PLL --- M-a..M-c complete, M-d docs
-cr:status:phase-status:aihuman-responsibilities-for-phase-0-remaining-tasks	docs/manual/cr/parts/01-phase-and-status-history.tex	5657	AI/Human Responsibilities for Phase 0 Remaining Tasks
-cr:status:phase-status:architecture-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5748	Architecture Decisions
+cr:status:phase-status:aihuman-responsibilities-for-phase-0-remaining-tasks	docs/manual/cr/parts/01-phase-and-status-history.tex	5658	AI/Human Responsibilities for Phase 0 Remaining Tasks
+cr:status:phase-status:architecture-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5749	Architecture Decisions
 cr:status:phase-status:arrows-counterclockwise-current-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5514	\texorpdfstring{\wip{} Current Issues}{ Current Issues}
-cr:status:phase-status:cocotb-infrastructure-setup	docs/manual/cr/parts/01-phase-and-status-history.tex	5696	cocotb Infrastructure Setup
-cr:status:phase-status:contact	docs/manual/cr/parts/01-phase-and-status-history.tex	5790	Contact
+cr:status:phase-status:cocotb-infrastructure-setup	docs/manual/cr/parts/01-phase-and-status-history.tex	5697	cocotb Infrastructure Setup
+cr:status:phase-status:contact	docs/manual/cr/parts/01-phase-and-status-history.tex	5791	Contact
 cr:status:phase-status:current-phase	docs/manual/cr/parts/01-phase-and-status-history.tex	3747	Current Phase
-cr:status:phase-status:deferred-host-blocked-not-phase-6-work	docs/manual/cr/parts/01-phase-and-status-history.tex	5589	Deferred / host-blocked (not Phase 6 work)
-cr:status:phase-status:documentation-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	5634	Documentation Structure
-cr:status:phase-status:final-specification-review	docs/manual/cr/parts/01-phase-and-status-history.tex	5728	Final Specification Review
-cr:status:phase-status:immediate-dft-j41m-and-fpga-hlrm	docs/manual/cr/parts/01-phase-and-status-history.tex	5542	\texorpdfstring{Immediate --- DFT (\code{j41m}) and FPGA (\code{hlrm})}{Immediate --- DFT () and FPGA ()}
-cr:status:phase-status:key-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5746	Key Decisions
+cr:status:phase-status:deferred-host-blocked-not-phase-6-work	docs/manual/cr/parts/01-phase-and-status-history.tex	5590	Deferred / host-blocked (not Phase 6 work)
+cr:status:phase-status:documentation-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	5635	Documentation Structure
+cr:status:phase-status:final-specification-review	docs/manual/cr/parts/01-phase-and-status-history.tex	5729	Final Specification Review
+cr:status:phase-status:immediate-dft-j41m-and-fpga-hlrm	docs/manual/cr/parts/01-phase-and-status-history.tex	5543	\texorpdfstring{Immediate --- DFT (\code{j41m}) and FPGA (\code{hlrm})}{Immediate --- DFT () and FPGA ()}
+cr:status:phase-status:key-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5747	Key Decisions
 cr:status:phase-status:known-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5474	Known Issues
 cr:status:phase-status:next-actions	docs/manual/cr/parts/01-phase-and-status-history.tex	5522	Next Actions
 cr:status:phase-status:open-work-2026-12-22	docs/manual/cr/parts/01-phase-and-status-history.tex	5524	Open work on DFT, timing and FPGA (2026-12-22)
@@ -822,8 +822,8 @@ cr:status:phase-status:phase-5-soc-integration-white-check-mark	docs/manual/cr/p
 cr:status:phase-status:phase-6-ip-expansion-white-check-mark-complete-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	4838	\texorpdfstring{Phase 6: IP Expansion \ok{} COMPLETE (2026-10-05)}{Phase 6: IP Expansion COMPLETE (2026-10-05)}
 cr:status:phase-status:phase-7-mixed-signal-pll-clock-generator-construction	docs/manual/cr/parts/01-phase-and-status-history.tex	4937	\texorpdfstring{Phase 7: Mixed-Signal PLL Clock Generator \wip{}}{Phase 7: Mixed-Signal PLL Clock Generator }
 cr:status:phase-status:phase-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	4140	Phase Progress
-cr:status:phase-status:process-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5770	Process Decisions
-cr:status:phase-status:python-reference-model-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	5659	Python Reference Model Implementation
+cr:status:phase-status:process-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5771	Process Decisions
+cr:status:phase-status:python-reference-model-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	5660	Python Reference Model Implementation
 cr:status:phase-status:recent-project-changes	docs/manual/cr/parts/01-phase-and-status-history.tex	5005	Recent Project Changes
 cr:status:phase-status:white-check-mark-resolved-2026-01-17	docs/manual/cr/parts/01-phase-and-status-history.tex	5477	\texorpdfstring{\ok{} Resolved (2026-01-17)}{ Resolved (2026-01-17)}
 cr:status:phase1-ai-human-responsibilities	docs/manual/cr/parts/01-phase-and-status-history.tex	2021	Phase 1: AI and Human Responsibilities
@@ -926,7 +926,7 @@ cr:status:phase1-ai-human-responsibilities:workflow-summary	docs/manual/cr/parts
 cr:status:phase4-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	321	Phase 4 (GPU-Lite SIMT) --- Sign-Off Progress
 cr:status:phase4-progress:completed-verified	docs/manual/cr/parts/01-phase-and-status-history.tex	330	Completed \& verified
 cr:status:phase4-progress:remaining-milestones	docs/manual/cr/parts/01-phase-and-status-history.tex	387	Remaining milestones
-cr:status:phase5-workflow	docs/manual/cr/parts/01-phase-and-status-history.tex	7569	Current Workflow (Phase 5 --- SoC Integration)
+cr:status:phase5-workflow	docs/manual/cr/parts/01-phase-and-status-history.tex	7570	Current Workflow (Phase 5 --- SoC Integration)
 cr:status:pyuvm-migration	docs/manual/cr/parts/01-phase-and-status-history.tex	879	pyuvm Migration Status
 cr:status:pyuvm-migration:a1-add-pyuvm-dependency	docs/manual/cr/parts/01-phase-and-status-history.tex	956	A.1: Add pyuvm Dependency
 cr:status:pyuvm-migration:a2-create-directory-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	976	A.2: Create Directory Structure
@@ -996,27 +996,27 @@ cr:status:random-tests-status:test-flow	docs/manual/cr/parts/01-phase-and-status
 cr:status:random-tests-status:test-functions	docs/manual/cr/parts/01-phase-and-status-history.tex	573	Test Functions
 cr:status:random-tests-status:test-infrastructure	docs/manual/cr/parts/01-phase-and-status-history.tex	825	Test Infrastructure
 cr:status:random-tests-status:white-check-mark-resolved-pc-mismatch-logging	docs/manual/cr/parts/01-phase-and-status-history.tex	779	\texorpdfstring{\ok{} RESOLVED: PC Mismatch Logging}{ RESOLVED: PC Mismatch Logging}
-cr:status:roadmap	docs/manual/cr/parts/01-phase-and-status-history.tex	5800	Project Roadmap
-cr:status:roadmap:6a-additional-peripherals-apb4-slaves-on-the-phase-5-apb-sub-tree	docs/manual/cr/parts/01-phase-and-status-history.tex	6782	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:6b-aes-128-sha-256-accelerator	docs/manual/cr/parts/01-phase-and-status-history.tex	6874	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:6c-npu-minimal-int8-inference-engine	docs/manual/cr/parts/01-phase-and-status-history.tex	6969	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:back-end-flow-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	5847	Back-End Flow Overview
-cr:status:roadmap:openroad-back-end-integration-strategy	docs/manual/cr/parts/01-phase-and-status-history.tex	5823	OpenROAD Back-End Integration Strategy
-cr:status:roadmap:phase	docs/manual/cr/parts/01-phase-and-status-history.tex	5967	Phase
-cr:status:roadmap:phase-0-foundations-white-check-mark-complete-2026-01-18	docs/manual/cr/parts/01-phase-and-status-history.tex	5970	\texorpdfstring{Phase 0 --- Foundations \ok{} COMPLETE (2026-01-18)}{Phase 0 --- Foundations COMPLETE (2026-01-18)}
-cr:status:roadmap:phase-1-minimal-rv32i-core-white-check-mark-complete-2026-02-13	docs/manual/cr/parts/01-phase-and-status-history.tex	6051	\texorpdfstring{Phase 1 --- Minimal RV32I core \ok{} COMPLETE (2026-02-13)}{Phase 1 --- Minimal RV32I core COMPLETE (2026-02-13)}
-cr:status:roadmap:phase-2-pipelined-cpu-white-check-mark-complete-2026-03-08	docs/manual/cr/parts/01-phase-and-status-history.tex	6197	\texorpdfstring{Phase 2 --- Pipelined CPU \ok{} COMPLETE (2026-03-08)}{Phase 2 --- Pipelined CPU COMPLETE (2026-03-08)}
-cr:status:roadmap:phase-3-memory-system-caches-white-check-mark-complete-2026-05-21	docs/manual/cr/parts/01-phase-and-status-history.tex	6323	\texorpdfstring{Phase 3 --- Memory system \& caches \ok{} COMPLETE (2026-05-21)}{Phase 3 --- Memory system \& caches COMPLETE (2026-05-21)}
-cr:status:roadmap:phase-4-gpu-lite-compute-engine-research-level	docs/manual/cr/parts/01-phase-and-status-history.tex	6471	Phase 4 --- "GPU-lite" compute engine (research-level)
-cr:status:roadmap:phase-5-soc-integration-ai-shines-again-white-check-mark-complete-2026-06-24-asap7-soc-571-mhz-629-mw-sign-off-warning-timingpower-unvalidated-post-bead-8f3-current-rtl-re-measured-on-the-fixed-flow-2026-09-18-bead-0d0-727-ps-781-violators-hold-clean-2836-mw-still-not-closed-see-docsphase5-run-historymd	docs/manual/cr/parts/01-phase-and-status-history.tex	6613	\texorpdfstring{Phase 5 --- SoC integration (AI shines again) --- \ok{} COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off \warn{} timing/\allowbreak{}power unvalidated post-bead-\code{8f3}; current RTL re-measured on the fixed flow 2026-09-18, bead \code{0d0}: −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see \cref{cr:run:phase5})}{Phase 5 --- SoC integration (AI shines again) --- COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off timing/power unvalidated post-bead-; current RTL re-measured on the fixed flow 2026-09-18, bead : −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see )}
-cr:status:roadmap:phase-6-ip-expansion-technology-node-exploration-white-check-mark-6a6c-complete-gate-b-white-check-mark-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	6761	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:phase-7-mixed-signal-pll-clock-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	7176	Phase 7 --- Mixed-Signal PLL Clock Generator
-cr:status:roadmap:post-phase-6-tracks-dft-and-fpga-not-numbered-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7153	Post-Phase-6 tracks: DFT and FPGA (not numbered phases)
-cr:status:roadmap:power-aware-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5879	Power-Aware Verification
-cr:status:roadmap:project-expectations	docs/manual/cr/parts/01-phase-and-status-history.tex	5802	Project Expectations
-cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-history.tex	5950	Target Technologies
-cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7048	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5913	Timing Verification
+cr:status:roadmap	docs/manual/cr/parts/01-phase-and-status-history.tex	5801	Project Roadmap
+cr:status:roadmap:6a-additional-peripherals-apb4-slaves-on-the-phase-5-apb-sub-tree	docs/manual/cr/parts/01-phase-and-status-history.tex	6783	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:6b-aes-128-sha-256-accelerator	docs/manual/cr/parts/01-phase-and-status-history.tex	6875	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:6c-npu-minimal-int8-inference-engine	docs/manual/cr/parts/01-phase-and-status-history.tex	6970	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:back-end-flow-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	5848	Back-End Flow Overview
+cr:status:roadmap:openroad-back-end-integration-strategy	docs/manual/cr/parts/01-phase-and-status-history.tex	5824	OpenROAD Back-End Integration Strategy
+cr:status:roadmap:phase	docs/manual/cr/parts/01-phase-and-status-history.tex	5968	Phase
+cr:status:roadmap:phase-0-foundations-white-check-mark-complete-2026-01-18	docs/manual/cr/parts/01-phase-and-status-history.tex	5971	\texorpdfstring{Phase 0 --- Foundations \ok{} COMPLETE (2026-01-18)}{Phase 0 --- Foundations COMPLETE (2026-01-18)}
+cr:status:roadmap:phase-1-minimal-rv32i-core-white-check-mark-complete-2026-02-13	docs/manual/cr/parts/01-phase-and-status-history.tex	6052	\texorpdfstring{Phase 1 --- Minimal RV32I core \ok{} COMPLETE (2026-02-13)}{Phase 1 --- Minimal RV32I core COMPLETE (2026-02-13)}
+cr:status:roadmap:phase-2-pipelined-cpu-white-check-mark-complete-2026-03-08	docs/manual/cr/parts/01-phase-and-status-history.tex	6198	\texorpdfstring{Phase 2 --- Pipelined CPU \ok{} COMPLETE (2026-03-08)}{Phase 2 --- Pipelined CPU COMPLETE (2026-03-08)}
+cr:status:roadmap:phase-3-memory-system-caches-white-check-mark-complete-2026-05-21	docs/manual/cr/parts/01-phase-and-status-history.tex	6324	\texorpdfstring{Phase 3 --- Memory system \& caches \ok{} COMPLETE (2026-05-21)}{Phase 3 --- Memory system \& caches COMPLETE (2026-05-21)}
+cr:status:roadmap:phase-4-gpu-lite-compute-engine-research-level	docs/manual/cr/parts/01-phase-and-status-history.tex	6472	Phase 4 --- "GPU-lite" compute engine (research-level)
+cr:status:roadmap:phase-5-soc-integration-ai-shines-again-white-check-mark-complete-2026-06-24-asap7-soc-571-mhz-629-mw-sign-off-warning-timingpower-unvalidated-post-bead-8f3-current-rtl-re-measured-on-the-fixed-flow-2026-09-18-bead-0d0-727-ps-781-violators-hold-clean-2836-mw-still-not-closed-see-docsphase5-run-historymd	docs/manual/cr/parts/01-phase-and-status-history.tex	6614	\texorpdfstring{Phase 5 --- SoC integration (AI shines again) --- \ok{} COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off \warn{} timing/\allowbreak{}power unvalidated post-bead-\code{8f3}; current RTL re-measured on the fixed flow 2026-09-18, bead \code{0d0}: −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see \cref{cr:run:phase5})}{Phase 5 --- SoC integration (AI shines again) --- COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off timing/power unvalidated post-bead-; current RTL re-measured on the fixed flow 2026-09-18, bead : −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see )}
+cr:status:roadmap:phase-6-ip-expansion-technology-node-exploration-white-check-mark-6a6c-complete-gate-b-white-check-mark-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	6762	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:phase-7-mixed-signal-pll-clock-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	7177	Phase 7 --- Mixed-Signal PLL Clock Generator
+cr:status:roadmap:post-phase-6-tracks-dft-and-fpga-not-numbered-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7154	Post-Phase-6 tracks: DFT and FPGA (not numbered phases)
+cr:status:roadmap:power-aware-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5880	Power-Aware Verification
+cr:status:roadmap:project-expectations	docs/manual/cr/parts/01-phase-and-status-history.tex	5803	Project Expectations
+cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-history.tex	5951	Target Technologies
+cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7049	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5914	Timing Verification
 cr:suite:aes128-model	docs/manual/cr/parts/05-source-file-history.tex	4944	\texttt{tb/models/aes128\_model.py}
 cr:suite:bfm-apb4-master	docs/manual/cr/parts/05-source-file-history.tex	5827	\texttt{tb/cocotb/bfm/apb4\_master.py}
 cr:suite:bfm-i2c-slave	docs/manual/cr/parts/05-source-file-history.tex	5841	\texttt{tb/cocotb/bfm/i2c\_slave.py}
@@ -2095,7 +2095,7 @@ ds:req:cdc-156	docs/manual/ds/parts/chapters/cdc.tex	387	DS-CDC-156 No deadlock 
 ds:req:cdc-157	docs/manual/ds/parts/chapters/cdc.tex	392	DS-CDC-157 No combinational path between the faces
 ds:req:cdc-158	docs/manual/ds/parts/chapters/cdc.tex	400	DS-CDC-158 Exact depth
 ds:req:cdc-159	docs/manual/ds/parts/chapters/cdc.tex	405	DS-CDC-159 Valid is not withdrawn
-ds:req:example-001	docs/manual/um/parts/01-chapters.tex	6697	DS-EXAMPLE-001 Example of a requirement
+ds:req:example-001	docs/manual/um/parts/01-chapters.tex	6696	DS-EXAMPLE-001 Example of a requirement
 ds:req:fab-001	docs/manual/ds/parts/chapters/fabric.tex	16	DS-FAB-001 One transfer in flight for each direction
 ds:req:fab-002	docs/manual/ds/parts/chapters/fabric.tex	27	DS-FAB-002 GPU data path does not overlap a read and a write
 ds:req:fab-003	docs/manual/ds/parts/chapters/fabric.tex	37	DS-FAB-003 Round-robin grant among the masters of one slave
@@ -2215,8 +2215,8 @@ fig:tm:mod:pmu:power-up	docs/manual/tm/parts/chapters/power.tex	164	Functional d
 fig:tm:mod:rv32i-clock-gate:block	docs/manual/tm/parts/chapters/power.tex	397	Functional description
 fig:tm:mod:rv32i-clock-gate:timing	docs/manual/tm/parts/chapters/power.tex	410	Functional description
 fig:tm:pd:phase5-soc-upf:domains	docs/manual/tm/parts/chapters/power.tex	555	Introduction
-fig:um:guide:figures:block	docs/manual/um/parts/01-chapters.tex	6781	Figures
-fig:um:guide:figures:timing	docs/manual/um/parts/01-chapters.tex	6799	Figures
+fig:um:guide:figures:block	docs/manual/um/parts/01-chapters.tex	6780	Figures
+fig:um:guide:figures:timing	docs/manual/um/parts/01-chapters.tex	6798	Figures
 tab:ds:mm:address-map:all	docs/manual/common/generated/map/memory-map.tex	4	Memory map of the SoC in address order
 tab:ds:mm:address-map:apb	docs/manual/common/generated/map/memory-map-apb.tex	4	APB interconnect slot windows
 tab:ds:mm:address-map:axilite	docs/manual/common/generated/map/memory-map-axilite.tex	4	AXI-Lite interconnect slot windows
@@ -2267,7 +2267,7 @@ tab:tm:pd:phase5-soc-upf:scan	docs/manual/tm/parts/chapters/power.tex	705	Power 
 tab:tm:pd:phase5-soc-upf:states	docs/manual/tm/parts/chapters/power.tex	686	Power states
 tab:tm:pd:phase5-soc-upf:supply	docs/manual/tm/parts/chapters/power.tex	584	Domains, supplies and the roster
 tab:um:ch:cdc-integration:choose	docs/manual/um/parts/02-integration.tex	12	Choose the block
-tab:um:guide:label-kinds	docs/manual/um/parts/01-chapters.tex	6537	Labels
+tab:um:guide:label-kinds	docs/manual/um/parts/01-chapters.tex	6536	Labels
 tm:app:project-infrastructure	docs/manual/tm/parts/99-appendix.tex	3	Project infrastructure
 tm:caveat:asap7-drc-antenna-withdrawn	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	150	Withdrawn ASAP7 claims of 0 DRC and 0 antenna
 tm:caveat:asap7-empty-power-grid	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	174	Empty ASAP7 power grid
@@ -2442,19 +2442,19 @@ tm:dec:3pll-cdc:6-if-go-a-implementation-sketch-own-prs-each-re-verified	docs/ma
 tm:dec:3pll-cdc:7-verdict-line	docs/manual/tm/parts/05-decisions.tex	214	Verdict line
 tm:dec:3pll-cdc:decision-options-this-pr	docs/manual/tm/parts/05-decisions.tex	158	Decision options (this PR)
 tm:dec:3pll-cdc:folds-in	docs/manual/tm/parts/05-decisions.tex	178	Folds in
-tm:dec:agent-improvement-proposal	docs/manual/tm/parts/05-decisions.tex	1684	\texorpdfstring{Proposed improvements to \code{digital-chip-design-agents}}{Proposed improvements to }
-tm:dec:agent-improvement-proposal:1-guards-firmware-orchestrator-uniquely-lacks	docs/manual/tm/parts/05-decisions.tex	1759	\texorpdfstring{Guards \code{firmware-orchestrator} uniquely lacks}{Guards uniquely lacks}
-tm:dec:agent-improvement-proposal:2-an-outright-defect-the-experience-log-hardcodes-success	docs/manual/tm/parts/05-decisions.tex	1815	An outright defect: the experience log hardcodes success
-tm:dec:agent-improvement-proposal:caveats-on-this-evidence	docs/manual/tm/parts/05-decisions.tex	1957	Caveats on this evidence
-tm:dec:agent-improvement-proposal:p1-add-a-reporting-contract-to-every-orchestrator-template-wide	docs/manual/tm/parts/05-decisions.tex	1838	\texorpdfstring{P1 --- Add a Reporting Contract to every orchestrator \emph{(template-wide)}}{P1 --- Add a Reporting Contract to every orchestrator (template-wide)}
-tm:dec:agent-improvement-proposal:p2-add-a-long-running-job-protocol-template-wide-generalise-pds	docs/manual/tm/parts/05-decisions.tex	1864	\texorpdfstring{P2 --- Add a Long-Running Job protocol \emph{(template-wide; generalise PD\textquotesingle s)}}{P2 --- Add a Long-Running Job protocol (template-wide; generalise PD\textquotesingle s)}
-tm:dec:agent-improvement-proposal:p3-give-firmware-orchestrator-the-missing-sections	docs/manual/tm/parts/05-decisions.tex	1881	\texorpdfstring{P3 --- Give \code{firmware-orchestrator} the missing sections}{P3 --- Give the missing sections}
-tm:dec:agent-improvement-proposal:p4-fix-the-hardcoded-signoff-achieved	docs/manual/tm/parts/05-decisions.tex	1893	\texorpdfstring{P4 --- Fix the hardcoded \code{signoff_achieved}}{P4 --- Fix the hardcoded }
-tm:dec:agent-improvement-proposal:p5-add-an-artifact-provenance-guard-new-from-a-defect-that-reached-a-pr	docs/manual/tm/parts/05-decisions.tex	1900	\texorpdfstring{P5 --- Add an artifact-provenance guard \emph{(new; from a defect that reached a PR)}}{P5 --- Add an artifact-provenance guard (new; from a defect that reached a PR)}
-tm:dec:agent-improvement-proposal:priority	docs/manual/tm/parts/05-decisions.tex	1917	Priority
-tm:dec:agent-improvement-proposal:proposed-changes	docs/manual/tm/parts/05-decisions.tex	1834	Proposed changes
-tm:dec:agent-improvement-proposal:the-finding-that-matters-most	docs/manual/tm/parts/05-decisions.tex	1737	The finding that matters most
-tm:dec:agent-improvement-proposal:what-happened	docs/manual/tm/parts/05-decisions.tex	1694	What happened
+tm:dec:agent-improvement-proposal	docs/manual/tm/parts/05-decisions.tex	4277	\texorpdfstring{Proposed improvements to \code{digital-chip-design-agents}}{Proposed improvements to }
+tm:dec:agent-improvement-proposal:1-guards-firmware-orchestrator-uniquely-lacks	docs/manual/tm/parts/05-decisions.tex	4352	\texorpdfstring{Guards \code{firmware-orchestrator} uniquely lacks}{Guards uniquely lacks}
+tm:dec:agent-improvement-proposal:2-an-outright-defect-the-experience-log-hardcodes-success	docs/manual/tm/parts/05-decisions.tex	4408	An outright defect: the experience log hardcodes success
+tm:dec:agent-improvement-proposal:caveats-on-this-evidence	docs/manual/tm/parts/05-decisions.tex	4550	Caveats on this evidence
+tm:dec:agent-improvement-proposal:p1-add-a-reporting-contract-to-every-orchestrator-template-wide	docs/manual/tm/parts/05-decisions.tex	4431	\texorpdfstring{P1 --- Add a Reporting Contract to every orchestrator \emph{(template-wide)}}{P1 --- Add a Reporting Contract to every orchestrator (template-wide)}
+tm:dec:agent-improvement-proposal:p2-add-a-long-running-job-protocol-template-wide-generalise-pds	docs/manual/tm/parts/05-decisions.tex	4457	\texorpdfstring{P2 --- Add a Long-Running Job protocol \emph{(template-wide; generalise PD\textquotesingle s)}}{P2 --- Add a Long-Running Job protocol (template-wide; generalise PD\textquotesingle s)}
+tm:dec:agent-improvement-proposal:p3-give-firmware-orchestrator-the-missing-sections	docs/manual/tm/parts/05-decisions.tex	4474	\texorpdfstring{P3 --- Give \code{firmware-orchestrator} the missing sections}{P3 --- Give the missing sections}
+tm:dec:agent-improvement-proposal:p4-fix-the-hardcoded-signoff-achieved	docs/manual/tm/parts/05-decisions.tex	4486	\texorpdfstring{P4 --- Fix the hardcoded \code{signoff_achieved}}{P4 --- Fix the hardcoded }
+tm:dec:agent-improvement-proposal:p5-add-an-artifact-provenance-guard-new-from-a-defect-that-reached-a-pr	docs/manual/tm/parts/05-decisions.tex	4493	\texorpdfstring{P5 --- Add an artifact-provenance guard \emph{(new; from a defect that reached a PR)}}{P5 --- Add an artifact-provenance guard (new; from a defect that reached a PR)}
+tm:dec:agent-improvement-proposal:priority	docs/manual/tm/parts/05-decisions.tex	4510	Priority
+tm:dec:agent-improvement-proposal:proposed-changes	docs/manual/tm/parts/05-decisions.tex	4427	Proposed changes
+tm:dec:agent-improvement-proposal:the-finding-that-matters-most	docs/manual/tm/parts/05-decisions.tex	4330	The finding that matters most
+tm:dec:agent-improvement-proposal:what-happened	docs/manual/tm/parts/05-decisions.tex	4287	What happened
 tm:dec:cpp-to-rtl-hls-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10904	C++ → SystemVerilog (HLS) Flow Evaluation \& RTL-Generation Approach Decision
 tm:dec:cpp-to-rtl-hls-evaluation:1-memory-coalescer-equivalent-with-a-6-control-path-latency-penalty	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11328	\texorpdfstring{\code{memory_coalescer} --- equivalent, with a 6× control-path latency penalty}{--- equivalent, with a 6× control-path latency penalty}
 tm:dec:cpp-to-rtl-hls-evaluation:2-rv32i-hazard-unit-the-control-pole-substituted-and-doubly-negative	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11354	\texorpdfstring{\code{rv32i_hazard_unit} --- the control pole, substituted and doubly negative}{--- the control pole, substituted and doubly negative}
@@ -2576,9 +2576,83 @@ tm:dec:tessent-mbist-evaluation:72-access-to-the-existing-tap	docs/manual/tm/par
 tm:dec:tessent-mbist-evaluation:8-not-done-and-limits	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8644	Not done, and limits
 tm:dec:tessent-mbist-evaluation:9-recommendation-the-decision-is-the-users	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8673	Recommendation (the decision is the user\textquotesingle s)
 tm:dec:xezim	docs/manual/tm/parts/05-decisions.tex	1051	\texorpdfstring{Xezim evaluation: secondary compile + simulation tool (bead \code{qd9l})}{Xezim evaluation: secondary compile + simulation tool (bead )}
-tm:dec:xezim-later-evaluations	docs/manual/tm/parts/05-decisions.tex	1631	Xezim: evaluations of later versions
-tm:dec:xezim-later-evaluations:open-questions	docs/manual/tm/parts/05-decisions.tex	1670	Open questions
-tm:dec:xezim-later-evaluations:result	docs/manual/tm/parts/05-decisions.tex	1643	Result of the latest report
+tm:dec:xezim-0-11-5	docs/manual/tm/parts/05-decisions.tex	1694	xezim vs VCS vs Xcelium - evaluation (IN PROGRESS)
+tm:dec:xezim-0-11-5:a10-performance-first-attempt-is-not-usable-sim-compare-outperftxt-summarize-perfpy	docs/manual/tm/parts/05-decisions.tex	2277	\texorpdfstring{A10 performance: first attempt is NOT usable (\texttt{\$SIM\_\allowbreak{}COMPARE\_\allowbreak{}OUT/\allowbreak{}perf/\allowbreak{}*.\allowbreak{}txt}, \code{summarize_perf.py})}{A10 performance: first attempt is NOT usable (, )}
+tm:dec:xezim-0-11-5:a11-cocotb-vpi-regression-delegated-full-detail-in-xezim-a11-cocotbmd-soc-partial-cpu-complete	docs/manual/tm/parts/05-decisions.tex	2455	\texorpdfstring{A11 cocotb / VPI regression (delegated; full detail in \code{XEZIM_A11_COCOTB.md}) - SoC partial, CPU complete}{A11 cocotb / VPI regression (delegated; full detail in ) - SoC partial, CPU complete}
+tm:dec:xezim-0-11-5:a3-front-end-diagnostics-on-seeded-defects-caseserrorsseeded-probesh	docs/manual/tm/parts/05-decisions.tex	2225	\texorpdfstring{A3 front-end diagnostics on seeded defects (\code{cases/errors/seeded_probe.sh})}{A3 front-end diagnostics on seeded defects ()}
+tm:dec:xezim-0-11-5:a5-semantics-batch-1-queue-runs-toolssim-comparecasessemantics	docs/manual/tm/parts/05-decisions.tex	1832	\texorpdfstring{A5 semantics, batch 1 (queue runs, \src{tools/sim_compare/cases/semantics/})}{A5 semantics, batch 1 (queue runs, )}
+tm:dec:xezim-0-11-5:a6-classes-constraints-and-uvm-delegated-full-detail-in-xezim-a6-verif-langmd	docs/manual/tm/parts/05-decisions.tex	2620	\texorpdfstring{A6 classes, constraints and UVM (delegated; full detail in \code{XEZIM_A6_VERIF_LANG.md})}{A6 classes, constraints and UVM (delegated; full detail in )}
+tm:dec:xezim-0-11-5:a7-sva-and-coverage-delegated-full-detail-in-xezim-a7-sva-coveragemd-partial	docs/manual/tm/parts/05-decisions.tex	2576	\texorpdfstring{A7 SVA and coverage (delegated; full detail in \code{XEZIM_A7_SVA_COVERAGE.md}) - PARTIAL}{A7 SVA and coverage (delegated; full detail in ) - PARTIAL}
+tm:dec:xezim-0-11-5:a8-gate-level-zero-delay-rtl-vs-netlist-differential-delegated-full-detail-in-xezim-a8-glsmd	docs/manual/tm/parts/05-decisions.tex	2378	\texorpdfstring{A8 gate-level, zero-delay RTL-vs-netlist differential (delegated; full detail in \code{XEZIM_A8_GLS.md})}{A8 gate-level, zero-delay RTL-vs-netlist differential (delegated; full detail in )}
+tm:dec:xezim-0-11-5:a9-upf-power-aware-simulation-delegated-full-detail-and-a-correction-note-in-xezim-a9-upfmd-partial	docs/manual/tm/parts/05-decisions.tex	2544	\texorpdfstring{A9 UPF power-aware simulation (delegated; full detail and a correction note in \code{XEZIM_A9_UPF.md}) - PARTIAL}{A9 UPF power-aware simulation (delegated; full detail and a correction note in ) - PARTIAL}
+tm:dec:xezim-0-11-5:area-breakdown	docs/manual/tm/parts/05-decisions.tex	3402	Area breakdown
+tm:dec:xezim-0-11-5:broader-regression-checks	docs/manual/tm/parts/05-decisions.tex	3160	Broader regression checks
+tm:dec:xezim-0-11-5:build-and-controls	docs/manual/tm/parts/05-decisions.tex	3044	Build and controls
+tm:dec:xezim-0-11-5:candidates-from-desk-review-not-yet-verified-by-running-anything	docs/manual/tm/parts/05-decisions.tex	2197	Candidates from desk review (NOT yet verified by running anything)
+tm:dec:xezim-0-11-5:candidates-reported-by-the-a7-agent-not-reproduced-by-me	docs/manual/tm/parts/05-decisions.tex	2149	Candidates reported by the A7 agent, NOT reproduced by me
+tm:dec:xezim-0-11-5:comprehensive-retest-xezim-0117-ff1c120a-2026-12-09	docs/manual/tm/parts/05-decisions.tex	3376	\texorpdfstring{Comprehensive Retest: xezim 0.11.7 @ \code{ff1c120a} (2026-12-09)}{Comprehensive Retest: xezim 0.11.7 @ (2026-12-09)}
+tm:dec:xezim-0-11-5:cons	docs/manual/tm/parts/05-decisions.tex	3267	Cons
+tm:dec:xezim-0-11-5:coverage	docs/manual/tm/parts/05-decisions.tex	2792	Coverage
+tm:dec:xezim-0-11-5:distribution-and-ecosystem	docs/manual/tm/parts/05-decisions.tex	2904	Distribution and ecosystem
+tm:dec:xezim-0-11-5:environment-recorded-2026-11-10	docs/manual/tm/parts/05-decisions.tex	1701	Environment (recorded 2026-11-10)
+tm:dec:xezim-0-11-5:evaluation-standard	docs/manual/tm/parts/05-decisions.tex	1888	Evaluation standard
+tm:dec:xezim-0-11-5:failure-classification	docs/manual/tm/parts/05-decisions.tex	3508	Failure classification
+tm:dec:xezim-0-11-5:feature-comparison	docs/manual/tm/parts/05-decisions.tex	2679	Feature comparison
+tm:dec:xezim-0-11-5:gate-level-timing-and-power	docs/manual/tm/parts/05-decisions.tex	2828	Gate-level, timing and power
+tm:dec:xezim-0-11-5:harness	docs/manual/tm/parts/05-decisions.tex	1758	Harness
+tm:dec:xezim-0-11-5:how-to-repeat	docs/manual/tm/parts/05-decisions.tex	3199	How to repeat
+tm:dec:xezim-0-11-5:integration-and-debug	docs/manual/tm/parts/05-decisions.tex	2747	Integration and debug
+tm:dec:xezim-0-11-5:issues-deviations-from-xezims-own-docs-or-the-lrm	docs/manual/tm/parts/05-decisions.tex	1915	Issues (deviations from xezim\textquotesingle s own docs or the LRM)
+tm:dec:xezim-0-11-5:language-and-testbench	docs/manual/tm/parts/05-decisions.tex	2696	Language and testbench
+tm:dec:xezim-0-11-5:migration-differences-vs-vcs-xrun-not-defects	docs/manual/tm/parts/05-decisions.tex	2058	Migration differences vs VCS / xrun (NOT defects)
+tm:dec:xezim-0-11-5:new-areas-confirmed-pass-not-in-prior-report	docs/manual/tm/parts/05-decisions.tex	3578	New areas confirmed PASS (not in prior report)
+tm:dec:xezim-0-11-5:not-measured	docs/manual/tm/parts/05-decisions.tex	3340	Not measured
+tm:dec:xezim-0-11-5:not-retested	docs/manual/tm/parts/05-decisions.tex	3192	Not retested
+tm:dec:xezim-0-11-5:observation-exit-codes-are-not-comparable-across-tools-a2	docs/manual/tm/parts/05-decisions.tex	2659	Observation: exit codes are not comparable across tools (A2)
+tm:dec:xezim-0-11-5:open-issues-as-of-ff1c120a	docs/manual/tm/parts/05-decisions.tex	3622	\texorpdfstring{Open issues as of \code{ff1c120a}}{Open issues as of }
+tm:dec:xezim-0-11-5:per-issue-result-old-07529c72-new-675befe7	docs/manual/tm/parts/05-decisions.tex	3093	\texorpdfstring{Per-issue result (OLD \code{07529c72} -\textgreater{} NEW \code{675befe7})}{Per-issue result (OLD -\textgreater{} NEW )}
+tm:dec:xezim-0-11-5:performance-and-scale-features	docs/manual/tm/parts/05-decisions.tex	2866	Performance and scale features
+tm:dec:xezim-0-11-5:previous-cons-list-status-as-of-ff1c120a	docs/manual/tm/parts/05-decisions.tex	3453	\texorpdfstring{Previous Cons list: status as of \code{ff1c120a}}{Previous Cons list: status as of }
+tm:dec:xezim-0-11-5:pros	docs/manual/tm/parts/05-decisions.tex	3225	Pros
+tm:dec:xezim-0-11-5:pros-cons-snapshot-xezim-0115-07529c72-vcs-x-202506-sp2-xrun-2509-s003-2026-11-10	docs/manual/tm/parts/05-decisions.tex	3215	\texorpdfstring{Pros / cons (snapshot: xezim 0.11.5 @ \code{07529c72}, VCS X-2025.06-SP2, xrun 25.09-s003, 2026-11-10)}{Pros / cons (snapshot: xezim 0.11.5 @ , VCS X-2025.06-SP2, xrun 25.09-s003, 2026-11-10)}
+tm:dec:xezim-0-11-5:reading-the-matrix	docs/manual/tm/parts/05-decisions.tex	2946	Reading the matrix
+tm:dec:xezim-0-11-5:results-so-far	docs/manual/tm/parts/05-decisions.tex	1786	Results so far
+tm:dec:xezim-0-11-5:retest-2026-11-11-against-xezim-0115-108-675befe7	docs/manual/tm/parts/05-decisions.tex	3033	\texorpdfstring{Retest 2026-11-11 against xezim 0.11.5-108 (\code{675befe7})}{Retest 2026-11-11 against xezim 0.11.5-108 ()}
+tm:dec:xezim-0-11-5:retest-procedure-for-a-new-xezim-release	docs/manual/tm/parts/05-decisions.tex	3349	Retest procedure for a new xezim release
+tm:dec:xezim-0-11-5:running-on-the-site-queue-rs-bsub	docs/manual/tm/parts/05-decisions.tex	1731	\texorpdfstring{Running on the site queue (RS / \code{bsub})}{Running on the site queue (RS / )}
+tm:dec:xezim-0-11-5:summary	docs/manual/tm/parts/05-decisions.tex	3387	Summary
+tm:dec:xezim-0-11-5:tool-neutral-crosstool-benchmarks-bench-small-correctness-only	docs/manual/tm/parts/05-decisions.tex	1790	\texorpdfstring{Tool-neutral crosstool benchmarks, \code{BENCH_SMALL} (correctness only)}{Tool-neutral crosstool benchmarks, (correctness only)}
+tm:dec:xezim-0-11-5:tracker	docs/manual/tm/parts/05-decisions.tex	2975	Tracker
+tm:dec:xezim-0-11-5:where-it-fits-today-inference-from-the-above-not-a-measured-result	docs/manual/tm/parts/05-decisions.tex	3330	Where it fits today (inference from the above, not a measured result)
+tm:dec:xezim-0-11-5:where-outputs-go	docs/manual/tm/parts/05-decisions.tex	1748	Where outputs go
+tm:dec:xezim-0-11-5:withdrawn	docs/manual/tm/parts/05-decisions.tex	2170	Withdrawn
+tm:dec:xezim-0-11-7	docs/manual/tm/parts/05-decisions.tex	3660	xezim v0.11.7 Comprehensive Evaluation Report --- v2 \wip{}
+tm:dec:xezim-0-11-7:a-tier-retest-of-known-issues-v0115-v0117	docs/manual/tm/parts/05-decisions.tex	3695	A-Tier: Retest of Known Issues (v0.11.5 → v0.11.7)
+tm:dec:xezim-0-11-7:advanced-randomization-process-semantics-9-cases	docs/manual/tm/parts/05-decisions.tex	3852	Overall Pass Matrix
+tm:dec:xezim-0-11-7:b-tier-comprehensive-new-area-evaluation	docs/manual/tm/parts/05-decisions.tex	3767	B-Tier: Comprehensive New Area Evaluation
+tm:dec:xezim-0-11-7:chuanseng-ngxezim-core-core-library	docs/manual/tm/parts/05-decisions.tex	4147	\texorpdfstring{chuanseng-ng/\allowbreak{}xezim-core (core library)}{chuanseng-ng/xezim-core (core library)}
+tm:dec:xezim-0-11-7:chuanseng-ngxezim-simulator	docs/manual/tm/parts/05-decisions.tex	4124	\texorpdfstring{chuanseng-ng/\allowbreak{}xezim (simulator)}{chuanseng-ng/xezim (simulator)}
+tm:dec:xezim-0-11-7:executive-summary	docs/manual/tm/parts/05-decisions.tex	3674	Executive Summary
+tm:dec:xezim-0-11-7:functional-coverage-4-cases-b-tier-additions	docs/manual/tm/parts/05-decisions.tex	3996	Overall Pass Matrix
+tm:dec:xezim-0-11-7:interfaces-8-cases	docs/manual/tm/parts/05-decisions.tex	3775	Overall Pass Matrix
+tm:dec:xezim-0-11-7:misc-constructs-8-cases	docs/manual/tm/parts/05-decisions.tex	3949	Overall Pass Matrix
+tm:dec:xezim-0-11-7:new-test-case-areas-added	docs/manual/tm/parts/05-decisions.tex	4219	New test case areas added
+tm:dec:xezim-0-11-7:open-questions-future-work	docs/manual/tm/parts/05-decisions.tex	4239	Open Questions / Future Work
+tm:dec:xezim-0-11-7:overall-pass-matrix	docs/manual/tm/parts/05-decisions.tex	3771	Overall Pass Matrix
+tm:dec:xezim-0-11-7:overall-pass-rates-b-tier-final-with-test-fixes	docs/manual/tm/parts/05-decisions.tex	4105	Overall pass rates (B-tier, final with test fixes)
+tm:dec:xezim-0-11-7:packages-generate-12-cases	docs/manual/tm/parts/05-decisions.tex	3818	Overall Pass Matrix
+tm:dec:xezim-0-11-7:prs-and-issues-filed	docs/manual/tm/parts/05-decisions.tex	4121	PRs and Issues Filed
+tm:dec:xezim-0-11-7:simulator-comparison-summary	docs/manual/tm/parts/05-decisions.tex	4047	Simulator Comparison Summary
+tm:dec:xezim-0-11-7:system-functions-8-cases	docs/manual/tm/parts/05-decisions.tex	3901	Overall Pass Matrix
+tm:dec:xezim-0-11-7:test-case-bugs-fixed-in-this-evaluation	docs/manual/tm/parts/05-decisions.tex	4173	Test case bugs fixed in this evaluation
+tm:dec:xezim-0-11-7:test-infrastructure-changes	docs/manual/tm/parts/05-decisions.tex	4171	Test Infrastructure Changes
+tm:dec:xezim-0-11-7:xezim-known-limitations	docs/manual/tm/parts/05-decisions.tex	4078	xezim known limitations
+tm:dec:xezim-0-11-7:xezim-strengths-passes-where-vcsxrun-do-not	docs/manual/tm/parts/05-decisions.tex	4049	xezim strengths (passes where VCS/xrun do not)
+tm:dec:xezim-later-evaluations	docs/manual/tm/parts/05-decisions.tex	1631	Xezim: evaluations of later versions \wip{}
+tm:dec:xezim-later-evaluations:decision	docs/manual/tm/parts/05-decisions.tex	1688	Decision
+tm:dec:xezim-later-evaluations:open-questions	docs/manual/tm/parts/05-decisions.tex	1675	Open questions
+tm:dec:xezim-later-evaluations:result	docs/manual/tm/parts/05-decisions.tex	1648	Result of the latest report
+tm:dec:xezim-later-evaluations:xz-l5	docs/manual/tm/parts/05-decisions.tex	1683	A call of an undeclared method (XZ-L5)
 tm:dec:xezim:1-method	docs/manual/tm/parts/05-decisions.tex	1069	Method
 tm:dec:xezim:10-what-was-not-verified	docs/manual/tm/parts/05-decisions.tex	1599	What was NOT verified
 tm:dec:xezim:2-elaboration-measured	docs/manual/tm/parts/05-decisions.tex	1086	Elaboration (measured)
@@ -3174,20 +3248,20 @@ tm:suite:soc-trng-fw-gen-trng-hex	docs/manual/tm/parts/03-verification-infrastru
 tm:suite:soc-wdt-fw-gen-wdt-hex	docs/manual/tm/parts/03-verification-infrastructure.tex	7517	\texttt{tb/cocotb/soc/wdt\_fw/gen\_wdt\_hex.py}
 tm:suite:trng-lfsr-model	docs/manual/tm/parts/03-verification-infrastructure.tex	1213	\texttt{tb/models/trng\_lfsr\_model.py}
 um:ch:about	docs/manual/um/parts/00-about.tex	5	About this book
-um:ch:build-and-run-commands	docs/manual/um/parts/01-chapters.tex	115	Build and run commands
+um:ch:build-and-run-commands	docs/manual/um/parts/01-chapters.tex	114	Build and run commands
 um:ch:cdc-integration	docs/manual/um/parts/02-integration.tex	3	Clock-domain crossing integration
 um:ch:cdc-integration:checklist	docs/manual/um/parts/02-integration.tex	178	Checklist
 um:ch:cdc-integration:choose	docs/manual/um/parts/02-integration.tex	7	Choose the block
 um:ch:cdc-integration:constrain	docs/manual/um/parts/02-integration.tex	136	Constrain the crossings
 um:ch:cdc-integration:instantiate	docs/manual/um/parts/02-integration.tex	30	Instantiate a block
 um:ch:cdc-integration:verify	docs/manual/um/parts/02-integration.tex	149	Verify the crossings
-um:ch:coding-guidelines	docs/manual/um/parts/01-chapters.tex	507	Coding guidelines
-um:ch:continuous-integration	docs/manual/um/parts/01-chapters.tex	2725	Continuous integration
-um:ch:debug-interface	docs/manual/um/parts/01-chapters.tex	460	Debug interface
-um:ch:documentation-system	docs/manual/um/parts/01-chapters.tex	6493	Documentation system
+um:ch:coding-guidelines	docs/manual/um/parts/01-chapters.tex	506	Coding guidelines
+um:ch:continuous-integration	docs/manual/um/parts/01-chapters.tex	2724	Continuous integration
+um:ch:debug-interface	docs/manual/um/parts/01-chapters.tex	459	Debug interface
+um:ch:documentation-system	docs/manual/um/parts/01-chapters.tex	6492	Documentation system
 um:ch:getting-started	docs/manual/um/parts/01-chapters.tex	1	Getting started
-um:ch:issue-tracking	docs/manual/um/parts/01-chapters.tex	6489	Issue tracking
-um:ch:local-quality-checks	docs/manual/um/parts/01-chapters.tex	2271	Local quality checks
+um:ch:issue-tracking	docs/manual/um/parts/01-chapters.tex	6488	Issue tracking
+um:ch:local-quality-checks	docs/manual/um/parts/01-chapters.tex	2270	Local quality checks
 um:ch:power-integration	docs/manual/um/parts/02-integration.tex	196	Power management integration
 um:ch:power-integration:checklist	docs/manual/um/parts/02-integration.tex	353	Checklist
 um:ch:power-integration:clocks	docs/manual/um/parts/02-integration.tex	234	Clocks and resets
@@ -3197,174 +3271,174 @@ um:ch:power-integration:gpu	docs/manual/um/parts/02-integration.tex	203	Power th
 um:ch:power-integration:registers	docs/manual/um/parts/02-integration.tex	200	Register map
 um:ch:power-integration:upf	docs/manual/um/parts/02-integration.tex	262	Keep the power intent in step
 um:ch:power-integration:verify	docs/manual/um/parts/02-integration.tex	333	Verify
-um:ch:project-status	docs/manual/um/parts/01-chapters.tex	6816	Project status
+um:ch:project-status	docs/manual/um/parts/01-chapters.tex	6815	Project status
 um:ch:project-structure	docs/manual/um/parts/01-chapters.tex	39	Project structure
-um:ch:supported-instructions	docs/manual/um/parts/01-chapters.tex	393	Supported instructions
-um:ch:tool-flows	docs/manual/um/parts/01-chapters.tex	5600	Simulator and lint tool flows
-um:flow:badges	docs/manual/um/parts/01-chapters.tex	5079	GitHub Actions Badges
-um:flow:badges:badge-markdown	docs/manual/um/parts/01-chapters.tex	5084	Badge Markdown
-um:flow:badges:code-coverage-badge-if-using-codecov	docs/manual/um/parts/01-chapters.tex	5098	Code Coverage Badge (if using Codecov)
-um:flow:badges:example-combined-badges	docs/manual/um/parts/01-chapters.tex	5104	Example Combined Badges
-um:flow:badges:qa-checks-badge	docs/manual/um/parts/01-chapters.tex	5086	QA Checks Badge
-um:flow:badges:qa-checksyml	docs/manual/um/parts/01-chapters.tex	5114	\texorpdfstring{\code{qa-checks.yml}}{}
-um:flow:badges:tests-badge	docs/manual/um/parts/01-chapters.tex	5092	Tests Badge
-um:flow:badges:testsyml	docs/manual/um/parts/01-chapters.tex	5140	\texorpdfstring{\code{tests.yml}}{}
-um:flow:badges:workflow-details	docs/manual/um/parts/01-chapters.tex	5112	Workflow Details
-um:flow:ci-cd-workflow	docs/manual/um/parts/01-chapters.tex	2731	CI/CD Workflow Documentation
-um:flow:ci-cd-workflow:adding-new-test-jobs	docs/manual/um/parts/01-chapters.tex	3604	Adding New Test Jobs
-um:flow:ci-cd-workflow:artifact-retention-policy	docs/manual/um/parts/01-chapters.tex	3128	Artifact Retention Policy
-um:flow:ci-cd-workflow:changing-test-parameters	docs/manual/um/parts/01-chapters.tex	3592	Changing Test Parameters
-um:flow:ci-cd-workflow:combined-coverage	docs/manual/um/parts/01-chapters.tex	3365	Combined Coverage
-um:flow:ci-cd-workflow:common-issues	docs/manual/um/parts/01-chapters.tex	3687	Common Issues
-um:flow:ci-cd-workflow:contact-and-support	docs/manual/um/parts/01-chapters.tex	3782	Contact and Support
-um:flow:ci-cd-workflow:coverage-goals-phase-1	docs/manual/um/parts/01-chapters.tex	3334	Coverage Goals (Phase 1)
-um:flow:ci-cd-workflow:coverage-metrics	docs/manual/um/parts/01-chapters.tex	3425	Coverage Metrics
-um:flow:ci-cd-workflow:customizing-the-workflow	docs/manual/um/parts/01-chapters.tex	3590	Customizing the Workflow
-um:flow:ci-cd-workflow:debugging-failures	docs/manual/um/parts/01-chapters.tex	3473	Debugging Failures
-um:flow:ci-cd-workflow:directory-structure	docs/manual/um/parts/01-chapters.tex	3236	Directory Structure
-um:flow:ci-cd-workflow:downloading-artifacts	docs/manual/um/parts/01-chapters.tex	3322	Downloading Artifacts
-um:flow:ci-cd-workflow:environment-setup	docs/manual/um/parts/01-chapters.tex	3192	Environment Setup
-um:flow:ci-cd-workflow:future-enhancements	docs/manual/um/parts/01-chapters.tex	3705	Future Enhancements
-um:flow:ci-cd-workflow:integration-with-project-workflow	docs/manual/um/parts/01-chapters.tex	3538	Integration with Project Workflow
-um:flow:ci-cd-workflow:job-1-smoke-test	docs/manual/um/parts/01-chapters.tex	2935	\texorpdfstring{Job 1: \code{smoke-test}}{Job 1: }
-um:flow:ci-cd-workflow:job-2-full-random-test	docs/manual/um/parts/01-chapters.tex	2983	\texorpdfstring{Job 2: \code{full-random-test}}{Job 2: }
-um:flow:ci-cd-workflow:job-3-extended-test	docs/manual/um/parts/01-chapters.tex	3027	\texorpdfstring{Job 3: \code{extended-test}}{Job 3: }
-um:flow:ci-cd-workflow:job-4-summary-report	docs/manual/um/parts/01-chapters.tex	3103	\texorpdfstring{Job 4: \code{summary-report}}{Job 4: }
-um:flow:ci-cd-workflow:job-structure	docs/manual/um/parts/01-chapters.tex	2933	Job Structure
-um:flow:ci-cd-workflow:main-branch-random-test-failure	docs/manual/um/parts/01-chapters.tex	3495	Main Branch Random Test Failure
-um:flow:ci-cd-workflow:maintenance-tasks	docs/manual/um/parts/01-chapters.tex	3645	Maintenance Tasks
-um:flow:ci-cd-workflow:manual-workflow-dispatch	docs/manual/um/parts/01-chapters.tex	3250	Manual Workflow Dispatch
-um:flow:ci-cd-workflow:modifying-artifact-retention	docs/manual/um/parts/01-chapters.tex	3620	Modifying Artifact Retention
-um:flow:ci-cd-workflow:monitoring-and-maintenance	docs/manual/um/parts/01-chapters.tex	3631	Monitoring and Maintenance
-um:flow:ci-cd-workflow:nightly-extended-test-failure	docs/manual/um/parts/01-chapters.tex	3519	Nightly Extended Test Failure
-um:flow:ci-cd-workflow:overview	docs/manual/um/parts/01-chapters.tex	2735	Overview
-um:flow:ci-cd-workflow:performance-metrics	docs/manual/um/parts/01-chapters.tex	3377	Performance Metrics
-um:flow:ci-cd-workflow:pr-comment-bot	docs/manual/um/parts/01-chapters.tex	3146	PR Comment Bot
-um:flow:ci-cd-workflow:pr-smoke-test-failure	docs/manual/um/parts/01-chapters.tex	3475	PR Smoke Test Failure
-um:flow:ci-cd-workflow:random-tests	docs/manual/um/parts/01-chapters.tex	3336	Random Tests
-um:flow:ci-cd-workflow:references	docs/manual/um/parts/01-chapters.tex	3763	References
-um:flow:ci-cd-workflow:regular-monitoring	docs/manual/um/parts/01-chapters.tex	3633	Regular Monitoring
-um:flow:ci-cd-workflow:stress-tests	docs/manual/um/parts/01-chapters.tex	3351	Stress Tests
-um:flow:ci-cd-workflow:tier-1-smoke-tests-pr-validation	docs/manual/um/parts/01-chapters.tex	2796	Tier 1: Smoke Tests (PR Validation)
-um:flow:ci-cd-workflow:tier-2-full-random-tests-main-branch	docs/manual/um/parts/01-chapters.tex	2842	Tier 2: Full Random Tests (Main Branch)
-um:flow:ci-cd-workflow:tier-3-extended-tests-nightly	docs/manual/um/parts/01-chapters.tex	2887	Tier 3: Extended Tests (Nightly)
-um:flow:ci-cd-workflow:tiered-testing-strategy	docs/manual/um/parts/01-chapters.tex	2794	Tiered Testing Strategy
-um:flow:ci-cd-workflow:troubleshooting	docs/manual/um/parts/01-chapters.tex	3685	Troubleshooting
-um:flow:ci-cd-workflow:usage-examples	docs/manual/um/parts/01-chapters.tex	3248	Usage Examples
-um:flow:ci-cd-workflow:viewing-results	docs/manual/um/parts/01-chapters.tex	3279	Viewing Results
-um:flow:ci-cd-workflow:workflow-triggers	docs/manual/um/parts/01-chapters.tex	2749	Workflow Triggers
-um:flow:ci-cocotb	docs/manual/um/parts/01-chapters.tex	5154	\texttt{.github/workflows/cocotb.yml}
-um:flow:ci-qa-checks	docs/manual/um/parts/01-chapters.tex	5309	\texttt{.github/workflows/qa-checks.yml}
-um:flow:ci-random-tests	docs/manual/um/parts/01-chapters.tex	5374	\texttt{.github/workflows/random\_tests.yml}
-um:flow:ci-rtl-checks	docs/manual/um/parts/01-chapters.tex	5393	\texttt{.github/workflows/rtl-checks.yml}
-um:flow:ci-setup	docs/manual/um/parts/01-chapters.tex	3802	CI/CD Setup Guide
-um:flow:ci-setup:auto-fix-issues	docs/manual/um/parts/01-chapters.tex	3939	Auto-fix Issues
-um:flow:ci-setup:ci-badge-status	docs/manual/um/parts/01-chapters.tex	3968	CI Badge Status
-um:flow:ci-setup:configuration-files	docs/manual/um/parts/01-chapters.tex	4028	Configuration Files
-um:flow:ci-setup:coverage-upload-fails	docs/manual/um/parts/01-chapters.tex	3996	Coverage Upload Fails
-um:flow:ci-setup:dependencies	docs/manual/um/parts/01-chapters.tex	3949	Dependencies
-um:flow:ci-setup:future-enhancements	docs/manual/um/parts/01-chapters.tex	4044	Future Enhancements
-um:flow:ci-setup:install-dependencies	docs/manual/um/parts/01-chapters.tex	3914	Install Dependencies
-um:flow:ci-setup:local-development	docs/manual/um/parts/01-chapters.tex	3912	Local Development
-um:flow:ci-setup:overview	docs/manual/um/parts/01-chapters.tex	3806	Overview
-um:flow:ci-setup:python-version-not-available	docs/manual/um/parts/01-chapters.tex	4014	Python Version Not Available
-um:flow:ci-setup:qa-checks-workflow	docs/manual/um/parts/01-chapters.tex	3820	QA Checks Workflow
-um:flow:ci-setup:run-qa-checks-locally	docs/manual/um/parts/01-chapters.tex	3920	Run QA Checks Locally
-um:flow:ci-setup:tests-workflow	docs/manual/um/parts/01-chapters.tex	3882	Tests Workflow
-um:flow:ci-setup:troubleshooting	docs/manual/um/parts/01-chapters.tex	3979	Troubleshooting
-um:flow:ci-setup:workflow-fails-on-first-run	docs/manual/um/parts/01-chapters.tex	3981	Workflow Fails on First Run
-um:flow:ci-soc-coverage	docs/manual/um/parts/01-chapters.tex	5502	\texttt{.github/workflows/soc\_coverage.yml}
-um:flow:dqc	docs/manual/um/parts/01-chapters.tex	6037	\texorpdfstring{DQC flow: SpyGlass lint / CDC / RDC and Cadence HAL on \code{soc_top}}{DQC flow: SpyGlass lint / CDC / RDC and Cadence HAL on }
-um:flow:dqc:constraints-dqcsgdcsoc-topsgdc-and-why	docs/manual/um/parts/01-chapters.tex	6149	\texorpdfstring{Constraints (\src{dqc/sgdc/soc_top.sgdc}) and why}{Constraints () and why}
-um:flow:dqc:findings	docs/manual/um/parts/01-chapters.tex	6390	Findings
-um:flow:dqc:how-to-run	docs/manual/um/parts/01-chapters.tex	6049	How to run
-um:flow:dqc:negative-control-make-c-dqc-selftest	docs/manual/um/parts/01-chapters.tex	6328	\texorpdfstring{Negative control (\texttt{make\ -\allowbreak{}C\ dqc\ selftest})}{Negative control ()}
-um:flow:dqc:open-work-exact-resume-point	docs/manual/um/parts/01-chapters.tex	6463	Open work / exact resume point
-um:flow:dqc:results-arm-default	docs/manual/um/parts/01-chapters.tex	6260	\texorpdfstring{Results (arm \code{default})}{Results (arm )}
-um:flow:dqc:tool-and-licence-matrix-measured-2026-10-24	docs/manual/um/parts/01-chapters.tex	6205	Tool and licence matrix (measured 2026-10-24)
-um:flow:dqc:waivers-dqcwaivers	docs/manual/um/parts/01-chapters.tex	6343	\texorpdfstring{Waivers (\src{dqc/waivers/})}{Waivers ()}
-um:flow:dqc:what-is-analysed	docs/manual/um/parts/01-chapters.tex	6104	What is analysed
-um:flow:pre-commit-setup	docs/manual/um/parts/01-chapters.tex	4067	Pre-commit Hooks Setup Guide
-um:flow:pre-commit-setup:add-custom-hooks	docs/manual/um/parts/01-chapters.tex	4455	Add custom hooks
-um:flow:pre-commit-setup:advanced-configuration	docs/manual/um/parts/01-chapters.tex	4436	Advanced Configuration
-um:flow:pre-commit-setup:auto-fixes	docs/manual/um/parts/01-chapters.tex	4269	Auto-fixes
-um:flow:pre-commit-setup:change-hook-stages	docs/manual/um/parts/01-chapters.tex	4448	Change hook stages
-um:flow:pre-commit-setup:comparison-pre-commit-vs-ci	docs/manual/um/parts/01-chapters.tex	4408	Comparison: Pre-commit vs CI
-um:flow:pre-commit-setup:configuration-files	docs/manual/um/parts/01-chapters.tex	4396	Configuration Files
-um:flow:pre-commit-setup:hooks-are-slow	docs/manual/um/parts/01-chapters.tex	4376	Hooks are slow
-um:flow:pre-commit-setup:installation	docs/manual/um/parts/01-chapters.tex	4089	Installation
-um:flow:pre-commit-setup:mypy-fails-with-import-errors	docs/manual/um/parts/01-chapters.tex	4388	MyPy fails with import errors
-um:flow:pre-commit-setup:normal-workflow	docs/manual/um/parts/01-chapters.tex	4224	Normal Workflow
-um:flow:pre-commit-setup:on-every-commit	docs/manual/um/parts/01-chapters.tex	4124	On Every Commit
-um:flow:pre-commit-setup:on-git-push-only	docs/manual/um/parts/01-chapters.tex	4202	On Git Push Only
-um:flow:pre-commit-setup:pre-commit-command-not-found	docs/manual/um/parts/01-chapters.tex	4355	"pre-commit: command not found"
-um:flow:pre-commit-setup:pylint-command-not-found-or-pytest-command-not-found	docs/manual/um/parts/01-chapters.tex	4368	"pylint: command not found" or "pytest: command not found"
-um:flow:pre-commit-setup:run-all-hooks-on-all-files	docs/manual/um/parts/01-chapters.tex	4305	Run all hooks on all files
-um:flow:pre-commit-setup:run-hooks-on-specific-file-patterns	docs/manual/um/parts/01-chapters.tex	4438	Run hooks on specific file patterns
-um:flow:pre-commit-setup:run-hooks-on-specific-files	docs/manual/um/parts/01-chapters.tex	4324	Run hooks on specific files
-um:flow:pre-commit-setup:run-specific-hook	docs/manual/um/parts/01-chapters.tex	4311	Run specific hook
-um:flow:pre-commit-setup:running-hooks-manually	docs/manual/um/parts/01-chapters.tex	4303	Running Hooks Manually
-um:flow:pre-commit-setup:see-also	docs/manual/um/parts/01-chapters.tex	4493	See Also
-um:flow:pre-commit-setup:skipping-hooks-not-recommended	docs/manual/um/parts/01-chapters.tex	4289	Skipping Hooks (Not Recommended)
-um:flow:pre-commit-setup:step-1-install-pre-commit	docs/manual/um/parts/01-chapters.tex	4091	Step 1: Install pre-commit
-um:flow:pre-commit-setup:step-2-install-the-hooks	docs/manual/um/parts/01-chapters.tex	4097	Step 2: Install the hooks
-um:flow:pre-commit-setup:step-3-verify-installation	docs/manual/um/parts/01-chapters.tex	4114	Step 3: Verify installation
-um:flow:pre-commit-setup:summary	docs/manual/um/parts/01-chapters.tex	4467	Summary
-um:flow:pre-commit-setup:troubleshooting	docs/manual/um/parts/01-chapters.tex	4353	Troubleshooting
-um:flow:pre-commit-setup:uninstalling	docs/manual/um/parts/01-chapters.tex	4341	Uninstalling
-um:flow:pre-commit-setup:updating-hooks	docs/manual/um/parts/01-chapters.tex	4330	Updating Hooks
-um:flow:pre-commit-setup:usage	docs/manual/um/parts/01-chapters.tex	4222	Usage
-um:flow:pre-commit-setup:what-are-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	4072	What Are Pre-commit Hooks?
-um:flow:pre-commit-setup:what-hooks-are-configured	docs/manual/um/parts/01-chapters.tex	4120	What Hooks Are Configured?
-um:flow:pre-commit-setup:when-hooks-fail	docs/manual/um/parts/01-chapters.tex	4245	When Hooks Fail
-um:flow:proprietary-sim	docs/manual/um/parts/01-chapters.tex	5606	Proprietary simulator flow: Synopsys VCS and Cadence Xcelium
-um:flow:proprietary-sim:1-prerequisites	docs/manual/um/parts/01-chapters.tex	5647	1. Prerequisites
-um:flow:proprietary-sim:2-one-time-setup	docs/manual/um/parts/01-chapters.tex	5696	2. One-time setup
-um:flow:proprietary-sim:3-every-shell	docs/manual/um/parts/01-chapters.tex	5712	3. Every shell
-um:flow:proprietary-sim:4-running	docs/manual/um/parts/01-chapters.tex	5737	4. Running
-um:flow:proprietary-sim:5-how-it-works-tbcocotbcommonsim-portabilitymk	docs/manual/um/parts/01-chapters.tex	5821	\texorpdfstring{5. How it works (\src{tb/cocotb/common/sim_portability.mk})}{5. How it works ()}
-um:flow:proprietary-sim:6-writing-portable-tests	docs/manual/um/parts/01-chapters.tex	5893	6. Writing portable tests
-um:flow:proprietary-sim:7-known-noise-not-failures	docs/manual/um/parts/01-chapters.tex	5933	7. Known noise (not failures)
-um:flow:proprietary-sim:8-troubleshooting	docs/manual/um/parts/01-chapters.tex	5975	8. Troubleshooting
-um:flow:proprietary-sim:9-coverage	docs/manual/um/parts/01-chapters.tex	6019	9. Coverage
-um:flow:proprietary-sim:a-single-suite-through-the-makefiles	docs/manual/um/parts/01-chapters.tex	5739	A single suite, through the Makefiles
-um:flow:proprietary-sim:pass-criteria-and-floors	docs/manual/um/parts/01-chapters.tex	5787	Pass criteria and floors
-um:flow:proprietary-sim:the-full-regression-through-the-driver	docs/manual/um/parts/01-chapters.tex	5760	The full regression, through the driver
-um:flow:qa-workflow-diagram	docs/manual/um/parts/01-chapters.tex	4510	QA Workflow Diagram
-um:flow:qa-workflow-diagram:before-creating-pr	docs/manual/um/parts/01-chapters.tex	4762	Before Creating PR
-um:flow:qa-workflow-diagram:complete-qa-flow	docs/manual/um/parts/01-chapters.tex	4515	Complete QA Flow
-um:flow:qa-workflow-diagram:emergency-hotfix	docs/manual/um/parts/01-chapters.tex	4775	Emergency Hotfix
-um:flow:qa-workflow-diagram:fast-iteration-during-development	docs/manual/um/parts/01-chapters.tex	4745	Fast Iteration During Development
-um:flow:qa-workflow-diagram:layer-1-pre-commit-hooks-local-optional	docs/manual/um/parts/01-chapters.tex	4657	Layer 1: Pre-commit Hooks (Local, Optional)
-um:flow:qa-workflow-diagram:layer-2-pre-push-hook-local-optional	docs/manual/um/parts/01-chapters.tex	4674	Layer 2: Pre-push Hook (Local, Optional)
-um:flow:qa-workflow-diagram:layer-3-github-actions-ci-remote-mandatory	docs/manual/um/parts/01-chapters.tex	4691	Layer 3: GitHub Actions CI (Remote, Mandatory)
-um:flow:qa-workflow-diagram:recommended-setup	docs/manual/um/parts/01-chapters.tex	4707	Recommended Setup
-um:flow:qa-workflow-diagram:see-also	docs/manual/um/parts/01-chapters.tex	4790	See Also
-um:flow:qa-workflow-diagram:three-layers-of-protection	docs/manual/um/parts/01-chapters.tex	4655	Three Layers of Protection
-um:flow:qa-workflow-diagram:time-investment-vs-savings	docs/manual/um/parts/01-chapters.tex	4721	Time Investment vs. Savings
-um:flow:qa-workflow-diagram:workflow-optimization-tips	docs/manual/um/parts/01-chapters.tex	4743	Workflow Optimization Tips
-um:flow:workflow-triggers	docs/manual/um/parts/01-chapters.tex	4808	Workflow Trigger Summary
-um:flow:workflow-triggers:common-scenarios	docs/manual/um/parts/01-chapters.tex	4890	Common Scenarios
-um:flow:workflow-triggers:development-workflow-recommendation	docs/manual/um/parts/01-chapters.tex	4983	Development Workflow Recommendation
-um:flow:workflow-triggers:modifying-trigger-behavior	docs/manual/um/parts/01-chapters.tex	5032	Modifying Trigger Behavior
-um:flow:workflow-triggers:option-a-always-use-prs-recommended	docs/manual/um/parts/01-chapters.tex	4985	Option A: Always Use PRs (Recommended)
-um:flow:workflow-triggers:option-b-local-qa-before-pr	docs/manual/um/parts/01-chapters.tex	5003	Option B: Local QA Before PR
-um:flow:workflow-triggers:option-c-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	5017	Option C: Pre-commit Hooks
-um:flow:workflow-triggers:path-filtering-tests-workflow-only	docs/manual/um/parts/01-chapters.tex	4955	Path Filtering (Tests Workflow Only)
-um:flow:workflow-triggers:qa-checks-workflow-qa-checksyml	docs/manual/um/parts/01-chapters.tex	4817	\texorpdfstring{QA Checks Workflow (\code{qa-checks.yml})}{QA Checks Workflow ()}
-um:flow:workflow-triggers:scenario-1-working-on-a-feature-branch	docs/manual/um/parts/01-chapters.tex	4892	Scenario 1: Working on a Feature Branch
-um:flow:workflow-triggers:scenario-2-creating-a-pull-request-to-main	docs/manual/um/parts/01-chapters.tex	4904	Scenario 2: Creating a Pull Request to Main
-um:flow:workflow-triggers:scenario-3-merging-to-main	docs/manual/um/parts/01-chapters.tex	4914	Scenario 3: Merging to Main
-um:flow:workflow-triggers:scenario-4-manual-trigger	docs/manual/um/parts/01-chapters.tex	4923	Scenario 4: Manual Trigger
-um:flow:workflow-triggers:see-also	docs/manual/um/parts/01-chapters.tex	5064	See Also
-um:flow:workflow-triggers:tests-workflow-testsyml	docs/manual/um/parts/01-chapters.tex	4845	\texorpdfstring{Tests Workflow (\code{tests.yml})}{Tests Workflow ()}
-um:flow:workflow-triggers:to-run-ci-on-all-branches	docs/manual/um/parts/01-chapters.tex	5034	To run CI on all branches
-um:flow:workflow-triggers:to-run-ci-on-all-prs-but-push-to-main-only	docs/manual/um/parts/01-chapters.tex	5054	To run CI on all PRs but push to main only
-um:flow:workflow-triggers:to-run-ci-only-on-specific-branches	docs/manual/um/parts/01-chapters.tex	5044	To run CI only on specific branches
-um:flow:workflow-triggers:trigger-configuration	docs/manual/um/parts/01-chapters.tex	4812	Trigger Configuration
-um:flow:workflow-triggers:why-this-configuration	docs/manual/um/parts/01-chapters.tex	4932	Why This Configuration?
-um:flow:workflow-triggers:workflow-diagram	docs/manual/um/parts/01-chapters.tex	4873	Workflow Diagram
-um:guide:authored-chapters	docs/manual/um/parts/01-chapters.tex	6600	Authored chapters
+um:ch:supported-instructions	docs/manual/um/parts/01-chapters.tex	392	Supported instructions
+um:ch:tool-flows	docs/manual/um/parts/01-chapters.tex	5599	Simulator and lint tool flows
+um:flow:badges	docs/manual/um/parts/01-chapters.tex	5078	GitHub Actions Badges
+um:flow:badges:badge-markdown	docs/manual/um/parts/01-chapters.tex	5083	Badge Markdown
+um:flow:badges:code-coverage-badge-if-using-codecov	docs/manual/um/parts/01-chapters.tex	5097	Code Coverage Badge (if using Codecov)
+um:flow:badges:example-combined-badges	docs/manual/um/parts/01-chapters.tex	5103	Example Combined Badges
+um:flow:badges:qa-checks-badge	docs/manual/um/parts/01-chapters.tex	5085	QA Checks Badge
+um:flow:badges:qa-checksyml	docs/manual/um/parts/01-chapters.tex	5113	\texorpdfstring{\code{qa-checks.yml}}{}
+um:flow:badges:tests-badge	docs/manual/um/parts/01-chapters.tex	5091	Tests Badge
+um:flow:badges:testsyml	docs/manual/um/parts/01-chapters.tex	5139	\texorpdfstring{\code{tests.yml}}{}
+um:flow:badges:workflow-details	docs/manual/um/parts/01-chapters.tex	5111	Workflow Details
+um:flow:ci-cd-workflow	docs/manual/um/parts/01-chapters.tex	2730	CI/CD Workflow Documentation
+um:flow:ci-cd-workflow:adding-new-test-jobs	docs/manual/um/parts/01-chapters.tex	3603	Adding New Test Jobs
+um:flow:ci-cd-workflow:artifact-retention-policy	docs/manual/um/parts/01-chapters.tex	3127	Artifact Retention Policy
+um:flow:ci-cd-workflow:changing-test-parameters	docs/manual/um/parts/01-chapters.tex	3591	Changing Test Parameters
+um:flow:ci-cd-workflow:combined-coverage	docs/manual/um/parts/01-chapters.tex	3364	Combined Coverage
+um:flow:ci-cd-workflow:common-issues	docs/manual/um/parts/01-chapters.tex	3686	Common Issues
+um:flow:ci-cd-workflow:contact-and-support	docs/manual/um/parts/01-chapters.tex	3781	Contact and Support
+um:flow:ci-cd-workflow:coverage-goals-phase-1	docs/manual/um/parts/01-chapters.tex	3333	Coverage Goals (Phase 1)
+um:flow:ci-cd-workflow:coverage-metrics	docs/manual/um/parts/01-chapters.tex	3424	Coverage Metrics
+um:flow:ci-cd-workflow:customizing-the-workflow	docs/manual/um/parts/01-chapters.tex	3589	Customizing the Workflow
+um:flow:ci-cd-workflow:debugging-failures	docs/manual/um/parts/01-chapters.tex	3472	Debugging Failures
+um:flow:ci-cd-workflow:directory-structure	docs/manual/um/parts/01-chapters.tex	3235	Directory Structure
+um:flow:ci-cd-workflow:downloading-artifacts	docs/manual/um/parts/01-chapters.tex	3321	Downloading Artifacts
+um:flow:ci-cd-workflow:environment-setup	docs/manual/um/parts/01-chapters.tex	3191	Environment Setup
+um:flow:ci-cd-workflow:future-enhancements	docs/manual/um/parts/01-chapters.tex	3704	Future Enhancements
+um:flow:ci-cd-workflow:integration-with-project-workflow	docs/manual/um/parts/01-chapters.tex	3537	Integration with Project Workflow
+um:flow:ci-cd-workflow:job-1-smoke-test	docs/manual/um/parts/01-chapters.tex	2934	\texorpdfstring{Job 1: \code{smoke-test}}{Job 1: }
+um:flow:ci-cd-workflow:job-2-full-random-test	docs/manual/um/parts/01-chapters.tex	2982	\texorpdfstring{Job 2: \code{full-random-test}}{Job 2: }
+um:flow:ci-cd-workflow:job-3-extended-test	docs/manual/um/parts/01-chapters.tex	3026	\texorpdfstring{Job 3: \code{extended-test}}{Job 3: }
+um:flow:ci-cd-workflow:job-4-summary-report	docs/manual/um/parts/01-chapters.tex	3102	\texorpdfstring{Job 4: \code{summary-report}}{Job 4: }
+um:flow:ci-cd-workflow:job-structure	docs/manual/um/parts/01-chapters.tex	2932	Job Structure
+um:flow:ci-cd-workflow:main-branch-random-test-failure	docs/manual/um/parts/01-chapters.tex	3494	Main Branch Random Test Failure
+um:flow:ci-cd-workflow:maintenance-tasks	docs/manual/um/parts/01-chapters.tex	3644	Maintenance Tasks
+um:flow:ci-cd-workflow:manual-workflow-dispatch	docs/manual/um/parts/01-chapters.tex	3249	Manual Workflow Dispatch
+um:flow:ci-cd-workflow:modifying-artifact-retention	docs/manual/um/parts/01-chapters.tex	3619	Modifying Artifact Retention
+um:flow:ci-cd-workflow:monitoring-and-maintenance	docs/manual/um/parts/01-chapters.tex	3630	Monitoring and Maintenance
+um:flow:ci-cd-workflow:nightly-extended-test-failure	docs/manual/um/parts/01-chapters.tex	3518	Nightly Extended Test Failure
+um:flow:ci-cd-workflow:overview	docs/manual/um/parts/01-chapters.tex	2734	Overview
+um:flow:ci-cd-workflow:performance-metrics	docs/manual/um/parts/01-chapters.tex	3376	Performance Metrics
+um:flow:ci-cd-workflow:pr-comment-bot	docs/manual/um/parts/01-chapters.tex	3145	PR Comment Bot
+um:flow:ci-cd-workflow:pr-smoke-test-failure	docs/manual/um/parts/01-chapters.tex	3474	PR Smoke Test Failure
+um:flow:ci-cd-workflow:random-tests	docs/manual/um/parts/01-chapters.tex	3335	Random Tests
+um:flow:ci-cd-workflow:references	docs/manual/um/parts/01-chapters.tex	3762	References
+um:flow:ci-cd-workflow:regular-monitoring	docs/manual/um/parts/01-chapters.tex	3632	Regular Monitoring
+um:flow:ci-cd-workflow:stress-tests	docs/manual/um/parts/01-chapters.tex	3350	Stress Tests
+um:flow:ci-cd-workflow:tier-1-smoke-tests-pr-validation	docs/manual/um/parts/01-chapters.tex	2795	Tier 1: Smoke Tests (PR Validation)
+um:flow:ci-cd-workflow:tier-2-full-random-tests-main-branch	docs/manual/um/parts/01-chapters.tex	2841	Tier 2: Full Random Tests (Main Branch)
+um:flow:ci-cd-workflow:tier-3-extended-tests-nightly	docs/manual/um/parts/01-chapters.tex	2886	Tier 3: Extended Tests (Nightly)
+um:flow:ci-cd-workflow:tiered-testing-strategy	docs/manual/um/parts/01-chapters.tex	2793	Tiered Testing Strategy
+um:flow:ci-cd-workflow:troubleshooting	docs/manual/um/parts/01-chapters.tex	3684	Troubleshooting
+um:flow:ci-cd-workflow:usage-examples	docs/manual/um/parts/01-chapters.tex	3247	Usage Examples
+um:flow:ci-cd-workflow:viewing-results	docs/manual/um/parts/01-chapters.tex	3278	Viewing Results
+um:flow:ci-cd-workflow:workflow-triggers	docs/manual/um/parts/01-chapters.tex	2748	Workflow Triggers
+um:flow:ci-cocotb	docs/manual/um/parts/01-chapters.tex	5153	\texttt{.github/workflows/cocotb.yml}
+um:flow:ci-qa-checks	docs/manual/um/parts/01-chapters.tex	5308	\texttt{.github/workflows/qa-checks.yml}
+um:flow:ci-random-tests	docs/manual/um/parts/01-chapters.tex	5373	\texttt{.github/workflows/random\_tests.yml}
+um:flow:ci-rtl-checks	docs/manual/um/parts/01-chapters.tex	5392	\texttt{.github/workflows/rtl-checks.yml}
+um:flow:ci-setup	docs/manual/um/parts/01-chapters.tex	3801	CI/CD Setup Guide
+um:flow:ci-setup:auto-fix-issues	docs/manual/um/parts/01-chapters.tex	3938	Auto-fix Issues
+um:flow:ci-setup:ci-badge-status	docs/manual/um/parts/01-chapters.tex	3967	CI Badge Status
+um:flow:ci-setup:configuration-files	docs/manual/um/parts/01-chapters.tex	4027	Configuration Files
+um:flow:ci-setup:coverage-upload-fails	docs/manual/um/parts/01-chapters.tex	3995	Coverage Upload Fails
+um:flow:ci-setup:dependencies	docs/manual/um/parts/01-chapters.tex	3948	Dependencies
+um:flow:ci-setup:future-enhancements	docs/manual/um/parts/01-chapters.tex	4043	Future Enhancements
+um:flow:ci-setup:install-dependencies	docs/manual/um/parts/01-chapters.tex	3913	Install Dependencies
+um:flow:ci-setup:local-development	docs/manual/um/parts/01-chapters.tex	3911	Local Development
+um:flow:ci-setup:overview	docs/manual/um/parts/01-chapters.tex	3805	Overview
+um:flow:ci-setup:python-version-not-available	docs/manual/um/parts/01-chapters.tex	4013	Python Version Not Available
+um:flow:ci-setup:qa-checks-workflow	docs/manual/um/parts/01-chapters.tex	3819	QA Checks Workflow
+um:flow:ci-setup:run-qa-checks-locally	docs/manual/um/parts/01-chapters.tex	3919	Run QA Checks Locally
+um:flow:ci-setup:tests-workflow	docs/manual/um/parts/01-chapters.tex	3881	Tests Workflow
+um:flow:ci-setup:troubleshooting	docs/manual/um/parts/01-chapters.tex	3978	Troubleshooting
+um:flow:ci-setup:workflow-fails-on-first-run	docs/manual/um/parts/01-chapters.tex	3980	Workflow Fails on First Run
+um:flow:ci-soc-coverage	docs/manual/um/parts/01-chapters.tex	5501	\texttt{.github/workflows/soc\_coverage.yml}
+um:flow:dqc	docs/manual/um/parts/01-chapters.tex	6036	\texorpdfstring{DQC flow: SpyGlass lint / CDC / RDC and Cadence HAL on \code{soc_top}}{DQC flow: SpyGlass lint / CDC / RDC and Cadence HAL on }
+um:flow:dqc:constraints-dqcsgdcsoc-topsgdc-and-why	docs/manual/um/parts/01-chapters.tex	6148	\texorpdfstring{Constraints (\src{dqc/sgdc/soc_top.sgdc}) and why}{Constraints () and why}
+um:flow:dqc:findings	docs/manual/um/parts/01-chapters.tex	6389	Findings
+um:flow:dqc:how-to-run	docs/manual/um/parts/01-chapters.tex	6048	How to run
+um:flow:dqc:negative-control-make-c-dqc-selftest	docs/manual/um/parts/01-chapters.tex	6327	\texorpdfstring{Negative control (\texttt{make\ -\allowbreak{}C\ dqc\ selftest})}{Negative control ()}
+um:flow:dqc:open-work-exact-resume-point	docs/manual/um/parts/01-chapters.tex	6462	Open work / exact resume point
+um:flow:dqc:results-arm-default	docs/manual/um/parts/01-chapters.tex	6259	\texorpdfstring{Results (arm \code{default})}{Results (arm )}
+um:flow:dqc:tool-and-licence-matrix-measured-2026-10-24	docs/manual/um/parts/01-chapters.tex	6204	Tool and licence matrix (measured 2026-10-24)
+um:flow:dqc:waivers-dqcwaivers	docs/manual/um/parts/01-chapters.tex	6342	\texorpdfstring{Waivers (\src{dqc/waivers/})}{Waivers ()}
+um:flow:dqc:what-is-analysed	docs/manual/um/parts/01-chapters.tex	6103	What is analysed
+um:flow:pre-commit-setup	docs/manual/um/parts/01-chapters.tex	4066	Pre-commit Hooks Setup Guide
+um:flow:pre-commit-setup:add-custom-hooks	docs/manual/um/parts/01-chapters.tex	4454	Add custom hooks
+um:flow:pre-commit-setup:advanced-configuration	docs/manual/um/parts/01-chapters.tex	4435	Advanced Configuration
+um:flow:pre-commit-setup:auto-fixes	docs/manual/um/parts/01-chapters.tex	4268	Auto-fixes
+um:flow:pre-commit-setup:change-hook-stages	docs/manual/um/parts/01-chapters.tex	4447	Change hook stages
+um:flow:pre-commit-setup:comparison-pre-commit-vs-ci	docs/manual/um/parts/01-chapters.tex	4407	Comparison: Pre-commit vs CI
+um:flow:pre-commit-setup:configuration-files	docs/manual/um/parts/01-chapters.tex	4395	Configuration Files
+um:flow:pre-commit-setup:hooks-are-slow	docs/manual/um/parts/01-chapters.tex	4375	Hooks are slow
+um:flow:pre-commit-setup:installation	docs/manual/um/parts/01-chapters.tex	4088	Installation
+um:flow:pre-commit-setup:mypy-fails-with-import-errors	docs/manual/um/parts/01-chapters.tex	4387	MyPy fails with import errors
+um:flow:pre-commit-setup:normal-workflow	docs/manual/um/parts/01-chapters.tex	4223	Normal Workflow
+um:flow:pre-commit-setup:on-every-commit	docs/manual/um/parts/01-chapters.tex	4123	On Every Commit
+um:flow:pre-commit-setup:on-git-push-only	docs/manual/um/parts/01-chapters.tex	4201	On Git Push Only
+um:flow:pre-commit-setup:pre-commit-command-not-found	docs/manual/um/parts/01-chapters.tex	4354	"pre-commit: command not found"
+um:flow:pre-commit-setup:pylint-command-not-found-or-pytest-command-not-found	docs/manual/um/parts/01-chapters.tex	4367	"pylint: command not found" or "pytest: command not found"
+um:flow:pre-commit-setup:run-all-hooks-on-all-files	docs/manual/um/parts/01-chapters.tex	4304	Run all hooks on all files
+um:flow:pre-commit-setup:run-hooks-on-specific-file-patterns	docs/manual/um/parts/01-chapters.tex	4437	Run hooks on specific file patterns
+um:flow:pre-commit-setup:run-hooks-on-specific-files	docs/manual/um/parts/01-chapters.tex	4323	Run hooks on specific files
+um:flow:pre-commit-setup:run-specific-hook	docs/manual/um/parts/01-chapters.tex	4310	Run specific hook
+um:flow:pre-commit-setup:running-hooks-manually	docs/manual/um/parts/01-chapters.tex	4302	Running Hooks Manually
+um:flow:pre-commit-setup:see-also	docs/manual/um/parts/01-chapters.tex	4492	See Also
+um:flow:pre-commit-setup:skipping-hooks-not-recommended	docs/manual/um/parts/01-chapters.tex	4288	Skipping Hooks (Not Recommended)
+um:flow:pre-commit-setup:step-1-install-pre-commit	docs/manual/um/parts/01-chapters.tex	4090	Step 1: Install pre-commit
+um:flow:pre-commit-setup:step-2-install-the-hooks	docs/manual/um/parts/01-chapters.tex	4096	Step 2: Install the hooks
+um:flow:pre-commit-setup:step-3-verify-installation	docs/manual/um/parts/01-chapters.tex	4113	Step 3: Verify installation
+um:flow:pre-commit-setup:summary	docs/manual/um/parts/01-chapters.tex	4466	Summary
+um:flow:pre-commit-setup:troubleshooting	docs/manual/um/parts/01-chapters.tex	4352	Troubleshooting
+um:flow:pre-commit-setup:uninstalling	docs/manual/um/parts/01-chapters.tex	4340	Uninstalling
+um:flow:pre-commit-setup:updating-hooks	docs/manual/um/parts/01-chapters.tex	4329	Updating Hooks
+um:flow:pre-commit-setup:usage	docs/manual/um/parts/01-chapters.tex	4221	Usage
+um:flow:pre-commit-setup:what-are-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	4071	What Are Pre-commit Hooks?
+um:flow:pre-commit-setup:what-hooks-are-configured	docs/manual/um/parts/01-chapters.tex	4119	What Hooks Are Configured?
+um:flow:pre-commit-setup:when-hooks-fail	docs/manual/um/parts/01-chapters.tex	4244	When Hooks Fail
+um:flow:proprietary-sim	docs/manual/um/parts/01-chapters.tex	5605	Proprietary simulator flow: Synopsys VCS and Cadence Xcelium
+um:flow:proprietary-sim:1-prerequisites	docs/manual/um/parts/01-chapters.tex	5646	1. Prerequisites
+um:flow:proprietary-sim:2-one-time-setup	docs/manual/um/parts/01-chapters.tex	5695	2. One-time setup
+um:flow:proprietary-sim:3-every-shell	docs/manual/um/parts/01-chapters.tex	5711	3. Every shell
+um:flow:proprietary-sim:4-running	docs/manual/um/parts/01-chapters.tex	5736	4. Running
+um:flow:proprietary-sim:5-how-it-works-tbcocotbcommonsim-portabilitymk	docs/manual/um/parts/01-chapters.tex	5820	\texorpdfstring{5. How it works (\src{tb/cocotb/common/sim_portability.mk})}{5. How it works ()}
+um:flow:proprietary-sim:6-writing-portable-tests	docs/manual/um/parts/01-chapters.tex	5892	6. Writing portable tests
+um:flow:proprietary-sim:7-known-noise-not-failures	docs/manual/um/parts/01-chapters.tex	5932	7. Known noise (not failures)
+um:flow:proprietary-sim:8-troubleshooting	docs/manual/um/parts/01-chapters.tex	5974	8. Troubleshooting
+um:flow:proprietary-sim:9-coverage	docs/manual/um/parts/01-chapters.tex	6018	9. Coverage
+um:flow:proprietary-sim:a-single-suite-through-the-makefiles	docs/manual/um/parts/01-chapters.tex	5738	A single suite, through the Makefiles
+um:flow:proprietary-sim:pass-criteria-and-floors	docs/manual/um/parts/01-chapters.tex	5786	Pass criteria and floors
+um:flow:proprietary-sim:the-full-regression-through-the-driver	docs/manual/um/parts/01-chapters.tex	5759	The full regression, through the driver
+um:flow:qa-workflow-diagram	docs/manual/um/parts/01-chapters.tex	4509	QA Workflow Diagram
+um:flow:qa-workflow-diagram:before-creating-pr	docs/manual/um/parts/01-chapters.tex	4761	Before Creating PR
+um:flow:qa-workflow-diagram:complete-qa-flow	docs/manual/um/parts/01-chapters.tex	4514	Complete QA Flow
+um:flow:qa-workflow-diagram:emergency-hotfix	docs/manual/um/parts/01-chapters.tex	4774	Emergency Hotfix
+um:flow:qa-workflow-diagram:fast-iteration-during-development	docs/manual/um/parts/01-chapters.tex	4744	Fast Iteration During Development
+um:flow:qa-workflow-diagram:layer-1-pre-commit-hooks-local-optional	docs/manual/um/parts/01-chapters.tex	4656	Layer 1: Pre-commit Hooks (Local, Optional)
+um:flow:qa-workflow-diagram:layer-2-pre-push-hook-local-optional	docs/manual/um/parts/01-chapters.tex	4673	Layer 2: Pre-push Hook (Local, Optional)
+um:flow:qa-workflow-diagram:layer-3-github-actions-ci-remote-mandatory	docs/manual/um/parts/01-chapters.tex	4690	Layer 3: GitHub Actions CI (Remote, Mandatory)
+um:flow:qa-workflow-diagram:recommended-setup	docs/manual/um/parts/01-chapters.tex	4706	Recommended Setup
+um:flow:qa-workflow-diagram:see-also	docs/manual/um/parts/01-chapters.tex	4789	See Also
+um:flow:qa-workflow-diagram:three-layers-of-protection	docs/manual/um/parts/01-chapters.tex	4654	Three Layers of Protection
+um:flow:qa-workflow-diagram:time-investment-vs-savings	docs/manual/um/parts/01-chapters.tex	4720	Time Investment vs. Savings
+um:flow:qa-workflow-diagram:workflow-optimization-tips	docs/manual/um/parts/01-chapters.tex	4742	Workflow Optimization Tips
+um:flow:workflow-triggers	docs/manual/um/parts/01-chapters.tex	4807	Workflow Trigger Summary
+um:flow:workflow-triggers:common-scenarios	docs/manual/um/parts/01-chapters.tex	4889	Common Scenarios
+um:flow:workflow-triggers:development-workflow-recommendation	docs/manual/um/parts/01-chapters.tex	4982	Development Workflow Recommendation
+um:flow:workflow-triggers:modifying-trigger-behavior	docs/manual/um/parts/01-chapters.tex	5031	Modifying Trigger Behavior
+um:flow:workflow-triggers:option-a-always-use-prs-recommended	docs/manual/um/parts/01-chapters.tex	4984	Option A: Always Use PRs (Recommended)
+um:flow:workflow-triggers:option-b-local-qa-before-pr	docs/manual/um/parts/01-chapters.tex	5002	Option B: Local QA Before PR
+um:flow:workflow-triggers:option-c-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	5016	Option C: Pre-commit Hooks
+um:flow:workflow-triggers:path-filtering-tests-workflow-only	docs/manual/um/parts/01-chapters.tex	4954	Path Filtering (Tests Workflow Only)
+um:flow:workflow-triggers:qa-checks-workflow-qa-checksyml	docs/manual/um/parts/01-chapters.tex	4816	\texorpdfstring{QA Checks Workflow (\code{qa-checks.yml})}{QA Checks Workflow ()}
+um:flow:workflow-triggers:scenario-1-working-on-a-feature-branch	docs/manual/um/parts/01-chapters.tex	4891	Scenario 1: Working on a Feature Branch
+um:flow:workflow-triggers:scenario-2-creating-a-pull-request-to-main	docs/manual/um/parts/01-chapters.tex	4903	Scenario 2: Creating a Pull Request to Main
+um:flow:workflow-triggers:scenario-3-merging-to-main	docs/manual/um/parts/01-chapters.tex	4913	Scenario 3: Merging to Main
+um:flow:workflow-triggers:scenario-4-manual-trigger	docs/manual/um/parts/01-chapters.tex	4922	Scenario 4: Manual Trigger
+um:flow:workflow-triggers:see-also	docs/manual/um/parts/01-chapters.tex	5063	See Also
+um:flow:workflow-triggers:tests-workflow-testsyml	docs/manual/um/parts/01-chapters.tex	4844	\texorpdfstring{Tests Workflow (\code{tests.yml})}{Tests Workflow ()}
+um:flow:workflow-triggers:to-run-ci-on-all-branches	docs/manual/um/parts/01-chapters.tex	5033	To run CI on all branches
+um:flow:workflow-triggers:to-run-ci-on-all-prs-but-push-to-main-only	docs/manual/um/parts/01-chapters.tex	5053	To run CI on all PRs but push to main only
+um:flow:workflow-triggers:to-run-ci-only-on-specific-branches	docs/manual/um/parts/01-chapters.tex	5043	To run CI only on specific branches
+um:flow:workflow-triggers:trigger-configuration	docs/manual/um/parts/01-chapters.tex	4811	Trigger Configuration
+um:flow:workflow-triggers:why-this-configuration	docs/manual/um/parts/01-chapters.tex	4931	Why This Configuration?
+um:flow:workflow-triggers:workflow-diagram	docs/manual/um/parts/01-chapters.tex	4872	Workflow Diagram
+um:guide:authored-chapters	docs/manual/um/parts/01-chapters.tex	6599	Authored chapters
 um:guide:cleanup-recommendations	docs/manual/um/parts/99-appendix.tex	3	Cleanup recommendations
 um:guide:cleanup-recommendations:commercial-reports	docs/manual/um/parts/99-appendix.tex	60	Move the commercial-flow reports out of git
 um:guide:cleanup-recommendations:copilot-instructions	docs/manual/um/parts/99-appendix.tex	30	Replace the Copilot instructions and decide on the instruction files
@@ -3378,115 +3452,115 @@ um:guide:cleanup-recommendations:mcp-json	docs/manual/um/parts/99-appendix.tex	1
 um:guide:cleanup-recommendations:micro-p	docs/manual/um/parts/99-appendix.tex	50	Delete or keep the archived Phase 1 tree
 um:guide:cleanup-recommendations:soc-all-duplicate	docs/manual/um/parts/99-appendix.tex	90	Merge the duplicate soc\_all targets
 um:guide:cleanup-recommendations:stray-beads	docs/manual/um/parts/99-appendix.tex	9	Remove the stray second beads instance
-um:guide:coding-compliance-audit	docs/manual/um/parts/01-chapters.tex	1228	Coding Guidelines Compliance Audit
-um:guide:coding-compliance-audit:1-what-already-complies-codified-as-is	docs/manual/um/parts/01-chapters.tex	1245	1. What already complies (codified as-is)
-um:guide:coding-compliance-audit:2-violations-and-remediation-plan	docs/manual/um/parts/01-chapters.tex	1297	2. Violations and remediation plan
-um:guide:coding-compliance-audit:3-per-subsystem-consistency-matrix-reference	docs/manual/um/parts/01-chapters.tex	1587	3. Per-subsystem consistency matrix (reference)
-um:guide:coding-compliance-audit:4-suggested-sequencing	docs/manual/um/parts/01-chapters.tex	1635	4. Suggested sequencing
-um:guide:coding-compliance-audit:configtooling-contradictions-fixed-in-this-change	docs/manual/um/parts/01-chapters.tex	1542	\texorpdfstring{Config/\allowbreak{}tooling contradictions --- \textbf{fixed in this change}}{Config/tooling contradictions --- fixed in this change}
-um:guide:coding-compliance-audit:p1-low-risk-high-value	docs/manual/um/parts/01-chapters.tex	1305	P1 --- low-risk, high-value
-um:guide:coding-compliance-audit:p2-mechanical-cleanup	docs/manual/um/parts/01-chapters.tex	1384	P2 --- mechanical cleanup
-um:guide:coding-compliance-audit:p3-refactors-requiring-re-verification-proposal-only	docs/manual/um/parts/01-chapters.tex	1459	P3 --- refactors requiring re-verification (proposal only)
-um:guide:coding-guidelines	docs/manual/um/parts/01-chapters.tex	513	Coding Practices \& Style Guidelines
-um:guide:coding-guidelines:1-systemverilog-rtl	docs/manual/um/parts/01-chapters.tex	558	1. SystemVerilog RTL
-um:guide:coding-guidelines:11-file-organization	docs/manual/um/parts/01-chapters.tex	563	1.1 File organization
-um:guide:coding-guidelines:12-naming	docs/manual/um/parts/01-chapters.tex	602	1.2 Naming
-um:guide:coding-guidelines:13-language-constructs	docs/manual/um/parts/01-chapters.tex	649	1.3 Language constructs
-um:guide:coding-guidelines:14-reset-style	docs/manual/um/parts/01-chapters.tex	730	1.4 Reset style
-um:guide:coding-guidelines:15-ports-and-module-headers	docs/manual/um/parts/01-chapters.tex	751	1.5 Ports and module headers
-um:guide:coding-guidelines:16-formatting	docs/manual/um/parts/01-chapters.tex	768	1.6 Formatting
-um:guide:coding-guidelines:17-lint-gates	docs/manual/um/parts/01-chapters.tex	788	1.7 Lint gates
-um:guide:coding-guidelines:171-synthesis-undef-elaboration-gate-bead-gc0y	docs/manual/um/parts/01-chapters.tex	831	\texorpdfstring{1.7.1 Synthesis undef-elaboration gate (bead \code{gc0y})}{1.7.1 Synthesis undef-elaboration gate (bead )}
-um:guide:coding-guidelines:18-spyglass-lint-discipline	docs/manual/um/parts/01-chapters.tex	865	1.8 Spyglass lint discipline
-um:guide:coding-guidelines:2-python	docs/manual/um/parts/01-chapters.tex	935	2. Python
-um:guide:coding-guidelines:21-test-conventions	docs/manual/um/parts/01-chapters.tex	996	2.1 Test conventions
-um:guide:coding-guidelines:3-shell-and-build-scripts	docs/manual/um/parts/01-chapters.tex	1017	3. Shell and build scripts
-um:guide:coding-guidelines:4-commit-messages	docs/manual/um/parts/01-chapters.tex	1039	4. Commit messages
-um:guide:coding-guidelines:5-repository-hygiene	docs/manual/um/parts/01-chapters.tex	1051	5. Repository hygiene
-um:guide:coding-guidelines:6-enforcement-summary	docs/manual/um/parts/01-chapters.tex	1076	6. Enforcement summary
-um:guide:coding-guidelines:7-source-comments	docs/manual/um/parts/01-chapters.tex	1129	7. Source comments
-um:guide:coding-guidelines:71-budgets	docs/manual/um/parts/01-chapters.tex	1135	7.1 Budgets
-um:guide:coding-guidelines:72-banned-content	docs/manual/um/parts/01-chapters.tex	1169	7.2 Banned content
-um:guide:coding-guidelines:73-citation-line	docs/manual/um/parts/01-chapters.tex	1190	7.3 Citation line
-um:guide:coding-guidelines:74-moving-comment-text	docs/manual/um/parts/01-chapters.tex	1203	7.4 Moving comment text
-um:guide:coding-guidelines:scope-and-enforcement-policy	docs/manual/um/parts/01-chapters.tex	530	Scope and enforcement policy
-um:guide:commit-and-coding-rules	docs/manual/um/parts/01-chapters.tex	7054	Commit Message Convention
-um:guide:commit-and-coding-rules:coding-guidelines	docs/manual/um/parts/01-chapters.tex	7064	Coding Guidelines
-um:guide:commit-and-coding-rules:questions	docs/manual/um/parts/01-chapters.tex	7070	Questions?
-um:guide:debug-interface	docs/manual/um/parts/01-chapters.tex	465	Debug Interface (Phase 1+)
-um:guide:fact-tables	docs/manual/um/parts/01-chapters.tex	6707	Fact tables
-um:guide:figures	docs/manual/um/parts/01-chapters.tex	6737	Figures
-um:guide:frequently-used-commands	docs/manual/um/parts/01-chapters.tex	6970	Frequently Used Commands
-um:guide:frequently-used-commands:project-structure	docs/manual/um/parts/01-chapters.tex	7010	Project Structure
-um:guide:key-documentation	docs/manual/um/parts/01-chapters.tex	6820	Key Documentation
-um:guide:key-documentation:architecture-design	docs/manual/um/parts/01-chapters.tex	6826	Architecture \& Design
-um:guide:key-documentation:physical-design	docs/manual/um/parts/01-chapters.tex	6883	Physical Design
-um:guide:key-documentation:readme-detail-set	docs/manual/um/parts/01-chapters.tex	6960	README detail set
-um:guide:key-documentation:verification-fixes	docs/manual/um/parts/01-chapters.tex	6918	Verification \& Fixes
-um:guide:local-qa	docs/manual/um/parts/01-chapters.tex	2276	Local QA Setup Guide
-um:guide:local-qa:all-checks	docs/manual/um/parts/01-chapters.tex	2405	All Checks
-um:guide:local-qa:automatically-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	2295	Automatically (Pre-commit Hooks)
-um:guide:local-qa:check-coverage-percentage	docs/manual/um/parts/01-chapters.tex	2647	Check Coverage Percentage
-um:guide:local-qa:configuration-files	docs/manual/um/parts/01-chapters.tex	2501	Configuration Files
-um:guide:local-qa:coverage-on-specific-module	docs/manual/um/parts/01-chapters.tex	2654	Coverage on Specific Module
-um:guide:local-qa:coverage-reports	docs/manual/um/parts/01-chapters.tex	2638	Coverage Reports
-um:guide:local-qa:development-workflow	docs/manual/um/parts/01-chapters.tex	2457	Development Workflow
-um:guide:local-qa:fast-iteration-workflow	docs/manual/um/parts/01-chapters.tex	2485	Fast Iteration Workflow
-um:guide:local-qa:generate-html-coverage-report	docs/manual/um/parts/01-chapters.tex	2640	Generate HTML Coverage Report
-um:guide:local-qa:getting-help	docs/manual/um/parts/01-chapters.tex	2704	Getting Help
-um:guide:local-qa:ide-integration	docs/manual/um/parts/01-chapters.tex	2517	IDE Integration
-um:guide:local-qa:import-errors-in-mypy	docs/manual/um/parts/01-chapters.tex	2581	Import errors in MyPy
-um:guide:local-qa:individual-checks	docs/manual/um/parts/01-chapters.tex	2412	Individual Checks
-um:guide:local-qa:manually-ci-on-github	docs/manual/um/parts/01-chapters.tex	2389	Manually (CI on GitHub)
-um:guide:local-qa:performance-tips	docs/manual/um/parts/01-chapters.tex	2660	Performance Tips
-um:guide:local-qa:pre-commit-is-slow	docs/manual/um/parts/01-chapters.tex	2570	Pre-commit is slow
-um:guide:local-qa:pycharm	docs/manual/um/parts/01-chapters.tex	2553	PyCharm
-um:guide:local-qa:pylint-score-too-low	docs/manual/um/parts/01-chapters.tex	2593	Pylint score too low
-um:guide:local-qa:quick-start	docs/manual/um/parts/01-chapters.tex	2280	Quick Start
-um:guide:local-qa:quick-test-during-development	docs/manual/um/parts/01-chapters.tex	2441	Quick Test During Development
-um:guide:local-qa:recommended-workflow	docs/manual/um/parts/01-chapters.tex	2459	Recommended Workflow
-um:guide:local-qa:running-checks-manually	docs/manual/um/parts/01-chapters.tex	2403	Running Checks Manually
-um:guide:local-qa:see-also	docs/manual/um/parts/01-chapters.tex	2687	See Also
-um:guide:local-qa:speed-up-pre-commit	docs/manual/um/parts/01-chapters.tex	2676	Speed Up Pre-commit
-um:guide:local-qa:speed-up-tests	docs/manual/um/parts/01-chapters.tex	2662	Speed Up Tests
-um:guide:local-qa:tests-failing-locally-but-pass-in-ci	docs/manual/um/parts/01-chapters.tex	2621	Tests failing locally but pass in CI
-um:guide:local-qa:troubleshooting	docs/manual/um/parts/01-chapters.tex	2568	Troubleshooting
-um:guide:local-qa:vscode	docs/manual/um/parts/01-chapters.tex	2519	VSCode
-um:guide:local-qa:what-gets-checked	docs/manual/um/parts/01-chapters.tex	2293	What Gets Checked
+um:guide:coding-compliance-audit	docs/manual/um/parts/01-chapters.tex	1227	Coding Guidelines Compliance Audit
+um:guide:coding-compliance-audit:1-what-already-complies-codified-as-is	docs/manual/um/parts/01-chapters.tex	1244	1. What already complies (codified as-is)
+um:guide:coding-compliance-audit:2-violations-and-remediation-plan	docs/manual/um/parts/01-chapters.tex	1296	2. Violations and remediation plan
+um:guide:coding-compliance-audit:3-per-subsystem-consistency-matrix-reference	docs/manual/um/parts/01-chapters.tex	1586	3. Per-subsystem consistency matrix (reference)
+um:guide:coding-compliance-audit:4-suggested-sequencing	docs/manual/um/parts/01-chapters.tex	1634	4. Suggested sequencing
+um:guide:coding-compliance-audit:configtooling-contradictions-fixed-in-this-change	docs/manual/um/parts/01-chapters.tex	1541	\texorpdfstring{Config/\allowbreak{}tooling contradictions --- \textbf{fixed in this change}}{Config/tooling contradictions --- fixed in this change}
+um:guide:coding-compliance-audit:p1-low-risk-high-value	docs/manual/um/parts/01-chapters.tex	1304	P1 --- low-risk, high-value
+um:guide:coding-compliance-audit:p2-mechanical-cleanup	docs/manual/um/parts/01-chapters.tex	1383	P2 --- mechanical cleanup
+um:guide:coding-compliance-audit:p3-refactors-requiring-re-verification-proposal-only	docs/manual/um/parts/01-chapters.tex	1458	P3 --- refactors requiring re-verification (proposal only)
+um:guide:coding-guidelines	docs/manual/um/parts/01-chapters.tex	512	Coding Practices \& Style Guidelines
+um:guide:coding-guidelines:1-systemverilog-rtl	docs/manual/um/parts/01-chapters.tex	557	1. SystemVerilog RTL
+um:guide:coding-guidelines:11-file-organization	docs/manual/um/parts/01-chapters.tex	562	1.1 File organization
+um:guide:coding-guidelines:12-naming	docs/manual/um/parts/01-chapters.tex	601	1.2 Naming
+um:guide:coding-guidelines:13-language-constructs	docs/manual/um/parts/01-chapters.tex	648	1.3 Language constructs
+um:guide:coding-guidelines:14-reset-style	docs/manual/um/parts/01-chapters.tex	729	1.4 Reset style
+um:guide:coding-guidelines:15-ports-and-module-headers	docs/manual/um/parts/01-chapters.tex	750	1.5 Ports and module headers
+um:guide:coding-guidelines:16-formatting	docs/manual/um/parts/01-chapters.tex	767	1.6 Formatting
+um:guide:coding-guidelines:17-lint-gates	docs/manual/um/parts/01-chapters.tex	787	1.7 Lint gates
+um:guide:coding-guidelines:171-synthesis-undef-elaboration-gate-bead-gc0y	docs/manual/um/parts/01-chapters.tex	830	\texorpdfstring{1.7.1 Synthesis undef-elaboration gate (bead \code{gc0y})}{1.7.1 Synthesis undef-elaboration gate (bead )}
+um:guide:coding-guidelines:18-spyglass-lint-discipline	docs/manual/um/parts/01-chapters.tex	864	1.8 Spyglass lint discipline
+um:guide:coding-guidelines:2-python	docs/manual/um/parts/01-chapters.tex	934	2. Python
+um:guide:coding-guidelines:21-test-conventions	docs/manual/um/parts/01-chapters.tex	995	2.1 Test conventions
+um:guide:coding-guidelines:3-shell-and-build-scripts	docs/manual/um/parts/01-chapters.tex	1016	3. Shell and build scripts
+um:guide:coding-guidelines:4-commit-messages	docs/manual/um/parts/01-chapters.tex	1038	4. Commit messages
+um:guide:coding-guidelines:5-repository-hygiene	docs/manual/um/parts/01-chapters.tex	1050	5. Repository hygiene
+um:guide:coding-guidelines:6-enforcement-summary	docs/manual/um/parts/01-chapters.tex	1075	6. Enforcement summary
+um:guide:coding-guidelines:7-source-comments	docs/manual/um/parts/01-chapters.tex	1128	7. Source comments
+um:guide:coding-guidelines:71-budgets	docs/manual/um/parts/01-chapters.tex	1134	7.1 Budgets
+um:guide:coding-guidelines:72-banned-content	docs/manual/um/parts/01-chapters.tex	1168	7.2 Banned content
+um:guide:coding-guidelines:73-citation-line	docs/manual/um/parts/01-chapters.tex	1189	7.3 Citation line
+um:guide:coding-guidelines:74-moving-comment-text	docs/manual/um/parts/01-chapters.tex	1202	7.4 Moving comment text
+um:guide:coding-guidelines:scope-and-enforcement-policy	docs/manual/um/parts/01-chapters.tex	529	Scope and enforcement policy
+um:guide:commit-and-coding-rules	docs/manual/um/parts/01-chapters.tex	7053	Commit Message Convention
+um:guide:commit-and-coding-rules:coding-guidelines	docs/manual/um/parts/01-chapters.tex	7063	Coding Guidelines
+um:guide:commit-and-coding-rules:questions	docs/manual/um/parts/01-chapters.tex	7069	Questions?
+um:guide:debug-interface	docs/manual/um/parts/01-chapters.tex	464	Debug Interface (Phase 1+)
+um:guide:fact-tables	docs/manual/um/parts/01-chapters.tex	6706	Fact tables
+um:guide:figures	docs/manual/um/parts/01-chapters.tex	6736	Figures
+um:guide:frequently-used-commands	docs/manual/um/parts/01-chapters.tex	6969	Frequently Used Commands
+um:guide:frequently-used-commands:project-structure	docs/manual/um/parts/01-chapters.tex	7009	Project Structure
+um:guide:key-documentation	docs/manual/um/parts/01-chapters.tex	6819	Key Documentation
+um:guide:key-documentation:architecture-design	docs/manual/um/parts/01-chapters.tex	6825	Architecture \& Design
+um:guide:key-documentation:physical-design	docs/manual/um/parts/01-chapters.tex	6882	Physical Design
+um:guide:key-documentation:readme-detail-set	docs/manual/um/parts/01-chapters.tex	6959	README detail set
+um:guide:key-documentation:verification-fixes	docs/manual/um/parts/01-chapters.tex	6917	Verification \& Fixes
+um:guide:local-qa	docs/manual/um/parts/01-chapters.tex	2275	Local QA Setup Guide
+um:guide:local-qa:all-checks	docs/manual/um/parts/01-chapters.tex	2404	All Checks
+um:guide:local-qa:automatically-pre-commit-hooks	docs/manual/um/parts/01-chapters.tex	2294	Automatically (Pre-commit Hooks)
+um:guide:local-qa:check-coverage-percentage	docs/manual/um/parts/01-chapters.tex	2646	Check Coverage Percentage
+um:guide:local-qa:configuration-files	docs/manual/um/parts/01-chapters.tex	2500	Configuration Files
+um:guide:local-qa:coverage-on-specific-module	docs/manual/um/parts/01-chapters.tex	2653	Coverage on Specific Module
+um:guide:local-qa:coverage-reports	docs/manual/um/parts/01-chapters.tex	2637	Coverage Reports
+um:guide:local-qa:development-workflow	docs/manual/um/parts/01-chapters.tex	2456	Development Workflow
+um:guide:local-qa:fast-iteration-workflow	docs/manual/um/parts/01-chapters.tex	2484	Fast Iteration Workflow
+um:guide:local-qa:generate-html-coverage-report	docs/manual/um/parts/01-chapters.tex	2639	Generate HTML Coverage Report
+um:guide:local-qa:getting-help	docs/manual/um/parts/01-chapters.tex	2703	Getting Help
+um:guide:local-qa:ide-integration	docs/manual/um/parts/01-chapters.tex	2516	IDE Integration
+um:guide:local-qa:import-errors-in-mypy	docs/manual/um/parts/01-chapters.tex	2580	Import errors in MyPy
+um:guide:local-qa:individual-checks	docs/manual/um/parts/01-chapters.tex	2411	Individual Checks
+um:guide:local-qa:manually-ci-on-github	docs/manual/um/parts/01-chapters.tex	2388	Manually (CI on GitHub)
+um:guide:local-qa:performance-tips	docs/manual/um/parts/01-chapters.tex	2659	Performance Tips
+um:guide:local-qa:pre-commit-is-slow	docs/manual/um/parts/01-chapters.tex	2569	Pre-commit is slow
+um:guide:local-qa:pycharm	docs/manual/um/parts/01-chapters.tex	2552	PyCharm
+um:guide:local-qa:pylint-score-too-low	docs/manual/um/parts/01-chapters.tex	2592	Pylint score too low
+um:guide:local-qa:quick-start	docs/manual/um/parts/01-chapters.tex	2279	Quick Start
+um:guide:local-qa:quick-test-during-development	docs/manual/um/parts/01-chapters.tex	2440	Quick Test During Development
+um:guide:local-qa:recommended-workflow	docs/manual/um/parts/01-chapters.tex	2458	Recommended Workflow
+um:guide:local-qa:running-checks-manually	docs/manual/um/parts/01-chapters.tex	2402	Running Checks Manually
+um:guide:local-qa:see-also	docs/manual/um/parts/01-chapters.tex	2686	See Also
+um:guide:local-qa:speed-up-pre-commit	docs/manual/um/parts/01-chapters.tex	2675	Speed Up Pre-commit
+um:guide:local-qa:speed-up-tests	docs/manual/um/parts/01-chapters.tex	2661	Speed Up Tests
+um:guide:local-qa:tests-failing-locally-but-pass-in-ci	docs/manual/um/parts/01-chapters.tex	2620	Tests failing locally but pass in CI
+um:guide:local-qa:troubleshooting	docs/manual/um/parts/01-chapters.tex	2567	Troubleshooting
+um:guide:local-qa:vscode	docs/manual/um/parts/01-chapters.tex	2518	VSCode
+um:guide:local-qa:what-gets-checked	docs/manual/um/parts/01-chapters.tex	2292	What Gets Checked
 um:guide:project-structure	docs/manual/um/parts/01-chapters.tex	48	Project Structure
-um:guide:quick-start	docs/manual/um/parts/01-chapters.tex	120	Quick Start
-um:guide:quick-start:design-quality-checks-spyglass-hal-local-eda-host-only	docs/manual/um/parts/01-chapters.tex	372	Design quality checks (SpyGlass / HAL, local EDA host only)
-um:guide:quick-start:dft-cdc-and-fpga-targets-added-2026-10-15	docs/manual/um/parts/01-chapters.tex	332	DFT, CDC and FPGA Targets (added 2026-10-15)
-um:guide:quick-start:nix-dev-shell-simulation-lint	docs/manual/um/parts/01-chapters.tex	125	Nix dev shell (simulation + lint)
-um:guide:quick-start:phase-0-reference-model-testing-complete-white-check-mark	docs/manual/um/parts/01-chapters.tex	147	\texorpdfstring{Phase 0: Reference Model Testing (Complete \ok{})}{Phase 0: Reference Model Testing (Complete )}
-um:guide:quick-start:phase-1-rtl-simulation-white-check-mark-complete-archived-to-micro-p	docs/manual/um/parts/01-chapters.tex	170	\texorpdfstring{Phase 1: RTL Simulation \ok{} Complete (Archived to \src{micro_p/})}{Phase 1: RTL Simulation Complete (Archived to )}
-um:guide:quick-start:phase-2-rtl-simulation-white-check-mark-complete	docs/manual/um/parts/01-chapters.tex	176	\texorpdfstring{Phase 2: RTL Simulation \ok{} Complete}{Phase 2: RTL Simulation Complete}
-um:guide:quick-start:phase-3-cache-simulation-white-check-mark-complete	docs/manual/um/parts/01-chapters.tex	206	\texorpdfstring{Phase 3: Cache Simulation \ok{} Complete}{Phase 3: Cache Simulation Complete}
-um:guide:quick-start:proprietary-simulators-vcs-xcelium	docs/manual/um/parts/01-chapters.tex	254	Proprietary simulators (VCS / Xcelium)
-um:guide:quick-start:rtl-linting-formatting	docs/manual/um/parts/01-chapters.tex	274	RTL Linting \& Formatting
-um:guide:quick-start:soc-cocotb-regression-tbcocotbsoc	docs/manual/um/parts/01-chapters.tex	225	\texorpdfstring{SoC cocotb regression (\src{tb/cocotb/soc})}{SoC cocotb regression ()}
-um:guide:quick-start:tool-input-rtl-filelists-rtlfilelist	docs/manual/um/parts/01-chapters.tex	312	\texorpdfstring{Tool-input RTL filelists (\src{rtl/filelist/})}{Tool-input RTL filelists ()}
+um:guide:quick-start	docs/manual/um/parts/01-chapters.tex	119	Quick Start
+um:guide:quick-start:design-quality-checks-spyglass-hal-local-eda-host-only	docs/manual/um/parts/01-chapters.tex	371	Design quality checks (SpyGlass / HAL, local EDA host only)
+um:guide:quick-start:dft-cdc-and-fpga-targets-added-2026-10-15	docs/manual/um/parts/01-chapters.tex	331	DFT, CDC and FPGA Targets (added 2026-10-15)
+um:guide:quick-start:nix-dev-shell-simulation-lint	docs/manual/um/parts/01-chapters.tex	124	Nix dev shell (simulation + lint)
+um:guide:quick-start:phase-0-reference-model-testing-complete-white-check-mark	docs/manual/um/parts/01-chapters.tex	146	\texorpdfstring{Phase 0: Reference Model Testing (Complete \ok{})}{Phase 0: Reference Model Testing (Complete )}
+um:guide:quick-start:phase-1-rtl-simulation-white-check-mark-complete-archived-to-micro-p	docs/manual/um/parts/01-chapters.tex	169	\texorpdfstring{Phase 1: RTL Simulation \ok{} Complete (Archived to \src{micro_p/})}{Phase 1: RTL Simulation Complete (Archived to )}
+um:guide:quick-start:phase-2-rtl-simulation-white-check-mark-complete	docs/manual/um/parts/01-chapters.tex	175	\texorpdfstring{Phase 2: RTL Simulation \ok{} Complete}{Phase 2: RTL Simulation Complete}
+um:guide:quick-start:phase-3-cache-simulation-white-check-mark-complete	docs/manual/um/parts/01-chapters.tex	205	\texorpdfstring{Phase 3: Cache Simulation \ok{} Complete}{Phase 3: Cache Simulation Complete}
+um:guide:quick-start:proprietary-simulators-vcs-xcelium	docs/manual/um/parts/01-chapters.tex	253	Proprietary simulators (VCS / Xcelium)
+um:guide:quick-start:rtl-linting-formatting	docs/manual/um/parts/01-chapters.tex	273	RTL Linting \& Formatting
+um:guide:quick-start:soc-cocotb-regression-tbcocotbsoc	docs/manual/um/parts/01-chapters.tex	224	\texorpdfstring{SoC cocotb regression (\src{tb/cocotb/soc})}{SoC cocotb regression ()}
+um:guide:quick-start:tool-input-rtl-filelists-rtlfilelist	docs/manual/um/parts/01-chapters.tex	311	\texorpdfstring{Tool-input RTL filelists (\src{rtl/filelist/})}{Tool-input RTL filelists ()}
 um:guide:readme-index	docs/manual/um/parts/01-chapters.tex	6	README Detail Set
-um:guide:reference-model-and-verification	docs/manual/um/parts/01-chapters.tex	7021	Reference Model (Python)
-um:guide:reference-model-and-verification:verification-strategy	docs/manual/um/parts/01-chapters.tex	7037	Verification Strategy
-um:guide:requirements	docs/manual/um/parts/01-chapters.tex	6647	Requirements
-um:guide:source-archive	docs/manual/um/parts/01-chapters.tex	6803	Source archive
-um:guide:spyglass-lint-remediation	docs/manual/um/parts/01-chapters.tex	1659	Spyglass Lint Remediation Plan (Handoff)
-um:guide:spyglass-lint-remediation:0-ground-rules-context	docs/manual/um/parts/01-chapters.tex	1671	0. Ground rules \& context
-um:guide:spyglass-lint-remediation:1-violation-catalog-disposition-summary	docs/manual/um/parts/01-chapters.tex	1711	1. Violation catalog \& disposition summary
-um:guide:spyglass-lint-remediation:2-fix-items-detailed-instructions	docs/manual/um/parts/01-chapters.tex	1775	2. FIX items --- detailed instructions
-um:guide:spyglass-lint-remediation:3-waive-document-items	docs/manual/um/parts/01-chapters.tex	2088	3. WAIVE + DOCUMENT items
-um:guide:spyglass-lint-remediation:4-coding-guideline-updates-docsdevelopmentcoding-guidelinesmd	docs/manual/um/parts/01-chapters.tex	2149	\texorpdfstring{4. Coding-guideline updates (\cref{um:guide:coding-guidelines})}{4. Coding-guideline updates ()}
-um:guide:spyglass-lint-remediation:5-execution-order-verification-for-the-implementing-session	docs/manual/um/parts/01-chapters.tex	2207	5. Execution order \& verification (for the implementing session)
-um:guide:spyglass-lint-remediation:6-open-confirmations-for-the-next-session	docs/manual/um/parts/01-chapters.tex	2253	6. Open confirmations for the next session
-um:guide:spyglass-lint-remediation:a-remove-default-nettype-none-rule-ind-all-files	docs/manual/um/parts/01-chapters.tex	1779	\texorpdfstring{A. Remove \texttt{`default\_\allowbreak{}nettype\ none} (rule IND) --- ALL FILES}{A. Remove (rule IND) --- ALL FILES}
-um:guide:spyglass-lint-remediation:b-blockingnon-blocking-in-always-ff-reset-loops-rules-sm-bnp-w336-nonblockassign	docs/manual/um/parts/01-chapters.tex	1840	\texorpdfstring{B. Blocking→non-blocking in \code{always_ff} reset loops (rules SM\_BNP / W336 / NonBlockAssign)}{B. Blocking→non-blocking in reset loops (rules SM\_BNP / W336 / NonBlockAssign)}
-um:guide:spyglass-lint-remediation:c-guard-non-synthesizable-initial-fatal-readmemh-rules-sm-ign-initial-w430-w213-lint-sv-string	docs/manual/um/parts/01-chapters.tex	1892	\texorpdfstring{C. Guard non-synthesizable \code{initial} / \texttt{\$fatal} / \texttt{\$readmemh} (rules SM\_\allowbreak{}IGN\_\allowbreak{}INITIAL / W430 / W213 / LINT\_\allowbreak{}SV\_\allowbreak{}STRING)}{C. Guard non-synthesizable / / (rules SM\_IGN\_INITIAL / W430 / W213 / LINT\_SV\_STRING)}
-um:guide:spyglass-lint-remediation:d-undriven-boot-rom-memory-read-rule-undriveninterm-ml-rtlsocboot-romsv224	docs/manual/um/parts/01-chapters.tex	1954	\texorpdfstring{D. Undriven boot\_rom memory read (rule UndrivenInTerm-ML) --- \src{rtl/soc/boot_rom.sv:224}}{D. Undriven boot\_rom memory read (rule UndrivenInTerm-ML) --- }
-um:guide:spyglass-lint-remediation:e-empty-blocks-rule-w192	docs/manual/um/parts/01-chapters.tex	1967	E. Empty blocks (rule W192)
-um:guide:spyglass-lint-remediation:f-oversized-index-variable-rule-lint-improper-range-index-rtlgpuwarp-schedulersv111-116	docs/manual/um/parts/01-chapters.tex	2013	\texorpdfstring{F. Oversized index variable (rule LINT\_\allowbreak{}IMPROPER\_\allowbreak{}RANGE\_\allowbreak{}INDEX) --- \src{rtl/gpu/warp_scheduler.sv:111-116}}{F. Oversized index variable (rule LINT\_IMPROPER\_RANGE\_INDEX) --- }
-um:guide:spyglass-lint-remediation:g-signedunsigned-mix-rule-signedunsignedexpr-ml-34-subset-shown	docs/manual/um/parts/01-chapters.tex	2041	\texorpdfstring{G. Signed/\allowbreak{}unsigned mix (rule SignedUnsignedExpr-ML, ×34 subset shown)}{G. Signed/unsigned mix (rule SignedUnsignedExpr-ML, ×34 subset shown)}
-um:guide:supported-instructions	docs/manual/um/parts/01-chapters.tex	398	Supported Instructions
-um:guide:supported-instructions:phase-1-white-check-mark-complete-rv32i-base	docs/manual/um/parts/01-chapters.tex	401	\texorpdfstring{Phase 1 \ok{} (Complete --- RV32I Base)}{Phase 1 (Complete --- RV32I Base)}
-um:guide:supported-instructions:phase-2-white-check-mark-verification-complete-rv32i-zicsr	docs/manual/um/parts/01-chapters.tex	430	\texorpdfstring{Phase 2 \ok{} (Verification Complete --- RV32I + Zicsr)}{Phase 2 (Verification Complete --- RV32I + Zicsr)}
+um:guide:reference-model-and-verification	docs/manual/um/parts/01-chapters.tex	7020	Reference Model (Python)
+um:guide:reference-model-and-verification:verification-strategy	docs/manual/um/parts/01-chapters.tex	7036	Verification Strategy
+um:guide:requirements	docs/manual/um/parts/01-chapters.tex	6646	Requirements
+um:guide:source-archive	docs/manual/um/parts/01-chapters.tex	6802	Source archive
+um:guide:spyglass-lint-remediation	docs/manual/um/parts/01-chapters.tex	1658	Spyglass Lint Remediation Plan (Handoff)
+um:guide:spyglass-lint-remediation:0-ground-rules-context	docs/manual/um/parts/01-chapters.tex	1670	0. Ground rules \& context
+um:guide:spyglass-lint-remediation:1-violation-catalog-disposition-summary	docs/manual/um/parts/01-chapters.tex	1710	1. Violation catalog \& disposition summary
+um:guide:spyglass-lint-remediation:2-fix-items-detailed-instructions	docs/manual/um/parts/01-chapters.tex	1774	2. FIX items --- detailed instructions
+um:guide:spyglass-lint-remediation:3-waive-document-items	docs/manual/um/parts/01-chapters.tex	2087	3. WAIVE + DOCUMENT items
+um:guide:spyglass-lint-remediation:4-coding-guideline-updates-docsdevelopmentcoding-guidelinesmd	docs/manual/um/parts/01-chapters.tex	2148	\texorpdfstring{4. Coding-guideline updates (\cref{um:guide:coding-guidelines})}{4. Coding-guideline updates ()}
+um:guide:spyglass-lint-remediation:5-execution-order-verification-for-the-implementing-session	docs/manual/um/parts/01-chapters.tex	2206	5. Execution order \& verification (for the implementing session)
+um:guide:spyglass-lint-remediation:6-open-confirmations-for-the-next-session	docs/manual/um/parts/01-chapters.tex	2252	6. Open confirmations for the next session
+um:guide:spyglass-lint-remediation:a-remove-default-nettype-none-rule-ind-all-files	docs/manual/um/parts/01-chapters.tex	1778	\texorpdfstring{A. Remove \texttt{`default\_\allowbreak{}nettype\ none} (rule IND) --- ALL FILES}{A. Remove (rule IND) --- ALL FILES}
+um:guide:spyglass-lint-remediation:b-blockingnon-blocking-in-always-ff-reset-loops-rules-sm-bnp-w336-nonblockassign	docs/manual/um/parts/01-chapters.tex	1839	\texorpdfstring{B. Blocking→non-blocking in \code{always_ff} reset loops (rules SM\_BNP / W336 / NonBlockAssign)}{B. Blocking→non-blocking in reset loops (rules SM\_BNP / W336 / NonBlockAssign)}
+um:guide:spyglass-lint-remediation:c-guard-non-synthesizable-initial-fatal-readmemh-rules-sm-ign-initial-w430-w213-lint-sv-string	docs/manual/um/parts/01-chapters.tex	1891	\texorpdfstring{C. Guard non-synthesizable \code{initial} / \texttt{\$fatal} / \texttt{\$readmemh} (rules SM\_\allowbreak{}IGN\_\allowbreak{}INITIAL / W430 / W213 / LINT\_\allowbreak{}SV\_\allowbreak{}STRING)}{C. Guard non-synthesizable / / (rules SM\_IGN\_INITIAL / W430 / W213 / LINT\_SV\_STRING)}
+um:guide:spyglass-lint-remediation:d-undriven-boot-rom-memory-read-rule-undriveninterm-ml-rtlsocboot-romsv224	docs/manual/um/parts/01-chapters.tex	1953	\texorpdfstring{D. Undriven boot\_rom memory read (rule UndrivenInTerm-ML) --- \src{rtl/soc/boot_rom.sv:224}}{D. Undriven boot\_rom memory read (rule UndrivenInTerm-ML) --- }
+um:guide:spyglass-lint-remediation:e-empty-blocks-rule-w192	docs/manual/um/parts/01-chapters.tex	1966	E. Empty blocks (rule W192)
+um:guide:spyglass-lint-remediation:f-oversized-index-variable-rule-lint-improper-range-index-rtlgpuwarp-schedulersv111-116	docs/manual/um/parts/01-chapters.tex	2012	\texorpdfstring{F. Oversized index variable (rule LINT\_\allowbreak{}IMPROPER\_\allowbreak{}RANGE\_\allowbreak{}INDEX) --- \src{rtl/gpu/warp_scheduler.sv:111-116}}{F. Oversized index variable (rule LINT\_IMPROPER\_RANGE\_INDEX) --- }
+um:guide:spyglass-lint-remediation:g-signedunsigned-mix-rule-signedunsignedexpr-ml-34-subset-shown	docs/manual/um/parts/01-chapters.tex	2040	\texorpdfstring{G. Signed/\allowbreak{}unsigned mix (rule SignedUnsignedExpr-ML, ×34 subset shown)}{G. Signed/unsigned mix (rule SignedUnsignedExpr-ML, ×34 subset shown)}
+um:guide:supported-instructions	docs/manual/um/parts/01-chapters.tex	397	Supported Instructions
+um:guide:supported-instructions:phase-1-white-check-mark-complete-rv32i-base	docs/manual/um/parts/01-chapters.tex	400	\texorpdfstring{Phase 1 \ok{} (Complete --- RV32I Base)}{Phase 1 (Complete --- RV32I Base)}
+um:guide:supported-instructions:phase-2-white-check-mark-verification-complete-rv32i-zicsr	docs/manual/um/parts/01-chapters.tex	429	\texorpdfstring{Phase 2 \ok{} (Verification Complete --- RV32I + Zicsr)}{Phase 2 (Verification Complete --- RV32I + Zicsr)}
 um:part:integration-guide	docs/manual/um/parts/02-integration.tex	1	Integration guide

@@ -1,11 +1,11 @@
 # xezim v0.11.7 Comprehensive Evaluation Report — v2
 
+**Status**: work in progress. xezim is still in development, so no result here is a final verdict.  
 **Date**: 2026-12-09 (v2 initial) / 2026-12-09 (v2.1 extended) / 2026-12-09 (v2.2 comprehensive)  
 **xezim version**: 0.11.7, git `ff1c120a` (2026-12-06)  
 **Reference simulators**: VCS X-2025.06-SP2, Xcelium (xrun) 25.09-s003  
 **Test suite**: `cvt_xezim_eval` harness, 172 cases across 30+ categories (v2.2)  
 **Results storage**: `/nobackup/cng11/xezim_eval/`
-
 ---
 
 ## Executive Summary

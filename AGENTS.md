@@ -29,6 +29,7 @@ The books in `docs/manual/` are the source of truth. Refer to them. Do not rely 
 | Phase 7 PLL | Done | Stages M-a to M-c. |
 | DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. The ATPG coverage gate and the delay faults are open. |
 | FPGA prototype | In progress | The Vivado flow for the Nexys Video board exists. Nothing has run on hardware. |
+| Xezim simulator evaluation | In progress | Xezim is still in development. It is not part of the regression or CI (`tm:dec:xezim-later-evaluations`). |
 
 These caveats always apply. Read them before you quote any result.
 
@@ -68,7 +69,7 @@ and the run histories in `docs/manual/cr/`.
 | `sim/` | Simulation Makefile and sim support |
 | `pnr/` | Physical design: `sky130/`, `asap7/`, `freepdk45/`, `constraints/`, `commercial/`, `config/` |
 | `tools/` | Scripts: `verif/`, `docs/`, `eda/`, `setup/`, `cdc/`, `dft/`, `formal/`, `fpga/`, `fw/`, `hls/`, `sim_compare/` |
-| `docs/` | Documents: the four books in `docs/manual/`, `docs/README.md`, the README figures in `docs/assets/`, simulator reports in `docs/verification/` |
+| `docs/` | Documents: the four books in `docs/manual/`, `docs/README.md`, the README figures in `docs/assets/` |
 | `dft/` | Tessent flows for scan and MBIST evaluation |
 | `fpga/` | FPGA board files (`nexys_video/`) |
 | `hls/` | High-level synthesis flows |
@@ -214,8 +215,7 @@ bd prime                 # full command reference
 ## 10. Documentation rules
 
 Project documentation is in four LaTeX books in `docs/manual/`. Each book builds to a PDF.
-Do not add Markdown files to `docs/`. The files there are `docs/README.md` and two Xezim reports in
-`docs/verification/`. `Doc: tm:dec:xezim-later-evaluations` summarises the reports. Local `README.md` files next to the code stay Markdown.
+No Markdown file remains in `docs/` except `docs/README.md`. Do not add one. Local `README.md` files next to the code stay Markdown.
 
 | Book | Directory | Content |
 | :--- | :-------- | :------ |
