@@ -473,3 +473,65 @@ def test_site_named_after_a_wire_without_a_driver_is_still_an_error():
     b = _Blif("u_dut._05258_", "$false")
     with pytest.raises(SystemExit):
         ua._site_pin(b, _Cells({}), "u_dut._05258_")
+
+
+_TWO_LIB = """module sky130_fd_sc_hd__buf_1(A, X);
+  input A;
+  output X;
+  assign X = A;
+endmodule
+"""
+
+# `g1` and `net1` exist in both modules, as in the flat SoC + CPU macro netlist.
+_TWO_NL = """module top (pin_i, pin_o);
+ input pin_i;
+ output pin_o;
+ wire net1;
+ assign tied = 1'b0;
+ sky130_fd_sc_hd__buf_1 g1 (.A(pin_i),
+    .X(net1));
+ child u_c (.a_i(net1),
+    .b_i({\\bus[1] ,
+    tied}),
+    .y_o(from_c));
+ sky130_fd_sc_hd__buf_1 g2 (.A(from_c),
+    .X(pin_o));
+endmodule
+module child (a_i,
+    b_i,
+    y_o);
+ input a_i;
+ input [1:0] b_i;
+ output y_o;
+ wire net1;
+ assign y_o = net9;
+ sky130_fd_sc_hd__buf_1 g1 (.A(\\b_i[0] ),
+    .X(net1));
+ sky130_fd_sc_hd__buf_1 g3 (.A(a_i),
+    .X(net9));
+endmodule
+"""
+
+
+def _two_module_design(tmp_path):
+    import audit_graph as ag
+
+    (tmp_path / "n.v").write_text(_TWO_NL)
+    (tmp_path / "l.v").write_text(_TWO_LIB)
+    return ag.CellDesign(tmp_path / "n.v", tmp_path / "l.v")
+
+
+def test_same_instance_name_in_two_modules_stays_two_cells(tmp_path):
+    cd = _two_module_design(tmp_path)
+    assert set(cd.cells) == {"g1", "g2", "u_c.g1", "u_c.g3"}
+    assert cd.driver["net1"] == ("g1", "X")
+    assert cd.driver["u_c.net1"] == ("u_c.g1", "X")
+
+
+def test_child_ports_connect_to_the_parent_nets(tmp_path):
+    cd = _two_module_design(tmp_path)
+    assert cd.loads["net1"] == [("u_c.g3", "A")]  # input port
+    assert cd.loads["tied"] == [("u_c.g1", "A")]  # bit 0 of a concatenation
+    assert cd.driver["from_c"] == ("u_c.g3", "X")  # output port behind an `assign`
+    assert cd.loads["from_c"] == [("g2", "A")]
+    assert cd.simulate({})["u_c.net1"] == 0  # the exclusion tie crosses the boundary

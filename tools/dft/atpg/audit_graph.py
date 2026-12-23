@@ -538,6 +538,66 @@ class CellModel:
         return dict(zip(self.outputs, res))
 
 
+NL_MODULE_RE = re.compile(r"^module\s+(\S+?)\s*\((.*?)^endmodule", re.M | re.S)
+NL_PORT_RE = re.compile(r"^\s*(?:input|output|inout)\s+(?:\[(\d+):(\d+)\]\s*)?(\S+?)\s*;", re.M)
+NL_CONN_RE = re.compile(r"\.(\w+)\s*\(\s*(\{[^}]*\}|[^(){}]*?)\s*\)", re.S)
+NL_ALIAS_RE = re.compile(r"^\s*assign\s+([^=;]+?)\s*=\s*([^=;']+?)\s*;", re.M)
+
+
+def _port_map(ports: Sequence[Tuple[str, str, str]], conns: Dict[str, str]) -> Dict[str, str]:
+    """Child port bit -> parent net, from the port declarations and the connections of one instance."""
+    out: Dict[str, str] = {}
+    for msb, lsb, name in ports:
+        conn = conns.get(name, "")
+        nets = [netlist_lib.norm(n) for n in conn.strip("{}").split(",")] if conn else []
+        bits = [f"{name}[{i}]" for i in range(int(msb), int(lsb) - 1, -1)] if msb else [name]
+        if nets and len(nets) != len(bits):
+            raise SystemExit(f"port {name}: {len(bits)} bits but {len(nets)} nets connected")
+        out.update({b: n for b, n in zip(bits, nets) if n})
+    return out
+
+
+def elaborate(text: str) -> Tuple[Dict[str, "netlist_lib.Cell"], Dict[str, int], Dict[str, str]]:
+    """(cells, exclusion ties, alias) of a netlist of one module, or of a top module with macro modules one level down.
+    A child instance or net gets the prefix `<instance>.`, as Yosys `flatten` names it, so equal names in two modules stay
+    apart. A child port bit takes the name of the parent net. `alias` maps a parent net to the child net that an `assign`
+    puts on an output port."""
+    mods = dict(NL_MODULE_RE.findall(text))
+    inst_of: Dict[str, List[Tuple[str, str, str]]] = {}
+    for parent, body in mods.items():
+        for child in mods:
+            for inst, conns in re.findall(rf"^\s*{re.escape(child)}\s+(\S+)\s*\((.*?)\)\s*;", body, re.M | re.S):
+                inst_of.setdefault(parent, []).append((child, netlist_lib.norm(inst), conns))
+    children = {c for v in inst_of.values() for c, _, _ in v}
+    tops = [m for m in mods if m not in children]
+    if len(mods) < 2:
+        ties = {netlist_lib.norm(n): int(v) for n, v in ASSIGN_TIE_RE.findall(text)}
+        return {c.inst: c for c in netlist_lib.iter_cells(text)}, ties, {}
+    if len(tops) != 1 or any(p in children for p in inst_of):
+        raise SystemExit(f"netlist hierarchy not supported: tops {tops}, instances in {sorted(inst_of)}")
+    top = tops[0]
+    cells = {c.inst: c for c in netlist_lib.iter_cells(mods[top])}
+    ties = {netlist_lib.norm(n): int(v) for n, v in ASSIGN_TIE_RE.findall(mods[top])}
+    alias: Dict[str, str] = {}
+    for child, inst, conns in inst_of.get(top, []):
+        pm = _port_map(NL_PORT_RE.findall(mods[child]), dict(NL_CONN_RE.findall(conns)))
+
+        def net(n: str) -> str:
+            return pm.get(n) or (n if LIT_RE.match(n) else f"{inst}.{n}")
+
+        for c in netlist_lib.iter_cells(mods[child]):
+            name = f"{inst}.{c.inst}"
+            cells[name] = netlist_lib.Cell(c.typ, name, {p: net(n) for p, n in c.pins.items()})
+        ties.update({net(netlist_lib.norm(n)): int(v) for n, v in ASSIGN_TIE_RE.findall(mods[child])})
+        for dst, src in NL_ALIAS_RE.findall(mods[child]):
+            d, sname = netlist_lib.norm(dst), netlist_lib.norm(src)
+            if d in pm:
+                alias[pm[d]] = net(sname)
+    if alias:
+        cells = {k: c._replace(pins={p: alias.get(n, n) for p, n in c.pins.items()}) for k, c in cells.items()}
+    return cells, ties, alias
+
+
 class CellDesign:
     """Cell instances, drivers and loads of the Verilog netlist, three-valued constants with named roots."""
 
@@ -546,9 +606,8 @@ class CellDesign:
         for name, _, body in MOD_RE.findall(Path(libcells).read_text()):
             self.models[name] = CellModel(name, body)
         text = Path(netlist).read_text(errors="replace")
-        self.cells = {c.inst: c for c in netlist_lib.iter_cells(text)}
         # `assign net = 1'bV;` lines are the exclusions of the cut: an unscanned flop removed, its Q tied to the reset value
-        self.assign_tie: Dict[str, int] = {netlist_lib.norm(n): int(v) for n, v in ASSIGN_TIE_RE.findall(text)}
+        self.cells, self.assign_tie, alias = elaborate(text)
         self.driver: Dict[str, Tuple[str, str]] = {}
         self.loads: Dict[str, List[Tuple[str, str]]] = {}
         for inst, c in self.cells.items():
@@ -559,6 +618,10 @@ class CellDesign:
                     self.driver[net] = (inst, pin)
                 else:
                     self.loads.setdefault(net, []).append((inst, pin))
+        for name, net in alias.items():  # the parent name of a child output still finds the net
+            if net in self.driver:
+                self.driver[name] = self.driver[net]
+            self.loads[name] = self.loads.setdefault(net, [])
 
     def simulate(self, roots: Dict[str, int], assigns: bool = True, drop: Sequence[str] = ()) -> Dict[str, int]:
         """Net -> 0/1 for nets forced constant by `roots` (top-level nets held), the tie cells and literal pins, and (with
