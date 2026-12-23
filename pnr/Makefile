@@ -618,6 +618,7 @@ SKY130_CPU_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/cpu/core/rv32i_pipeline_pkg.sv \
 	$(PROJECT_ROOT)/rtl/mem/rv32i_cache_pkg.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mem_collar.sv \
+	$(PROJECT_ROOT)/rtl/soc/dft/sram_obs.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctrl.sv \
 	$(PROJECT_ROOT)/rtl/cpu/core/rv32i_alu.sv \
 	$(PROJECT_ROOT)/rtl/cpu/core/rv32i_branch_comp.sv \
@@ -1082,6 +1083,7 @@ CPU_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/cpu/core/rv32i_pipeline_pkg.sv \
 	$(PROJECT_ROOT)/rtl/mem/rv32i_cache_pkg.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mem_collar.sv \
+	$(PROJECT_ROOT)/rtl/soc/dft/sram_obs.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctrl.sv \
 	$(PROJECT_ROOT)/rtl/mem/rv32i_clock_gate.sv \
 	$(PROJECT_ROOT)/rtl/cpu/core/rv32i_alu.sv \

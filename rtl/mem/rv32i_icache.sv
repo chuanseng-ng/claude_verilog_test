@@ -149,6 +149,15 @@ module rv32i_icache (
         .addr1_m_o  (tag_addr1_m)
     );
 
+    // Observe flops on the macro input nets, after the collar. Port 1 is a tie-off and is not observed.
+    sram_obs #(
+        .N (46),
+        .K (11)
+    ) u_tag_obs (
+        .clk_i (clk),
+        .obs_i ({tag_csb0_m, tag_web0_m, tag_wmask0_m, tag_addr0_m, tag_din0_m})
+    );
+
     sky130_sram_1kbyte_1rw1r_32x256_8 u_tag_sram (
         .clk0   (clk),
         .csb0   (tag_csb0_m),
@@ -251,6 +260,15 @@ module rv32i_icache (
                 .din0_m_o   (d_din0_m),
                 .csb1_m_o   (d_csb1_m),
                 .addr1_m_o  (d_addr1_m)
+            );
+
+            // Observe flops, see u_tag_obs.
+            sram_obs #(
+                .N (46),
+                .K (11)
+            ) u_data_obs (
+                .clk_i (clk),
+                .obs_i ({d_csb0_m, d_web0_m, d_wmask0_m, d_addr0_m, d_din0_m})
             );
 
             sky130_sram_1kbyte_1rw1r_32x256_8 u_data_sram (

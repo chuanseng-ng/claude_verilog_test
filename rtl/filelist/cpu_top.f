@@ -49,12 +49,13 @@
 +incdir+rtl/cpu/core/pipeline
 +incdir+rtl/cpu
 
-// ---- RTL (29 files, packages first) ----
+// ---- RTL (30 files, packages first) ----
 rtl/soc/axi_pkg.sv
 rtl/soc/soc_addr_map_pkg.sv
 rtl/cpu/core/rv32i_pipeline_pkg.sv
 rtl/mem/rv32i_cache_pkg.sv
 rtl/soc/dft/mem_collar.sv
+rtl/soc/dft/sram_obs.sv
 rtl/soc/dft/mbist_ctrl.sv
 rtl/mem/rv32i_clock_gate.sv
 rtl/cpu/core/rv32i_alu.sv

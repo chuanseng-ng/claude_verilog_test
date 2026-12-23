@@ -27,6 +27,7 @@ $R/cpu/core/pipeline/rv32i_pipeline_if.sv $R/cpu/core/pipeline/rv32i_pipeline_id
 $R/cpu/core/pipeline/rv32i_pipeline_ex1c.sv $R/cpu/core/pipeline/rv32i_pipeline_ex1b.sv $R/cpu/core/pipeline/rv32i_pipeline_ex2.sv
 $R/cpu/core/pipeline/rv32i_pipeline_mem.sv $R/cpu/core/pipeline/rv32i_pipeline_wb.sv
 $R/mem/rv32i_icache.sv $R/mem/rv32i_dcache.sv $R/mem/rv32i_cache_arbiter.sv $R/cpu/core/rv32i_core.sv $R/cpu/rv32i_cpu_top.sv"
+[ ! -f "$R/soc/dft/sram_obs.sv" ] || FILES="$R/soc/dft/sram_obs.sv $FILES"   # absent in older trees
 FILES="$(echo $FILES)"   # collapse newlines: a yosys script command must be one line
 STUB="$HERE/../../../../pnr/sky130/sky130_sram_1kbyte_1rw1r_32x256_8_stub.v"
 OPT='opt_expr

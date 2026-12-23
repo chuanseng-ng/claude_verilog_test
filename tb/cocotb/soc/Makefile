@@ -440,6 +440,7 @@ MBIST_CPU_MACRO_SOURCES = \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
 	$(RTL)/soc/dft/mem_collar.sv \
+	$(RTL)/soc/dft/sram_obs.sv \
 	$(RTL)/soc/dft/soc_mbist.sv \
 	$(SOC_DIR)/sram_fi_core.sv \
 	$(SOC_DIR)/sky130_sram_fi_wrappers.sv \
