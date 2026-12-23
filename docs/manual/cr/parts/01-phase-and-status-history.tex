@@ -216,7 +216,8 @@ This status replaces the status of 2026-10-15 below. The details are in \cref{tm
   The audit of the untestable faults lowers the estimate to 98.97 \% (98.78 \% to 99.14 \%).
   The ATPG runs with the corrected cut are done and audited (2026-12-23): fabric 99.69 \% and CPU macro 99.86 \%.
   The CPU value is for the pattern set of 2026-12-24. The first set gave 99.91 \%, but it ignored a defect of the CPU scan chains (bead \code{16bm}).
-  Both are above the gate. The replay of these patterns, the X-aware restatement and the delay faults are open.
+  Both are above the gate. A sample replay of the flat patterns on the gate netlist agrees with the grade (2026-12-24).
+  The X-aware restatement and the delay faults are open.
 \item
   \textbf{Sky130 SoC harden.} \code{RUN_2026-11-28_02-25-03} has clean hold, LVS and routing DRC.
   Setup fails at max\_ss ($-0.376$ ns) and at nom\_ss ($-0.125$ ns) at 40 MHz.

@@ -27,7 +27,7 @@ The books in `docs/manual/` are the source of truth. Refer to them. Do not rely 
 | Phase 5 SoC | Done (2026-06-24) | The latest ASAP7 timing point does not close at 1750 ps (see caveats). |
 | Phase 6 IP | Done (2026-10-05) | Sky130 batched harden passed. |
 | Phase 7 PLL | Done | Stages M-a to M-c. |
-| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. Audited ATPG test coverage is above the 99.0 % gate. The replay of those patterns, the X-aware restatement and the delay faults are open. |
+| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. Audited ATPG test coverage is above the 99.0 % gate. A sample replay on the gate netlist agrees. The X-aware restatement and the delay faults are open. |
 | FPGA prototype | In progress | The Vivado flow for the Nexys Video board exists. Nothing has run on hardware. |
 | Xezim simulator evaluation | In progress | Xezim is still in development. It is not part of the regression or CI (`tm:dec:xezim-later-evaluations`). |
 
