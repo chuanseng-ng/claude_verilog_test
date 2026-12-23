@@ -2605,10 +2605,10 @@ pins: an ASAP7 SoC P\&R against them fails at macro pin match until
 
 \textbf{Pins} (\src{pnr/sky130/cpu/pin_order.cfg}): 6 added at the end
 of the N edge (401 -\textgreater{} 407 signal bits; every port bit
-matches exactly one entry {[}M{]}). \src{pnr/asap7/cpu/pin_order.cfg} is
-\textbf{unchanged}: the ASAP7 CPU harden will fail loudly in
-\code{io_place.py} (design pin missing from the file) until
-\code{j41m.13} adds them; it could not complete on this host anyway
+matches exactly one entry {[}M{]}). \src{pnr/asap7/cpu/pin_order.cfg}
+names the scan and MBIST ports at the end of the W edge
+(\cref{cr:pd:colab-remote-trials}). The committed ASAP7 macro views do
+not have them until \code{j41m.13} re-hardens the macro
 (\code{ma7}/\code{lxv}/\code{2kn}).
 
 \textbf{Checks} {[}M{]}:
@@ -5639,9 +5639,8 @@ equals the real 1 KB simulation model), the extended \code{soc_jtag},
 \item
   ASAP7 CPU macro views are not touched (shelved:
   ma7/\allowbreak{}lxv/\allowbreak{}2kn);
-  \src{pnr/asap7/cpu/pin_order.cfg} is an explicit list that already
-  lacked the scan pins and still lacks the MBIST pins: j41m.13 must add
-  both when the ASAP7 macro is regenerated.
+  \src{pnr/asap7/cpu/pin_order.cfg} names the scan and MBIST pins;
+  j41m.13 regenerates the ASAP7 macro views with them.
 \end{enumerate}
 
 \subsection{\texorpdfstring{CPU-macro collar-local compare (bead

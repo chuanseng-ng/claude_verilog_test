@@ -4699,6 +4699,10 @@ passes
 on the command line; \code{config.json} still says
 \texttt{RUN\_\allowbreak{}KLAYOUT\_\allowbreak{}DRC:\allowbreak{}\ true}.
 Re-run the plain target on a larger host to recover it.
+A KLayout DRC of the GDS of \code{RUN_2026-10-28_05-14-30} ran on a
+50 GB remote host outside LibreLane: 111 violations, all inside OpenRAM
+SRAM macro cells, peak memory more than 15 GB
+(\cref{cr:pd:colab-remote-trials}).
 
 \textbf{Hold: 71 → 3 → 0.} The first attempt showed 71 hold violations
 including 2 at the gated \code{max_tt} corner. Root cause (bead
