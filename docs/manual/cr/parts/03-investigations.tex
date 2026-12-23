@@ -3646,3 +3646,35 @@ Can the TAP raise \code{tap_scan} in every PMU mode? Yes. From the RTL: \code{ta
 Limits. The state \code{SCAN_TAP} says that every rail is ON. The RTL does not do this: the PMU is not overridden by the TAP scan mode, and the clamps do not depend on it. This is the same documented limit as for \code{SCAN}. The checker reads text. It does not check what drives \code{tap_scan}, and a change that keeps the shape of the OR and swaps only the source of a term is not seen.
 
 \end{record}
+
+\section{Remote runs on a Colab high-RAM VM}\label{cr:pd:colab-remote-trials}
+
+\begin{record}
+
+Date 2026-12-23. The owner asked whether a Google Colab VM helps with the run time and the memory limit of this 15 GB host. The VM had 8 cores, 50 GB of RAM and 226 GB of disk, Ubuntu 24.04. The tools were not installed on the VM. The Nix runtime closure of the local LibreLane shell (675 store paths) and the PDK tree were copied to the same absolute paths, so the tool versions were those of this host. The environment file was made from an allow-list of variables, because the full environment of the host contained secrets. Uploads larger than about 100 MB failed, so the bundle went up in parts of 50 MB with a checksum on each.
+
+\end{record}
+
+\begin{record}
+
+Stability, measured, one run. A job held 30 GB resident for 2 h. The connection stayed up and the job ended with exit 0. The first command of a session was lost at start two times out of three. A retry ran.
+
+\end{record}
+
+\begin{record}
+
+Sky130 SoC KLayout DRC, measured, one run. Input: the GDS of \code{RUN_2026-10-28_05-14-30}, which skipped KLayout DRC on this host. The sha256 on the VM matched the local file. KLayout 0.30.7, deck \code{sky130A_mr.drc}, options \code{feol}, \code{beol}, \code{offgrid} and \code{seal} on, \code{floating_metal} off, 8 threads. Wall time 17,245 s. Peak memory 17 GB in 20 s samples and 30.1 GB from the process accounting; both are more than the memory of this host. Result: 111 violations. All 111 are in cells of the OpenRAM SRAM macros: \code{sky130_fd_bd_sram__openram_sense_amp} 73, \code{sky130_sram_1kbyte_1rw1r_32x256_8_sense_amp_array} 32, \code{sky130_fd_bd_sram__openram_write_driver} 2, and 4 in the bank, mask register and top cells of the 4 KB SRAM. No violation is in a standard cell or in the routing of the design. By rule: m1.2 32, licon.2 24, poly.2 15, licon.5 12, licon.1 5, licon.4\_a 5, ct.1\_b 4, difftap.3 3, licon.3, licon.4, li.3 and via2.2 2 each, npc.2, m2.2 and m3.2 1 each. The run of 2026-07-30 had 4 KLayout violations, also inside the macros. This result is not yet in the flow reports of the run, because it ran outside LibreLane. The report file is not in the repository.
+
+\end{record}
+
+\begin{record}
+
+ASAP7 CPU harden, sensing trial, measured, one run, result not adopted. Configuration \code{pnr/asap7/cpu/config.json} with the sv2v netlist of the current RTL and the skip list of \code{make librelane-asap7}. The first attempts stopped at \code{Odb.CustomIOPlacement}: \code{pnr/asap7/cpu/pin_order.cfg} did not name the seven scan and MBIST ports, and a port of 2 bits does not match a plain name. With the ports added in a copy on the VM, run \code{RUN_2026-12-23_02-02-25} reached \code{OpenROAD.STAPostPNR} after 2,861 s. Peak memory of one child process 11.0 GB. Longest steps: detailed routing 18.7 min, global placement 9.5 min. Detailed routing stopped at 70 percent of iteration 0 with 114,026 violations and \code{DRT-0255} errors (no maze path), and RCX wrote no SPEF, so the post-route STA failed. This is the failure of the runs of bead \bead{lxv} (108,716 violations). Setup slack at mid-route was -232.8 ps at the 780 ps clock, and hold slack +11.3 ps. The 50 GB host did not change the routing result, so memory is not the cause of this failure.
+
+\end{record}
+
+\begin{record}
+
+Change, owner decision. The seven ports are added to the W edge of \code{pnr/asap7/cpu/pin_order.cfg}, in the form that passed the trial. The ASAP7 macro views are not changed. Bead \bead{j41m.13} stays open for the re-harden.
+
+\end{record}
