@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-11-07T08:21:42+08:00",
+  "updated_at": "2026-12-23T22:37:36+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -106,6 +106,11 @@
         "module": "pmu",
         "category": "parameter",
         "claim": "bead 3ogd: ISO_ACK_TIMEOUT=255 covers a cpu_core_clk up to ~80x slower than clk_i by the ~(3R+3) round-trip estimate; measured round trip only at R=1/3/8 (and 3/7)"
+      },
+      {
+        "module": "sram_obs in rv32i_icache/rv32i_dcache",
+        "category": "cdc",
+        "claim": "The observed collar outputs and the observe flops are all in the cache clk domain; no CDC tool was run."
       }
     ]
   },
@@ -2359,6 +2364,42 @@
       "suggested_next_step": "proceed",
       "reason": "B7 RedHawk IR, three arms, INDICATIVE only: static worst VPWR+VGND 23.9/18.0/24.7 mV (ICC2 b6/Innovus b6/OpenROAD, <1.4%), EM 0 violations; dynamic worst avgTW 10.7/9.1/4.4% with estimated decap and default currents (decap-dependent); pd.signoff not set (scoped step, tech file uncorrelated, no APL)",
       "constraint_ref": "power.ir_drop_pct_max"
+    },
+    {
+      "timestamp": "2026-12-23T22:37:36+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "design_input_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32 sram_obs on the CPU cache SRAMs: check_design_inputs on rtl/filelist/cpu_top.f gave 0 errors and 0 warnings (30 sources).",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-23T22:37:36+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32: Verilator lint of rv32i_cpu_top, both SRAM arms, 0 errors and the same warning set as before the change.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-23T22:37:36+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "synth_check",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32: sv2v+Yosys keeps 10 sram_obs instances and 110 flops (5299 to 5409), none without keep; STA, area and cocotb regression NOT RUN, verification is next.",
+      "constraint_ref": null
     }
   ],
   "fix_requests": [
