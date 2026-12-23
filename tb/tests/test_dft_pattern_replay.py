@@ -151,7 +151,12 @@ def test_run_replay_parses_the_tb_result_line_and_treats_any_mismatch_as_detecti
 
 
 def test_input_index_finds_a_free_reset_pin_and_reports_a_tied_one():
-    free = {"inputs": [{"kind": "clock", "name": "clk_i"}, {"kind": "pin", "name": "scan_rst_ni", "port": "scan_rst_ni", "bit": None}]}
+    free = {
+        "inputs": [
+            {"kind": "clock", "name": "clk_i"},
+            {"kind": "pin", "name": "scan_rst_ni", "port": "scan_rst_ni", "bit": None},
+        ]
+    }
     tied = {"inputs": [{"kind": "fixed", "name": "scan_rst_ni", "value": 1}]}
     assert rv.input_index(free, "scan_rst_ni") == 1
     assert rv.input_index(tied, "scan_rst_ni") == -1

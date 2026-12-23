@@ -172,7 +172,10 @@ def test_clone_of_a_different_function_is_a_different_root(tmp_path):
 
 
 def test_a_falling_edge_flop_after_a_rising_edge_flop_fails(tmp_path):
-    """The pair holds one bit in shift.  The accepted count must match exactly, and the reverse order is good."""
+    """The pair holds one bit in shift.
+
+    The accepted count must match exactly, and the reverse order is good.
+    """
     inv = "  sky130_fd_sc_hd__inv_2 ci (.A(clk), .Y(clk_n));\nendmodule"
     bad = GOOD.replace("f1 (.CLK(clk)", "f1 (.CLK(clk_n)").replace("endmodule", inv)
     r = run(tmp_path, bad)

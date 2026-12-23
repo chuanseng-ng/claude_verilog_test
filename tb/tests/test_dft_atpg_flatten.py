@@ -1,4 +1,8 @@
-"""flatten_netlist.py: one flat module from a top netlist and one macro netlist, with names that cannot collide."""
+"""flatten_netlist.py: one flat module from a top netlist and one macro netlist.
+
+The names of the two modules cannot collide.
+"""
+
 import sys
 from pathlib import Path
 

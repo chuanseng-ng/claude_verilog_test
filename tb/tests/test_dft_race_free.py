@@ -279,7 +279,10 @@ def test_fsm_behind_clock_gate_latch(tmp_path):
 
 
 def test_shadow_of_a_flattened_macro_cell_is_an_escaped_name():
-    """A cell of a flattened macro has a dot in its name, so its shadow copy needs an escaped identifier."""
+    """A cell of a flattened macro has a dot in its name.
+
+    So its shadow copy needs an escaped identifier.
+    """
     text = (
         "module soc_top (clk, d, y);\n"
         "  sky130_fd_sc_hd__dfxtp_1 _1_ (.CLK(clk), .D(d), .Q(q1));\n"
