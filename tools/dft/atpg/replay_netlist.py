@@ -86,6 +86,8 @@ def inject_pins(text: str, top: str, faults: List[Tuple[str, str, str, int]]) ->
 
     input pin  .A(net) -> .A(cvtf_k)  with  assign cvtf_k = fsel_k ? V : net   (branch fault: only this instance sees it)
     output pin .Y(net) -> .Y(cvtf_k)  with  assign net = fsel_k ? V : cvtf_k   (stem fault: every load sees it)
+    A cell with a race-free shadow copy (race_free.py, instance rf_<name>) gets the fault in both copies: the flops read the
+    shadow copy, so a fault in the original alone is not observable.
     Same semantics as pin_inject.inject, but it finds instances with the CELL_RE of the OpenROAD netlists (pins on the instance line).
     """
     spans = {norm(m.group(2)): m for m in CELL_RE.finditer(text)}
@@ -100,17 +102,22 @@ def inject_pins(text: str, top: str, faults: List[Tuple[str, str, str, int]]) ->
         edits.setdefault(inst, []).append((k, pin, d, v, 0))
     decls, assigns = [], []
     repl: List[Tuple[int, int, str]] = []
-    for inst, lst in edits.items():
+    targets = [(inst, lst, "") for inst, lst in edits.items()]
+    targets += [(f"rf_{inst}", lst, "_rf") for inst, lst in edits.items() if f"rf_{inst}" in spans]
+    for inst, lst, sfx in targets:
         m = spans[inst]
         body = m.group(3)
         for k, pin, d, v, _ in lst:
+            if sfx and f".{pin}(" not in body:
+                continue  # the shadow copy drives only the outputs that a flop reads
+            wire = f"cvtf_{k}{sfx}"
             pm = re.search(rf"\.{re.escape(pin)}\(([^()]*)\)", body)
             if not pm or not pm.group(1).strip():
                 raise SystemExit(f"pin {inst}.{pin}: no connection in the netlist")
             net = raw(pm.group(1))
-            body = body[:pm.start()] + f".{pin}(cvtf_{k})" + body[pm.end():]
-            decls += [f"  wire cvtf_{k};"]
-            assigns.append(f" assign cvtf_{k} = fsel_{k} ? 1'b{v} : {net};" if d == "in" else f" assign {net} = fsel_{k} ? 1'b{v} : cvtf_{k};")
+            body = body[:pm.start()] + f".{pin}({wire})" + body[pm.end():]
+            decls += [f"  wire {wire};"]
+            assigns.append(f" assign {wire} = fsel_{k} ? 1'b{v} : {net};" if d == "in" else f" assign {net} = fsel_{k} ? 1'b{v} : {wire};")
         repl.append((m.start(3), m.end(3), body))
     for a, b, new in sorted(repl, reverse=True):
         text = text[:a] + new + text[b:]

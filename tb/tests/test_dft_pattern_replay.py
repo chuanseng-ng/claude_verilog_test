@@ -155,3 +155,17 @@ def test_input_index_finds_a_free_reset_pin_and_reports_a_tied_one():
     tied = {"inputs": [{"kind": "fixed", "name": "scan_rst_ni", "value": 1}]}
     assert rv.input_index(free, "scan_rst_ni") == 1
     assert rv.input_index(tied, "scan_rst_ni") == -1
+
+
+def test_inject_pins_puts_the_fault_in_the_race_free_shadow_copy_too():
+    """The flops read the shadow copy, so a fault in the original cell alone would never be seen."""
+    text = (
+        "module top (a, y);\n"
+        "  sky130_fd_sc_hd__inv_1 \\u_m._1_ (.A(a), .Y(n1));\n"
+        "  sky130_fd_sc_hd__inv_1 \\rf_u_m._1_ (.A(rf_net0), .Y(rf_net1));\n"
+        "endmodule\n"
+    )
+    out = rn.inject_pins(text, "top", [("u_m._1_", "A", "in", 1)])
+    assert "assign cvtf_0 = fsel_0 ? 1'b1 : a;" in out
+    assert "assign cvtf_0_rf = fsel_0 ? 1'b1 : rf_net0;" in out
+    assert out.count("input fsel_0;") == 1
