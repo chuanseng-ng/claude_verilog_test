@@ -276,3 +276,18 @@ def test_fsm_behind_clock_gate_latch(tmp_path):
     fixed, info = race_free.shadow(FSM_NETLIST, names)
     assert info["clock_latch_d_kept"] == 1
     assert _build_run(vb, pdk, tmp_path / "fixed", fixed) == want
+
+
+def test_shadow_of_a_flattened_macro_cell_is_an_escaped_name():
+    """A cell of a flattened macro has a dot in its name, so its shadow copy needs an escaped identifier."""
+    text = (
+        "module soc_top (clk, d, y);\n"
+        "  sky130_fd_sc_hd__dfxtp_1 _1_ (.CLK(clk), .D(d), .Q(q1));\n"
+        "  sky130_fd_sc_hd__buf_1 \\u_cpu._2_ (.A(q1), .X(\\u_cpu.n ));\n"
+        "  sky130_fd_sc_hd__dfxtp_1 \\u_cpu._3_ (.CLK(clk), .D(\\u_cpu.n ), .Q(y));\n"
+        "endmodule\n"
+    )
+    out, info = race_free.shadow(text, ["_1_"])
+    assert info["shadow_cells"] == 2
+    assert "sky130_fd_sc_hd__dfxtp_1 rf__1_ (" in out
+    assert "sky130_fd_sc_hd__buf_1 \\rf_u_cpu._2_  (" in out

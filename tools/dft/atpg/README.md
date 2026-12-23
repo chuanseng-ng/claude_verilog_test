@@ -91,6 +91,7 @@ cell-pin cut (`cut5`, 21,660 patterns of run B3).  Heavy outputs: `/nobackup/cla
 | File | Role |
 |---|---|
 | `pattern_map.py` | cut `.inputs` / `.latch` Q / `.outputs` / latch D -> (chain, position) or pin or black-box port or fixed value; chain order from the SCD walk through hold buffers; refuses unmapped bits; masks the 94 hold-masked D bits; checks that a clock PI reaches no data endpoint.  Pure helpers: `chain_load_stream`, `chain_unload_stream`.  Pytest: `tb/tests/test_dft_pattern_map.py` |
+| `flatten_netlist.py` | puts the CPU macro netlist into the SoC netlist as one module for the replay of a flat cut; each macro name gets the prefix `u_cpu.`, as in the cut |
 | `replay_netlist.py` | rewrites the post-fill netlist for simulation: the 3 black boxes and the unscanned free latch become `rp_fv` / `rp_ov` vectors, single stuck-at faults at instance pins get runtime selects `fsel_k` (one build serves all faults), wrapper `replay_top` with `pi_vec` / `po_vec` |
 | `replay_vectors.py` | selected patterns + `quaigh simulate --expose-ff` expected response -> `pi/po/ld/ex/mk.hex` and `params_h.h` |
 | `replay_main.cpp`, `build_replay.sh` | Verilator 5.048 build of the gate netlist with the PDK functional models (`VL_OPT=-O0` about 36 min, `-Os` about 50 min, 3.8 GiB RSS) and a separate C++ harness (seconds to rebuild): modes `flush`, `pat`, `tapid`; `+tap=0|1`, `+fault=k`, `+npat=N`, `+dump=chain`, `+bypass=0` |

@@ -57,6 +57,11 @@ def scan_in_index(plan):
     return first
 
 
+def input_index(plan, port):
+    """Index of the one-bit pin `port` in the cut inputs, or -1 when the cut ties it."""
+    return next((i for i, x in enumerate(plan["inputs"]) if x["kind"] == "pin" and x.get("port") == port), -1)
+
+
 def po_mask_words(plan, ports):
     """Compare mask of the cut outputs, 32 bit words: 0 for a `pin` output of one of `ports` (not strobed in capture)."""
     return words(["0" if x["kind"] == "pin" and x.get("port") in ports else "1" for x in plan["outputs"]])
@@ -147,7 +152,7 @@ def main(argv=None):
     ports = {x for x in a.mask_po_port.split(",") if x}
     (out / "pm.hex").write_text("".join(f"{w:08x}\n" for w in po_mask_words(plan, ports)))
     (out / "params_h.h").write_text(
-        f"#define IDX_SI {scan_in_index(plan)}\n#define NPAT {len(order)}\n#define L {L}\n#define N_PI {nin + nfree}\n#define N_PO {nout}\n#define PIW {(nin + nfree + 31) // 32}\n"
+        f"#define IDX_SI {scan_in_index(plan)}\n#define IDX_RST {input_index(plan, 'scan_rst_ni')}\n#define NPAT {len(order)}\n#define L {L}\n#define N_PI {nin + nfree}\n#define N_PO {nout}\n#define PIW {(nin + nfree + 31) // 32}\n"
         f"#define POW {(nout + 31) // 32}\n#define NFREE {nfree}\n" + "".join(f"#define CH{i} {lens[i]}\n" for i in range(8)))
     (out / "selection.json").write_text(json.dumps(order))
     print(json.dumps({"patterns": len(order), "L": L, "chain_len": lens}))

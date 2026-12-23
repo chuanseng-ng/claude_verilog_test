@@ -156,10 +156,10 @@ int main(int argc, char** argv) {
         for (int k = 0; k < 8; k++) first[k] = -1;
         for (int t = 0; t < tot; t++) {
             d->scan_in_i = (t == 0) ? 0xff : 0x00; ev();
-            for (int k = 0; k < 6; k++) if (first[k] < 0 && ((d->scan_out_o >> k) & 1)) first[k] = t;
+            for (int k = 0; k < 8; k++) if (chlen[k]) if (first[k] < 0 && ((d->scan_out_o >> k) & 1)) first[k] = t;
             sclk();
         }
-        for (int k = 0; k < 6; k++) printf("IMPULSE chain %d len=%d first_one_at_sample=%d\n", k, chlen[k], first[k]);
+        for (int k = 0; k < 8; k++) if (chlen[k]) printf("IMPULSE chain %d len=%d first_one_at_sample=%d\n", k, chlen[k], first[k]);
         return 0;
     }
 
@@ -178,12 +178,12 @@ int main(int argc, char** argv) {
             d->scan_in_i = hist[t]; ev();
             if (t < 6 || (t >= L - 2 && t < L + 6)) show("flush", t);
             if (seen_en_drop < 0 && !((d->dbg_o >> 1) & 1)) { seen_en_drop = t; printf("DFT_SCAN_EN dropped to 0 at shift edge %d (dbg=%02x)\n", t, d->dbg_o); }
-            for (int k = 0; k < 6; k++)
+            for (int k = 0; k < 8; k++) if (chlen[k])
                 if (t >= chlen[k] && (((d->scan_out_o >> k) & 1) != ((hist[t - chlen[k]] >> k) & 1))) { mism_so++; so_chain_mask |= 1u << k; if (!chain_first[k]) chain_first[k] = t + 1; chain_cnt[k]++;
                     if (dump == k && chain_cnt[k] <= 60) printf("MIS chain %d t=%d got=%d exp=%d dbg=%02x\n", k, t, (d->scan_out_o >> k) & 1, (hist[t - chlen[k]] >> k) & 1, d->dbg_o); }
             sclk();
         }
-        for (int k = 0; k < 6; k++) printf("FLUSHCHAIN %d len=%d mismatches=%d first_t=%d\n", k, chlen[k], chain_cnt[k], chain_first[k] - 1);
+        for (int k = 0; k < 8; k++) if (chlen[k]) printf("FLUSHCHAIN %d len=%d mismatches=%d first_t=%d\n", k, chlen[k], chain_cnt[k], chain_first[k] - 1);
     } else {
         auto pi = rd32(dir + "/pi.hex"), po = rd32(dir + "/po.hex");
         auto rd8 = [&](const char* n) { auto w = rd32(dir + "/" + n); return w; };
@@ -198,7 +198,7 @@ int main(int argc, char** argv) {
                     if (diff) {
                         if (!mism_so) { first_so_pat = up; }
                         mism_so++; so_chain_mask |= diff;
-                        if (dump >= 0 && dump_n < 5000) for (int k = 0; k < 6; k++) if ((diff >> k) & 1) { dump_n++; printf("UM pat=%d chain=%d pos=%d got=%d\n", up, k, chlen[k] - 1 - c, (d->scan_out_o >> k) & 1); }
+                        if (dump >= 0 && dump_n < 5000) for (int k = 0; k < 8; k++) if ((diff >> k) & 1) { dump_n++; printf("UM pat=%d chain=%d pos=%d got=%d\n", up, k, chlen[k] - 1 - c, (d->scan_out_o >> k) & 1); }
                     }
                 }
                 sclk();
@@ -217,6 +217,8 @@ int main(int argc, char** argv) {
                 d->scan_in_i = v;
             }
             force_free();
+            // The reset pin is a primary input of the capture cycle.  It goes back to 1 before the next shift.
+            if (IDX_RST >= 0) d->scan_rst_ni = (pi[p * PIW + IDX_RST / 32] >> (IDX_RST % 32)) & 1u;
             ev();
             bool bad = false;
             for (int w = 0; w < POW; w++) {
@@ -229,6 +231,7 @@ int main(int argc, char** argv) {
                 if (dump >= 0) for (int b = 0; b < N_PO; b++) if ((((d->po_vec[b / 32] ^ po[p * POW + b / 32]) & pm[b / 32]) >> (b % 32)) & 1) printf("PM pat=%d po=%d got=%d exp=%d\n", p, b, (d->po_vec[b / 32] >> (b % 32)) & 1, (po[p * POW + b / 32] >> (b % 32)) & 1);
             }
             sclk();
+            d->scan_rst_ni = 1; ev();
         }
         set_bypass(1);
         d->scan_en_i = 1; ev();
