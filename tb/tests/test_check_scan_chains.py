@@ -169,3 +169,15 @@ def test_clone_of_a_different_function_is_a_different_root(tmp_path):
     bad = CLONE.replace("and2_2 clone1", "or2_2 clone1")
     r = run_en(tmp_path, bad)
     assert r.returncode == 1 and "different roots" in r.stdout, r.stdout
+
+
+def test_a_falling_edge_flop_after_a_rising_edge_flop_fails(tmp_path):
+    """The pair holds one bit in shift.  The accepted count must match exactly, and the reverse order is good."""
+    inv = "  sky130_fd_sc_hd__inv_2 ci (.A(clk), .Y(clk_n));\nendmodule"
+    bad = GOOD.replace("f1 (.CLK(clk)", "f1 (.CLK(clk_n)").replace("endmodule", inv)
+    r = run(tmp_path, bad)
+    assert r.returncode == 1 and "1 falling-edge flops follow a rising-edge flop" in r.stdout
+    assert run(tmp_path, bad, "--allow-edge-hops", "1").returncode == 0
+    assert run(tmp_path, GOOD, "--allow-edge-hops", "1").returncode == 1
+    first = GOOD.replace("f0 (.CLK(clk)", "f0 (.CLK(clk_n)").replace("endmodule", inv)
+    assert run(tmp_path, first).returncode == 0
