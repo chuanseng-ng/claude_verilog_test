@@ -16,6 +16,7 @@ sys.path.insert(
     0, "/nobackup/claude_sim_build/j41m25/pylib"
 )  # python-sat is not in the repo environment
 
+import audit_graph as ag  # type: ignore[import-not-found]  # noqa: E402
 import untestable_audit as ua  # type: ignore[import-not-found]  # noqa: E402
 
 SITES = [
@@ -31,6 +32,7 @@ SITES = [
 
 
 def status_lines(codes):
+    """Status file text for a list of codes."""
     return [f"{k} {c}" for k, c in enumerate(codes)]
 
 
@@ -38,18 +40,21 @@ def status_lines(codes):
 
 
 def test_fault_site_decodes_site_and_stuck_value():
+    """Fault site decodes site and stuck value."""
     assert ua.fault_site(0) == (0, 0)
     assert ua.fault_site(7) == (3, 1)
     assert ua.fault_site(944121) == (472060, 1)
 
 
 def test_codes_by_index_rejects_a_missing_fault():
+    """Codes by index rejects a missing fault."""
     assert ua.codes_by_index(status_lines("DUDU"), 4) == list("DUDU")
     with pytest.raises(ValueError):
         ua.codes_by_index(status_lines("DU"), 4)
 
 
 def test_faults_by_class_skips_scan_pins_and_names_output_class():
+    """Faults by class skips scan pins and names output class."""
     st = list("UUUUUUUUUUUUDUUD")  # 16 faults = 8 sites
     by = ua.faults_by_class(SITES, st, "U")
     assert "SCD" not in by and "SCE" not in by
@@ -62,11 +67,13 @@ def test_faults_by_class_skips_scan_pins_and_names_output_class():
 
 
 def test_top_classes_orders_by_size_then_name():
+    """Top classes orders by size then name."""
     by = {"B": [1, 2], "A": [3, 4], "C": [5], "D": [6, 7, 8]}
     assert ua.top_classes(by, 3) == ["D", "A", "B"]
 
 
 def test_draw_is_deterministic_and_independent_per_label():
+    """Draw is deterministic and independent per label."""
     items = list(range(1000))
     a = ua.draw(items, 50, 244, "A1")
     assert a == ua.draw(items, 50, 244, "A1")
@@ -77,6 +84,7 @@ def test_draw_is_deterministic_and_independent_per_label():
 
 
 def test_draw_strata_has_top_classes_and_one_pooled_tail():
+    """Draw strata has top classes and one pooled tail."""
     by = {f"c{i}": list(range(i * 100, i * 100 + 20 + i)) for i in range(14)}
     strata = ua.draw_strata(by, 5, 7, 3)
     assert len(strata) == 11
@@ -89,6 +97,7 @@ def test_draw_strata_has_top_classes_and_one_pooled_tail():
 
 
 def test_wilson_known_values_and_edges():
+    """Wilson known values and edges."""
     lo, hi = ua.wilson(0, 50)
     assert lo == 0.0 and 0.07 < hi < 0.08  # 0/50: upper bound about 7.1 %
     lo, hi = ua.wilson(50, 50)
@@ -99,6 +108,7 @@ def test_wilson_known_values_and_edges():
 
 
 def test_stratified_point_estimate_and_interval_contain_the_truth_for_all_or_nothing():
+    """Stratified point estimate and interval contain the truth for all or nothing."""
     strata = [
         {"name": "a", "N": 1000, "n": 50, "k": {"g": 50}},
         {"name": "b", "N": 500, "n": 50, "k": {"g": 0}},
@@ -113,12 +123,14 @@ def test_stratified_point_estimate_and_interval_contain_the_truth_for_all_or_not
 
 
 def test_corrected_tc_counts_artifacts_back_into_the_denominator():
+    """Corrected tc counts artifacts back into the denominator."""
     assert ua.corrected_tc(839742, 944122, 104081, 0) == pytest.approx(99.9644, abs=1e-3)
     assert ua.corrected_tc(839742, 944122, 104081, 10000) < 99.9644
     assert ua.corrected_tc(90, 100, 10, 0) == 100.0
 
 
 def feat(**kw):
+    """Feature record with defaults that a test overrides."""
     base = dict(
         excitable=True,
         diff_obs=True,
@@ -134,6 +146,7 @@ def feat(**kw):
 
 
 def test_classify_every_cause():
+    """Classify every cause."""
     assert ua.classify(feat(excitable=False, const_kind="tie")) == ("TIE_OFF", "tie-off")
     assert ua.classify(feat(excitable=False, const_kind="literal"))[1] == "tie-off"
     assert ua.classify(feat(excitable=False, const_kind="root-logic")) == (
@@ -179,6 +192,7 @@ def test_negative_control_a_detectable_fault_is_never_tie_const_or_redundant():
 
 
 def test_rtl_hint_follows_instances_and_keeps_the_signal(tmp_path):
+    """Rtl hint follows instances and keeps the signal."""
     (tmp_path / "soc_top.sv").write_text(
         "module soc_top(input clk);\n  timer #(.W(8)) u_timer (.clk(clk));\nendmodule\n"
     )
@@ -239,8 +253,8 @@ BLIF_CLK = BLIF.replace(".latch q_in q re gclk 2", ".latch q_in q re clkg 2")
 
 @pytest.fixture(scope="module")
 def graph():
+    """Small cut graph, shared by the graph tests."""
     pytest.importorskip("pysat")
-    import audit_graph as ag  # type: ignore[import-not-found]
 
     b = ag.Blif()
     b.parse(BLIF_CLK)
@@ -248,6 +262,7 @@ def graph():
 
 
 def test_blif_parse_ternary_and_levelise(graph):
+    """Blif parse ternary and levelise."""
     ag, b = graph
     nid = b.id
     assert b.val[nid["$false"]] == 0 and b.val[nid["$true"]] == 1
@@ -263,7 +278,7 @@ def test_blif_parse_ternary_and_levelise(graph):
 
 
 def test_teval_three_valued():
-    import audit_graph as ag  # type: ignore[import-not-found]
+    """Teval three valued."""
 
     assert ag.teval(("11",), 1, (1, ag.X)) == ag.X
     assert ag.teval(("11",), 1, (0, ag.X)) == 0
@@ -273,6 +288,7 @@ def test_teval_three_valued():
 
 
 def test_constant_output_is_unexcitable_and_the_opposite_fault_is_blocked_or_seen(graph):
+    """Constant output is unexcitable and the opposite fault is blocked or seen."""
     ag, b = graph
     w = b.id["w"]
     assert b.val[w] == 0
@@ -281,6 +297,7 @@ def test_constant_output_is_unexcitable_and_the_opposite_fault_is_blocked_or_see
 
 
 def test_sat_classifies_testable_redundant_and_hidden_constant(graph):
+    """Sat classifies testable redundant and hidden constant."""
     ag, b = graph
     # testable: a stuck-at-0 on n_and is seen at y
     f = b.cone(b.id["n_and"], 0)
@@ -297,6 +314,7 @@ def test_sat_classifies_testable_redundant_and_hidden_constant(graph):
 
 
 def test_struct_reach_and_clock_only_sink(graph):
+    """Struct reach and clock only sink."""
     ag, b = graph
     gates, n_obs, n_clk = b.struct_reach(b.id["gate_en"])
     assert (
@@ -307,6 +325,7 @@ def test_struct_reach_and_clock_only_sink(graph):
 
 
 def test_random_detect_agrees_with_sat(graph):
+    """Random detect agrees with sat."""
     ag, b = graph
     f = b.cone(b.id["n_and"], 0)
     assert ag.random_detect(b, b.id["n_and"], 0, f)
@@ -315,7 +334,7 @@ def test_random_detect_agrees_with_sat(graph):
 
 
 def test_cell_model_evaluates_three_valued_and_flags_sequential():
-    import audit_graph as ag  # type: ignore[import-not-found]
+    """Cell model evaluates three valued and flags sequential."""
 
     nand = ag.CellModel(
         "n",
@@ -333,7 +352,7 @@ def test_cell_model_evaluates_three_valued_and_flags_sequential():
 
 
 def test_excl_group_and_assign_tie_parsing():
-    import audit_graph as ag  # type: ignore[import-not-found]
+    """Excl group and assign tie parsing."""
 
     assert ag.excl_group("u_dft_ctrl.u_tap.scan_sel_q[0]") == "u_dft_ctrl.u_tap"
     assert ag.excl_group("mbist_ctl[28]") == "mbist_ctl"
@@ -383,7 +402,6 @@ SHARED = """\
 def test_relaxed_loads_of_one_tied_net_share_one_variable():
     """`n = p1 & ~p2` with p1, p2 both the same tied net is never 1: independent free loads would wrongly make `y` testable."""
     pytest.importorskip("pysat")
-    import audit_graph as ag  # type: ignore[import-not-found]
 
     b = ag.Blif()
     b.parse(SHARED)
@@ -404,7 +422,7 @@ def test_relaxed_loads_of_one_tied_net_share_one_variable():
 
 
 def test_scan_path_only_follows_buffers_to_scd_pins():
-    import audit_graph as ag  # type: ignore[import-not-found]
+    """Scan path only follows buffers to scd pins."""
 
     class Cell:
         def __init__(self, typ, pins):
@@ -463,6 +481,7 @@ class _Cells:
 
 
 def test_site_named_after_a_wire_resolves_through_the_wire_driver():
+    """Site named after a wire resolves through the wire driver."""
     # CPU macro netlist: the site of a tie-cell output is named after the wire, not a load pin.
     b = _Blif("u_dut._05258_", "$false")
     cd = _Cells({"_05258_": ("tie_7", "LO")})
@@ -470,6 +489,7 @@ def test_site_named_after_a_wire_resolves_through_the_wire_driver():
 
 
 def test_site_named_after_a_wire_without_a_driver_is_still_an_error():
+    """Site named after a wire without a driver is still an error."""
     b = _Blif("u_dut._05258_", "$false")
     with pytest.raises(SystemExit):
         ua._site_pin(b, _Cells({}), "u_dut._05258_")
@@ -514,14 +534,14 @@ endmodule
 
 
 def _two_module_design(tmp_path):
-    import audit_graph as ag
-
+    """Cell design of a top module and a child module with equal names."""
     (tmp_path / "n.v").write_text(_TWO_NL)
     (tmp_path / "l.v").write_text(_TWO_LIB)
     return ag.CellDesign(tmp_path / "n.v", tmp_path / "l.v")
 
 
 def test_same_instance_name_in_two_modules_stays_two_cells(tmp_path):
+    """Same instance name in two modules stays two cells."""
     cd = _two_module_design(tmp_path)
     assert set(cd.cells) == {"g1", "g2", "u_c.g1", "u_c.g3"}
     assert cd.driver["net1"] == ("g1", "X")
@@ -529,6 +549,7 @@ def test_same_instance_name_in_two_modules_stays_two_cells(tmp_path):
 
 
 def test_child_ports_connect_to_the_parent_nets(tmp_path):
+    """Child ports connect to the parent nets."""
     cd = _two_module_design(tmp_path)
     assert cd.loads["net1"] == [("u_c.g3", "A")]  # input port
     assert cd.loads["tied"] == [("u_c.g1", "A")]  # bit 0 of a concatenation
