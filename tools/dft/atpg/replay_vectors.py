@@ -126,6 +126,8 @@ def main(argv=None):
     order = sel if sel else sorted(pats)
     if set(order) - set(exps):
         exps = dict(zip(order, [exps[k] for k in sorted(exps)]))
+    if not order:
+        raise SystemExit(f"no patterns in {a.patterns}")
     nfree = sum(1 for x in plan["latches"] if x["kind"] == "free")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
