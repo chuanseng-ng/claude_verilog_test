@@ -517,9 +517,9 @@ CPU macro (18.22) & \textbf{99.86 \%} & 99.84 to 99.86 \\
 
 Both are above the 99.0 \% gate, so the coverage half of conditions (1)
 and (2) is met. The CPU value uses the pattern set of 2026-12-24, which
-obeys the real shift behaviour of the CPU chains (18.22). The patterns
-of these runs are not replayed on the gate
-netlist yet, and the scan-path credit needs that replay. Condition (3),
+obeys the real shift behaviour of the CPU chains (18.22). A
+replay of 96 flat patterns and 200 faults on the gate netlist agrees with
+the grade, and it supports the scan-path credit (18.23). Condition (3),
 the X-aware restatement, stays \textbf{open}.
 
 Why 99.0 \%: the DFT orchestrator\textquotesingle s own sign-off
@@ -7537,9 +7537,36 @@ elaborates the hierarchy. It
 reads the fabric cut of 18.11 and the CPU cut of 18.22 exactly as
 before, so those results do not change.
 
-\textbf{Not done.} The 31,934 patterns are not replayed on the gate
-netlist. The replay must drive \code{scan_rst_ni} from each pattern, and
-the pattern map must keep the two modules apart. The flow has no X.
+\textbf{Replay on the gate netlist, 2026-12-24 {[}M{]}.}
+\src{tools/dft/atpg/flatten_netlist.py} joins the SoC netlist and the CPU
+macro netlist into one flat module, with no name collision. The replay
+drives \code{scan_rst_ni} from each pattern and uses all 8 chains. It
+models the 13 pairs and the 21 lost captures of the CPU chains (18.22).
+
+\begin{tabular}{ll}
+check & result \\
+\midrule
+impulse, 6 fabric chains & exact lengths \\
+impulse, 2 CPU chains & 2,640 and 2,646 positions (13 pairs) \\
+96 patterns, no fault & 0 mismatches on chains and outputs \\
+120 faults graded as detected & 120 detected \\
+40 faults on SCD and SCE pins & 40 detected \\
+40 faults graded as untestable & 36 not detected, 4 detected \\
+\end{tabular}
+
+24 of the 96 patterns drive \code{scan_rst_ni} low. The 4 detected
+``untestable'' faults are on buffers that feed only SCD or SCE pins. The
+shift operation detects them. This is direct evidence for the
+chain-test credit of 18.11.
+
+The first fault run was not valid. It put each fault only in the original
+cell, but the flops read the race-free copy of that cell. 40 of the 120
+detected faults were missed, all of them in copied cells. The tool now
+puts the fault in both copies.
+
+\textbf{Not done.} The replay has 96 of the 31,934 patterns and 200 of
+the 1,264,074 faults. The new pattern set of 18.22 is not replayed. The
+flow has no X.
 
 \end{relocated}
 

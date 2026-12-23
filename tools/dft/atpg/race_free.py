@@ -41,6 +41,11 @@ TRIGGER_PINS = {"CLK", "RESET_B", "SET_B", "GATE", "GATE_N", "RESET", "SET"}
 CONST_RE = re.compile(r"^\d+'[bBhHdD]")
 
 
+def shadow_name(inst: str) -> str:
+    """Instance name of the shadow copy; a name with a dot or a bracket is an escaped identifier."""
+    return f"rf_{inst}" if re.fullmatch(r"\w+", inst) else f"\\rf_{inst} "
+
+
 def shadow(
     text: str,
     act_only: List[str],
@@ -143,13 +148,13 @@ def shadow(
         q = dict(pins)["Q"]
         if q not in sh:
             continue  # Q feeds triggers only: nothing to shadow
-        new_cells.append(f"  {typ} rf_{x} ({subst(pins, True, {'Q': sh[q]})});")
+        new_cells.append(f"  {typ} {shadow_name(x)} ({subst(pins, True, {'Q': sh[q]})});")
     for g in sorted(gates):
         typ, pins = cells[g]
         outs = {p: sh[n] for p, n in pins if p in OUT_PINS and n in sh}
         if not outs:
             continue
-        new_cells.append(f"  {typ} rf_{g} ({subst(pins, False, outs)});")
+        new_cells.append(f"  {typ} {shadow_name(g)} ({subst(pins, False, outs)});")
 
     def movable(inst: str, p: str, n: str) -> bool:
         if inst in act_set and keep_own_inputs:

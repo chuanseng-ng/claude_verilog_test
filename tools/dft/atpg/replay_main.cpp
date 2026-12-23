@@ -5,6 +5,7 @@
 // Entry (TM 14.14): pin mode = scan_mode_i=1, TAP in reset (the ATPG cut's conditions); TAP mode = scan_mode from IR=SCAN with
 // SCAN_SEL.PARALLEL=1, shift pins still scan_*.  3 wipe edges + spare with scan_en=0, then scan_en=1.
 // Output: one `RESULT ...` line parsed by run_replay.py.
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -86,13 +87,15 @@ static std::vector<uint32_t> rd32(const std::string& f) {
 }
 
 int main(int argc, char** argv) {
-    std::string dir = ".", mode = "pat"; int tap = 0, fault = -1, npat = NPAT;
+    std::string dir = ".", mode = "pat"; int tap = 0, fault = -1, npat = NPAT, first_pat = 0, stop = 0;
     for (int i = 1; i < argc; i++) {
         if (!strncmp(argv[i], "+dir=", 5)) dir = argv[i] + 5;
         else if (!strncmp(argv[i], "+mode=", 6)) mode = argv[i] + 6;
         else if (!strncmp(argv[i], "+tap=", 5)) tap = atoi(argv[i] + 5);
         else if (!strncmp(argv[i], "+fault=", 7)) fault = atoi(argv[i] + 7);
         else if (!strncmp(argv[i], "+npat=", 6)) npat = atoi(argv[i] + 6);
+        else if (!strncmp(argv[i], "+first=", 7)) first_pat = atoi(argv[i] + 7);  // first pattern of this run, to split a set over processes
+        else if (!strncmp(argv[i], "+stop=", 6)) stop = atoi(argv[i] + 6);  // 1: end at the first mismatch (fault runs)
         else if (!strncmp(argv[i], "+dbg=", 5)) dbg = atoi(argv[i] + 5);
         else if (!strncmp(argv[i], "+scan_ir=", 9)) scan_ir = atoi(argv[i] + 9);
         else if (!strncmp(argv[i], "+freeval=", 9)) freeval = atoi(argv[i] + 9);
@@ -156,10 +159,10 @@ int main(int argc, char** argv) {
         for (int k = 0; k < 8; k++) first[k] = -1;
         for (int t = 0; t < tot; t++) {
             d->scan_in_i = (t == 0) ? 0xff : 0x00; ev();
-            for (int k = 0; k < 6; k++) if (first[k] < 0 && ((d->scan_out_o >> k) & 1)) first[k] = t;
+            for (int k = 0; k < 8; k++) if (chlen[k]) if (first[k] < 0 && ((d->scan_out_o >> k) & 1)) first[k] = t;
             sclk();
         }
-        for (int k = 0; k < 6; k++) printf("IMPULSE chain %d len=%d first_one_at_sample=%d\n", k, chlen[k], first[k]);
+        for (int k = 0; k < 8; k++) if (chlen[k]) printf("IMPULSE chain %d len=%d first_one_at_sample=%d\n", k, chlen[k], first[k]);
         return 0;
     }
 
@@ -178,12 +181,12 @@ int main(int argc, char** argv) {
             d->scan_in_i = hist[t]; ev();
             if (t < 6 || (t >= L - 2 && t < L + 6)) show("flush", t);
             if (seen_en_drop < 0 && !((d->dbg_o >> 1) & 1)) { seen_en_drop = t; printf("DFT_SCAN_EN dropped to 0 at shift edge %d (dbg=%02x)\n", t, d->dbg_o); }
-            for (int k = 0; k < 6; k++)
+            for (int k = 0; k < 8; k++) if (chlen[k])
                 if (t >= chlen[k] && (((d->scan_out_o >> k) & 1) != ((hist[t - chlen[k]] >> k) & 1))) { mism_so++; so_chain_mask |= 1u << k; if (!chain_first[k]) chain_first[k] = t + 1; chain_cnt[k]++;
                     if (dump == k && chain_cnt[k] <= 60) printf("MIS chain %d t=%d got=%d exp=%d dbg=%02x\n", k, t, (d->scan_out_o >> k) & 1, (hist[t - chlen[k]] >> k) & 1, d->dbg_o); }
             sclk();
         }
-        for (int k = 0; k < 6; k++) printf("FLUSHCHAIN %d len=%d mismatches=%d first_t=%d\n", k, chlen[k], chain_cnt[k], chain_first[k] - 1);
+        for (int k = 0; k < 8; k++) if (chlen[k]) printf("FLUSHCHAIN %d len=%d mismatches=%d first_t=%d\n", k, chlen[k], chain_cnt[k], chain_first[k] - 1);
     } else {
         auto pi = rd32(dir + "/pi.hex"), po = rd32(dir + "/po.hex");
         auto rd8 = [&](const char* n) { auto w = rd32(dir + "/" + n); return w; };
@@ -198,16 +201,22 @@ int main(int argc, char** argv) {
                     if (diff) {
                         if (!mism_so) { first_so_pat = up; }
                         mism_so++; so_chain_mask |= diff;
-                        if (dump >= 0 && dump_n < 5000) for (int k = 0; k < 6; k++) if ((diff >> k) & 1) { dump_n++; printf("UM pat=%d chain=%d pos=%d got=%d\n", up, k, chlen[k] - 1 - c, (d->scan_out_o >> k) & 1); }
+                        if (dump >= 0 && dump_n < 5000) for (int k = 0; k < 8; k++) if ((diff >> k) & 1) { dump_n++; printf("UM pat=%d chain=%d pos=%d got=%d\n", up, k, chlen[k] - 1 - c, (d->scan_out_o >> k) & 1); }
                     }
                 }
                 sclk();
             }
         };
-        for (int p = 0; p < npat; p++) {
+        const int end_pat = std::min(first_pat + npat, NPAT);
+        if (end_pat <= first_pat || (int)ld.size() < end_pat * L) {
+            fprintf(stderr, "no patterns to apply: first=%d npat=%d, the vectors hold %d\n", first_pat, npat, (int)(ld.size() / L));
+            return 2;
+        }
+        int applied = 0;
+        for (int p = first_pat; p < end_pat && !(stop && (mism_so || mism_po)); p++) {
             set_bypass(1);
             d->scan_en_i = 1; ev();
-            shift(p, p - 1);
+            shift(p, p > first_pat ? p - 1 : -1);
             set_bypass(0);
             d->scan_en_i = 0;
             for (int w = 0; w < PIW; w++) d->pi_vec[w] = pi[p * PIW + w];
@@ -217,6 +226,8 @@ int main(int argc, char** argv) {
                 d->scan_in_i = v;
             }
             force_free();
+            // The reset pin is a primary input of the capture cycle.  It goes back to 1 before the next shift.
+            if (IDX_RST >= 0) d->scan_rst_ni = (pi[p * PIW + IDX_RST / 32] >> (IDX_RST % 32)) & 1u;
             ev();
             bool bad = false;
             for (int w = 0; w < POW; w++) {
@@ -229,10 +240,13 @@ int main(int argc, char** argv) {
                 if (dump >= 0) for (int b = 0; b < N_PO; b++) if ((((d->po_vec[b / 32] ^ po[p * POW + b / 32]) & pm[b / 32]) >> (b % 32)) & 1) printf("PM pat=%d po=%d got=%d exp=%d\n", p, b, (d->po_vec[b / 32] >> (b % 32)) & 1, (po[p * POW + b / 32] >> (b % 32)) & 1);
             }
             sclk();
+            d->scan_rst_ni = 1; ev();
+            applied++;
         }
+        npat = applied;  // the RESULT line reports what ran
         set_bypass(1);
         d->scan_en_i = 1; ev();
-        shift(-1, npat - 1);
+        if (!(stop && (mism_so || mism_po))) shift(-1, end_pat - 1);
     }
     printf("RESULT mode=%s tap=%d fault=%d npat=%d so_mismatch=%ld first_so_pat=%d first_so_chains=0x%x po_mismatch=%ld first_po_pat=%d\n",
            mode.c_str(), tap, fault, npat, mism_so, first_so_pat, so_chain_mask, mism_po, first_po_pat);
