@@ -11,8 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "dft" / "atpg"))
 
-import flatten_netlist as fn  # noqa: E402
-from netlist_lib import iter_cells  # noqa: E402
+import flatten_netlist as fn  # type: ignore[import-not-found]  # noqa: E402
+from netlist_lib import iter_cells  # type: ignore[import-not-found]  # noqa: E402
 
 TOP = """module top (a, scan_in_i, y);
  input a;
