@@ -521,7 +521,7 @@ two numbers do not demonstrate the gate. Conditions (1), (2) and (3) are
 
 \begin{itemize}
 \item Fabric: the cut removes fault sites that only an excluded or a
-hold-masked flop can observe. With these faults counted, the estimate is
+hold-masked flop can observe. By owner decision these faults count. The estimate is
 \textbf{98.97 \%} (98.87 to 99.06), below the gate (18.23).
 \item CPU macro: 10,327 detected faults are visible only at the input
 pins of the black-box SRAMs, which no tester can observe. If they count
@@ -7565,8 +7565,10 @@ faults) before ATPG {[}M{]}. 9,123 of these sites lead to the data pin of
 an excluded or a hold-masked flop {[}M{]}. They are not in the values
 above, and the audit cannot sample them. A SAT check of 300 random fabric
 sites finds that 258 of 600 faults are testable when these data pins are
-observed {[}M{]}. The rule of 18.11 counts such faults against test
-coverage:
+observed {[}M{]}. Owner decision of 2026-12-24: faults that only a
+hold-masked flop can observe count against test coverage, as those of an
+excluded flop do (18.11). The first row is thus the fabric estimate of
+record:
 
 \begin{tabular}{lrr}
 rule for hold-masked flops & added faults {[}A{]} & fabric test coverage {[}A{]} \\

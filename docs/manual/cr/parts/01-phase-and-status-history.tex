@@ -8359,7 +8359,9 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   coverage. The first CPU value was 99.91 \%. It was not valid, because
   13 falling-edge flops of the CPU chains cannot be loaded separately
   (\code{16bm}); new patterns that obey the chains give 99.85 \%.
-  A review on 2026-12-24 reopened the gate for both: the fabric estimate
+  A review on 2026-12-24 reopened the gate for both. The owner decided
+  that faults that only hold-masked flops can observe count against test
+  coverage. The result: the fabric estimate
   is 98.97 \% with the faults that the cut removes, and the CPU macro has
   96.40 \% without the faults that only SRAM input pins show. The first audit of the flat netlist was not valid, because
   the tool mixed cells of equal name in two modules; the tool is fixed.
