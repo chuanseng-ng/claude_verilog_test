@@ -10,9 +10,9 @@
 // The macro clock is cpu_gated_clk: clk_i through an rv32i_clock_gate whose enable is the PMU stand-in
 // pmu_clk_en_i OR the TAP-launched mbist_force (soc_top: cpu_cg_en), so the suite can prove that an MBIST run
 // opens a PMU-closed gate. The core-domain controller is not built (soc_mbist N_MEM = 1, memory data tied 0, never
-// selected: dom_core = 0). The AXI master is parked (every ready/valid input 0): the CPU idles after its first
-// fetch request, which is all this bench needs; CPU function with the collars in the loop is proven separately
-// (tools/verif/gls/sky130 RTL arm vs the pre-change RTL).
+// selected: dom_core = 0). The AXI master is parked while cocotb leaves the m_* inputs at 0: the CPU then idles after
+// its first fetch request. A memory model on m_* gives real cache traffic. tb_sram_obs_sample samples the input pins
+// of the ten macros, so the suite can check the sram_obs flops against them.
 module tb_mbist_cpu_macro (
     input  logic tck_i,
     input  logic tms_i,
@@ -29,7 +29,25 @@ module tb_mbist_cpu_macro (
     output logic gclk_o,       // the macro's clk_i
     output logic mbist_force_o,
     output logic bist_en_o,    // the macro controller's collar select (hierarchical alias)
-    output logic arvalid_o     // the parked CPU still asks for a fetch: proves the macro is alive
+    output logic arvalid_o,    // the CPU asks for a fetch or a refill: proves the macro is alive
+
+    // AXI4 memory side of the CPU, driven by cocotb. All 0 = parked master.
+    input  logic        m_awready,
+    input  logic        m_wready,
+    input  logic        m_bid,
+    input  logic [1:0]  m_bresp,
+    input  logic        m_bvalid,
+    input  logic        m_arready,
+    input  logic        m_rid,
+    input  logic [31:0] m_rdata,
+    input  logic [1:0]  m_rresp,
+    input  logic        m_rlast,
+    input  logic        m_rvalid,
+
+    // sram_obs check. Index: 0 I$ tag, 1..4 I$ data, 5 D$ tag, 6..9 D$ data.
+    output logic [459:0] obs_pins_o,   // 46 bits per macro: {csb0, web0, wmask0, addr0, din0} at its last clock edge
+    output logic [109:0] obs_q_o,      // 11 bits per macro: the sram_obs flops
+    output logic [9:0]   obs_valid_o   // the macro has had a clock edge
 );
 
     logic [28:0]  mbist_ctl;
@@ -125,12 +143,13 @@ module tb_mbist_cpu_macro (
     );
 
     /* verilator lint_off UNUSEDSIGNAL */
-    logic [31:0] axi_awaddr, axi_wdata, axi_araddr, commit_pc, commit_insn, dbg_rs1, dbg_rs2, apb_prdata;
-    logic [7:0]  axi_awlen, axi_arlen;
+    logic [31:0] m_awaddr, m_wdata, m_araddr, commit_pc, commit_insn, dbg_rs1, dbg_rs2, apb_prdata;
+    logic [7:0]  m_awlen, m_arlen;
     logic [2:0]  axi_awsize, axi_arsize;
     logic [1:0]  axi_awburst, axi_arburst;
-    logic [3:0]  axi_wstrb, trap_cause, dbg_state;
-    logic        axi_awvalid, axi_wlast, axi_wvalid, axi_bready, axi_rready;
+    logic [3:0]  m_wstrb, trap_cause, dbg_state;
+    logic        m_awvalid, m_wlast, m_wvalid, m_bready, m_rready, m_arvalid;
+    logic        m_awid, m_arid;   // the CPU master has no ID signals
     logic        apb_pready, apb_pslverr, commit_valid, trap_taken;
     logic        dbg_br, dbg_tbj, dbg_pcsrc, dbg_ebreak;
     logic [1:0]  scan_out;
@@ -144,31 +163,31 @@ module tb_mbist_cpu_macro (
     ) u_cpu (
         .clk_i                    (gclk_o),
         .rst_n_i                  (macro_rst_n),
-        .axi_awaddr_o             (axi_awaddr),
-        .axi_awlen_o              (axi_awlen),
+        .axi_awaddr_o             (m_awaddr),
+        .axi_awlen_o              (m_awlen),
         .axi_awsize_o             (axi_awsize),
         .axi_awburst_o            (axi_awburst),
-        .axi_awvalid_o            (axi_awvalid),
-        .axi_awready_i            (1'b0),
-        .axi_wdata_o              (axi_wdata),
-        .axi_wstrb_o              (axi_wstrb),
-        .axi_wlast_o              (axi_wlast),
-        .axi_wvalid_o             (axi_wvalid),
-        .axi_wready_i             (1'b0),
-        .axi_bresp_i              (2'b00),
-        .axi_bvalid_i             (1'b0),
-        .axi_bready_o             (axi_bready),
-        .axi_araddr_o             (axi_araddr),
-        .axi_arlen_o              (axi_arlen),
+        .axi_awvalid_o            (m_awvalid),
+        .axi_awready_i            (m_awready),
+        .axi_wdata_o              (m_wdata),
+        .axi_wstrb_o              (m_wstrb),
+        .axi_wlast_o              (m_wlast),
+        .axi_wvalid_o             (m_wvalid),
+        .axi_wready_i             (m_wready),
+        .axi_bresp_i              (m_bresp),
+        .axi_bvalid_i             (m_bvalid),
+        .axi_bready_o             (m_bready),
+        .axi_araddr_o             (m_araddr),
+        .axi_arlen_o              (m_arlen),
         .axi_arsize_o             (axi_arsize),
         .axi_arburst_o            (axi_arburst),
-        .axi_arvalid_o            (arvalid_o),
-        .axi_arready_i            (1'b0),
-        .axi_rdata_i              (32'd0),
-        .axi_rresp_i              (2'b00),
-        .axi_rvalid_i             (1'b0),
-        .axi_rlast_i              (1'b0),
-        .axi_rready_o             (axi_rready),
+        .axi_arvalid_o            (m_arvalid),
+        .axi_arready_i            (m_arready),
+        .axi_rdata_i              (m_rdata),
+        .axi_rresp_i              (m_rresp),
+        .axi_rvalid_i             (m_rvalid),
+        .axi_rlast_i              (m_rlast),
+        .axi_rready_o             (m_rready),
         .apb_paddr_i              (12'd0),
         .apb_psel_i               (1'b0),
         .apb_penable_i            (1'b0),
@@ -201,5 +220,97 @@ module tb_mbist_cpu_macro (
     );
 
     assign bist_en_o = u_cpu.mb_en_w;
+    assign arvalid_o = m_arvalid;
+    assign m_awid    = 1'b0;
+    assign m_arid    = 1'b0;
+
+    // Macro input pins, sampled on the macro clock pin, and the observe flops of the same macro.
+    tb_sram_obs_sample u_obs_sample0 (
+        .clk_i    (u_cpu.u_core.u_icache.u_tag_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_icache.u_tag_sram.csb0, u_cpu.u_core.u_icache.u_tag_sram.web0, u_cpu.u_core.u_icache.u_tag_sram.wmask0, u_cpu.u_core.u_icache.u_tag_sram.addr0, u_cpu.u_core.u_icache.u_tag_sram.din0}),
+        .pins_q_o (obs_pins_o[0 +: 46]),
+        .valid_o  (obs_valid_o[0])
+    );
+    assign obs_q_o[0 +: 11] = u_cpu.u_core.u_icache.u_tag_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample1 (
+        .clk_i    (u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.csb0, u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.web0, u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.wmask0, u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.addr0, u_cpu.u_core.u_icache.gen_data_sram[0].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[46 +: 46]),
+        .valid_o  (obs_valid_o[1])
+    );
+    assign obs_q_o[11 +: 11] = u_cpu.u_core.u_icache.gen_data_sram[0].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample2 (
+        .clk_i    (u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.csb0, u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.web0, u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.wmask0, u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.addr0, u_cpu.u_core.u_icache.gen_data_sram[1].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[92 +: 46]),
+        .valid_o  (obs_valid_o[2])
+    );
+    assign obs_q_o[22 +: 11] = u_cpu.u_core.u_icache.gen_data_sram[1].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample3 (
+        .clk_i    (u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.csb0, u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.web0, u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.wmask0, u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.addr0, u_cpu.u_core.u_icache.gen_data_sram[2].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[138 +: 46]),
+        .valid_o  (obs_valid_o[3])
+    );
+    assign obs_q_o[33 +: 11] = u_cpu.u_core.u_icache.gen_data_sram[2].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample4 (
+        .clk_i    (u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.csb0, u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.web0, u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.wmask0, u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.addr0, u_cpu.u_core.u_icache.gen_data_sram[3].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[184 +: 46]),
+        .valid_o  (obs_valid_o[4])
+    );
+    assign obs_q_o[44 +: 11] = u_cpu.u_core.u_icache.gen_data_sram[3].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample5 (
+        .clk_i    (u_cpu.u_core.u_dcache.u_tag_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_dcache.u_tag_sram.csb0, u_cpu.u_core.u_dcache.u_tag_sram.web0, u_cpu.u_core.u_dcache.u_tag_sram.wmask0, u_cpu.u_core.u_dcache.u_tag_sram.addr0, u_cpu.u_core.u_dcache.u_tag_sram.din0}),
+        .pins_q_o (obs_pins_o[230 +: 46]),
+        .valid_o  (obs_valid_o[5])
+    );
+    assign obs_q_o[55 +: 11] = u_cpu.u_core.u_dcache.u_tag_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample6 (
+        .clk_i    (u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.csb0, u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.web0, u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.wmask0, u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.addr0, u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[276 +: 46]),
+        .valid_o  (obs_valid_o[6])
+    );
+    assign obs_q_o[66 +: 11] = u_cpu.u_core.u_dcache.gen_data_sram[0].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample7 (
+        .clk_i    (u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.csb0, u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.web0, u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.wmask0, u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.addr0, u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[322 +: 46]),
+        .valid_o  (obs_valid_o[7])
+    );
+    assign obs_q_o[77 +: 11] = u_cpu.u_core.u_dcache.gen_data_sram[1].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample8 (
+        .clk_i    (u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.csb0, u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.web0, u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.wmask0, u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.addr0, u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[368 +: 46]),
+        .valid_o  (obs_valid_o[8])
+    );
+    assign obs_q_o[88 +: 11] = u_cpu.u_core.u_dcache.gen_data_sram[2].u_data_obs.obs_q;
+    tb_sram_obs_sample u_obs_sample9 (
+        .clk_i    (u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.clk0),
+        .pins_i   ({u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.csb0, u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.web0, u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.wmask0, u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.addr0, u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_sram.din0}),
+        .pins_q_o (obs_pins_o[414 +: 46]),
+        .valid_o  (obs_valid_o[9])
+    );
+    assign obs_q_o[99 +: 11] = u_cpu.u_core.u_dcache.gen_data_sram[3].u_data_obs.obs_q;
 
 endmodule : tb_mbist_cpu_macro
+
+// Reference sample of the input pins of one macro, on the edge at which its observe flops sample.
+module tb_sram_obs_sample (
+    input  logic        clk_i,
+    input  logic [45:0] pins_i,
+    output logic [45:0] pins_q_o,
+    output logic        valid_o
+);
+
+    initial valid_o = 1'b0;
+
+    always_ff @(posedge clk_i) begin
+        pins_q_o <= pins_i;
+        valid_o  <= 1'b1;
+    end
+
+endmodule : tb_sram_obs_sample

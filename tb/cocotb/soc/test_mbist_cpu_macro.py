@@ -6,9 +6,7 @@ DUT: tb_mbist_cpu_macro = dft_ctrl + soc_mbist (CPU-domain control-word crossing
 rv32i_cpu_top built with +define+SRAM_SKY130 (ten mem_collar, the reset-free in-macro mbist_ctrl, N_MEM = 10,
 AW = 8) in front of fault-injecting stand-ins that carry the real 1 KB macro's module name, behind an
 rv32i_clock_gate that mirrors soc_top's u_cpu_cg (PMU enable OR the TAP-launched mbist_force).
-
 Memory index (status `fail` bit): 0 I$ tag, 1..4 I$ data[0..3], 5 D$ tag, 6..9 D$ data[0..3].
-
 What is proven (each record also checked against mbist_golden.py, the independent golden model, at AW = 8):
   * idle: MBIST reads cpu_present = 1 and done = 0 (an absent controller can never read as a pass); with
     bist_en = 0 every collar is a pass-through of the cache's functional signals, cycle by cycle, while the CPU
@@ -20,15 +18,30 @@ What is proven (each record also checked against mbist_golden.py, the independen
     write-mask lane): ten distinct bits fail and each of the ten records equals golden;
   * the TAP-launched mbist_force opens a PMU-closed clock gate for the run and releases it afterwards, and the
     run only makes progress because of that (the macro clock really stops when the force is absent);
-  * a functional reset of the CPU domain aborts a running test and can never start one.
+  * a functional reset of the CPU domain aborts a running test and can never start one;
+  * the sram_obs flops of all ten macros equal the pair code of the macro's own input pins on every cycle, in cache
+    traffic and in MBIST. The MBIST leg also proves that its stimulus separates every pair of pins.
 Run: make -C tb/cocotb/soc mbist_cpu_macro
 """
 
+import random
+import sys
+from functools import lru_cache
+from pathlib import Path
+
 import cocotb
+from axi4_slave_model import AXI4SlaveModel
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge
+from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge
 from jtag_driver import OP_MBIST_CTRL, OP_MBIST_STATUS, JtagDriver
 from mbist_golden import Fault, ctl_word, decode_status, golden_first_fail
+
+_PROJ_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+if str(_PROJ_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJ_ROOT))
+
+from sim import riscv_encoder as rv  # noqa: E402
+from tb.models import sram_obs_model as obs_model  # noqa: E402
 
 AW = 8
 N = 10
@@ -69,6 +82,8 @@ async def setup(dut, pmu_en=1):
     dut.rst_n_i.value = 0
     dut.pmu_clk_en_i.value = pmu_en
     dut.pmu_rst_n_i.value = 1
+    for name in ("awready", "wready", "bid", "bresp", "bvalid", "arready", "rid", "rdata", "rresp", "rlast", "rvalid"):
+        getattr(dut, f"m_{name}").value = 0   # parked AXI master
     drv = JtagDriver(dut.tck_i, dut.tms_i, dut.tdi_i, dut.trst_ni, dut.tdo_o,
                      period_ns=TCK_NS, probe=None, name="mbist_cpu")  # fmt: skip
     await drv.start(hold_reset=True)
@@ -361,3 +376,188 @@ async def test_macro_reset_alone_aborts_the_controller(dut):
     await drv.write_tdr(OP_MBIST_CTRL, ctl_word(run=0, dom_core=0, dom_cpu=1), 29)
     await ClockCycles(dut.clk_i, 12)
     assert int(dut.bist_en_o.value) == 0
+
+
+# ── sram_obs observe flops ──────────────────────────────────────────────────
+OBS_N = 46   # {csb0, web0, wmask0[3:0], addr0[7:0], din0[31:0]}, MSB first
+OBS_K = 11
+OBS_NAMES = [f"{c}_{m}" for c in ("icache", "dcache") for m in ("tag", "data0", "data1", "data2", "data3")]
+
+
+@lru_cache(maxsize=None)
+def obs_expected(pins):
+    return obs_model.obs_next(OBS_N, OBS_K, pins)
+
+
+class ObsPhase:
+    """What the monitor saw in one phase, per macro."""
+
+    def __init__(self, name):
+        self.name = name
+        self.bist_cycles = 0
+        self.checks = [0] * N
+        self.mismatches = [0] * N
+        self.first = [""] * N
+        self.words = [set() for _ in range(N)]
+
+    def report(self, log):
+        for i in range(N):
+            log.info(f"sram_obs {self.name} {OBS_NAMES[i]}: {self.checks[i]} cycles checked, "
+                     f"{len(self.words[i])} distinct pin words, {self.mismatches[i]} mismatches {self.first[i]}")
+
+    def failing(self):
+        return [OBS_NAMES[i] for i in range(N) if self.mismatches[i]]
+
+
+async def obs_monitor(dut, phase):
+    """Every clk_i cycle: the observe flops of each macro equal the pair code of its pins at its last clock edge."""
+    while True:
+        await FallingEdge(dut.clk_i)
+        await ReadOnly()
+        phase.bist_cycles += int(dut.bist_en_o.value)
+        valid = int(dut.obs_valid_o.value)
+        pins_all = int(dut.obs_pins_o.value)
+        q_all = int(dut.obs_q_o.value)
+        for i in range(N):
+            if not (valid >> i) & 1:
+                continue
+            pins = (pins_all >> (i * OBS_N)) & ((1 << OBS_N) - 1)
+            q = (q_all >> (i * OBS_K)) & ((1 << OBS_K) - 1)
+            phase.checks[i] += 1
+            phase.words[i].add(pins)
+            if q != obs_expected(pins):
+                if not phase.mismatches[i]:
+                    phase.first[i] = f"(first: pins {pins:#014x} obs_q {q:#05x} expected {obs_expected(pins):#05x})"
+                phase.mismatches[i] += 1
+
+
+def blind_taps(words):
+    """Single tap faults that the sampled pin words cannot show: stuck taps and exchanged pairs."""
+    rows = "".join(format(w, f"0{OBS_N}b") for w in words)
+    cols = [rows[OBS_N - 1 - i::OBS_N] for i in range(OBS_N)]   # column i = pin bit i over all words
+    stuck = [(i, v) for i, c in enumerate(cols) for v in "01" if v not in c]
+    swaps = [(i, j) for i in range(OBS_N) for j in range(i + 1, OBS_N) if cols[i] == cols[j]]
+    return stuck, swaps
+
+
+def pin_accesses(words):
+    """(reads, writes) among the sampled pin words: csb0 is bit 45 and web0 bit 44, both active low."""
+    reads = sum(1 for w in words if not (w >> 45) & 1 and (w >> 44) & 1)
+    writes = sum(1 for w in words if not (w >> 45) & 1 and not (w >> 44) & 1)
+    return reads, writes
+
+
+# ── Self-checking program for the functional leg ────────────────────────────
+RESET_PC = 0x0000_1000
+REGIONS = (0x0000_4000, 0x0555_5000, 0x1AAA_A000)   # one 4 KB window each: same cache indices, so dirty evictions
+STUBS = (0x0555_6000, 0x1AAA_B000)                  # one-instruction functions: more I$ tag values
+STRIDE = 20                                         # bytes: every word column and every set of the window
+STRAIGHT_LINE = 1200                                # instructions: more than the 1024 that the I$ holds
+
+
+def build_program():
+    """Return (memory words, pass pc, fail pc)."""
+    code = []
+
+    def here():
+        return RESET_PC + 4 * len(code)
+
+    fail_branches = []
+    code.append(rv.LUI(2, 1))   # x2 = 4096, the window size
+    for check in (False, True):
+        for k, base in enumerate(REGIONS):
+            code.append(rv.LUI(1, base >> 12))
+            code.append(rv.LUI(3, 0x9E370 + 0x1357 * k))   # seed of this window
+            code.append(rv.ADDI(3, 3, 0x5B + k))
+            code.append(rv.ADDI(6, 0, 0))
+            top = here()
+            code.append(rv.ADD(7, 1, 6))
+            if check:
+                code.append(rv.LW(8, 7, 0))
+                fail_branches.append(len(code))
+                code.append(0)   # BNE x8, x3, fail: patched below
+            else:
+                code.append(rv.SW(3, 7, 0))
+            for shift, n in ((rv.SLLI, 13), (rv.SRLI, 17), (rv.SLLI, 5)):   # xorshift32 on x3
+                code.append(shift(4, 3, n))
+                code.append(rv.XOR(3, 3, 4))
+            code.append(rv.ADDI(6, 6, STRIDE))
+            code.append(rv.BLT(6, 2, top - here()))
+    for target in STUBS:
+        code.append(rv.LUI(31, target >> 12))
+        code.append(rv.JALR(30, 31, 0))
+    rng = random.Random(1821)
+    for _ in range(STRAIGHT_LINE):   # random ALU instructions: varied words for the I$ data macros
+        rd, rs1, rs2 = rng.randrange(20, 28), rng.randrange(0, 32), rng.randrange(0, 32)
+        pick = rng.randrange(3)
+        if pick == 0:
+            code.append(rv.ADDI(rd, rs1, rng.randrange(-2048, 2048)))
+        elif pick == 1:
+            code.append(rv.LUI(rd, rng.getrandbits(20)))
+        else:
+            code.append(rng.choice((rv.ADD, rv.SUB, rv.XOR, rv.OR, rv.AND, rv.SLTU))(rd, rs1, rs2))
+    pass_pc = here()
+    code.append(rv.JAL(0, 0))
+    fail_pc = here()
+    code.append(rv.JAL(0, 0))
+    for idx in fail_branches:
+        code[idx] = rv.BNE(8, 3, fail_pc - (RESET_PC + 4 * idx))
+    mem = {RESET_PC + 4 * i: w for i, w in enumerate(code)}
+    for target in STUBS:
+        mem[target] = rv.JALR(0, 30, 0)
+    return mem, pass_pc, fail_pc
+
+
+@cocotb.test()
+async def test_sram_obs_functional_cache_traffic(dut):
+    """bist_en = 0: a self-checking program gives refills, hits, dirty write-backs and more lines than the I$ holds.
+    The observe flops of all ten macros follow the macro pins on every cycle."""
+    await setup(dut)
+    dut.rst_n_i.value = 0
+    await ClockCycles(dut.clk_i, 4)
+    mem, pass_pc, fail_pc = build_program()
+    AXI4SlaveModel(dut, "m", dut.clk_i, mem=mem).start()
+    phase = ObsPhase("functional")
+    mon = cocotb.start_soon(obs_monitor(dut, phase))
+    dut.rst_n_i.value = 1
+    end = None
+    for _ in range(400_000):
+        await RisingEdge(dut.clk_i)
+        if int(dut.commit_valid.value) and int(dut.commit_pc.value) in (pass_pc, fail_pc):
+            end = int(dut.commit_pc.value)
+            break
+    await ClockCycles(dut.clk_i, 4)
+    mon.kill()
+    phase.report(dut._log)
+    assert end is not None, "the program did not reach its end"
+    assert end == pass_pc, "the program read back a wrong word through the D$"
+    assert phase.bist_cycles == 0
+    assert any(a >= REGIONS[0] for a in mem), "no dirty line was written back to memory"
+    for i in range(N):
+        reads, writes = pin_accesses(phase.words[i])
+        dut._log.info(f"sram_obs functional {OBS_NAMES[i]}: {reads} distinct read words, {writes} distinct write words")
+        assert reads > 50 and writes > 50, f"{OBS_NAMES[i]}: too little traffic ({reads} reads, {writes} writes)"
+    assert not phase.failing(), f"sram_obs differs from the pair code of the macro pins: {phase.failing()}"
+
+
+@cocotb.test()
+async def test_sram_obs_bist_legs(dut):
+    """bist_en = 1: the BIST leg of every collar. Solid data never separates two data bits, and full-word March
+    drives the four write-mask bits together, so the run uses the six backgrounds and the byte-lane algorithm."""
+    drv = await setup(dut)
+    phase = ObsPhase("bist")
+    mon = cocotb.start_soon(obs_monitor(dut, phase))
+    for kw in (dict(alg=0, mask_sel=0, bg_sweep=1), dict(alg=4)):
+        st = await run(drv, **kw)
+        c = st["cpu"]
+        assert c["done"] == 1 and c["fail_any"] == 0 and c["cfg_err"] == 0, (kw, c)
+        assert int(dut.bist_en_o.value) == 1
+        await stop(dut, drv)
+    mon.kill()
+    phase.report(dut._log)
+    assert phase.bist_cycles > 6 * 10 * (1 << AW), phase.bist_cycles
+    for i in range(N):
+        stuck, swaps = blind_taps(phase.words[i])
+        dut._log.info(f"sram_obs bist {OBS_NAMES[i]}: blind stuck taps {stuck}, blind tap exchanges {swaps}")
+        assert not stuck and not swaps, f"{OBS_NAMES[i]}: the stimulus cannot show {stuck} {swaps}"
+    assert not phase.failing(), f"sram_obs differs from the pair code of the macro pins: {phase.failing()}"
