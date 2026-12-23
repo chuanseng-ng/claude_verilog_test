@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-23T22:37:36+08:00",
+  "updated_at": "2026-12-23T23:34:44+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -652,6 +652,15 @@
         "full_soc_all_ci": "NOT RUN"
       },
       "checked_at": "2026-10-03T03:43:04.230555+00:00"
+    },
+    "j41m32_sram_obs_cpu": {
+      "status": "PASS",
+      "scope": "RTL half of j41m.32; not a signoff",
+      "mbist_cpu_macro": "10/10",
+      "wiring_mutants_killed": "16/16",
+      "cpu_cache_sky130_arm": "193/193",
+      "soc_sky130_arm": "35/36 (1 pre-existing on origin/main)",
+      "checked_at": "2026-12-23T23:34:44+08:00"
     }
   },
   "pipeline_session_id": null,
@@ -2399,6 +2408,42 @@
       "retry_strategy": "none",
       "suggested_next_step": "proceed",
       "reason": "j41m.32: sv2v+Yosys keeps 10 sram_obs instances and 110 flops (5299 to 5409), none without keep; STA, area and cocotb regression NOT RUN, verification is next.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-23T23:34:44+08:00",
+      "agent": "verification-orchestrator",
+      "stage": "test_planning",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32 sram_obs on the CPU cache SRAMs (scoped step): every-cycle pin-to-obs_q check in functional and BIST mode, 16 wiring mutants, Sky130-arm equivalence regression. The rtl.unverified cdc entry for sram_obs cannot be closed by functional simulation and still needs a CDC tool run.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-23T23:34:44+08:00",
+      "agent": "verification-orchestrator",
+      "stage": "uvm_tb_build",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "mbist_cpu_macro extended with a pin sampler per cache macro and an AXI memory model; Verilator -Wall lint clean.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-23T23:34:44+08:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32: mbist_cpu_macro 10/10, 16/16 wiring mutants killed, CPU/cache cocotb 193/193 and 8 SoC suites 35/36 in the Sky130 arm. The one failure (soc_jtag MBIST test, which assumes an arm with no macro) also fails on origin/main in that arm. SoC suites used a scratch copy with a Sky130 SRAM backdoor path. Full soc_all_ci and signoff NOT RUN.",
       "constraint_ref": null
     }
   ],
