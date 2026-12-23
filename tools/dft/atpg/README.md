@@ -1,8 +1,8 @@
 # tools/dft/atpg - DFT Stage 3 ATPG spike (bead j41m.15)
 
 **Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
-capture patterns agree with Quaigh. Audited test coverage against the 99.0 % gate: fabric 99.69 %, CPU macro 99.91 % (two separate
-numbers). Open: the replay of these patterns on the gate netlist, and the X-aware restatement around the SRAMs.
+capture patterns agree with Quaigh. Audited test coverage against the 99.0 % gate: fabric 99.69 %, CPU macro 99.86 % (two separate
+numbers; the CPU patterns obey the 13 falling-edge pairs in its chains). Open: the replay of these patterns on the gate netlist, and the X-aware restatement around the SRAMs.
 Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.23. The sections below
 keep the history of each step. Where they disagree with this paragraph, this paragraph is correct.
 

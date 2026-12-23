@@ -512,11 +512,13 @@ counting rules of 18.11. The two numbers stay separate:
 \begin{tabular}{lrr}
 scope & audited test coverage & 95 \% interval \\
 fabric (18.23) & \textbf{99.69 \%} & 99.55 to 99.82 \\
-CPU macro (18.22) & \textbf{99.91 \%} & 99.89 to 99.91 \\
+CPU macro (18.22) & \textbf{99.86 \%} & 99.84 to 99.86 \\
 \end{tabular}
 
 Both are above the 99.0 \% gate, so the coverage half of conditions (1)
-and (2) is met. The patterns of these runs are not replayed on the gate
+and (2) is met. The CPU value uses the pattern set of 2026-12-24, which
+obeys the real shift behaviour of the CPU chains (18.22). The patterns
+of these runs are not replayed on the gate
 netlist yet, and the scan-path credit needs that replay. Condition (3),
 the X-aware restatement, stays \textbf{open}.
 
@@ -7382,7 +7384,7 @@ adds two XOR2 loads to 18 SRAM input pins that already fail max slew at
 max\_ss.
 
 \subsection{ATPG rung of the CPU macro (bead \code{j41m.24},
-2026-12-23)}\label{tm:ch:dft-architecture:1822-cpu-rung}
+2026-12-23, corrected 2026-12-24)}\label{tm:ch:dft-architecture:1822-cpu-rung}
 
 \textbf{Purpose.} Condition (2) of 2.1: the CPU macro gets its own
 stuck-at number, reported next to the fabric number and never merged
@@ -7398,8 +7400,10 @@ black boxes.
 excluded flop to a constant. Thus the exclusion class of 18.11 cannot
 occur here.
 
-\textbf{Result {[}M{]}.} Quaigh \code{0.0.6+cvt3}: 2.0 h, 0.47 GB peak,
-10,198 patterns.
+\textbf{First run, not valid as a coverage number {[}M{]}.} Quaigh
+\code{0.0.6+cvt3}: 2.0 h, 0.47 GB peak, 10,198 patterns. The cut lets
+ATPG load each flop separately. The real chains do not permit that (see
+the chain defect below).
 
 \begin{tabular}{lrr}
 item & faults & \\
@@ -7427,12 +7431,44 @@ tie-off & 274 & 141 to 574 \\
 cut artifact & 0 & 0 to 40 \\
 \end{tabular}
 
-\textbf{Audited test coverage {[}A{]}.} \textbf{99.91 \%} (99.89 to
-99.91) with the rules of 18.11. It is 98.89 \% if the scan-shift
-buffers get no chain-test credit, so the gate depends on that credit.
+The audited test coverage of this run is 99.91 \% with the rules of 18.11.
+
+\textbf{Chain defect {[}M{]} (bead \code{16bm}).} 18 compare flops of the
+memory self-test use the falling clock edge. 13 of them directly follow
+a rising-edge flop in a scan chain. The two flops of such a pair hold
+the same bit after each shift cycle. Thus the chains of 2,650 and 2,649
+flops act as chains of 2,640 and 2,646, and an impulse on the gate
+netlist shows exactly these lengths. The value that the first flop of a
+pair captures is lost. Eight of the 18 flops also capture data that
+changed at the rising edge. In total, the captures of 21 flops cannot be
+used. The fabric chains have no falling-edge flop.
+
+\textbf{Result with the real chains {[}M{]}.} The cut now ties the 13
+pairs and masks the 21 captures.
+
+\begin{tabular}{lrr}
+item & first pattern set & new pattern set \\
+patterns & 10,198 & 10,192 \\
+detected & 273,764 & 279,413 \\
+unresolved & & 270 \\
+proven untestable & & 21,729 \\
+test coverage & 97.97 \% & 99.86 \% \\
+\end{tabular}
+
+The first column is the grade of the old patterns. It is pessimistic,
+because it masks 31 captures and not 21. With no constraint, the same
+grader gives the 279,582 detected faults of the first run. The new run
+took 2.8 h and 0.40 GB.
+
+\textbf{Audited test coverage {[}A{]}.} \textbf{99.86 \%} (99.84 to
+99.86) with the exclusions of the table of causes. 434 faults count
+against it: the 270 unresolved faults, and 164 faults that only the
+chain defect makes untestable. The audit sample is that of the first
+run. The value is 98.83 \% if the scan-shift buffers get no chain-test
+credit, so the gate depends on that credit.
 
 \textbf{Independent re-grade {[}M{]}.} Two checks on seeded samples, with
-the full pattern set. The simulator of
+the full first pattern set. They were not repeated on the new set. The simulator of
 \src{tools/dft/atpg/regrade.py} agrees with Quaigh on 350 of 350 faults
 (300 detected, 50 untestable). Verilator detects 60 of 60 detected
 faults, and the SAT solver of Yosys proves 20 of 20 untestable faults
@@ -7484,8 +7520,11 @@ fabric & \textbf{99.69 \%} & 99.55 to 99.82 \\
 CPU macro inside the SoC & 99.78 \% & 99.49 to 99.91 \\
 \end{tabular}
 
-The CPU row has only 34 sampled faults. The number of record for the
-macro is that of 18.22. Without the chain-test credit for the scan-shift
+The CPU row has only 34 sampled faults, and it does not include the
+chain defect of 18.22. The number of record for the macro is that of
+18.22. The defect does not change the fabric in the check that was made:
+with the real CPU chains, 96 of the patterns detect the same 480,012
+fabric faults {[}M{]}. The full set was not graded again. Without the chain-test credit for the scan-shift
 buffers, the fabric value is 98.35 \%. Thus the gate depends on that
 credit, as in 18.11.
 
