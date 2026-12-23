@@ -444,3 +444,32 @@ def test_scan_path_only_follows_buffers_to_scd_pins():
     assert not ua.scan_path_only(
         cd, {"inst": "h1", "dir": "out", "net": "n1"}
     )  # n1 -> h2 -> n2 now reaches the gate
+
+
+class _Blif:
+    """Minimal stand-in for the parsed cut graph: one site net whose gate reads `inner`."""
+
+    def __init__(self, site: str, inner: str):
+        self.id = {site: 0}
+        self.gin = {0: [1]}
+        self.name = {1: inner}
+
+
+class _Cells:
+    def __init__(self, driver, cells=None):
+        self.driver = driver
+        self.cells = cells or {}
+        self.models = {}
+
+
+def test_site_named_after_a_wire_resolves_through_the_wire_driver():
+    # CPU macro netlist: the site of a tie-cell output is named after the wire, not a load pin.
+    b = _Blif("u_dut._05258_", "$false")
+    cd = _Cells({"_05258_": ("tie_7", "LO")})
+    assert ua._site_pin(b, cd, "u_dut._05258_") == ("tie_7", "LO", "out")
+
+
+def test_site_named_after_a_wire_without_a_driver_is_still_an_error():
+    b = _Blif("u_dut._05258_", "$false")
+    with pytest.raises(SystemExit):
+        ua._site_pin(b, _Cells({}), "u_dut._05258_")
