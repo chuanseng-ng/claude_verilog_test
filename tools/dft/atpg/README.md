@@ -1,8 +1,9 @@
 # tools/dft/atpg - DFT Stage 3 ATPG spike (bead j41m.15)
 
 **Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
-capture patterns agree with Quaigh. The coverage gate (99.0 % test coverage) is open: the audited estimate is 98.97 %. The ATPG
-run on the new cut has no recorded result. Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.21. The sections below
+capture patterns agree with Quaigh. Audited test coverage against the 99.0 % gate: fabric 99.69 %, CPU macro 99.91 % (two separate
+numbers). Open: the replay of these patterns on the gate netlist, and the X-aware restatement around the SRAMs.
+Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.23. The sections below
 keep the history of each step. Where they disagree with this paragraph, this paragraph is correct.
 
 Time-boxed open-tool ATPG spike: Quaigh 0.0.6 on a ladder `npu -> crypto -> dma -> fabric`. Findings, tables and caveats:
@@ -78,7 +79,8 @@ pooled 50 for the rest, and 5 detected faults per class as a negative control), 
 `PYTHONPATH=<dir with python-sat> run_capped.sh <out> -- python3 untestable_audit.py analyse --cut-dir cut5 --netlist cut5/netlist_cellpin.v --sample sample.json --out analysis.json`
 (about 5 min, under 1 GiB), then `untestable_audit.py report --analysis analysis.json --md`.  `python-sat` is the only extra
 dependency (`pip install --target DIR python-sat`).  The cell-level constant analysis reads `assign net = 1'bV;` lines of the prepped
-netlist as the cut's exclusion ties; the free-mode counterfactual re-runs each fault with those nets free.
+netlist as the cut's exclusion ties; the free-mode counterfactual re-runs each fault with those nets free.  The netlist can hold
+one macro module below the top (the flat SoC + CPU netlist): the reader prefixes its cells with the instance name, as Yosys does.
 
 ## Pattern mapping and gate-level scan replay (bead j41m.19)
 
