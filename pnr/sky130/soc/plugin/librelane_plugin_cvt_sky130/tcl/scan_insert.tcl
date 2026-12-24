@@ -20,6 +20,8 @@
 #     (an AND2: A is the last Q of the chain, B is this net) instead of a buffer.
 #     If the net is missing or undriven, the step fails. It never falls back to a buffer.
 #   CVT_SCAN_OUT_GATE_CELL: the AND2 master (default sky130_fd_sc_hd__and2_2).
+#   CVT_SCAN_REORDER (optional): 1 restitches every chain in the order of scan_order.tcl (same members and lengths).
+#   CVT_SCAN_OBSERVE_GROUPS: list of {observe_regex mate_regex} on Q net names; equal captures name one group.
 # Doc: tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert
 
 proc env_or {name default} {
@@ -42,6 +44,9 @@ set excl_nets  [env_or CVT_SCAN_EXCL_CLKNETS {}]
 set excl_qrx   [env_or CVT_SCAN_EXCL_QRX {}]
 set expect_q   [env_or CVT_SCAN_EXPECT_QEXCL -1]
 set port_order [env_or CVT_SCAN_PORT_ORDER {{.*}}]
+set reorder    [env_or CVT_SCAN_REORDER 0]
+set groups     [env_or CVT_SCAN_OBSERVE_GROUPS {}]
+if {$reorder} { source [file join [file dirname [info script]] scan_order.tcl] }
 
 foreach f $::env(CVT_SCAN_LEFS) { read_lef $f }
 foreach f $::env(CVT_SCAN_LIBS) { read_liberty $f }
@@ -64,6 +69,88 @@ proc pin_net {inst pin} {
     set it [$inst findITerm $pin]
     if {$it eq "NULL"} { return "NULL" }
     return [$it getNet]
+}
+
+# 1 when an odd number of inversions lies between the clock source and the clock pin of a flop.
+# Any cell other than an inverter, a buffer or a clock gate on that path is an error.
+# The result per clock net is cached: one walk per net, not one per flop.
+proc clock_is_falling {inst} {
+    global net_parity
+    set odd 0
+    set net [pin_net $inst CLK]
+    if {$net eq "NULL"} {
+        set net [pin_net $inst CLK_N]
+        set odd 1
+    }
+    set name [$net getName]
+    if {![info exists net_parity($name)]} { set net_parity($name) [net_inversions $net $inst] }
+    return [expr {$odd ^ $net_parity($name)}]
+}
+
+proc net_inversions {net inst} {
+    set odd 0
+    for {set n 0} {$n < 256} {incr n} {
+        set drv ""
+        foreach it [$net getITerms] { if {[$it isOutputSignal]} { set drv [$it getInst] } }
+        if {$drv eq ""} { return $odd }
+        set m [[$drv getMaster] getName]
+        set pin A
+        if {[regexp {^sky130_fd_sc_hd__(inv|clkinv|clkinvlp|bufinv|clkdlyinv\d*sd\d)_} $m]} {
+            set odd [expr {!$odd}]
+        } elseif {[regexp {^sky130_fd_sc_hd__s?dlclkp_} $m]} {
+            set pin CLK
+        } elseif {![regexp {^sky130_fd_sc_hd__(buf|clkbuf|clkdlybuf\w*|dlygate\w*|dlymetal\w*)_} $m]} {
+            puts "CVT-SCAN-ERROR: clock of [$inst getName] passes through $m, edge unknown"
+            exit 2
+        }
+        set net [pin_net $drv $pin]
+    }
+    puts "CVT-SCAN-ERROR: clock loop at [$inst getName]"
+    exit 2
+}
+
+# The {observe_key mate_key} of a flop from its Q net name. An empty key means "no group".
+proc group_keys {qname groups} {
+    set keys {{} {}}
+    set g 0
+    foreach entry $groups {
+        # split, not a list read: a list read would consume the backslashes of the expressions
+        foreach rx [split $entry " "] side {0 1} {
+            set hit [regexp -inline -- $rx [string map {\\ {}} $qname]]
+            if {[llength $hit]} { lset keys $side "$g:[join [lrange $hit 1 end] /]" }
+        }
+        incr g
+    }
+    return $keys
+}
+
+# Rewires the SCD pins of one chain and moves the scan-out port of the tool to the new last flop.
+proc restitch_chain {sin sout flops groups} {
+    set items {}
+    set n_fall 0
+    set i 0
+    foreach f $flops {
+        set falling [clock_is_falling $f]
+        incr n_fall $falling
+        lassign [group_keys [[pin_net $f Q] getName] $groups] okey mkey
+        lappend items [list $i $falling $okey $mkey]
+        incr i
+    }
+    set order {}
+    foreach i [cvt_scan_order $items] { lappend order [lindex $flops $i] }
+    if {[llength $order] != [llength $flops] || [llength [lsort -unique $order]] != [llength $flops]} {
+        puts "CVT-SCAN-ERROR: the new order is not a permutation of the chain"
+        exit 2
+    }
+    set net [$sin getNet]
+    foreach f $flops { [$f findITerm SCD] disconnect }
+    foreach f $order {
+        [$f findITerm SCD] connect $net
+        set net [pin_net $f Q]
+    }
+    $sout disconnect
+    $sout connect $net
+    return [list $order $n_fall]
 }
 
 # ---------------------------------------------------------------- exclusions
@@ -132,6 +219,7 @@ while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
     }
     if {$first eq ""} { puts "CVT-SCAN-ERROR: scan_in_$k reaches no SCD pin"; exit 2 }
     set cur $first
+    set flops [list $first]
     set len 1
     array unset seen
     set seen([$cur getName]) 1
@@ -145,6 +233,7 @@ while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
         if {[info exists seen([$nxt getName])]} { puts "CVT-SCAN-ERROR: chain $k loops at [$nxt getName]"; exit 2 }
         set seen([$nxt getName]) 1
         set cur $nxt
+        lappend flops $nxt
         incr len
     }
     set lastq [pin_net $cur Q]
@@ -158,6 +247,12 @@ while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
     foreach rx $port_order {
         if {[regexp $rx $clknet]} { set cls $ci; break }
         incr ci
+    }
+    if {$reorder} {
+        lassign [restitch_chain $sin $sout $flops $groups] flops n_fall
+        set first [lindex $flops 0]
+        set cur [lindex $flops end]
+        rpt "chain_order.$k" "falling=$n_fall rising=[expr {$len - $n_fall}]"
     }
     lappend chains [list $cls $k $len $clknet $first $cur]
     incr k
@@ -243,6 +338,7 @@ foreach ch $chains {
     incr idx
 }
 rpt chains [llength $chains]
+if {$reorder} { rpt reorder 1 }
 
 # scan enable: join every SCE to the existing net
 set se_net [$se_bterm getNet]

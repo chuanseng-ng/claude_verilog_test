@@ -101,6 +101,20 @@ SCAN_VARS = [
         "AND2 master used for the scan-out gate when CVT_SCAN_OUT_GATE_NET is set.",
         default="sky130_fd_sc_hd__and2_2",
     ),
+    Variable(
+        "CVT_SCAN_REORDER",
+        bool,
+        "Restitch each chain after insertion: falling-edge flops first, then rising-edge flops, with the observe "
+        "flops of one group adjacent. Chain count, members and lengths do not change.",
+        default=False,
+    ),
+    Variable(
+        "CVT_SCAN_OBSERVE_GROUPS",
+        List[str],
+        "Used with CVT_SCAN_REORDER. Each entry is '<observe Q net regex> <mate Q net regex>'; equal capture groups "
+        "name one group, and the observe flops follow the mate flops of that group.",
+        default=[],
+    ),
 ]
 
 _ASSIGN_RE = re.compile(r"^\s*assign\s", re.M)
@@ -200,6 +214,8 @@ class CVTScanInsert(Step):
             CVT_SCAN_BUF_CELL=cfg["CVT_SCAN_BUF_CELL"],
             CVT_SCAN_OUT_GATE_NET=cfg["CVT_SCAN_OUT_GATE_NET"] or "",
             CVT_SCAN_OUT_GATE_CELL=cfg["CVT_SCAN_OUT_GATE_CELL"],
+            CVT_SCAN_REORDER="1" if cfg["CVT_SCAN_REORDER"] else "0",
+            CVT_SCAN_OBSERVE_GROUPS=_tcl_list(cfg["CVT_SCAN_OBSERVE_GROUPS"]),
         )
         result = self.run_subprocess([self._binary(), "-no_splash", "-exit", _TCL], env=env, check=False)
         if result["returncode"] != 0 or not os.path.isfile(nl_out) or not os.path.isfile(report):
@@ -232,6 +248,8 @@ class CVTScanInsert(Step):
                 f"CVT_SCAN_OUT_GATE_NET={cfg['CVT_SCAN_OUT_GATE_NET']!r} is set but the Tcl report records "
                 f"{kv.get('scan_out_gate_net')!r}: the scan_out gate was not built"
             )
+        if cfg["CVT_SCAN_REORDER"] and kv.get("reorder") != "1":
+            raise StepError("CVT_SCAN_REORDER is set but the Tcl report does not record a restitched chain")
         metrics = {
             "dft__scan_chains": int(kv.get("chains", 0)),
             "dft__scan_flops": int(kv.get("scan_flops", 0)),
