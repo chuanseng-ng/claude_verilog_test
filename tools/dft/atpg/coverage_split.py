@@ -3,7 +3,7 @@
 
 usage: coverage_split.py --cut-sites cut_sites.txt --status status.txt --analysis analysis.json [--out split.json]
                          [--baseline-status status.txt] [--dropped dropped_faults.tsv --recheck dropped_audit.json]
-                         [--mode scanned|observed] [--skip-class CLASS] [--cpu-prefix u_cpu.]
+                         [--mode observed|scanned] [--skip-class CLASS] [--cpu-prefix u_cpu.]
 
 Counting rules, per domain (a domain is the instance path in the site name):
   credited   detected faults, untestable scan-pin faults (chain test) and the scan-shift buffer share of the untestable
@@ -95,7 +95,7 @@ def coverage(c: Dict[str, int], base_u: int, est: Dict[Tuple[str, str], float], 
 
 
 def split(sites: Sequence[str], st: Sequence[str], analysis: Dict, base: Optional[Sequence[str]] = None,
-          dropped: Sequence[Dict[str, str]] = (), recheck: Sequence[Dict] = (), mode: str = "scanned",
+          dropped: Sequence[Dict[str, str]] = (), recheck: Sequence[Dict] = (), mode: str = "observed",
           skip: Sequence[str] = (), cpu_prefix: str = "u_cpu.", boot: int = 4000, seed: int = 244) -> Dict[str, Dict]:
     """Domain -> coverage terms and the 95 % bootstrap interval of the sampled share."""
     base = st if base is None else base
@@ -141,7 +141,9 @@ def main(argv=None) -> int:
     ap.add_argument("--baseline-status", help="the run that --analysis sampled, when --status is a later one")
     ap.add_argument("--dropped", help="dropped_faults.tsv of dropped_audit.py")
     ap.add_argument("--recheck", help="dropped_audit.json of dropped_audit.py")
-    ap.add_argument("--mode", choices=("scanned", "observed"), default="scanned")
+    ap.add_argument("--mode", choices=("observed", "scanned"), default="observed",
+                    help="observed (default): a dropped fault does not count only if it is redundant with its capture observed; "
+                         "scanned: the excluded flops are controllable too")
     ap.add_argument("--skip-class", action="append", default=[])
     ap.add_argument("--cpu-prefix", default="u_cpu.")
     ap.add_argument("--out")
