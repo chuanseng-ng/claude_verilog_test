@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-11-07T08:21:42+08:00",
+  "updated_at": "2026-12-24T21:10:35+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2359,6 +2359,18 @@
       "suggested_next_step": "proceed",
       "reason": "B7 RedHawk IR, three arms, INDICATIVE only: static worst VPWR+VGND 23.9/18.0/24.7 mV (ICC2 b6/Innovus b6/OpenROAD, <1.4%), EM 0 violations; dynamic worst avgTW 10.7/9.1/4.4% with estimated decap and default currents (decap-dependent); pd.signoff not set (scoped step, tech file uncorrelated, no APL)",
       "constraint_ref": "power.ir_drop_pct_max"
+    },
+    {
+      "timestamp": "2026-12-24T21:10:35+08:00",
+      "agent": "dft-orchestrator",
+      "stage": "atpg",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "coverage_gap",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "Scoped fix of the cut accounting, no new ATPG: fabric audited stuck-at test coverage 98.51 % (98.37 to 98.64) with the dropped faults, below 99.0 %; 97.63 % if excluded flops are also controllable; CPU macro alone 99.85 % (SRAM-pin observability caveat 96.40 % still open). Owner must decide the counting rule and the recovery (observe or scan the excluded and hold-masked captures).",
+      "constraint_ref": "dft.saf_coverage_pct"
     }
   ],
   "fix_requests": [
@@ -3594,5 +3606,11 @@
       "process_note": "Four successive root-cause claims across this campaign were wrong (two the orchestrator's, two the coordinator's) and none were caught by a run coming back green -- only pre-registered falsifiable predictions (stated before each run landed) caught them. See memory/pd/knowledge.md for the process note.",
       "closed_at": "2026-07-31T16:04:04.262614+00:00"
     }
+  },
+  "dft": {
+    "scan_coverage_pct": null,
+    "atpg_fault_coverage_pct": 98.51,
+    "signoff": false,
+    "scandef": null
   }
 }
