@@ -325,24 +325,46 @@ def test_switch_off_is_byte_identical_to_switch_unset(tmp_path):
 
 # ------------------------------------------------------------ switch B end to end (OpenROAD)
 
-TOY_PLACE = r"""
-read_lef {TLEF}
-read_lef {CELL_LEF}
-read_lef {SRAM_LEF}
-read_liberty {CELL_LIB}
-read_verilog {NL}
+# The placement step runs under the OpenROAD of the flow, not under the 26Q2 build of the scan step.
+FLOW_OPENROAD = Path(
+    os.environ.get(
+        "CVT_FLOW_OPENROAD",
+        "/nix/store/inai1vrrs6bi7ddbna1slygzcimi17gr-devshell-dir/bin/openroad",
+    )
+)
+STEP_TCL = TCL_DIR / "place_observe.tcl"
+needs_flow_openroad = pytest.mark.skipif(
+    not (FLOW_OPENROAD.is_file() and TLEF.is_file() and SRAM_LEF.is_file()),
+    reason="needs the OpenROAD of the flow and the sky130A PDK",
+)
+
+# Stands in for the LibreLane script library: load the input database, write the output database.
+STUB_IO = """proc read_current_odb {} { read_db $::env(CURRENT_ODB) }
+proc write_views {} { write_db $::env(SAVE_ODB) }
+"""
+
+TOY_BUILD = """
+read_lef @TLEF@
+read_lef @CELL_LEF@
+read_lef @SRAM_LEF@
+read_liberty @CELL_LIB@
+read_verilog @NL@
 link_design toy
 initialize_floorplan -die_area {0 0 900 800} -core_area {10 10 890 790} -site unithd
 make_tracks
-set block [ord::get_db_block]
-set ram [$block findInst {u_c.u_tag_sram}]
+set ram [[ord::get_db_block] findInst {u_c.u_tag_sram}]
 $ram setOrient R0
 $ram setLocation 200000 200000
 $ram setPlacementStatus FIRM
 cut_rows -halo_width_x 10 -halo_width_y 10
-source {PLACE_TCL}
-set placed [cvt_place_observe {^(.*)_obs\.obs_q\[\d+\]$}]
-puts "PLACED $placed"
+write_db @OUT@
+exit 0
+"""
+
+TOY_PLACE = """
+read_db @IN@
+read_liberty @CELL_LIB@
+set block [ord::get_db_block]
 proc dump {tag} {
     foreach n {o0 o1 o2 o3} {
         set i [[ord::get_db_block] findInst $n]
@@ -350,7 +372,7 @@ proc dump {tag} {
     }
 }
 dump BEFORE
-{RELEASE}
+@RELEASE@
 global_placement -density 0.2 -skip_io
 dump AFTER
 detailed_placement
@@ -360,8 +382,31 @@ exit 0
 """
 
 
+def _openroad(tmp_path, name: str, script: str, env=None) -> str:
+    """Run one script with the flow OpenROAD and return its output."""
+    path = tmp_path / name
+    path.write_text(script)
+    r = subprocess.run(
+        [str(FLOW_OPENROAD), "-no_splash", "-exit", str(path)],
+        env={**os.environ, **(env or {})},
+        capture_output=True,
+        text=True,
+        timeout=300,
+    )
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out[-4000:]
+    return out
+
+
+def _fill(script: str, **values) -> str:
+    """Replace the @NAME@ marks of a script."""
+    for key, val in values.items():
+        script = script.replace(f"@{key}@", str(val))
+    return script
+
+
 def _place_toy(tmp_path, release: str = ""):
-    """Run the site fix and both placers on a one-SRAM toy; return the positions per stage."""
+    """Run the step script, then both placers, on a one-SRAM toy; return the positions per stage."""
     nets = "".join(f"  wire \\u_c.u_tag_obs.obs_q[{k}] ;\n" for k in range(4))
     pins = f".din0({{{', '.join(['d'] * 32)}}})"
     cells = "".join(
@@ -382,36 +427,50 @@ def _place_toy(tmp_path, release: str = ""):
         + filler
         + "endmodule\n"
     )
-    script = TOY_PLACE
-    for key, val in (
-        ("{TLEF}", TLEF),
-        ("{CELL_LEF}", CELL_LEF),
-        ("{SRAM_LEF}", SRAM_LEF),
-        ("{CELL_LIB}", CELL_LIB),
-        ("{NL}", nl),
-        ("{PLACE_TCL}", PLACE_TCL),
-        ("{RELEASE}", release),
-    ):
-        script = script.replace(key, str(val), 1)
-    tcl = tmp_path / "place.tcl"
-    tcl.write_text(script)
-    r = subprocess.run(
-        [str(OPENROAD), "-no_splash", "-exit", str(tcl)],
-        capture_output=True,
-        text=True,
-        timeout=300,
+    floor, fixed = tmp_path / "floor.odb", tmp_path / "fixed.odb"
+    _openroad(
+        tmp_path,
+        "build.tcl",
+        _fill(
+            TOY_BUILD,
+            TLEF=TLEF,
+            CELL_LEF=CELL_LEF,
+            SRAM_LEF=SRAM_LEF,
+            CELL_LIB=CELL_LIB,
+            NL=nl,
+            OUT=floor,
+        ),
     )
-    assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
-    assert "PLACED 4" in r.stdout
+    stub = tmp_path / "scripts" / "openroad" / "common"
+    stub.mkdir(parents=True)
+    (stub / "io.tcl").write_text(STUB_IO)
+    step = _openroad(
+        tmp_path,
+        "step.tcl",
+        STEP_TCL.read_text(),
+        env={
+            "SCRIPTS_DIR": str(tmp_path / "scripts"),
+            "CVT_PROJ_TCL": str(TCL_DIR),
+            "CVT_OBS_PLACE_REGEX": r"^(.*)_obs\.obs_q\[\d+\]$",
+            "CURRENT_ODB": str(floor),
+            "SAVE_ODB": str(fixed),
+        },
+    )
+    assert "CVT-OBS: fixed 4 observe flops" in step
+    out = _openroad(
+        tmp_path,
+        "place.tcl",
+        _fill(TOY_PLACE, IN=fixed, CELL_LIB=CELL_LIB, RELEASE=release),
+    )
     dumps = {
-        tag: re.findall(rf"^{tag} (o\d) (\d+) (\d+) (\w+)$", r.stdout, re.M)
+        tag: re.findall(rf"^{tag} (o\d) (\d+) (\d+) (\w+)$", out, re.M)
         for tag in ("BEFORE", "AFTER", "LEGAL")
     }
     assert len(dumps["BEFORE"]) == 4
     return dumps
 
 
-@needs_openroad
+@needs_flow_openroad
 def test_openroad_placement_leaves_the_fixed_observe_flops_beside_the_sram(tmp_path):
     """Global and detailed placement do not move the fixed flops, and they stay by the SRAM."""
     dumps = _place_toy(tmp_path)
@@ -423,7 +482,7 @@ def test_openroad_placement_leaves_the_fixed_observe_flops_beside_the_sram(tmp_p
         assert int(y) < 200000, "not beside the pin edge"
 
 
-@needs_openroad
+@needs_flow_openroad
 def test_openroad_placement_moves_the_flops_when_they_are_not_fixed(tmp_path):
     """Negative control: with the status released to PLACED, global placement moves the flops."""
     release = "foreach n {o0 o1 o2 o3} { [$block findInst $n] setPlacementStatus PLACED }"
