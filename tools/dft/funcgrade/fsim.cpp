@@ -57,6 +57,7 @@ struct Port1 {
 struct RamState {
     V pclk0, pclk1, csb0, web0, wmask[4], csb1;
     std::vector<V> addr0, din0, addr1, mem;
+    W dead;  // lanes whose whole memory is unknown
 };
 
 static long n_eval, n_flop, n_round;
@@ -247,6 +248,7 @@ struct Sim {
         for (size_t i = 0; i < rams.size(); i++) {
             RamState &s = ram[i];
             s.pclk0 = s.pclk1 = s.csb0 = s.web0 = s.csb1 = VX;
+            s.dead = ALL;
             for (int k = 0; k < 4; k++) s.wmask[k] = VX;
             s.addr0.assign(rams[i].abits, VX);
             s.addr1.assign(rams[i].abits, VX);
@@ -333,12 +335,21 @@ struct Sim {
             W def_w = can_w & ~s.csb0.c1 & ~s.web0.c1;
             if (any(can_w)) {
                 wrote = can_w;
+                W unknown = ZERO;  // lanes that may write anywhere: all their words become unknown, once
+                for (const V &x : s.addr0) unknown |= x.c0 & x.c1;
+                unknown &= can_w;
+                if (any(unknown & ~s.dead)) {
+                    for (V &cell : s.mem) cell = join(unknown & ~s.dead, cell, VX);
+                    s.dead |= unknown;
+                }
+                can_w &= ~unknown;
                 auto write = [&](unsigned a, W lanes, W sure) {
                     for (int b = 0; b < p.width; b++) {
                         const V &m = s.wmask[b / 8 % 4];
                         W can = lanes & m.c1, def = can & sure & ~m.c0;
                         V &cell = s.mem[(size_t)a * p.width + b];
                         cell = join(can & ~def, mux(def, s.din0[b], cell), s.din0[b]);
+                        s.dead &= ~def;
                     }
                 };
                 if (uniform(s.addr0, wa)) {
@@ -347,11 +358,7 @@ struct Sim {
                     wa = ~0u;
                     for (int l = 0; l < LANES; l++) {
                         unsigned a;
-                        if (!get(can_w, l)) continue;
-                        if (lane_addr(s.addr0, l, a))
-                            write(a, bit(l), def_w);
-                        else
-                            for (V &cell : s.mem) cell = join(bit(l), cell, VX);
+                        if (get(can_w, l) && lane_addr(s.addr0, l, a)) write(a, bit(l), def_w);
                     }
                 }
             }
@@ -456,6 +463,25 @@ struct Sim {
         }
     }
 
+    // Fault dropping: a detected lane becomes a copy of the good machine and stops causing events.
+    void drop(W lanes) {
+        auto f = [&](V &v) {
+            v.c0 = (v.c0 & ~lanes) | ((v.c0[0] & 1 ? ALL : ZERO) & lanes);
+            v.c1 = (v.c1 & ~lanes) | ((v.c1[0] & 1 ? ALL : ZERO) & lanes);
+        };
+        for (V &v : val) f(v);
+        for (V &v : latch) f(v);
+        for (V &v : pclk) f(v);
+        for (RamState &s : ram) {
+            f(s.pclk0), f(s.pclk1), f(s.csb0), f(s.web0), f(s.csb1);
+            for (V &v : s.wmask) f(v);
+            for (auto *b : {&s.addr0, &s.din0, &s.addr1, &s.mem})
+                for (V &v : *b) f(v);
+            s.dead = (s.dead & ~lanes) | ((s.dead[0] & 1 ? ALL : ZERO) & lanes);
+        }
+        for (size_t i = 0; i < gates.size(); i++) f0[i] &= ~lanes, f1[i] &= ~lanes;
+    }
+
     void start() {
         val[net0] = {ALL, ZERO};
         val[net1] = {ZERO, ALL};
@@ -521,9 +547,14 @@ int main(int argc, char **argv) {
             fprintf(trace, "\n");
         }
         sim.start();
+        W dropped = ZERO;
         for (size_t t = 0; t < steps.size(); t++) {
             for (auto &s : steps[t].set) sim.set(s.first, s.second ? V{ZERO, ALL} : V{ALL, ZERO});
             sim.settle();
+            if (t % 1000 == 999 && any(found & ~dropped)) {
+                sim.drop(found);
+                dropped = found;
+            }
             if (!steps[t].strobe) continue;
             std::string good;
             for (size_t o = 0; o < outs.size(); o++) {
