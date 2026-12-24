@@ -13,7 +13,8 @@ Counting rules, per domain (a domain is the instance path in the site name):
              fault of --dropped that is testable or unknown in --mode
   test coverage = credited / (credited + against)
 The artifact and scan-shift shares are estimates from the stratified sample of untestable_audit.py, scaled to the
-untestable count of the domain; the interval is a bootstrap of that sample.  All other terms are counts.  A sampled fault
+untestable count of the domain; the interval is a bootstrap of that sample (with no artifact in the sample, the lower
+end is the Wilson bound of the artifact share).  All other terms are counts.  A sampled fault
 that --recheck finds testable counts as an artifact.  A listed site that is also in --dropped is wired wrongly in the
 ATPG cut (the D pin of a hold-masked flop): its graded status is not used.
 
@@ -30,11 +31,12 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cellpin_report import SCAN_PATH_PINS, pin_of  # noqa: E402
-from untestable_audit import TAIL, codes_by_index  # noqa: E402
+from untestable_audit import TAIL, codes_by_index, wilson  # noqa: E402
 
 
 def domain_of(site: str, cpu_prefix: str) -> str:
-    return "cpu" if site.startswith("u_dut." + cpu_prefix) else "fab"
+    """By the site name.  An empty prefix is a run on the macro alone: every site, port names included, is its own."""
+    return "cpu" if not cpu_prefix or site.startswith("u_dut." + cpu_prefix) else "fab"
 
 
 def count(sites: Sequence[str], st: Sequence[str], moved: Set[str], cpu_prefix: str) -> Dict[str, Dict[str, int]]:
@@ -115,8 +117,13 @@ def split(sites: Sequence[str], st: Sequence[str], analysis: Dict, base: Optiona
             draws[d].append(coverage(cnt[d], base_cnt[d].get("U", 0), est, d, added.get(d, 0))["test_coverage_pct"])
     for d, v in draws.items():
         v.sort()
-        out[d].update(lo=v[int(0.025 * boot)], hi=v[int(0.975 * boot) - 1],
-                      samples=sum(dom == d for recs in sample.values() for dom, _ in recs))
+        n = sum(dom == d for recs in sample.values() for dom, _ in recs)
+        lo, r = v[int(0.025 * boot)], out[d]
+        if n and not r["artifact"]:  # a bootstrap of no artifact has no width: use the Wilson bound of 0 out of n
+            upper = wilson(0, n)[1] * base_cnt[d].get("U", 0)
+            credited = cnt[d].get("D", 0) + cnt[d].get("SPU", 0) + r["scan_shift"]
+            lo = 100 * credited / (100 * credited / r["test_coverage_pct"] + upper)
+        r.update(lo=lo, hi=v[int(0.975 * boot) - 1], samples=n)
     return out
 
 

@@ -97,6 +97,19 @@ def test_skip_class_and_recheck():
     assert r["fab"]["test_coverage_pct"] == pytest.approx(100 * 3 / 7)
 
 
+def test_interval_is_not_empty_when_the_sample_has_no_artifact():
+    """0 artifacts in n samples is not proof of 0: the lower end comes from the Wilson bound."""
+    r = coverage_split.split(SITES, STATUS, ANALYSIS, boot=40)
+    assert r["fab"]["artifact"] == 0
+    assert r["fab"]["lo"] < r["fab"]["test_coverage_pct"] == r["fab"]["hi"]
+
+
+def test_empty_prefix_is_one_domain():
+    """A run on the macro alone: a site that carries a port name belongs to the macro too."""
+    r = coverage_split.split(["y"] + SITES[1:], STATUS, ANALYSIS, cpu_prefix="", boot=4)
+    assert list(r) == ["cpu"]
+
+
 def test_newly_untestable_faults_count_against_a_later_run():
     """A fault that is untestable only in the later run counts against coverage."""
     later = ["U"] + STATUS[1:]
