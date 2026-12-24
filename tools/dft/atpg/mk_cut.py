@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the full-scan combinational ATPG cut of a (prepared) Sky130 gate netlist with Yosys (bead j41m.15).
 
-usage: mk_cut.py NETLIST --top TOP --out DIR [--const port=0|1 ...] [--bbox-hdr FILE ...] [--yosys PATH] [--lib tt.lib] [--cellpin]
+usage: mk_cut.py NETLIST --top TOP --out DIR [--const port=0|1 ...] [--bbox-hdr FILE ...] [--yosys PATH] [--lib tt.lib]
+                 [--cellpin [--full-netlist FILE ...]]
 
 Pipeline (the yosys script is written to DIR/mk_cut.ys so it can be re-run by hand):
   read_liberty (no -lib: every Sky130 cell becomes logic / $_DFF_ / $_DLATCH_)  -> read stubs for black boxes -> read netlist
@@ -15,6 +16,9 @@ Black boxes (CPU macro, SRAM) have no X state in Quaigh: coverage of the logic a
 (dumped once with `write_verilog`) is wrapped so each of its ports passes through a kept `$_BUF_`; abc is not run, the primitive
 gates are lowered to `.names` here (lower_gates), and the output net of every surviving pin buffer is listed in DIR/cut_sites.txt.
 A Quaigh output stuck-at fault on a pin buffer is the pin fault: on an output pin the stem, on an input pin the branch.
+The dead-logic removal drops pin sites.  site_census.py accounts for each cell pin of --full-netlist (the netlist before
+netlist_prep.py; default NETLIST): DIR/cut_dropped.tsv names every site that is not kept, with its class, and the run
+fails if the sum of kept and dropped sites is not the total.
 `opt -full` and `opt_dff` must NOT be used (they delete flops, see the comment in script()): on the timer probe `opt -full` removed every flop (2026-10-28).
 """
 
@@ -26,6 +30,10 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_census  # noqa: E402
+from netlist_lib import CLOCK_PINS  # noqa: E402
 
 DEFAULT_YOSYS = "/nobackup/claude_sim_build/j41m15/bin/yosys"
 DEFAULT_LIB = "/nobackup/claude_sim_build/j41m15/in/tt.lib"
@@ -106,7 +114,6 @@ endmodule
 
 # Clock pins are not wrapped: a kept buffer would hide a constant clock (tck_i=0 makes the generic flow fold the 112 no-reset
 # TAP flops; behind a buffer they survived, 114 extra flops on the fabric) and clock pins are outside the universe anyway.
-CLOCK_PINS = ("CLK", "CLK_N", "GATE", "GATE_N")
 PORTLIST_RE = re.compile(r"^module (\S+)\((.*?)\);\n(.*?)^endmodule\n?", re.M | re.S)
 
 
@@ -417,7 +424,10 @@ def main(argv=None) -> int:
     ap.add_argument("--ref-cut", help="reorder .inputs/.outputs to this generic cut DIR's cut.blif (positional patterns)")
     ap.add_argument("--skip-yosys", action="store_true",
                     help="reuse DIR/cut.blif and DIR/cut_stat.rpt of a previous run whose post-processing failed (the fabric Yosys step peaks at ~12 GB)")
+    ap.add_argument("--full-netlist", action="append", default=[],
+                    help="--cellpin: the netlist(s) before netlist_prep.py, for the fault-site census (default: NETLIST)")
     a = ap.parse_args(argv)
+    full_netlists = a.full_netlist or [a.netlist]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     consts = parse_consts(a.const)
@@ -499,6 +509,13 @@ def main(argv=None) -> int:
             print(f"ERROR: pin-buffer census mismatch: yosys {n_buf}, lowered {len(sites)}, unique live {len(set(live))}/{len(live)}")
             return 2
         (out / "cut_sites.txt").write_text("\n".join(live) + "\n")
+        try:
+            acct = site_census.census(out, [Path(p) for p in full_netlists], buf_count=n_buf)
+        except site_census.CensusError as e:
+            print(f"ERROR: fault-site census: {e}")
+            return 2
+        site_census.write(acct, out)
+        info["site_census"] = acct.summary
         info.update({"cellpin": True, "cts_cells_unwrapped": n_cts, "unobservable_latches_dropped": dead_latches, "lib_modules_wrapped": n_wrapped, "gate_census": census, "pin_buffers": len(sites),
                      "pin_buffers_dead_dropped": len(sites) - len(live), "fault_sites": len(live), "pin_faults": 2 * len(live)})
     (out / "cut_info.json").write_text(json.dumps(info, indent=1))

@@ -17,7 +17,9 @@ import pytest
 ATPG_DIR = Path(__file__).resolve().parents[2] / "tools" / "dft" / "atpg"
 sys.path.insert(0, str(ATPG_DIR))
 
+# pylint: disable=import-error,wrong-import-position
 import mk_cut  # type: ignore[import-not-found]  # noqa: E402
+import site_census  # type: ignore[import-not-found]  # noqa: E402
 
 PFX = "sky130_fd_sc_hd__"
 
@@ -27,6 +29,7 @@ CELLS = {
     "or2_1": (["A", "B"], ["X"], ["1- 1", "-1 1"]),
     "inv_1": (["A"], ["Y"], ["0 1"]),
     "clkbuf_1": (["A"], ["X"], ["1 1"]),
+    "dlygate4sd3_1": (["A"], ["X"], ["1 1"]),
     "dfrtp_1": (["CLK", "D", "RESET_B"], ["Q"], []),
     "sdfxtp_1": (["CLK", "D", "SCD", "SCE"], ["Q"], []),
     "diode_2": (["DIODE"], [], []),
@@ -57,20 +60,20 @@ MASKED = {"m1"}
 
 
 def libcells():
+    """A Liberty model file in the form Yosys writes it."""
     out = []
     for name, (ins, outs, _) in CELLS.items():
         body = [f"  input {p};" for p in ins] + [f"  output {p};" for p in outs]
         if name.endswith(("dfrtp_1", "sdfxtp_1")):
             body.append("  \\$_DFF_P_ _0_ (.C(CLK), .D(D), .Q(Q));")
         out.append(
-            f"module {PFX}{name}({', '.join(ins + outs)});\n"
-            + "\n".join(body)
-            + "\nendmodule\n"
+            f"module {PFX}{name}({', '.join(ins + outs)});\n" + "\n".join(body) + "\nendmodule\n"
         )
     return "\n".join(out)
 
 
 def verilog(cells, assigns=()):
+    """Module `top` with the given cells."""
     lines = ["module top (a, b, clk, rst, se, y);"]
     lines += [f" input {p};" for p in ("a", "b", "clk", "rst", "se")] + [" output y;"]
     for inst, (typ, pins) in cells.items():
@@ -81,6 +84,7 @@ def verilog(cells, assigns=()):
 
 
 def prepped():
+    """The netlist as netlist_prep.py leaves it."""
     cells = {k: v for k, v in FULL.items() if k not in EXCLUDED}
     for m in MASKED:
         typ, pins = cells[m]
@@ -123,7 +127,12 @@ def raw_blif(cells):
             )
             body.extend(rows)
         else:
-            latches.append(f".latch {core['D']} {core['Q']} re {outer(pins['CLK'])} 2")
+            d_in = core["D"]
+            if "SCE" in core:  # the scan mux of the flop keeps SCD and SCE in the D cone
+                d_in = f"{inst}_mux"
+                body.append(f".names {core['D']} {core['SCD']} {core['SCE']} {d_in}")
+                body.extend(["1-0 1", "-11 1"])
+            latches.append(f".latch {d_in} {core['Q']} re {outer(pins['CLK'])} 2")
         if not cts:
             for p in outs:
                 buf(core[p], outer(pins[p]) if p in pins else f"u_dut.{inst}.{p}")
@@ -142,13 +151,12 @@ def make_cut_dir(tmp_path):
     blif, n_buf = raw_blif(prepped())
     (d / "cut_raw.blif").write_text(blif)
     (d / "libcells.v").write_text(libcells())
-    (d / "cut_stat.rpt").write_text(
-        f"   Number of cells:  {n_buf}\n     $_BUF_ {n_buf}\n"
-    )
+    (d / "cut_stat.rpt").write_text(f"   Number of cells:  {n_buf}\n     $_BUF_ {n_buf}\n")
     return d, full, prep
 
 
 def run_mk_cut(d, prep, *extra):
+    """Run the post-processing of mk_cut.py on a prepared directory."""
     return mk_cut.main(
         [str(prep), "--top", "top", "--out", str(d), "--cellpin", "--skip-yosys"]
         + ["--yosys", shutil.which("true") or "true", "--lib", "unused", *extra]
@@ -156,12 +164,14 @@ def run_mk_cut(d, prep, *extra):
 
 
 def read_tsv(path):
+    """Rows of the report as dicts."""
     lines = path.read_text().splitlines()
     head = lines[0].split("\t")
     return [dict(zip(head, ln.split("\t"))) for ln in lines[1:]]
 
 
 def by_site(rows):
+    """Rows keyed by (instance, pin)."""
     return {(r["inst"], r["pin"]): r for r in rows}
 
 
@@ -175,6 +185,7 @@ def test_mk_cut_reports_every_dropped_site(tmp_path):
 
 
 def test_mk_cut_classes_and_sum(tmp_path):
+    """Each class, and kept plus dropped is the total."""
     d, full, prep = make_cut_dir(tmp_path)
     assert run_mk_cut(d, prep, "--full-netlist", str(full)) == 0
     c = json.loads((d / "cut_info.json").read_text())["site_census"]
@@ -206,24 +217,17 @@ def test_census_fails_on_a_site_with_no_pin_buffer(tmp_path):
     (d / "cut_stat.rpt").write_text(
         (d / "cut_stat.rpt").read_text().replace("$_BUF_ ", "$_BUF_ 0 ")
     )
-    import site_census  # type: ignore[import-not-found]
-
-    (d / "netlist_cellpin.v").write_text(
-        mk_cut.unwrap_cts_cells(prep.read_text())[0]
-    )
-    live = [
-        ln.split()[3][2:] for ln in cut.splitlines() if ln.startswith(".gate $_BUF_")
-    ]
+    (d / "netlist_cellpin.v").write_text(mk_cut.unwrap_cts_cells(prep.read_text())[0])
+    live = [ln.split()[3][2:] for ln in cut.splitlines() if ln.startswith(".gate $_BUF_")]
     (d / "cut_sites.txt").write_text("\n".join(live) + "\n")
     with pytest.raises(site_census.CensusError, match="no pin buffer"):
         site_census.census(d, [full])
 
 
 def test_census_fails_on_an_unknown_listed_site(tmp_path):
+    """Negative control: a name in cut_sites.txt with no pin buffer."""
     d, full, prep = make_cut_dir(tmp_path)
     assert run_mk_cut(d, prep, "--full-netlist", str(full)) == 0
-    import site_census  # type: ignore[import-not-found]
-
     with open(d / "cut_sites.txt", "a", encoding="utf-8") as f:
         f.write("u_dut.nowhere.cvtpin_A\n")
     with pytest.raises(site_census.CensusError, match="not a pin buffer"):
@@ -234,23 +238,40 @@ def test_census_fails_when_the_netlists_do_not_correspond(tmp_path):
     """A full netlist that is not the source of the cut would give wrong classes."""
     d, full, prep = make_cut_dir(tmp_path)
     assert run_mk_cut(d, prep, "--full-netlist", str(full)) == 0
-    import site_census  # type: ignore[import-not-found]
-
     full.write_text(full.read_text().replace(".B(qx), .X(n1)", ".B(b), .X(n1)"))
     with pytest.raises(site_census.CensusError, match="differ"):
         site_census.census(d, [full])
 
 
 def test_diode_pins_are_counted_apart(tmp_path):
+    """Antenna diodes are physical cells, not fault sites."""
     d, full, prep = make_cut_dir(tmp_path)
     full.write_text(
-        full.read_text().replace(
-            "endmodule", f" {PFX}diode_2 ANT_1 (.DIODE(a));\nendmodule"
-        )
+        full.read_text().replace("endmodule", f" {PFX}diode_2 ANT_1 (.DIODE(a));\nendmodule")
     )
     assert run_mk_cut(d, prep, "--full-netlist", str(full)) == 0
     c = json.loads((d / "cut_info.json").read_text())["site_census"]
     assert c["total"] == N_PINS and c["physical_diode_cells"] == 1
+
+
+def test_delay_cell_is_not_a_latch(tmp_path):
+    """A `dly*` buffer on the path to an excluded flop is combinational: the walk must go through it."""
+    d, full, prep = make_cut_dir(tmp_path)
+    cells = {
+        **FULL,
+        "dg": ("dlygate4sd3_1", {"A": "nx", "X": "nxd"}),
+        "x1": ("dfrtp_1", {**FULL["x1"][1], "D": "nxd"}),
+    }
+    kept = {**prepped(), "dg": cells["dg"]}
+    full.write_text(verilog(cells))
+    prep.write_text(verilog(kept, [("qx", 0)]))
+    blif, n_buf = raw_blif(kept)
+    (d / "cut_raw.blif").write_text(blif)
+    (d / "cut_stat.rpt").write_text(f"   Number of cells:  {n_buf}\n     $_BUF_ {n_buf}\n")
+    assert run_mk_cut(d, prep, "--full-netlist", str(full)) == 0
+    rows = by_site(read_tsv(d / "cut_dropped.tsv"))
+    assert rows[("gx", "Y")]["class"] == "excluded-flop-capture"
+    assert rows[("dg", "X")]["class"] == "excluded-flop-capture"
 
 
 @pytest.mark.parametrize("pin", ["D", "RESET_B"])
