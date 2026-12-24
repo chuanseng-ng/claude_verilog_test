@@ -21,7 +21,7 @@
     "CVT_SCAN_MAX_LENGTH": 2720,
     "CVT_SCAN_EN_NET": "scan_en_i",
 
-    "// SCAN_ORDER_NOTE": "CVT_SCAN_REORDER puts the falling-edge MBIST compare flops at the scan-in end of each chain and keeps the sram_obs flops of one SRAM after its read capture register. CVT_OBS_PLACE=true fixes the sram_obs flops beside their SRAM before global placement; it is off until a harden shows that it helps.",
+    "// SCAN_ORDER_NOTE": "CVT_SCAN_REORDER puts the falling-edge MBIST compare flops at the scan-in end of each chain and keeps the sram_obs flops of one SRAM after its read capture register. CVT_OBS_PLACE=true fixes the sram_obs flops beside their SRAM before global placement; it is off because a trial routed better without it.",
     "CVT_SCAN_REORDER": true,
     "CVT_SCAN_OBSERVE_GROUPS": [
         "^(.*)\\.gen_data_sram\\[(\\d+)\\]\\.u_data_obs\\.obs_q\\[ ^(.*)\\.data_dout_r\\[(\\d+)\\]",
