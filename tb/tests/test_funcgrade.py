@@ -13,6 +13,7 @@ TOOLS = Path(__file__).resolve().parents[2] / "tools" / "dft" / "funcgrade"
 
 
 def load(name: str) -> ModuleType:
+    """Import a script of tools/dft/funcgrade as a module."""
     spec = importlib.util.spec_from_file_location(name, TOOLS / f"{name}.py")
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
@@ -83,6 +84,7 @@ def stimulus() -> str:
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
 def test_verdicts(tmp_path: Path) -> None:
+    """The simulator detects exactly the faults of FAULTS that are marked so, and unknown values never count."""
     netlist = NETLIST.replace(" input web;\n", " input web;\n input en_n;\n input low_n;\n")
     netlist = netlist.replace("web, y", "web, en_n, low_n, y")
     (tmp_path / "n.v").write_text(netlist)
@@ -125,6 +127,7 @@ def test_verdicts(tmp_path: Path) -> None:
 
 
 def test_grade_report(tmp_path: Path) -> None:
+    """A fault counts once over several result files, and the sample is repeatable."""
     faults = [{"group": "a"}, {"group": "a"}, {"group": "b"}, {"group": "b"}]
     (tmp_path / "r1").write_text("0 5 y\n1 -1 -\n2 -1 -\n")
     (tmp_path / "r2").write_text("1 9 y\n")
