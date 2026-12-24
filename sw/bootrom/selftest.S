@@ -9,6 +9,7 @@
 #   [16]   strobe changes with each new data value
 #   [17]   done   1 after the last data value and after the key wipe
 #   [18]   pass   valid with done: every ciphertext word matched and no poll timed out
+# A poll that times out ends the test: no more data, done = 1, pass = 0.
 # The test reads no key: KEY reads 0 and all keys are public constants. It ends with KEY = 0 and it
 # leaves key_valid = 1, so a later user must write all four KEY words.
 # Registers only, no RAM: the test does not depend on the SRAM.
@@ -59,6 +60,7 @@ _rom_entry:
     sw      t0, GPIO_DIR(s0)
     li      s1, AES_BASE
     li      s2, 0
+    li      a0, 0
 
     # A CPU-only reset can leave the block busy. KEY, DIN and START are refused while it is.
     li      t1, POLL_LIMIT
@@ -67,7 +69,7 @@ _rom_entry:
     beqz    t0, 2f
     addi    t1, t1, -1
     bnez    t1, 1b
-    li      s2, 1
+    j       poll_timeout
 2:  sw      zero, AES_CTRL(s1)            # ECB, in a transfer before START
     li      t0, 3
     sw      t0, AES_IRQ_CLR(s1)
@@ -76,7 +78,6 @@ _rom_entry:
     la      s4, selftest_vectors_end
     li      s5, PIN_STROBE
     li      s6, 0
-    li      a0, 0
 
 vector_loop:
     lw      t0, 0(s3)
@@ -104,7 +105,7 @@ vector_loop:
     bnez    t0, 2f
     addi    t1, t1, -1
     bnez    t1, 1b
-    li      s2, 1
+    j       poll_timeout                  # show no DOUT word that this test did not compute
 2:  li      t0, 1
     sw      t0, AES_IRQ_CLR(s1)
 
@@ -127,7 +128,11 @@ word_loop:
 
     addi    s3, s3, VEC_BYTES
     bne     s3, s4, vector_loop
+    j       finish
 
+poll_timeout:
+    li      s2, 1
+finish:
     # Wipe the key shadow. The idle AES core copies it into its round-key register.
     sw      zero, AES_KEY0+0(s1)
     sw      zero, AES_KEY0+4(s1)
