@@ -2,7 +2,7 @@
 
 **Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
 capture patterns agree with Quaigh. The 99.0 % gate is **not demonstrated**.
-Fabric: 98.51 % with the faults that the cut removes (99.69 % without them), below the gate. CPU macro: 99.85 %, but 96.40 % without the faults that
+Fabric: 97.63 % with the faults that the cut removes (99.69 % without them), below the gate. CPU macro: 99.85 %, but 96.40 % without the faults that
 only SRAM input pins show. A replay of 96 flat patterns and 200 faults on the gate netlist agrees with the grade. Open: the X-aware
 restatement around the SRAMs, and a chain-test pattern set.
 Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.23. The sections below
@@ -34,8 +34,8 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `random_patterns.py` | seeded random scan patterns in the Quaigh `.test` format |
 | `idle_clocks.py` | holds the clock inputs of a pattern file at 0, the idle value on the tester |
 | `site_census.py` | a class for every cell-pin site that the cut drops; `mk_cut.py --cellpin` fails if kept + dropped is not the total. For a prepped netlist, pass the netlists before the exclusions with `--full-netlist` |
-| `dropped_audit.py` | SAT verdict for each dropped fault with its excluded or hold-masked capture observed (needs python-sat) |
-| `coverage_split.py` | audited test coverage, fabric and CPU apart, with the dropped faults |
+| `dropped_audit.py` | SAT verdict for each dropped fault with its capture observed, and with the excluded flops controllable too (needs python-sat) |
+| `coverage_split.py` | audited test coverage, fabric and CPU apart, with the dropped faults. The default `--mode scanned` is the rule of record |
 | `chain_constraint.py` | cut constraint for falling-edge flops in the CPU scan chains |
 | `run_rung.sh`, `Makefile` | the ladder |
 

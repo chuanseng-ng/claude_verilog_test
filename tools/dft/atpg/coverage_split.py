@@ -33,6 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cellpin_report import SCAN_PATH_PINS, pin_of  # noqa: E402
 from untestable_audit import TAIL, codes_by_index, wilson  # noqa: E402
 
+DEFAULT_MODE = "scanned"  # the counting rule of record
+
 
 def domain_of(site: str, cpu_prefix: str) -> str:
     """By the site name.  An empty prefix is a run on the macro alone: every site, port names included, is its own."""
@@ -95,7 +97,7 @@ def coverage(c: Dict[str, int], base_u: int, est: Dict[Tuple[str, str], float], 
 
 
 def split(sites: Sequence[str], st: Sequence[str], analysis: Dict, base: Optional[Sequence[str]] = None,
-          dropped: Sequence[Dict[str, str]] = (), recheck: Sequence[Dict] = (), mode: str = "observed",
+          dropped: Sequence[Dict[str, str]] = (), recheck: Sequence[Dict] = (), mode: str = DEFAULT_MODE,
           skip: Sequence[str] = (), cpu_prefix: str = "u_cpu.", boot: int = 4000, seed: int = 244) -> Dict[str, Dict]:
     """Domain -> coverage terms and the 95 % bootstrap interval of the sampled share."""
     base = st if base is None else base
@@ -141,9 +143,9 @@ def main(argv=None) -> int:
     ap.add_argument("--baseline-status", help="the run that --analysis sampled, when --status is a later one")
     ap.add_argument("--dropped", help="dropped_faults.tsv of dropped_audit.py")
     ap.add_argument("--recheck", help="dropped_audit.json of dropped_audit.py")
-    ap.add_argument("--mode", choices=("observed", "scanned"), default="observed",
-                    help="observed (default): a dropped fault does not count only if it is redundant with its capture observed; "
-                         "scanned: the excluded flops are controllable too")
+    ap.add_argument("--mode", choices=("observed", "scanned"), default=DEFAULT_MODE,
+                    help="scanned (default): a dropped fault does not count only if it is redundant with its capture observed "
+                         "and the excluded flops controllable; observed: the excluded flops stay tied")
     ap.add_argument("--skip-class", action="append", default=[])
     ap.add_argument("--cpu-prefix", default="u_cpu.")
     ap.add_argument("--out")
