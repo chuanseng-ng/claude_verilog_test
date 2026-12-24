@@ -521,8 +521,10 @@ two numbers do not demonstrate the gate. Conditions (1), (2) and (3) are
 
 \begin{itemize}
 \item Fabric: the cut removes fault sites that only an excluded or a
-hold-masked flop can observe. By owner decision these faults count. The estimate is
-\textbf{98.97 \%} (98.87 to 99.06), below the gate (18.23).
+hold-masked flop can observe. By owner decision these faults count. The
+audited value with these faults is \textbf{98.51 \%} (98.37 to 98.64),
+below the gate (18.23). It is 97.63 \% if the excluded flops are also
+controllable.
 \item CPU macro: 10,327 detected faults are visible only at the input
 pins of the black-box SRAMs, which no tester can observe. If they count
 as not detected, the value is \textbf{96.40 \%} (18.22).
@@ -7474,7 +7476,12 @@ took 2.8 h and 0.40 GB.
 99.85) with the exclusions of the table of causes. 434 faults count
 against it: the 270 unresolved faults, and 164 faults that only the
 chain defect makes untestable. The audit sample is that of the first
-run. The value is 98.83 \% if the scan-shift buffers get no chain-test
+run. \src{tools/dft/atpg/chain_constraint.py} makes the constrained cut,
+and \src{tools/dft/atpg/coverage_split.py} computes the value. In the SoC,
+1,007 sites of the macro lead only to excluded flops of the SoC. The run
+on the macro alone observes them at the macro outputs. If their 1,963
+testable faults count against the macro, the value is about 99.20 \%
+{[}A{]}. The value is 98.83 \% if the scan-shift buffers get no chain-test
 credit, so the gate depends on that credit.
 
 \textbf{Independent re-grade {[}M{]}.} Two checks on seeded samples, with
@@ -7541,6 +7548,7 @@ fabric & \textbf{99.69 \%} & 99.55 to 99.82 \\
 CPU macro inside the SoC & 99.78 \% & 99.49 to 99.91 \\
 \end{tabular}
 
+These two rows do not contain the faults that the cut removes (below).
 The CPU row has only 34 sampled faults, and it does not include the
 chain defect of 18.22. The number of record for the macro is that of
 18.22. The defect does not change the fabric in the check that was made:
@@ -7560,27 +7568,63 @@ reads the fabric cut of 18.11 and the CPU cut of 18.22 exactly as
 before, so those results do not change.
 
 \textbf{Faults that the cut removes, 2026-12-24.} The removal of dead
-logic in \src{tools/dft/atpg/mk_cut.py} drops 17,538 pin sites (35,076
-faults) before ATPG {[}M{]}. 9,123 of these sites lead to the data pin of
-an excluded or a hold-masked flop {[}M{]}. They are not in the values
-above, and the audit cannot sample them. A SAT check of 300 random fabric
-sites finds that 258 of 600 faults are testable when these data pins are
-observed {[}M{]}. Owner decision of 2026-12-24: faults that only a
-hold-masked flop can observe count against test coverage, as those of an
-excluded flop do (18.11). The first row is thus the fabric estimate of
-record:
+logic in \src{tools/dft/atpg/mk_cut.py} dropped pin sites before ATPG
+without a report. The pins of the excluded flops were not in the cut at
+all. \src{tools/dft/atpg/site_census.py} now lists each signal pin of each
+cell of the netlist before the exclusions, and gives each site that the
+cut drops a class. \code{mk_cut.py} stops with an error if the kept and
+the dropped sites do not add up to the total. Diode pins are counted
+apart.
 
 \begin{tabular}{lrr}
-rule for hold-masked flops & added faults {[}A{]} & fabric test coverage {[}A{]} \\
+class of site {[}M{]} & flat SoC cut & CPU macro cut \\
 \midrule
-counted, as excluded flops & 6,817 & \textbf{98.97 \%} (98.87 to 99.06) \\
-not counted & about 4,600 & about 99.20 \% \\
+kept & 631,943 & 150,706 \\
+data captured only by an excluded flop & 10,773 & 0 \\
+data captured only by a hold-masked flop & 626 & 0 \\
+clock or reset network & 33,850 & 7,155 \\
+no load (truly unconnected) & 8,201 & 1,930 \\
+other & 0 & 0 \\
+all sites & 685,393 & 159,791 \\
 \end{tabular}
 
+The fault list of the flat run has 632,037 sites. 94 of them are the data
+pins of the hold-masked flops. The cut wires these pins to a constant, so
+their results in the run are not valid and the split does not use them.
+
+\textbf{Audit of the dropped faults.}
+\src{tools/dft/atpg/dropped_audit.py} adds the observation points to the
+cut and classifies each dropped fault by SAT, not by a sample. A second
+SAT check on the netlist, which uses no BLIF and no Yosys, agrees on 600
+of 600 random dropped faults {[}M{]}. Owner decision of 2026-12-24: faults
+that only a hold-masked flop can observe count against test coverage, as
+those of an excluded flop do (18.11). A dropped fault does not count only
+if it is redundant although its capture is observed.
+
+\begin{tabular}{lrr}
+rule & fabric & CPU macro inside the SoC \\
+\midrule
+capture observed (\textbf{of record}) & \textbf{98.51 \%} (98.37 to 98.64) & 99.13 \% (98.83 to 99.26) \\
+faults that count & 10,969 & 1,963 \\
+excluded flops also controllable & 97.63 \% (97.49 to 97.76) & 99.13 \% \\
+faults that count & 19,371 & 1,963 \\
+hold-masked captures not counted & 98.64 \% & 99.13 \% \\
+no chain-test credit for shift buffers & 97.18 \% & 98.21 \% \\
+\end{tabular}
+
+The counts of faults are measured. The coverage values are estimates,
+because the share of the listed untestable faults that the exclusions
+cause comes from a sample. \textbf{The fabric is below the gate under each
+rule.} Which of the first two rules is correct is an owner question: the
+second one treats the dropped faults as the audit of 18.11 treats the
+listed faults.
+
+The earlier estimate of 98.97 \% used a sample and did not contain the
+pins of the excluded flops. Without these pins, the value is 98.79 \%.
 The estimate of 98.97 \% in 18.11 has the same omission. In addition,
-2,056 detected fabric faults are visible only at SRAM input pins. Alone,
-they lower 99.69 \% to 99.47 \%. The observe flops of 18.21 are not in
-this netlist.
+2,056 detected fabric faults are visible only at SRAM input pins. Without
+them, 98.51 \% becomes about 98.29 \% {[}A{]}. The observe flops of 18.21
+are not in this netlist.
 
 \textbf{Replay on the gate netlist, 2026-12-24 {[}M{]}.}
 \src{tools/dft/atpg/flatten_netlist.py} joins the SoC netlist and the CPU
