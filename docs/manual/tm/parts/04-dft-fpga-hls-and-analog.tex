@@ -521,10 +521,9 @@ two numbers do not demonstrate the gate. Conditions (1), (2) and (3) are
 
 \begin{itemize}
 \item Fabric: the cut removes fault sites that only an excluded or a
-hold-masked flop can observe. By owner decision these faults count. The
-audited value with these faults is \textbf{98.51 \%} (98.37 to 98.64),
-below the gate (18.23). It is 97.63 \% if the excluded flops are also
-controllable.
+hold-masked flop can observe, or that only an excluded flop can control.
+By owner decision these faults count. The audited value with these faults
+is \textbf{97.63 \%} (97.49 to 97.76), below the gate (18.23).
 \item CPU macro: 10,327 detected faults are visible only at the input
 pins of the black-box SRAMs, which no tester can observe. If they count
 as not detected, the value is \textbf{96.40 \%} (18.22).
@@ -7598,32 +7597,35 @@ cut and classifies each dropped fault by SAT, not by a sample. A second
 SAT check on the netlist, which uses no BLIF and no Yosys, agrees on 600
 of 600 random dropped faults {[}M{]}. Owner decision of 2026-12-24: faults
 that only a hold-masked flop can observe count against test coverage, as
-those of an excluded flop do (18.11). A dropped fault does not count only
-if it is redundant although its capture is observed.
+those of an excluded flop do (18.11). Second owner decision of the same
+date: faults that a test can detect only if it can also set the excluded
+flops count too. A dropped fault does not count only if it is redundant
+although its capture is observed and the excluded flops are controllable.
 
 \begin{tabular}{lrr}
 rule & fabric & CPU macro inside the SoC \\
 \midrule
-capture observed (\textbf{of record}) & \textbf{98.51 \%} (98.37 to 98.64) & 99.13 \% (98.83 to 99.26) \\
-faults that count & 10,969 & 1,963 \\
-excluded flops also controllable & 97.63 \% (97.49 to 97.76) & 99.13 \% \\
+capture observed and excluded flops controllable (\textbf{of record}) & \textbf{97.63 \%} (97.49 to 97.76) & 99.13 \% (98.83 to 99.26) \\
 faults that count & 19,371 & 1,963 \\
-hold-masked captures not counted & 98.64 \% & 99.13 \% \\
-no chain-test credit for shift buffers & 97.18 \% & 98.21 \% \\
+of record, hold-masked captures not counted & 97.76 \% & 99.13 \% \\
+of record, no chain-test credit for shift buffers & 96.32 \% & 98.21 \% \\
+capture observed only & 98.51 \% (98.37 to 98.64) & 99.13 \% \\
+faults that count & 10,969 & 1,963 \\
 \end{tabular}
 
 The counts of faults are measured. The coverage values are estimates,
 because the share of the listed untestable faults that the exclusions
 cause comes from a sample. \textbf{The fabric is below the gate under each
-rule.} Which of the first two rules is correct is an owner question: the
-second one treats the dropped faults as the audit of 18.11 treats the
-listed faults.
+rule.} The rule of record treats the dropped faults as the audit of 18.11
+treats the listed faults. About 12,900 more faults must be detected to get
+to 99.0 \% {[}A{]}.
 
 The earlier estimate of 98.97 \% used a sample and did not contain the
-pins of the excluded flops. Without these pins, the value is 98.79 \%.
+pins of the excluded flops. It also used the capture-observed rule. With
+that rule and without these pins, the value is 98.79 \%.
 The estimate of 98.97 \% in 18.11 has the same omission. In addition,
 2,056 detected fabric faults are visible only at SRAM input pins. Without
-them, 98.51 \% becomes about 98.29 \% {[}A{]}. The observe flops of 18.21
+them, 97.63 \% becomes about 97.42 \% {[}A{]}. The observe flops of 18.21
 are not in this netlist.
 
 \textbf{Replay on the gate netlist, 2026-12-24 {[}M{]}.}

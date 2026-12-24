@@ -97,6 +97,17 @@ def test_skip_class_and_recheck():
     assert r["fab"]["test_coverage_pct"] == pytest.approx(100 * 3 / 7)
 
 
+def test_a_fault_that_needs_a_controllable_flop_counts_by_default():
+    """The counting rule of record: redundant with the capture observed, but testable if the flop can be set too."""
+    row = dict(
+        dropped_row("u_dut.gy", "gy", "excluded-flop-capture", "testable"), observed="redundant"
+    )
+    default = coverage_split.split(SITES, STATUS, ANALYSIS, dropped=[row], boot=4)
+    assert default["fab"]["dropped_testable"] == 1
+    lenient = coverage_split.split(SITES, STATUS, ANALYSIS, dropped=[row], mode="observed", boot=4)
+    assert lenient["fab"]["dropped_testable"] == 0
+
+
 def test_interval_is_not_empty_when_the_sample_has_no_artifact():
     """0 artifacts in n samples is not proof of 0: the lower end comes from the Wilson bound."""
     r = coverage_split.split(SITES, STATUS, ANALYSIS, boot=40)
