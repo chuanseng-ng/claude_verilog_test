@@ -1,5 +1,7 @@
 """CVT.ScanInsert: netlist-level scan insertion as a project-local LibreLane step.
 
+The module also adds CVT.PlaceObserveFlops, which CVTClassicScan runs before global placement when CVT_OBS_PLACE is true.
+
 LibreLane has no DFT step.  This module adds one, plus a ``Classic`` subclass that runs it right after the synthesis
 checkers, so the scan flops exist before floorplan, placement, CTS and routing see the design.  Nothing in the shared
 LibreLane install is edited; the plugin directory is put on ``PYTHONPATH`` by pnr/Makefile.
@@ -33,9 +35,11 @@ from librelane.logging import info as _log_info
 from librelane.state import DesignFormat, State
 from librelane.steps import MetricsUpdate, Step, ViewsUpdate
 from librelane.steps.checker import NetlistAssignStatements
+from librelane.steps.openroad import GlobalPlacement, OpenROADStep
 from librelane.steps.step import StepError
 
-_TCL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "librelane_plugin_cvt_sky130", "tcl", "scan_insert.tcl")
+_TCL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "librelane_plugin_cvt_sky130", "tcl")
+_TCL = os.path.join(_TCL_DIR, "scan_insert.tcl")
 
 
 def _tcl_list(items) -> str:
@@ -116,6 +120,14 @@ SCAN_VARS = [
         default=[],
     ),
 ]
+
+# Declared by the step and by the flow: LibreLane accepts a gating variable only from the flow's own list.
+_OBS_PLACE_VAR = Variable(
+    "CVT_OBS_PLACE",
+    bool,
+    "Fix the observe flops of each SRAM beside that SRAM before global placement.",
+    default=False,
+)
 
 _ASSIGN_RE = re.compile(r"^\s*assign\s", re.M)
 
@@ -260,10 +272,38 @@ class CVTScanInsert(Step):
         return {DesignFormat.NETLIST: Path(nl_out)}, metrics
 
 
+@Step.factory.register()
+class CVTPlaceObserveFlops(OpenROADStep):
+    """Fixes the sram_obs flops beside their SRAM, so global placement pulls the XOR trees there."""
+
+    id = "CVT.PlaceObserveFlops"
+    name = "Fixed placement of the SRAM observe flops"
+
+    config_vars = OpenROADStep.config_vars + [
+        _OBS_PLACE_VAR,
+        Variable(
+            "CVT_OBS_PLACE_REGEX",
+            str,
+            "Q net names of the observe flops; capture group 1 plus '_sram' is the SRAM instance.",
+            default=r"^(.*)_obs\.obs_q\[\d+\]$",
+        ),
+    ]
+
+    def get_script_path(self):
+        return os.path.join(_TCL_DIR, "place_observe.tcl")
+
+    def prepare_env(self, env, state):
+        env = super().prepare_env(env, state)
+        env["CVT_PROJ_TCL"] = _TCL_DIR
+        return env
+
+
 def _steps_with_scan() -> list:
     steps = list(Classic.Steps)
     idx = steps.index(NetlistAssignStatements)
-    return steps[: idx + 1] + [CVTScanInsert] + steps[idx + 1 :]
+    steps = steps[: idx + 1] + [CVTScanInsert] + steps[idx + 1 :]
+    idx = steps.index(GlobalPlacement)
+    return steps[:idx] + [CVTPlaceObserveFlops] + steps[idx:]
 
 
 @Flow.factory.register()
@@ -271,3 +311,6 @@ class CVTClassicScan(Classic):
     """Classic, plus CVT.ScanInsert right after Checker.NetlistAssignStatements (so scan flops exist from floorplan on)."""
 
     Steps = _steps_with_scan()
+    config_vars = Classic.config_vars + [_OBS_PLACE_VAR]
+    # A gated step takes no step number, so a run with the switch off has the same step directories as before.
+    gating_config_vars = {**Classic.gating_config_vars, "CVT.PlaceObserveFlops": ["CVT_OBS_PLACE"]}
