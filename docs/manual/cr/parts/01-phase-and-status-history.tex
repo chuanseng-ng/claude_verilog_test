@@ -214,10 +214,11 @@ This status replaces the status of 2026-10-15 below. The details are in \cref{tm
   \textbf{DFT coverage.} The gate is a stuck-at test coverage of 99.0 \%.
   The ATPG run on the earlier netlist reports 99.96 \%.
   The audit of the untestable faults lowers the estimate to 98.97 \% (98.78 \% to 99.14 \%).
-  The ATPG runs with the corrected cut are done and audited (2026-12-23): fabric 99.69 \% and CPU macro 99.86 \%.
+  The ATPG runs with the corrected cut are done and audited (2026-12-23): fabric 99.69 \% and CPU macro 99.85 \%.
   The CPU value is for the pattern set of 2026-12-24. The first set gave 99.91 \%, but it ignored a defect of the CPU scan chains (bead \code{16bm}).
-  Both are above the gate. A sample replay of the flat patterns on the gate netlist agrees with the grade (2026-12-24).
-  The X-aware restatement and the delay faults are open.
+  A review (2026-12-24) shows that these values do not demonstrate the gate.
+  With the faults that the cut removes, the fabric estimate is 98.97 \%. Without the faults that only SRAM input pins show, the CPU macro has 96.40 \%.
+  The gate, the X-aware restatement, the chain-test pattern set and the delay faults are open.
 \item
   \textbf{Sky130 SoC harden.} \code{RUN_2026-11-28_02-25-03} has clean hold, LVS and routing DRC.
   Setup fails at max\_ss ($-0.376$ ns) and at nom\_ss ($-0.125$ ns) at 40 MHz.
@@ -8354,10 +8355,15 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   \textbf{Audited ATPG 2026-12-23} (\code{j41m.24}, \code{j41m.19},
   \cref{tm:ch:dft-architecture:1822-cpu-rung},
   \cref{tm:ch:dft-architecture:1823-flat-atpg}): with the corrected cut,
-  the fabric has 99.69 \% and the CPU macro 99.86 \% audited test
+  the fabric has 99.69 \% and the CPU macro 99.85 \% audited test
   coverage. The first CPU value was 99.91 \%. It was not valid, because
   13 falling-edge flops of the CPU chains cannot be loaded separately
-  (\code{16bm}); new patterns that obey the chains give 99.86 \%. The first audit of the flat netlist was not valid, because
+  (\code{16bm}); new patterns that obey the chains give 99.85 \%.
+  A review on 2026-12-24 reopened the gate for both. The owner decided
+  that faults that only hold-masked flops can observe count against test
+  coverage. The result: the fabric estimate
+  is 98.97 \% with the faults that the cut removes, and the CPU macro has
+  96.40 \% without the faults that only SRAM input pins show. The first audit of the flat netlist was not valid, because
   the tool mixed cells of equal name in two modules; the tool is fixed.
   \textbf{SRAM observe flops 2026-11-29} (\code{j41m.21},
   \cref{tm:ch:dft-architecture:1821-sram-obs}): new module
