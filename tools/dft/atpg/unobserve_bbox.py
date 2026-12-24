@@ -5,7 +5,7 @@ usage: unobserve_bbox.py --cut cut.blif --map map.json --out cut_nobb.blif
 
 mk_cut.py exposes the input pins of each black box (the SRAM macros) as outputs of the cut, so a
 fault that reaches only such a pin counts as detected.  No tester can see those pins.  This tool
-drops them from `.outputs`, and only there: the gates and the fault sites stay, so the fault universe
+drops them from `.outputs`, and only there: the gates and the fault sites stay, so the universe
 is the same as in the input cut.  A fault with no other observation point then comes out of the ATPG
 as untestable.  It is not redundant in silicon.  Give the status of the unmodified cut to
 coverage_split.py as --baseline-status, so that each such fault counts against the coverage.
