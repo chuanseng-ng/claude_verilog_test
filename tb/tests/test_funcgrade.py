@@ -1,4 +1,4 @@
-"""Verdicts of the functional fault grader (tools/dft/funcgrade) on a netlist small enough to check."""
+"""Verdicts of the functional fault grader on a netlist small enough to check."""
 
 import importlib.util
 import json
@@ -39,7 +39,7 @@ library (t) {
 }
 """
 
-# y is a registered a&b; u is never clocked and stays unknown; dead drives no port; r is a small SRAM.
+# y is a registered a&b; u is never clocked (unknown); dead drives no port; r is a small SRAM.
 NETLIST = """module soc_top (a, b, clk, en, web, y, u, r);
  input a;
  input b;
@@ -57,8 +57,9 @@ NETLIST = """module soc_top (a, b, clk, en, web, y, u, r);
  sky130_t__dfxtp f_u (.CLK(low), .D(ab), .Q(u));
  sky130_t__and2 g_low (.A(en), .B(low_n), .X(low));
  sky130_t__and2 g_dead (.A(a), .B(b), .X(dead));
- sky130_sram_t_1rw1r_2x4_8 m (.clk0(clk), .csb0(en), .web0(web), .wmask0({en_n, en_n, en_n, en_n}),
-    .addr0({low_n, low_n}), .din0({b, a}), .dout0({r[1], r[0]}), .clk1(clk), .csb1(a), .addr1({low_n, low_n}));
+ sky130_sram_t_1rw1r_2x4_8 m (.clk0(clk), .csb0(en), .web0(web),
+    .wmask0({en_n, en_n, en_n, en_n}), .addr0({low_n, low_n}), .din0({b, a}),
+    .dout0({r[1], r[0]}), .clk1(clk), .csb1(a), .addr1({low_n, low_n}));
 endmodule
 """
 
