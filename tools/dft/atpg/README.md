@@ -23,6 +23,7 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `derive_hold_mask.py` | the 94 scan-view hold-masked capture flops from STABLE synchroniser Q-net names; `--validate` against the STA's `exempt_pins.txt` |
 | `netlist_prep.py` | deletes physical cells; classifies and applies the exclusions (tck / scan_clk / crypto key / hold mask); writes `exclusions.json` |
 | `mk_cut.py` | Yosys full-scan cut: Sky130 cells -> logic, scan-mode constants, black boxes, `abc -g`, BLIF with `.latch`, dead-logic drop |
+| `unobserve_bbox.py` | drops the black-box (SRAM) input pins from the observation points of a cut; the fault universe stays, so a fault seen only there comes out untestable and `coverage_split.py --baseline-status` counts it |
 | `atpg_coverage_report.py` | Quaigh log -> fault / test coverage with the exclusion statement |
 | `regrade.py` | independent re-grade of the patterns (own simulator + `quaigh simulate` on fault-injected copies); `--sites` samples only the cell-pin sites |
 | `regrade_vl.py` | Verilator + Yosys SAT re-grade of a fault sample (shares nothing with Quaigh); preselected mode for `pin_inject.py` |
