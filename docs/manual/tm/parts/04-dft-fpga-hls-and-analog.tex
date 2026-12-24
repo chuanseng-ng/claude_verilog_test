@@ -7628,6 +7628,37 @@ The estimate of 98.97 \% in 18.11 has the same omission. In addition,
 them, 97.63 \% becomes about 97.42 \% {[}A{]}. The observe flops of 18.21
 are not in this netlist.
 
+\textbf{Functional tests, 2026-12-25.} Owner decision of 2026-12-24: a
+fault that a JTAG or AES functional test detects counts for the gate, if
+fault simulation proves the detection at a chip pin.
+\src{tools/dft/funcgrade/fsim.cpp} grades pin tests on the flat gate
+netlist with three-valued logic. All flops and memories start as X. A
+detection needs a known good value and a different known faulty value.
+
+\begin{tabular}{lrrr}
+flop group that the fault needs & faults & detected {[}M{]} & share \\
+\midrule
+crypto keys & 5,247 & 0 & 0 \% \\
+several groups & 4,114 & 1,677 & 41 \% \\
+JTAG MBIST registers & 3,666 & 1,936 & 53 \% \\
+clock crossings on the TCK side & 3,388 & 923 & 27 \% \\
+TAP and scan control & 1,665 & 1,416 & 85 \% \\
+hold-masked MBIST flops & 1,182 & 51 & 4 \% \\
+other & 109 & 25 & 23 \% \\
+all & 19,371 & 6,028 & 31 \% \\
+\end{tabular}
+
+The table is for the JTAG register test on the full fault list. The MBIST
+runs detect 5 more faults in a sample of 1,009. With these 6,033 faults
+the fabric value is \textbf{98.27 \%} {[}A{]}. The gate needs 6,891 more.
+A second simulator with the PDK cell models agrees on 60 of 60 faults
+{[}M{]}. The stimulus was not replayed on the RTL.
+
+An AES test cannot run on this netlist. The layout build makes the boot
+ROM a constant zero (\src{rtl/soc/boot_rom.sv}), and no other pin path
+that loads a program was found. If an AES test detects all faults of the
+key registers, the value is at most 98.83 \% {[}A{]}.
+
 \textbf{Replay on the gate netlist, 2026-12-24 {[}M{]}.}
 \src{tools/dft/atpg/flatten_netlist.py} joins the SoC netlist and the CPU
 macro netlist into one flat module, with no name collision. The replay
