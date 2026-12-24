@@ -84,7 +84,7 @@ def stimulus() -> str:
 
 @pytest.mark.skipif(shutil.which("g++") is None, reason="needs g++")
 def test_verdicts(tmp_path: Path) -> None:
-    """The simulator detects exactly the faults of FAULTS that are marked so, and unknown values never count."""
+    """The simulator detects exactly the marked faults, and unknown values never count."""
     netlist = NETLIST.replace(" input web;\n", " input web;\n input en_n;\n input low_n;\n")
     netlist = netlist.replace("web, y", "web, en_n, low_n, y")
     (tmp_path / "n.v").write_text(netlist)
