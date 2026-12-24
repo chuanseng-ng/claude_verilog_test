@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-23T23:34:44+08:00",
+  "updated_at": "2026-12-24T22:00:45+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2444,6 +2444,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "proceed",
       "reason": "j41m.32: mbist_cpu_macro 10/10, 16/16 wiring mutants killed, CPU/cache cocotb 193/193 and 8 SoC suites 35/36 in the Sky130 arm. The one failure (soc_jtag MBIST test, which assumes an arm with no macro) also fails on origin/main in that arm. SoC suites used a scratch copy with a Sky130 SRAM backdoor path. Full soc_all_ci and signoff NOT RUN.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-24T22:00:45+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "routing",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "j41m.32/16bm: CVT_SCAN_REORDER on for the CPU macro; local trial to first global routing gives overflow 0 (both off 2249, with CVT_OBS_PLACE also 459), chain checker 0 edge hops, 5409 scan flops. Detailed routing, DRC, LVS, sign-off STA and the harden NOT RUN.",
       "constraint_ref": null
     }
   ],
