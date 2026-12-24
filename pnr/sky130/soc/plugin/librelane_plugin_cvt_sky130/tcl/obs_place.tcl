@@ -7,10 +7,9 @@
 #   Target: the centre of the signal input pins of the SRAM. Clock pins and pins tied to a constant do not count.
 #   Each flop goes to the nearest free site and gets the status FIRM, which global and detailed placement keep.
 #   The procedure moves no macro, pin, power shape or placed cell. It returns the number of flops.
+# The caller sources obs_sites.tcl first. A source command of the flow OpenROAD does not set "info script".
 # Call it after the rows are cut and the tap cells are placed, and before global placement.
 # Doc: tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert
-
-source [file join [file dirname [info script]] obs_sites.tcl]
 
 proc cvt_plain_name {obj} { return [string map {\\ {}} [$obj getName]] }
 

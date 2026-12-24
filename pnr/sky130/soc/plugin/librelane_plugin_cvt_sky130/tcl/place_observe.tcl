@@ -8,6 +8,7 @@
 source $::env(SCRIPTS_DIR)/openroad/common/io.tcl
 read_current_odb
 
+source [file join $::env(CVT_PROJ_TCL) obs_sites.tcl]
 source [file join $::env(CVT_PROJ_TCL) obs_place.tcl]
 set n [cvt_place_observe $::env(CVT_OBS_PLACE_REGEX)]
 if {$n == 0} {
