@@ -150,7 +150,7 @@ cr:ch:sky130-runs	docs/manual/cr/parts/02-run-histories.tex	6667	Sky130 runs
 cr:ch:source-archive-ds	docs/manual/cr/parts/06-source-archive.tex	5	Archived Design Specification text
 cr:ch:source-archive-tm	docs/manual/cr/parts/06-source-archive.tex	1984	Archived Technical Manual text
 cr:ch:source-archive-um	docs/manual/cr/parts/06-source-archive.tex	2640	Archived User Manual text
-cr:ch:status-history	docs/manual/cr/parts/01-phase-and-status-history.tex	320	Status history
+cr:ch:status-history	docs/manual/cr/parts/01-phase-and-status-history.tex	321	Status history
 cr:ch:test-benches	docs/manual/cr/parts/05-source-file-history.tex	4642	Test benches
 cr:defect:apb-cdc-bridge-reset-race	docs/manual/cr/parts/03-investigations.tex	3144	APB bridge: destination reset races and their fix (\code{apb_cdc_bridge})
 cr:defect:asap7-cpu-synlig-ma7	docs/manual/cr/parts/03-investigations.tex	10	\texorpdfstring{ASAP7 CPU macro netlist vs RTL differential (beads \code{ma7} / \code{u99} / \code{dud4})}{ASAP7 CPU macro netlist vs RTL differential (beads / / )}
@@ -766,258 +766,258 @@ cr:run:phase5:run-campaign	docs/manual/cr/parts/02-run-histories.tex	192	Run cam
 cr:run:phase5:sign-off-result-run-14-accepted	docs/manual/cr/parts/02-run-histories.tex	125	Sign-off result (run 14 --- accepted)
 cr:run:phase5:the-synthesis-blocker-and-fix-the-central-m11-problem	docs/manual/cr/parts/02-run-histories.tex	500	The synthesis blocker and fix (the central M11 problem)
 cr:run:phase5:what-made-cpu-clk-hard-measured-not-inferred	docs/manual/cr/parts/02-run-histories.tex	462	\texorpdfstring{What made \code{cpu_clk} hard (measured, not inferred)}{What made hard (measured, not inferred)}
-cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8480	AI/Human Boundaries
-cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8482	AI MAY assist with
-cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8499	Human MUST
-cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7226	Project Overview
-cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7512	Project Phases
+cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8481	AI/Human Boundaries
+cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8483	AI MAY assist with
+cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8500	Human MUST
+cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7227	Project Overview
+cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7513	Project Phases
 cr:status:phase-history	docs/manual/cr/parts/01-phase-and-status-history.tex	8	Phase History
-cr:status:phase-history:implemented-features	docs/manual/cr/parts/01-phase-and-status-history.tex	258	Implemented Features
-cr:status:phase-history:in-progress-dft-and-fpga-status-2026-10-15	docs/manual/cr/parts/01-phase-and-status-history.tex	232	In Progress: DFT and FPGA (status 2026-10-15)
+cr:status:phase-history:implemented-features	docs/manual/cr/parts/01-phase-and-status-history.tex	259	Implemented Features
+cr:status:phase-history:in-progress-dft-and-fpga-status-2026-10-15	docs/manual/cr/parts/01-phase-and-status-history.tex	233	In Progress: DFT and FPGA (status 2026-10-15)
 cr:status:phase-history:in-progress-dft-and-fpga-status-2026-12-22	docs/manual/cr/parts/01-phase-and-status-history.tex	202	In Progress: DFT and FPGA (status 2026-12-22)
 cr:status:phase-history:phase-0-complete-white-check-mark-2026-01-18	docs/manual/cr/parts/01-phase-and-status-history.tex	19	\texorpdfstring{Phase 0 Complete \ok{} (2026-01-18)}{Phase 0 Complete (2026-01-18)}
-cr:status:phase-history:phase-1-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	261	\texorpdfstring{Phase 1 (Complete) \ok{}}{Phase 1 (Complete) }
+cr:status:phase-history:phase-1-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	262	\texorpdfstring{Phase 1 (Complete) \ok{}}{Phase 1 (Complete) }
 cr:status:phase-history:phase-1-complete-white-check-mark-2026-02-13	docs/manual/cr/parts/01-phase-and-status-history.tex	37	\texorpdfstring{Phase 1 Complete \ok{} (2026-02-13)}{Phase 1 Complete (2026-02-13)}
 cr:status:phase-history:phase-2-complete-white-check-mark-2026-03-08	docs/manual/cr/parts/01-phase-and-status-history.tex	64	\texorpdfstring{Phase 2 Complete \ok{} (2026-03-08)}{Phase 2 Complete (2026-03-08)}
-cr:status:phase-history:phase-2-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	293	\texorpdfstring{Phase 2 \ok{}}{Phase 2 }
+cr:status:phase-history:phase-2-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	294	\texorpdfstring{Phase 2 \ok{}}{Phase 2 }
 cr:status:phase-history:phase-3-complete-white-check-mark-2026-05-21	docs/manual/cr/parts/01-phase-and-status-history.tex	89	\texorpdfstring{Phase 3 Complete \ok{} (2026-05-21)}{Phase 3 Complete (2026-05-21)}
 cr:status:phase-history:phase-4-complete-white-check-mark-2026-05-27	docs/manual/cr/parts/01-phase-and-status-history.tex	114	\texorpdfstring{Phase 4 Complete \ok{} (2026-05-27)}{Phase 4 Complete (2026-05-27)}
 cr:status:phase-history:phase-5-complete-white-check-mark-2026-06-24	docs/manual/cr/parts/01-phase-and-status-history.tex	140	\texorpdfstring{Phase 5 Complete \ok{} (2026-06-24)}{Phase 5 Complete (2026-06-24)}
 cr:status:phase-history:phase-6-complete-white-check-mark-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	168	\texorpdfstring{Phase 6 Complete \ok{} (2026-10-05)}{Phase 6 Complete (2026-10-05)}
-cr:status:phase-status	docs/manual/cr/parts/01-phase-and-status-history.tex	3743	Project Phase Status
-cr:status:phase-status:2026-01-16-project-restart	docs/manual/cr/parts/01-phase-and-status-history.tex	5461	2026-01-16: Project Restart
-cr:status:phase-status:2026-01-17-phase-0-documentation-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	5425	2026-01-17: Phase 0 Documentation Complete
-cr:status:phase-status:2026-01-17-specification-alignment	docs/manual/cr/parts/01-phase-and-status-history.tex	5445	2026-01-17: Specification Alignment
-cr:status:phase-status:2026-01-18-phase-0-approved-ready-for-phase-1-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5333	\texorpdfstring{2026-01-18: Phase 0 APPROVED - Ready for Phase 1 \ok{}}{2026-01-18: Phase 0 APPROVED - Ready for Phase 1 }
-cr:status:phase-status:2026-01-18-phase-0-implementation-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	5357	\texorpdfstring{2026-01-18: Phase 0 Implementation Complete \ok{}}{2026-01-18: Phase 0 Implementation Complete }
-cr:status:phase-status:2026-01-26-task-2-complete-isa-compliance-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5317	\texorpdfstring{2026-01-26: Task 2 Complete --- ISA Compliance Tests \ok{}}{2026-01-26: Task 2 Complete --- ISA Compliance Tests }
-cr:status:phase-status:2026-01-28-task-3-complete-random-instruction-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5297	\texorpdfstring{2026-01-28: Task 3 Complete --- Random Instruction Tests \ok{}}{2026-01-28: Task 3 Complete --- Random Instruction Tests }
-cr:status:phase-status:2026-02-07-task-4-complete-axi-protocol-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5277	\texorpdfstring{2026-02-07: Task 4 Complete --- AXI Protocol Tests \ok{}}{2026-02-07: Task 4 Complete --- AXI Protocol Tests }
-cr:status:phase-status:2026-02-13-phase-1-verification-complete-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5253	\texorpdfstring{2026-02-13: Phase 1 Verification COMPLETE \ok{}}{2026-02-13: Phase 1 Verification COMPLETE }
-cr:status:phase-status:2026-02-14-phase-2-architecture-approved-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5225	\texorpdfstring{2026-02-14: Phase 2 Architecture Approved \ok{}}{2026-02-14: Phase 2 Architecture Approved }
-cr:status:phase-status:2026-02-16-phase-2-rtl-implementation-complete-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5197	\texorpdfstring{2026-02-16: Phase 2 RTL Implementation COMPLETE \ok{}}{2026-02-16: Phase 2 RTL Implementation COMPLETE }
-cr:status:phase-status:2026-02-27-phase-2-comprehensive-verification-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	5140	2026-02-27: Phase 2 Comprehensive Verification COMPLETE
-cr:status:phase-status:2026-03-08-phase-3-rtl-implementation-started	docs/manual/cr/parts/01-phase-and-status-history.tex	5097	2026-03-08: Phase 3 RTL Implementation Started
-cr:status:phase-status:2026-05-21-phase-3-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	5053	\texorpdfstring{2026-05-21: Phase 3 COMPLETE \ok{}}{2026-05-21: Phase 3 COMPLETE }
-cr:status:phase-status:2026-06-20-phase-7-mixed-signal-pll-m-am-c-complete-m-d-docs	docs/manual/cr/parts/01-phase-and-status-history.tex	5012	2026-06-20: Phase 7 Mixed-Signal PLL --- M-a..M-c complete, M-d docs
-cr:status:phase-status:aihuman-responsibilities-for-phase-0-remaining-tasks	docs/manual/cr/parts/01-phase-and-status-history.tex	5662	AI/Human Responsibilities for Phase 0 Remaining Tasks
-cr:status:phase-status:architecture-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5753	Architecture Decisions
-cr:status:phase-status:arrows-counterclockwise-current-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5518	\texorpdfstring{\wip{} Current Issues}{ Current Issues}
-cr:status:phase-status:cocotb-infrastructure-setup	docs/manual/cr/parts/01-phase-and-status-history.tex	5701	cocotb Infrastructure Setup
-cr:status:phase-status:contact	docs/manual/cr/parts/01-phase-and-status-history.tex	5795	Contact
-cr:status:phase-status:current-phase	docs/manual/cr/parts/01-phase-and-status-history.tex	3751	Current Phase
-cr:status:phase-status:deferred-host-blocked-not-phase-6-work	docs/manual/cr/parts/01-phase-and-status-history.tex	5594	Deferred / host-blocked (not Phase 6 work)
-cr:status:phase-status:documentation-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	5639	Documentation Structure
-cr:status:phase-status:final-specification-review	docs/manual/cr/parts/01-phase-and-status-history.tex	5733	Final Specification Review
-cr:status:phase-status:immediate-dft-j41m-and-fpga-hlrm	docs/manual/cr/parts/01-phase-and-status-history.tex	5547	\texorpdfstring{Immediate --- DFT (\code{j41m}) and FPGA (\code{hlrm})}{Immediate --- DFT () and FPGA ()}
-cr:status:phase-status:key-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5751	Key Decisions
-cr:status:phase-status:known-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5478	Known Issues
-cr:status:phase-status:next-actions	docs/manual/cr/parts/01-phase-and-status-history.tex	5526	Next Actions
-cr:status:phase-status:open-work-2026-12-22	docs/manual/cr/parts/01-phase-and-status-history.tex	5528	Open work on DFT, timing and FPGA (2026-12-22)
-cr:status:phase-status:phase-0-foundations-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	4147	\texorpdfstring{Phase 0: Foundations \ok{}}{Phase 0: Foundations }
-cr:status:phase-status:phase-1-minimal-rv32i-core-white-check-mark-verification-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4231	\texorpdfstring{Phase 1: Minimal RV32I Core \ok{} VERIFICATION COMPLETE}{Phase 1: Minimal RV32I Core VERIFICATION COMPLETE}
-cr:status:phase-status:phase-2-pipelined-cpu-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4352	\texorpdfstring{Phase 2: Pipelined CPU \ok{} COMPLETE}{Phase 2: Pipelined CPU COMPLETE}
-cr:status:phase-status:phase-3-memory-system-caches-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4523	\texorpdfstring{Phase 3: Memory System \& Caches \ok{} COMPLETE}{Phase 3: Memory System \& Caches COMPLETE}
-cr:status:phase-status:phase-4-gpu-lite-compute-engine-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4637	\texorpdfstring{Phase 4: GPU-Lite Compute Engine \ok{} COMPLETE}{Phase 4: GPU-Lite Compute Engine COMPLETE}
-cr:status:phase-status:phase-5-soc-integration-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	4781	\texorpdfstring{Phase 5: SoC Integration \ok{}}{Phase 5: SoC Integration }
-cr:status:phase-status:phase-6-ip-expansion-white-check-mark-complete-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	4842	\texorpdfstring{Phase 6: IP Expansion \ok{} COMPLETE (2026-10-05)}{Phase 6: IP Expansion COMPLETE (2026-10-05)}
-cr:status:phase-status:phase-7-mixed-signal-pll-clock-generator-construction	docs/manual/cr/parts/01-phase-and-status-history.tex	4941	\texorpdfstring{Phase 7: Mixed-Signal PLL Clock Generator \wip{}}{Phase 7: Mixed-Signal PLL Clock Generator }
-cr:status:phase-status:phase-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	4144	Phase Progress
-cr:status:phase-status:process-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5775	Process Decisions
-cr:status:phase-status:python-reference-model-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	5664	Python Reference Model Implementation
-cr:status:phase-status:recent-project-changes	docs/manual/cr/parts/01-phase-and-status-history.tex	5009	Recent Project Changes
-cr:status:phase-status:white-check-mark-resolved-2026-01-17	docs/manual/cr/parts/01-phase-and-status-history.tex	5481	\texorpdfstring{\ok{} Resolved (2026-01-17)}{ Resolved (2026-01-17)}
-cr:status:phase1-ai-human-responsibilities	docs/manual/cr/parts/01-phase-and-status-history.tex	2025	Phase 1: AI and Human Responsibilities
-cr:status:phase1-ai-human-responsibilities:ais-role-implementation-assistant	docs/manual/cr/parts/01-phase-and-status-history.tex	2043	\texorpdfstring{AI\textquotesingle s Role: \textbf{Implementation Assistant}}{AI\textquotesingle s Role: Implementation Assistant}
-cr:status:phase1-ai-human-responsibilities:cocotb-infrastructure	docs/manual/cr/parts/01-phase-and-status-history.tex	2801	cocotb Infrastructure
-cr:status:phase1-ai-human-responsibilities:code-quality	docs/manual/cr/parts/01-phase-and-status-history.tex	3651	Code Quality
-cr:status:phase1-ai-human-responsibilities:coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	3319	Coverage
-cr:status:phase1-ai-human-responsibilities:debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	3631	Debug Interface
-cr:status:phase1-ai-human-responsibilities:debug-interface-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	3159	Debug Interface Tests
-cr:status:phase1-ai-human-responsibilities:directed-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	2874	Directed Tests
-cr:status:phase1-ai-human-responsibilities:documentation	docs/manual/cr/parts/01-phase-and-status-history.tex	3393	Documentation
-cr:status:phase1-ai-human-responsibilities:exit-criteria-phase-1	docs/manual/cr/parts/01-phase-and-status-history.tex	3566	Exit Criteria (Phase 1)
-cr:status:phase1-ai-human-responsibilities:functional-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	3595	Functional Verification
-cr:status:phase1-ai-human-responsibilities:humans-role-architect-and-validator	docs/manual/cr/parts/01-phase-and-status-history.tex	2063	\texorpdfstring{Human\textquotesingle s Role: \textbf{Architect and Validator}}{Human\textquotesingle s Role: Architect and Validator}
-cr:status:phase1-ai-human-responsibilities:module-apb3-slavesv-apb3-debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	2582	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
-cr:status:phase1-ai-human-responsibilities:module-axi4lite-mastersv-axi4-lite-master-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	2509	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-alusv-arithmetic-logic-unit	docs/manual/cr/parts/01-phase-and-status-history.tex	2215	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-controlsv-control-fsm	docs/manual/cr/parts/01-phase-and-status-history.tex	2362	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-coresv-core-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	2440	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-cpu-topsv-top-level-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	2729	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-debugsv-debug-controller	docs/manual/cr/parts/01-phase-and-status-history.tex	2658	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-decodesv-instruction-decoder	docs/manual/cr/parts/01-phase-and-status-history.tex	2285	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-imm-gensv-immediate-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	2153	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
-cr:status:phase1-ai-human-responsibilities:module-rv32i-regfilesv-register-file	docs/manual/cr/parts/01-phase-and-status-history.tex	2086	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
-cr:status:phase1-ai-human-responsibilities:protocol-compliance	docs/manual/cr/parts/01-phase-and-status-history.tex	3615	Protocol Compliance
-cr:status:phase1-ai-human-responsibilities:protocol-compliance-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	3097	Protocol Compliance Tests
-cr:status:phase1-ai-human-responsibilities:questions	docs/manual/cr/parts/01-phase-and-status-history.tex	3714	Questions?
-cr:status:phase1-ai-human-responsibilities:quick-reference	docs/manual/cr/parts/01-phase-and-status-history.tex	2039	Quick Reference
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	2128	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2192	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2850	cocotb Infrastructure
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2926	Directed Tests
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-12	docs/manual/cr/parts/01-phase-and-status-history.tex	3005	Random Instruction Tests
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3070	Scoreboard (RTL vs. Python Reference Model)
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3135	Protocol Compliance Tests
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3197	Debug Interface Tests
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3284	SystemVerilog Assertions (SVA)
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3357	Coverage
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3431	Documentation
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2257	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2329	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2404	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2480	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2549	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2622	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2696	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
-cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2770	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
-cr:status:phase1-ai-human-responsibilities:random-instruction-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	2965	Random Instruction Tests
-cr:status:phase1-ai-human-responsibilities:red-flags-triangular-flag-on-post	docs/manual/cr/parts/01-phase-and-status-history.tex	3503	\texorpdfstring{Red Flags \warn{}}{Red Flags }
-cr:status:phase1-ai-human-responsibilities:reference-documents	docs/manual/cr/parts/01-phase-and-status-history.tex	3683	Reference Documents
-cr:status:phase1-ai-human-responsibilities:rtl-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	2083	RTL Implementation
-cr:status:phase1-ai-human-responsibilities:rtl-implementation-1	docs/manual/cr/parts/01-phase-and-status-history.tex	3574	RTL Implementation
-cr:status:phase1-ai-human-responsibilities:scoreboard-rtl-vs-python-reference-model	docs/manual/cr/parts/01-phase-and-status-history.tex	3030	Scoreboard (RTL vs. Python Reference Model)
-cr:status:phase1-ai-human-responsibilities:sign-off	docs/manual/cr/parts/01-phase-and-status-history.tex	3669	Sign-Off
-cr:status:phase1-ai-human-responsibilities:systemverilog-assertions-sva	docs/manual/cr/parts/01-phase-and-status-history.tex	3239	SystemVerilog Assertions (SVA)
-cr:status:phase1-ai-human-responsibilities:typical-module-implementation-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	3457	Typical Module Implementation Flow
-cr:status:phase1-ai-human-responsibilities:typical-verification-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	3478	Typical Verification Flow
-cr:status:phase1-ai-human-responsibilities:verification-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	2799	Verification \& Testing
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval	docs/manual/cr/parts/01-phase-and-status-history.tex	2110	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2175	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2832	cocotb Infrastructure
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2910	Directed Tests
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-12	docs/manual/cr/parts/01-phase-and-status-history.tex	2989	Random Instruction Tests
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3054	Scoreboard (RTL vs. Python Reference Model)
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3119	Protocol Compliance Tests
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3181	Debug Interface Tests
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3270	SystemVerilog Assertions (SVA)
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3341	Coverage
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3415	Documentation
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2239	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2311	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2384	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2462	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2531	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2604	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2678	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
-cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2751	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
-cr:status:phase1-ai-human-responsibilities:when-ai-is-overstepping	docs/manual/cr/parts/01-phase-and-status-history.tex	3505	When AI Is Overstepping
-cr:status:phase1-ai-human-responsibilities:when-human-should-intervene	docs/manual/cr/parts/01-phase-and-status-history.tex	3536	When Human Should Intervene
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	2089	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2156	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2804	cocotb Infrastructure
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2877	Directed Tests
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-12	docs/manual/cr/parts/01-phase-and-status-history.tex	2968	Random Instruction Tests
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3033	Scoreboard (RTL vs. Python Reference Model)
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3100	Protocol Compliance Tests
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3162	Debug Interface Tests
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3242	SystemVerilog Assertions (SVA)
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3322	Coverage
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3396	Documentation
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2218	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2288	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2365	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2443	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2512	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2585	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2661	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
-cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2732	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
-cr:status:phase1-ai-human-responsibilities:workflow-summary	docs/manual/cr/parts/01-phase-and-status-history.tex	3455	Workflow Summary
-cr:status:phase4-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	325	Phase 4 (GPU-Lite SIMT) --- Sign-Off Progress
-cr:status:phase4-progress:completed-verified	docs/manual/cr/parts/01-phase-and-status-history.tex	334	Completed \& verified
-cr:status:phase4-progress:remaining-milestones	docs/manual/cr/parts/01-phase-and-status-history.tex	391	Remaining milestones
-cr:status:phase5-workflow	docs/manual/cr/parts/01-phase-and-status-history.tex	7574	Current Workflow (Phase 5 --- SoC Integration)
-cr:status:pyuvm-migration	docs/manual/cr/parts/01-phase-and-status-history.tex	883	pyuvm Migration Status
-cr:status:pyuvm-migration:a1-add-pyuvm-dependency	docs/manual/cr/parts/01-phase-and-status-history.tex	960	A.1: Add pyuvm Dependency
-cr:status:pyuvm-migration:a2-create-directory-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	980	A.2: Create Directory Structure
-cr:status:pyuvm-migration:a3-create-migration-tracking-documents	docs/manual/cr/parts/01-phase-and-status-history.tex	1012	A.3: Create Migration Tracking Documents
-cr:status:pyuvm-migration:b1-implement-uvm-driver-axi4-lite-memory-model	docs/manual/cr/parts/01-phase-and-status-history.tex	1048	\texorpdfstring{B.1: Implement uvm\_\allowbreak{}driver - AXI4-Lite Memory Model}{B.1: Implement uvm\_driver - AXI4-Lite Memory Model}
-cr:status:pyuvm-migration:b2-implement-uvm-driver-apb3-debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	1083	\texorpdfstring{B.2: Implement uvm\_\allowbreak{}driver - APB3 Debug Interface}{B.2: Implement uvm\_driver - APB3 Debug Interface}
-cr:status:pyuvm-migration:b3-implement-uvm-monitor-commit-monitor	docs/manual/cr/parts/01-phase-and-status-history.tex	1121	\texorpdfstring{B.3: Implement uvm\_\allowbreak{}monitor - Commit Monitor}{B.3: Implement uvm\_monitor - Commit Monitor}
-cr:status:pyuvm-migration:b4-convert-cpuscoreboard-to-uvm-component	docs/manual/cr/parts/01-phase-and-status-history.tex	1151	\texorpdfstring{B.4: Convert CPUScoreboard to uvm\_\allowbreak{}component}{B.4: Convert CPUScoreboard to uvm\_component}
-cr:status:pyuvm-migration:blockers-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	1957	Blockers \& Issues
-cr:status:pyuvm-migration:c1-create-axi-agent	docs/manual/cr/parts/01-phase-and-status-history.tex	1207	C.1: Create AXI Agent
-cr:status:pyuvm-migration:c2-create-apb-agent	docs/manual/cr/parts/01-phase-and-status-history.tex	1230	C.2: Create APB Agent
-cr:status:pyuvm-migration:c3-create-cpu-environment	docs/manual/cr/parts/01-phase-and-status-history.tex	1257	C.3: Create CPU Environment
-cr:status:pyuvm-migration:completion-tracking	docs/manual/cr/parts/01-phase-and-status-history.tex	1800	Completion Tracking
-cr:status:pyuvm-migration:current-blockers	docs/manual/cr/parts/01-phase-and-status-history.tex	1975	Current Blockers
-cr:status:pyuvm-migration:d1-base-sequence	docs/manual/cr/parts/01-phase-and-status-history.tex	1315	D.1: Base Sequence
-cr:status:pyuvm-migration:d2-random-instruction-sequence	docs/manual/cr/parts/01-phase-and-status-history.tex	1336	D.2: Random Instruction Sequence
-cr:status:pyuvm-migration:d3-directed-test-sequences	docs/manual/cr/parts/01-phase-and-status-history.tex	1363	D.3: Directed Test Sequences
-cr:status:pyuvm-migration:e1-base-test-class	docs/manual/cr/parts/01-phase-and-status-history.tex	1421	E.1: Base Test Class
-cr:status:pyuvm-migration:e2-smoke-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1451	E.2: Smoke Test (pyuvm)
-cr:status:pyuvm-migration:e3-isa-compliance-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1475	E.3: ISA Compliance Test (pyuvm)
-cr:status:pyuvm-migration:e4-random-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1515	E.4: Random Test (pyuvm)
-cr:status:pyuvm-migration:f1-update-makefile	docs/manual/cr/parts/01-phase-and-status-history.tex	1583	F.1: Update Makefile
-cr:status:pyuvm-migration:f2-parallel-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	1605	F.2: Parallel Testing
-cr:status:pyuvm-migration:f3-regression-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	1638	F.3: Regression Testing
-cr:status:pyuvm-migration:f4-initial-documentation-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	1664	F.4: Initial Documentation Updates
-cr:status:pyuvm-migration:files-created-29-21-target-138-significantly-exceeded	docs/manual/cr/parts/01-phase-and-status-history.tex	1855	Files Created: 29 / 21 target (138\% - significantly exceeded!)
-cr:status:pyuvm-migration:files-modified-5-3-target-exceeded	docs/manual/cr/parts/01-phase-and-status-history.tex	1918	Files Modified: 5 / 3 target (exceeded)
-cr:status:pyuvm-migration:files-moved-0-3-target	docs/manual/cr/parts/01-phase-and-status-history.tex	1943	Files Moved: 0 / 3 target
-cr:status:pyuvm-migration:g1-archive-legacy-cocotb-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	1695	G.1: Archive Legacy Cocotb Tests
-cr:status:pyuvm-migration:g2-remove-duplicate-helper-classes	docs/manual/cr/parts/01-phase-and-status-history.tex	1715	G.2: Remove Duplicate Helper Classes
-cr:status:pyuvm-migration:g3-final-documentation-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	1733	G.3: Final Documentation Updates
-cr:status:pyuvm-migration:g4-update-makefile-defaults	docs/manual/cr/parts/01-phase-and-status-history.tex	1754	G.4: Update Makefile Defaults
-cr:status:pyuvm-migration:g5-final-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	1770	G.5: Final Verification
-cr:status:pyuvm-migration:next-steps	docs/manual/cr/parts/01-phase-and-status-history.tex	1985	Next Steps
-cr:status:pyuvm-migration:path-manipulation-in-cpu-scoreboard-fixed-2026-01-31	docs/manual/cr/parts/01-phase-and-status-history.tex	1961	\texorpdfstring{\ok{} Resolved Issues}{ Resolved Issues}
-cr:status:pyuvm-migration:phase-a-foundation-setup-target-05-days	docs/manual/cr/parts/01-phase-and-status-history.tex	951	Phase A: Foundation Setup (Target: 0.5 days)
-cr:status:pyuvm-migration:phase-b-core-uvm-components-target-2-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1037	Phase B: Core UVM Components (Target: 2 days)
-cr:status:pyuvm-migration:phase-c-agent-environment-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1198	Phase C: Agent \& Environment (Target: 1 day)
-cr:status:pyuvm-migration:phase-d-sequences-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1306	Phase D: Sequences (Target: 1 day)
-cr:status:pyuvm-migration:phase-e-tests-target-15-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1412	Phase E: Tests (Target: 1.5 days)
-cr:status:pyuvm-migration:phase-f-integration-validation-target-2-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1573	Phase F: Integration \& Validation (Target: 2 days)
-cr:status:pyuvm-migration:phase-g-cleanup-finalization-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1687	Phase G: Cleanup \& Finalization (Target: 1 day)
-cr:status:pyuvm-migration:phase-status	docs/manual/cr/parts/01-phase-and-status-history.tex	1816	Phase Status
-cr:status:pyuvm-migration:quick-status	docs/manual/cr/parts/01-phase-and-status-history.tex	923	Quick Status
-cr:status:pyuvm-migration:recent-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	893	Recent Updates
-cr:status:pyuvm-migration:summary-statistics	docs/manual/cr/parts/01-phase-and-status-history.tex	1798	Summary Statistics
-cr:status:pyuvm-migration:white-check-mark-resolved-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	1959	\texorpdfstring{\ok{} Resolved Issues}{ Resolved Issues}
-cr:status:random-tests-status	docs/manual/cr/parts/01-phase-and-status-history.tex	459	Random Instruction Tests - Status Report
-cr:status:random-tests-status:available-test-targets	docs/manual/cr/parts/01-phase-and-status-history.tex	713	Available Test Targets
-cr:status:random-tests-status:conclusion	docs/manual/cr/parts/01-phase-and-status-history.tex	850	Conclusion
-cr:status:random-tests-status:dependencies	docs/manual/cr/parts/01-phase-and-status-history.tex	740	Dependencies
-cr:status:random-tests-status:executive-summary	docs/manual/cr/parts/01-phase-and-status-history.tex	476	Executive Summary
-cr:status:random-tests-status:future-improvements	docs/manual/cr/parts/01-phase-and-status-history.tex	803	Future Improvements
-cr:status:random-tests-status:how-to-run	docs/manual/cr/parts/01-phase-and-status-history.tex	490	How to Run
-cr:status:random-tests-status:instruction-coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	633	Instruction Coverage
-cr:status:random-tests-status:known-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	780	Known Issues
-cr:status:random-tests-status:latest-test-results	docs/manual/cr/parts/01-phase-and-status-history.tex	529	Latest Test Results
-cr:status:random-tests-status:makefile-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	697	Makefile Integration
-cr:status:random-tests-status:potential-enhancements	docs/manual/cr/parts/01-phase-and-status-history.tex	805	Potential Enhancements
-cr:status:random-tests-status:python-modules-required	docs/manual/cr/parts/01-phase-and-status-history.tex	742	Python Modules Required
-cr:status:random-tests-status:simulator	docs/manual/cr/parts/01-phase-and-status-history.tex	764	Simulator
-cr:status:random-tests-status:test-architecture	docs/manual/cr/parts/01-phase-and-status-history.tex	567	Test Architecture
-cr:status:random-tests-status:test-coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	508	Test Coverage
-cr:status:random-tests-status:test-execution	docs/manual/cr/parts/01-phase-and-status-history.tex	488	Test Execution
-cr:status:random-tests-status:test-file	docs/manual/cr/parts/01-phase-and-status-history.tex	569	Test File
-cr:status:random-tests-status:test-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	613	Test Flow
-cr:status:random-tests-status:test-functions	docs/manual/cr/parts/01-phase-and-status-history.tex	577	Test Functions
-cr:status:random-tests-status:test-infrastructure	docs/manual/cr/parts/01-phase-and-status-history.tex	829	Test Infrastructure
-cr:status:random-tests-status:white-check-mark-resolved-pc-mismatch-logging	docs/manual/cr/parts/01-phase-and-status-history.tex	783	\texorpdfstring{\ok{} RESOLVED: PC Mismatch Logging}{ RESOLVED: PC Mismatch Logging}
-cr:status:roadmap	docs/manual/cr/parts/01-phase-and-status-history.tex	5805	Project Roadmap
-cr:status:roadmap:6a-additional-peripherals-apb4-slaves-on-the-phase-5-apb-sub-tree	docs/manual/cr/parts/01-phase-and-status-history.tex	6787	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:6b-aes-128-sha-256-accelerator	docs/manual/cr/parts/01-phase-and-status-history.tex	6879	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:6c-npu-minimal-int8-inference-engine	docs/manual/cr/parts/01-phase-and-status-history.tex	6974	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:back-end-flow-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	5852	Back-End Flow Overview
-cr:status:roadmap:openroad-back-end-integration-strategy	docs/manual/cr/parts/01-phase-and-status-history.tex	5828	OpenROAD Back-End Integration Strategy
-cr:status:roadmap:phase	docs/manual/cr/parts/01-phase-and-status-history.tex	5972	Phase
-cr:status:roadmap:phase-0-foundations-white-check-mark-complete-2026-01-18	docs/manual/cr/parts/01-phase-and-status-history.tex	5975	\texorpdfstring{Phase 0 --- Foundations \ok{} COMPLETE (2026-01-18)}{Phase 0 --- Foundations COMPLETE (2026-01-18)}
-cr:status:roadmap:phase-1-minimal-rv32i-core-white-check-mark-complete-2026-02-13	docs/manual/cr/parts/01-phase-and-status-history.tex	6056	\texorpdfstring{Phase 1 --- Minimal RV32I core \ok{} COMPLETE (2026-02-13)}{Phase 1 --- Minimal RV32I core COMPLETE (2026-02-13)}
-cr:status:roadmap:phase-2-pipelined-cpu-white-check-mark-complete-2026-03-08	docs/manual/cr/parts/01-phase-and-status-history.tex	6202	\texorpdfstring{Phase 2 --- Pipelined CPU \ok{} COMPLETE (2026-03-08)}{Phase 2 --- Pipelined CPU COMPLETE (2026-03-08)}
-cr:status:roadmap:phase-3-memory-system-caches-white-check-mark-complete-2026-05-21	docs/manual/cr/parts/01-phase-and-status-history.tex	6328	\texorpdfstring{Phase 3 --- Memory system \& caches \ok{} COMPLETE (2026-05-21)}{Phase 3 --- Memory system \& caches COMPLETE (2026-05-21)}
-cr:status:roadmap:phase-4-gpu-lite-compute-engine-research-level	docs/manual/cr/parts/01-phase-and-status-history.tex	6476	Phase 4 --- "GPU-lite" compute engine (research-level)
-cr:status:roadmap:phase-5-soc-integration-ai-shines-again-white-check-mark-complete-2026-06-24-asap7-soc-571-mhz-629-mw-sign-off-warning-timingpower-unvalidated-post-bead-8f3-current-rtl-re-measured-on-the-fixed-flow-2026-09-18-bead-0d0-727-ps-781-violators-hold-clean-2836-mw-still-not-closed-see-docsphase5-run-historymd	docs/manual/cr/parts/01-phase-and-status-history.tex	6618	\texorpdfstring{Phase 5 --- SoC integration (AI shines again) --- \ok{} COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off \warn{} timing/\allowbreak{}power unvalidated post-bead-\code{8f3}; current RTL re-measured on the fixed flow 2026-09-18, bead \code{0d0}: −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see \cref{cr:run:phase5})}{Phase 5 --- SoC integration (AI shines again) --- COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off timing/power unvalidated post-bead-; current RTL re-measured on the fixed flow 2026-09-18, bead : −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see )}
-cr:status:roadmap:phase-6-ip-expansion-technology-node-exploration-white-check-mark-6a6c-complete-gate-b-white-check-mark-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	6766	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:phase-7-mixed-signal-pll-clock-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	7181	Phase 7 --- Mixed-Signal PLL Clock Generator
-cr:status:roadmap:post-phase-6-tracks-dft-and-fpga-not-numbered-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7158	Post-Phase-6 tracks: DFT and FPGA (not numbered phases)
-cr:status:roadmap:power-aware-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5884	Power-Aware Verification
-cr:status:roadmap:project-expectations	docs/manual/cr/parts/01-phase-and-status-history.tex	5807	Project Expectations
-cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-history.tex	5955	Target Technologies
-cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7053	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
-cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5918	Timing Verification
+cr:status:phase-status	docs/manual/cr/parts/01-phase-and-status-history.tex	3744	Project Phase Status
+cr:status:phase-status:2026-01-16-project-restart	docs/manual/cr/parts/01-phase-and-status-history.tex	5462	2026-01-16: Project Restart
+cr:status:phase-status:2026-01-17-phase-0-documentation-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	5426	2026-01-17: Phase 0 Documentation Complete
+cr:status:phase-status:2026-01-17-specification-alignment	docs/manual/cr/parts/01-phase-and-status-history.tex	5446	2026-01-17: Specification Alignment
+cr:status:phase-status:2026-01-18-phase-0-approved-ready-for-phase-1-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5334	\texorpdfstring{2026-01-18: Phase 0 APPROVED - Ready for Phase 1 \ok{}}{2026-01-18: Phase 0 APPROVED - Ready for Phase 1 }
+cr:status:phase-status:2026-01-18-phase-0-implementation-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	5358	\texorpdfstring{2026-01-18: Phase 0 Implementation Complete \ok{}}{2026-01-18: Phase 0 Implementation Complete }
+cr:status:phase-status:2026-01-26-task-2-complete-isa-compliance-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5318	\texorpdfstring{2026-01-26: Task 2 Complete --- ISA Compliance Tests \ok{}}{2026-01-26: Task 2 Complete --- ISA Compliance Tests }
+cr:status:phase-status:2026-01-28-task-3-complete-random-instruction-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5298	\texorpdfstring{2026-01-28: Task 3 Complete --- Random Instruction Tests \ok{}}{2026-01-28: Task 3 Complete --- Random Instruction Tests }
+cr:status:phase-status:2026-02-07-task-4-complete-axi-protocol-tests-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5278	\texorpdfstring{2026-02-07: Task 4 Complete --- AXI Protocol Tests \ok{}}{2026-02-07: Task 4 Complete --- AXI Protocol Tests }
+cr:status:phase-status:2026-02-13-phase-1-verification-complete-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5254	\texorpdfstring{2026-02-13: Phase 1 Verification COMPLETE \ok{}}{2026-02-13: Phase 1 Verification COMPLETE }
+cr:status:phase-status:2026-02-14-phase-2-architecture-approved-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5226	\texorpdfstring{2026-02-14: Phase 2 Architecture Approved \ok{}}{2026-02-14: Phase 2 Architecture Approved }
+cr:status:phase-status:2026-02-16-phase-2-rtl-implementation-complete-tada	docs/manual/cr/parts/01-phase-and-status-history.tex	5198	\texorpdfstring{2026-02-16: Phase 2 RTL Implementation COMPLETE \ok{}}{2026-02-16: Phase 2 RTL Implementation COMPLETE }
+cr:status:phase-status:2026-02-27-phase-2-comprehensive-verification-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	5141	2026-02-27: Phase 2 Comprehensive Verification COMPLETE
+cr:status:phase-status:2026-03-08-phase-3-rtl-implementation-started	docs/manual/cr/parts/01-phase-and-status-history.tex	5098	2026-03-08: Phase 3 RTL Implementation Started
+cr:status:phase-status:2026-05-21-phase-3-complete-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	5054	\texorpdfstring{2026-05-21: Phase 3 COMPLETE \ok{}}{2026-05-21: Phase 3 COMPLETE }
+cr:status:phase-status:2026-06-20-phase-7-mixed-signal-pll-m-am-c-complete-m-d-docs	docs/manual/cr/parts/01-phase-and-status-history.tex	5013	2026-06-20: Phase 7 Mixed-Signal PLL --- M-a..M-c complete, M-d docs
+cr:status:phase-status:aihuman-responsibilities-for-phase-0-remaining-tasks	docs/manual/cr/parts/01-phase-and-status-history.tex	5663	AI/Human Responsibilities for Phase 0 Remaining Tasks
+cr:status:phase-status:architecture-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5754	Architecture Decisions
+cr:status:phase-status:arrows-counterclockwise-current-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5519	\texorpdfstring{\wip{} Current Issues}{ Current Issues}
+cr:status:phase-status:cocotb-infrastructure-setup	docs/manual/cr/parts/01-phase-and-status-history.tex	5702	cocotb Infrastructure Setup
+cr:status:phase-status:contact	docs/manual/cr/parts/01-phase-and-status-history.tex	5796	Contact
+cr:status:phase-status:current-phase	docs/manual/cr/parts/01-phase-and-status-history.tex	3752	Current Phase
+cr:status:phase-status:deferred-host-blocked-not-phase-6-work	docs/manual/cr/parts/01-phase-and-status-history.tex	5595	Deferred / host-blocked (not Phase 6 work)
+cr:status:phase-status:documentation-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	5640	Documentation Structure
+cr:status:phase-status:final-specification-review	docs/manual/cr/parts/01-phase-and-status-history.tex	5734	Final Specification Review
+cr:status:phase-status:immediate-dft-j41m-and-fpga-hlrm	docs/manual/cr/parts/01-phase-and-status-history.tex	5548	\texorpdfstring{Immediate --- DFT (\code{j41m}) and FPGA (\code{hlrm})}{Immediate --- DFT () and FPGA ()}
+cr:status:phase-status:key-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5752	Key Decisions
+cr:status:phase-status:known-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	5479	Known Issues
+cr:status:phase-status:next-actions	docs/manual/cr/parts/01-phase-and-status-history.tex	5527	Next Actions
+cr:status:phase-status:open-work-2026-12-22	docs/manual/cr/parts/01-phase-and-status-history.tex	5529	Open work on DFT, timing and FPGA (2026-12-22)
+cr:status:phase-status:phase-0-foundations-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	4148	\texorpdfstring{Phase 0: Foundations \ok{}}{Phase 0: Foundations }
+cr:status:phase-status:phase-1-minimal-rv32i-core-white-check-mark-verification-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4232	\texorpdfstring{Phase 1: Minimal RV32I Core \ok{} VERIFICATION COMPLETE}{Phase 1: Minimal RV32I Core VERIFICATION COMPLETE}
+cr:status:phase-status:phase-2-pipelined-cpu-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4353	\texorpdfstring{Phase 2: Pipelined CPU \ok{} COMPLETE}{Phase 2: Pipelined CPU COMPLETE}
+cr:status:phase-status:phase-3-memory-system-caches-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4524	\texorpdfstring{Phase 3: Memory System \& Caches \ok{} COMPLETE}{Phase 3: Memory System \& Caches COMPLETE}
+cr:status:phase-status:phase-4-gpu-lite-compute-engine-white-check-mark-complete	docs/manual/cr/parts/01-phase-and-status-history.tex	4638	\texorpdfstring{Phase 4: GPU-Lite Compute Engine \ok{} COMPLETE}{Phase 4: GPU-Lite Compute Engine COMPLETE}
+cr:status:phase-status:phase-5-soc-integration-white-check-mark	docs/manual/cr/parts/01-phase-and-status-history.tex	4782	\texorpdfstring{Phase 5: SoC Integration \ok{}}{Phase 5: SoC Integration }
+cr:status:phase-status:phase-6-ip-expansion-white-check-mark-complete-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	4843	\texorpdfstring{Phase 6: IP Expansion \ok{} COMPLETE (2026-10-05)}{Phase 6: IP Expansion COMPLETE (2026-10-05)}
+cr:status:phase-status:phase-7-mixed-signal-pll-clock-generator-construction	docs/manual/cr/parts/01-phase-and-status-history.tex	4942	\texorpdfstring{Phase 7: Mixed-Signal PLL Clock Generator \wip{}}{Phase 7: Mixed-Signal PLL Clock Generator }
+cr:status:phase-status:phase-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	4145	Phase Progress
+cr:status:phase-status:process-decisions	docs/manual/cr/parts/01-phase-and-status-history.tex	5776	Process Decisions
+cr:status:phase-status:python-reference-model-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	5665	Python Reference Model Implementation
+cr:status:phase-status:recent-project-changes	docs/manual/cr/parts/01-phase-and-status-history.tex	5010	Recent Project Changes
+cr:status:phase-status:white-check-mark-resolved-2026-01-17	docs/manual/cr/parts/01-phase-and-status-history.tex	5482	\texorpdfstring{\ok{} Resolved (2026-01-17)}{ Resolved (2026-01-17)}
+cr:status:phase1-ai-human-responsibilities	docs/manual/cr/parts/01-phase-and-status-history.tex	2026	Phase 1: AI and Human Responsibilities
+cr:status:phase1-ai-human-responsibilities:ais-role-implementation-assistant	docs/manual/cr/parts/01-phase-and-status-history.tex	2044	\texorpdfstring{AI\textquotesingle s Role: \textbf{Implementation Assistant}}{AI\textquotesingle s Role: Implementation Assistant}
+cr:status:phase1-ai-human-responsibilities:cocotb-infrastructure	docs/manual/cr/parts/01-phase-and-status-history.tex	2802	cocotb Infrastructure
+cr:status:phase1-ai-human-responsibilities:code-quality	docs/manual/cr/parts/01-phase-and-status-history.tex	3652	Code Quality
+cr:status:phase1-ai-human-responsibilities:coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	3320	Coverage
+cr:status:phase1-ai-human-responsibilities:debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	3632	Debug Interface
+cr:status:phase1-ai-human-responsibilities:debug-interface-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	3160	Debug Interface Tests
+cr:status:phase1-ai-human-responsibilities:directed-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	2875	Directed Tests
+cr:status:phase1-ai-human-responsibilities:documentation	docs/manual/cr/parts/01-phase-and-status-history.tex	3394	Documentation
+cr:status:phase1-ai-human-responsibilities:exit-criteria-phase-1	docs/manual/cr/parts/01-phase-and-status-history.tex	3567	Exit Criteria (Phase 1)
+cr:status:phase1-ai-human-responsibilities:functional-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	3596	Functional Verification
+cr:status:phase1-ai-human-responsibilities:humans-role-architect-and-validator	docs/manual/cr/parts/01-phase-and-status-history.tex	2064	\texorpdfstring{Human\textquotesingle s Role: \textbf{Architect and Validator}}{Human\textquotesingle s Role: Architect and Validator}
+cr:status:phase1-ai-human-responsibilities:module-apb3-slavesv-apb3-debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	2583	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
+cr:status:phase1-ai-human-responsibilities:module-axi4lite-mastersv-axi4-lite-master-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	2510	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-alusv-arithmetic-logic-unit	docs/manual/cr/parts/01-phase-and-status-history.tex	2216	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-controlsv-control-fsm	docs/manual/cr/parts/01-phase-and-status-history.tex	2363	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-coresv-core-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	2441	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-cpu-topsv-top-level-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	2730	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-debugsv-debug-controller	docs/manual/cr/parts/01-phase-and-status-history.tex	2659	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-decodesv-instruction-decoder	docs/manual/cr/parts/01-phase-and-status-history.tex	2286	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-imm-gensv-immediate-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	2154	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
+cr:status:phase1-ai-human-responsibilities:module-rv32i-regfilesv-register-file	docs/manual/cr/parts/01-phase-and-status-history.tex	2087	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
+cr:status:phase1-ai-human-responsibilities:protocol-compliance	docs/manual/cr/parts/01-phase-and-status-history.tex	3616	Protocol Compliance
+cr:status:phase1-ai-human-responsibilities:protocol-compliance-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	3098	Protocol Compliance Tests
+cr:status:phase1-ai-human-responsibilities:questions	docs/manual/cr/parts/01-phase-and-status-history.tex	3715	Questions?
+cr:status:phase1-ai-human-responsibilities:quick-reference	docs/manual/cr/parts/01-phase-and-status-history.tex	2040	Quick Reference
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	2129	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2193	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2851	cocotb Infrastructure
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2927	Directed Tests
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-12	docs/manual/cr/parts/01-phase-and-status-history.tex	3006	Random Instruction Tests
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3071	Scoreboard (RTL vs. Python Reference Model)
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3136	Protocol Compliance Tests
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3198	Debug Interface Tests
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3285	SystemVerilog Assertions (SVA)
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3358	Coverage
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3432	Documentation
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2258	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2330	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2405	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2481	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2550	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2623	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2697	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
+cr:status:phase1-ai-human-responsibilities:raised-hand-human-must-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2771	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
+cr:status:phase1-ai-human-responsibilities:random-instruction-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	2966	Random Instruction Tests
+cr:status:phase1-ai-human-responsibilities:red-flags-triangular-flag-on-post	docs/manual/cr/parts/01-phase-and-status-history.tex	3504	\texorpdfstring{Red Flags \warn{}}{Red Flags }
+cr:status:phase1-ai-human-responsibilities:reference-documents	docs/manual/cr/parts/01-phase-and-status-history.tex	3684	Reference Documents
+cr:status:phase1-ai-human-responsibilities:rtl-implementation	docs/manual/cr/parts/01-phase-and-status-history.tex	2084	RTL Implementation
+cr:status:phase1-ai-human-responsibilities:rtl-implementation-1	docs/manual/cr/parts/01-phase-and-status-history.tex	3575	RTL Implementation
+cr:status:phase1-ai-human-responsibilities:scoreboard-rtl-vs-python-reference-model	docs/manual/cr/parts/01-phase-and-status-history.tex	3031	Scoreboard (RTL vs. Python Reference Model)
+cr:status:phase1-ai-human-responsibilities:sign-off	docs/manual/cr/parts/01-phase-and-status-history.tex	3670	Sign-Off
+cr:status:phase1-ai-human-responsibilities:systemverilog-assertions-sva	docs/manual/cr/parts/01-phase-and-status-history.tex	3240	SystemVerilog Assertions (SVA)
+cr:status:phase1-ai-human-responsibilities:typical-module-implementation-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	3458	Typical Module Implementation Flow
+cr:status:phase1-ai-human-responsibilities:typical-verification-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	3479	Typical Verification Flow
+cr:status:phase1-ai-human-responsibilities:verification-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	2800	Verification \& Testing
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval	docs/manual/cr/parts/01-phase-and-status-history.tex	2111	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2176	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2833	cocotb Infrastructure
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2911	Directed Tests
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-12	docs/manual/cr/parts/01-phase-and-status-history.tex	2990	Random Instruction Tests
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3055	Scoreboard (RTL vs. Python Reference Model)
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3120	Protocol Compliance Tests
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3182	Debug Interface Tests
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3271	SystemVerilog Assertions (SVA)
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3342	Coverage
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3416	Documentation
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2240	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2312	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2385	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2463	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2532	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2605	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2679	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
+cr:status:phase1-ai-human-responsibilities:warning-ai-must-not-without-human-approval-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2752	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
+cr:status:phase1-ai-human-responsibilities:when-ai-is-overstepping	docs/manual/cr/parts/01-phase-and-status-history.tex	3506	When AI Is Overstepping
+cr:status:phase1-ai-human-responsibilities:when-human-should-intervene	docs/manual/cr/parts/01-phase-and-status-history.tex	3537	When Human Should Intervene
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	2090	\texorpdfstring{Module: rv32i\_\allowbreak{}regfile.sv (Register File)}{Module: rv32i\_regfile.sv (Register File)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-1	docs/manual/cr/parts/01-phase-and-status-history.tex	2157	\texorpdfstring{Module: rv32i\_\allowbreak{}imm\_\allowbreak{}gen.sv (Immediate Generator)}{Module: rv32i\_imm\_gen.sv (Immediate Generator)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-10	docs/manual/cr/parts/01-phase-and-status-history.tex	2805	cocotb Infrastructure
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-11	docs/manual/cr/parts/01-phase-and-status-history.tex	2878	Directed Tests
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-12	docs/manual/cr/parts/01-phase-and-status-history.tex	2969	Random Instruction Tests
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-13	docs/manual/cr/parts/01-phase-and-status-history.tex	3034	Scoreboard (RTL vs. Python Reference Model)
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-14	docs/manual/cr/parts/01-phase-and-status-history.tex	3101	Protocol Compliance Tests
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-15	docs/manual/cr/parts/01-phase-and-status-history.tex	3163	Debug Interface Tests
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-16	docs/manual/cr/parts/01-phase-and-status-history.tex	3243	SystemVerilog Assertions (SVA)
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-17	docs/manual/cr/parts/01-phase-and-status-history.tex	3323	Coverage
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-18	docs/manual/cr/parts/01-phase-and-status-history.tex	3397	Documentation
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-2	docs/manual/cr/parts/01-phase-and-status-history.tex	2219	\texorpdfstring{Module: rv32i\_\allowbreak{}alu.sv (Arithmetic Logic Unit)}{Module: rv32i\_alu.sv (Arithmetic Logic Unit)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-3	docs/manual/cr/parts/01-phase-and-status-history.tex	2289	\texorpdfstring{Module: rv32i\_\allowbreak{}decode.sv (Instruction Decoder)}{Module: rv32i\_decode.sv (Instruction Decoder)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-4	docs/manual/cr/parts/01-phase-and-status-history.tex	2366	\texorpdfstring{Module: rv32i\_\allowbreak{}control.sv (Control FSM)}{Module: rv32i\_control.sv (Control FSM)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-5	docs/manual/cr/parts/01-phase-and-status-history.tex	2444	\texorpdfstring{Module: rv32i\_\allowbreak{}core.sv (Core Integration)}{Module: rv32i\_core.sv (Core Integration)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-6	docs/manual/cr/parts/01-phase-and-status-history.tex	2513	\texorpdfstring{Module: axi4lite\_\allowbreak{}master.sv (AXI4-Lite Master Interface)}{Module: axi4lite\_master.sv (AXI4-Lite Master Interface)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-7	docs/manual/cr/parts/01-phase-and-status-history.tex	2586	\texorpdfstring{Module: apb3\_\allowbreak{}slave.sv (APB3 Debug Interface)}{Module: apb3\_slave.sv (APB3 Debug Interface)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-8	docs/manual/cr/parts/01-phase-and-status-history.tex	2662	\texorpdfstring{Module: rv32i\_\allowbreak{}debug.sv (Debug Controller)}{Module: rv32i\_debug.sv (Debug Controller)}
+cr:status:phase1-ai-human-responsibilities:white-check-mark-ai-may-assist-with-9	docs/manual/cr/parts/01-phase-and-status-history.tex	2733	\texorpdfstring{Module: rv32i\_\allowbreak{}cpu\_\allowbreak{}top.sv (Top-Level Integration)}{Module: rv32i\_cpu\_top.sv (Top-Level Integration)}
+cr:status:phase1-ai-human-responsibilities:workflow-summary	docs/manual/cr/parts/01-phase-and-status-history.tex	3456	Workflow Summary
+cr:status:phase4-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	326	Phase 4 (GPU-Lite SIMT) --- Sign-Off Progress
+cr:status:phase4-progress:completed-verified	docs/manual/cr/parts/01-phase-and-status-history.tex	335	Completed \& verified
+cr:status:phase4-progress:remaining-milestones	docs/manual/cr/parts/01-phase-and-status-history.tex	392	Remaining milestones
+cr:status:phase5-workflow	docs/manual/cr/parts/01-phase-and-status-history.tex	7575	Current Workflow (Phase 5 --- SoC Integration)
+cr:status:pyuvm-migration	docs/manual/cr/parts/01-phase-and-status-history.tex	884	pyuvm Migration Status
+cr:status:pyuvm-migration:a1-add-pyuvm-dependency	docs/manual/cr/parts/01-phase-and-status-history.tex	961	A.1: Add pyuvm Dependency
+cr:status:pyuvm-migration:a2-create-directory-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	981	A.2: Create Directory Structure
+cr:status:pyuvm-migration:a3-create-migration-tracking-documents	docs/manual/cr/parts/01-phase-and-status-history.tex	1013	A.3: Create Migration Tracking Documents
+cr:status:pyuvm-migration:b1-implement-uvm-driver-axi4-lite-memory-model	docs/manual/cr/parts/01-phase-and-status-history.tex	1049	\texorpdfstring{B.1: Implement uvm\_\allowbreak{}driver - AXI4-Lite Memory Model}{B.1: Implement uvm\_driver - AXI4-Lite Memory Model}
+cr:status:pyuvm-migration:b2-implement-uvm-driver-apb3-debug-interface	docs/manual/cr/parts/01-phase-and-status-history.tex	1084	\texorpdfstring{B.2: Implement uvm\_\allowbreak{}driver - APB3 Debug Interface}{B.2: Implement uvm\_driver - APB3 Debug Interface}
+cr:status:pyuvm-migration:b3-implement-uvm-monitor-commit-monitor	docs/manual/cr/parts/01-phase-and-status-history.tex	1122	\texorpdfstring{B.3: Implement uvm\_\allowbreak{}monitor - Commit Monitor}{B.3: Implement uvm\_monitor - Commit Monitor}
+cr:status:pyuvm-migration:b4-convert-cpuscoreboard-to-uvm-component	docs/manual/cr/parts/01-phase-and-status-history.tex	1152	\texorpdfstring{B.4: Convert CPUScoreboard to uvm\_\allowbreak{}component}{B.4: Convert CPUScoreboard to uvm\_component}
+cr:status:pyuvm-migration:blockers-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	1958	Blockers \& Issues
+cr:status:pyuvm-migration:c1-create-axi-agent	docs/manual/cr/parts/01-phase-and-status-history.tex	1208	C.1: Create AXI Agent
+cr:status:pyuvm-migration:c2-create-apb-agent	docs/manual/cr/parts/01-phase-and-status-history.tex	1231	C.2: Create APB Agent
+cr:status:pyuvm-migration:c3-create-cpu-environment	docs/manual/cr/parts/01-phase-and-status-history.tex	1258	C.3: Create CPU Environment
+cr:status:pyuvm-migration:completion-tracking	docs/manual/cr/parts/01-phase-and-status-history.tex	1801	Completion Tracking
+cr:status:pyuvm-migration:current-blockers	docs/manual/cr/parts/01-phase-and-status-history.tex	1976	Current Blockers
+cr:status:pyuvm-migration:d1-base-sequence	docs/manual/cr/parts/01-phase-and-status-history.tex	1316	D.1: Base Sequence
+cr:status:pyuvm-migration:d2-random-instruction-sequence	docs/manual/cr/parts/01-phase-and-status-history.tex	1337	D.2: Random Instruction Sequence
+cr:status:pyuvm-migration:d3-directed-test-sequences	docs/manual/cr/parts/01-phase-and-status-history.tex	1364	D.3: Directed Test Sequences
+cr:status:pyuvm-migration:e1-base-test-class	docs/manual/cr/parts/01-phase-and-status-history.tex	1422	E.1: Base Test Class
+cr:status:pyuvm-migration:e2-smoke-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1452	E.2: Smoke Test (pyuvm)
+cr:status:pyuvm-migration:e3-isa-compliance-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1476	E.3: ISA Compliance Test (pyuvm)
+cr:status:pyuvm-migration:e4-random-test-pyuvm	docs/manual/cr/parts/01-phase-and-status-history.tex	1516	E.4: Random Test (pyuvm)
+cr:status:pyuvm-migration:f1-update-makefile	docs/manual/cr/parts/01-phase-and-status-history.tex	1584	F.1: Update Makefile
+cr:status:pyuvm-migration:f2-parallel-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	1606	F.2: Parallel Testing
+cr:status:pyuvm-migration:f3-regression-testing	docs/manual/cr/parts/01-phase-and-status-history.tex	1639	F.3: Regression Testing
+cr:status:pyuvm-migration:f4-initial-documentation-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	1665	F.4: Initial Documentation Updates
+cr:status:pyuvm-migration:files-created-29-21-target-138-significantly-exceeded	docs/manual/cr/parts/01-phase-and-status-history.tex	1856	Files Created: 29 / 21 target (138\% - significantly exceeded!)
+cr:status:pyuvm-migration:files-modified-5-3-target-exceeded	docs/manual/cr/parts/01-phase-and-status-history.tex	1919	Files Modified: 5 / 3 target (exceeded)
+cr:status:pyuvm-migration:files-moved-0-3-target	docs/manual/cr/parts/01-phase-and-status-history.tex	1944	Files Moved: 0 / 3 target
+cr:status:pyuvm-migration:g1-archive-legacy-cocotb-tests	docs/manual/cr/parts/01-phase-and-status-history.tex	1696	G.1: Archive Legacy Cocotb Tests
+cr:status:pyuvm-migration:g2-remove-duplicate-helper-classes	docs/manual/cr/parts/01-phase-and-status-history.tex	1716	G.2: Remove Duplicate Helper Classes
+cr:status:pyuvm-migration:g3-final-documentation-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	1734	G.3: Final Documentation Updates
+cr:status:pyuvm-migration:g4-update-makefile-defaults	docs/manual/cr/parts/01-phase-and-status-history.tex	1755	G.4: Update Makefile Defaults
+cr:status:pyuvm-migration:g5-final-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	1771	G.5: Final Verification
+cr:status:pyuvm-migration:next-steps	docs/manual/cr/parts/01-phase-and-status-history.tex	1986	Next Steps
+cr:status:pyuvm-migration:path-manipulation-in-cpu-scoreboard-fixed-2026-01-31	docs/manual/cr/parts/01-phase-and-status-history.tex	1962	\texorpdfstring{\ok{} Resolved Issues}{ Resolved Issues}
+cr:status:pyuvm-migration:phase-a-foundation-setup-target-05-days	docs/manual/cr/parts/01-phase-and-status-history.tex	952	Phase A: Foundation Setup (Target: 0.5 days)
+cr:status:pyuvm-migration:phase-b-core-uvm-components-target-2-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1038	Phase B: Core UVM Components (Target: 2 days)
+cr:status:pyuvm-migration:phase-c-agent-environment-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1199	Phase C: Agent \& Environment (Target: 1 day)
+cr:status:pyuvm-migration:phase-d-sequences-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1307	Phase D: Sequences (Target: 1 day)
+cr:status:pyuvm-migration:phase-e-tests-target-15-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1413	Phase E: Tests (Target: 1.5 days)
+cr:status:pyuvm-migration:phase-f-integration-validation-target-2-days	docs/manual/cr/parts/01-phase-and-status-history.tex	1574	Phase F: Integration \& Validation (Target: 2 days)
+cr:status:pyuvm-migration:phase-g-cleanup-finalization-target-1-day	docs/manual/cr/parts/01-phase-and-status-history.tex	1688	Phase G: Cleanup \& Finalization (Target: 1 day)
+cr:status:pyuvm-migration:phase-status	docs/manual/cr/parts/01-phase-and-status-history.tex	1817	Phase Status
+cr:status:pyuvm-migration:quick-status	docs/manual/cr/parts/01-phase-and-status-history.tex	924	Quick Status
+cr:status:pyuvm-migration:recent-updates	docs/manual/cr/parts/01-phase-and-status-history.tex	894	Recent Updates
+cr:status:pyuvm-migration:summary-statistics	docs/manual/cr/parts/01-phase-and-status-history.tex	1799	Summary Statistics
+cr:status:pyuvm-migration:white-check-mark-resolved-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	1960	\texorpdfstring{\ok{} Resolved Issues}{ Resolved Issues}
+cr:status:random-tests-status	docs/manual/cr/parts/01-phase-and-status-history.tex	460	Random Instruction Tests - Status Report
+cr:status:random-tests-status:available-test-targets	docs/manual/cr/parts/01-phase-and-status-history.tex	714	Available Test Targets
+cr:status:random-tests-status:conclusion	docs/manual/cr/parts/01-phase-and-status-history.tex	851	Conclusion
+cr:status:random-tests-status:dependencies	docs/manual/cr/parts/01-phase-and-status-history.tex	741	Dependencies
+cr:status:random-tests-status:executive-summary	docs/manual/cr/parts/01-phase-and-status-history.tex	477	Executive Summary
+cr:status:random-tests-status:future-improvements	docs/manual/cr/parts/01-phase-and-status-history.tex	804	Future Improvements
+cr:status:random-tests-status:how-to-run	docs/manual/cr/parts/01-phase-and-status-history.tex	491	How to Run
+cr:status:random-tests-status:instruction-coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	634	Instruction Coverage
+cr:status:random-tests-status:known-issues	docs/manual/cr/parts/01-phase-and-status-history.tex	781	Known Issues
+cr:status:random-tests-status:latest-test-results	docs/manual/cr/parts/01-phase-and-status-history.tex	530	Latest Test Results
+cr:status:random-tests-status:makefile-integration	docs/manual/cr/parts/01-phase-and-status-history.tex	698	Makefile Integration
+cr:status:random-tests-status:potential-enhancements	docs/manual/cr/parts/01-phase-and-status-history.tex	806	Potential Enhancements
+cr:status:random-tests-status:python-modules-required	docs/manual/cr/parts/01-phase-and-status-history.tex	743	Python Modules Required
+cr:status:random-tests-status:simulator	docs/manual/cr/parts/01-phase-and-status-history.tex	765	Simulator
+cr:status:random-tests-status:test-architecture	docs/manual/cr/parts/01-phase-and-status-history.tex	568	Test Architecture
+cr:status:random-tests-status:test-coverage	docs/manual/cr/parts/01-phase-and-status-history.tex	509	Test Coverage
+cr:status:random-tests-status:test-execution	docs/manual/cr/parts/01-phase-and-status-history.tex	489	Test Execution
+cr:status:random-tests-status:test-file	docs/manual/cr/parts/01-phase-and-status-history.tex	570	Test File
+cr:status:random-tests-status:test-flow	docs/manual/cr/parts/01-phase-and-status-history.tex	614	Test Flow
+cr:status:random-tests-status:test-functions	docs/manual/cr/parts/01-phase-and-status-history.tex	578	Test Functions
+cr:status:random-tests-status:test-infrastructure	docs/manual/cr/parts/01-phase-and-status-history.tex	830	Test Infrastructure
+cr:status:random-tests-status:white-check-mark-resolved-pc-mismatch-logging	docs/manual/cr/parts/01-phase-and-status-history.tex	784	\texorpdfstring{\ok{} RESOLVED: PC Mismatch Logging}{ RESOLVED: PC Mismatch Logging}
+cr:status:roadmap	docs/manual/cr/parts/01-phase-and-status-history.tex	5806	Project Roadmap
+cr:status:roadmap:6a-additional-peripherals-apb4-slaves-on-the-phase-5-apb-sub-tree	docs/manual/cr/parts/01-phase-and-status-history.tex	6788	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:6b-aes-128-sha-256-accelerator	docs/manual/cr/parts/01-phase-and-status-history.tex	6880	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:6c-npu-minimal-int8-inference-engine	docs/manual/cr/parts/01-phase-and-status-history.tex	6975	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:back-end-flow-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	5853	Back-End Flow Overview
+cr:status:roadmap:openroad-back-end-integration-strategy	docs/manual/cr/parts/01-phase-and-status-history.tex	5829	OpenROAD Back-End Integration Strategy
+cr:status:roadmap:phase	docs/manual/cr/parts/01-phase-and-status-history.tex	5973	Phase
+cr:status:roadmap:phase-0-foundations-white-check-mark-complete-2026-01-18	docs/manual/cr/parts/01-phase-and-status-history.tex	5976	\texorpdfstring{Phase 0 --- Foundations \ok{} COMPLETE (2026-01-18)}{Phase 0 --- Foundations COMPLETE (2026-01-18)}
+cr:status:roadmap:phase-1-minimal-rv32i-core-white-check-mark-complete-2026-02-13	docs/manual/cr/parts/01-phase-and-status-history.tex	6057	\texorpdfstring{Phase 1 --- Minimal RV32I core \ok{} COMPLETE (2026-02-13)}{Phase 1 --- Minimal RV32I core COMPLETE (2026-02-13)}
+cr:status:roadmap:phase-2-pipelined-cpu-white-check-mark-complete-2026-03-08	docs/manual/cr/parts/01-phase-and-status-history.tex	6203	\texorpdfstring{Phase 2 --- Pipelined CPU \ok{} COMPLETE (2026-03-08)}{Phase 2 --- Pipelined CPU COMPLETE (2026-03-08)}
+cr:status:roadmap:phase-3-memory-system-caches-white-check-mark-complete-2026-05-21	docs/manual/cr/parts/01-phase-and-status-history.tex	6329	\texorpdfstring{Phase 3 --- Memory system \& caches \ok{} COMPLETE (2026-05-21)}{Phase 3 --- Memory system \& caches COMPLETE (2026-05-21)}
+cr:status:roadmap:phase-4-gpu-lite-compute-engine-research-level	docs/manual/cr/parts/01-phase-and-status-history.tex	6477	Phase 4 --- "GPU-lite" compute engine (research-level)
+cr:status:roadmap:phase-5-soc-integration-ai-shines-again-white-check-mark-complete-2026-06-24-asap7-soc-571-mhz-629-mw-sign-off-warning-timingpower-unvalidated-post-bead-8f3-current-rtl-re-measured-on-the-fixed-flow-2026-09-18-bead-0d0-727-ps-781-violators-hold-clean-2836-mw-still-not-closed-see-docsphase5-run-historymd	docs/manual/cr/parts/01-phase-and-status-history.tex	6619	\texorpdfstring{Phase 5 --- SoC integration (AI shines again) --- \ok{} COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off \warn{} timing/\allowbreak{}power unvalidated post-bead-\code{8f3}; current RTL re-measured on the fixed flow 2026-09-18, bead \code{0d0}: −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see \cref{cr:run:phase5})}{Phase 5 --- SoC integration (AI shines again) --- COMPLETE 2026-06-24 (ASAP7 SoC 571 MHz / 62.9 mW sign-off timing/power unvalidated post-bead-; current RTL re-measured on the fixed flow 2026-09-18, bead : −727 ps / 781 violators / hold clean / 283.6 mW, still not closed --- see )}
+cr:status:roadmap:phase-6-ip-expansion-technology-node-exploration-white-check-mark-6a6c-complete-gate-b-white-check-mark-2026-10-05	docs/manual/cr/parts/01-phase-and-status-history.tex	6767	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:phase-7-mixed-signal-pll-clock-generator	docs/manual/cr/parts/01-phase-and-status-history.tex	7182	Phase 7 --- Mixed-Signal PLL Clock Generator
+cr:status:roadmap:post-phase-6-tracks-dft-and-fpga-not-numbered-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7159	Post-Phase-6 tracks: DFT and FPGA (not numbered phases)
+cr:status:roadmap:power-aware-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5885	Power-Aware Verification
+cr:status:roadmap:project-expectations	docs/manual/cr/parts/01-phase-and-status-history.tex	5808	Project Expectations
+cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-history.tex	5956	Target Technologies
+cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7054	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
+cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5919	Timing Verification
 cr:suite:aes128-model	docs/manual/cr/parts/05-source-file-history.tex	4944	\texttt{tb/models/aes128\_model.py}
 cr:suite:bfm-apb4-master	docs/manual/cr/parts/05-source-file-history.tex	5827	\texttt{tb/cocotb/bfm/apb4\_master.py}
 cr:suite:bfm-i2c-slave	docs/manual/cr/parts/05-source-file-history.tex	5841	\texttt{tb/cocotb/bfm/i2c\_slave.py}
@@ -2282,7 +2282,7 @@ tm:caveat:sky130-cpu-macro-sv2v	docs/manual/tm/parts/06-tool-defects-and-standin
 tm:caveat:sky130-single-sram-corner	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	221	Sky130 timing with one SRAM corner model
 tm:caveat:synlig-macro-views	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	83	Synlig macro views of ASAP7
 tm:ch:about	docs/manual/tm/parts/00-about.tex	5	About this book
-tm:ch:analog-pll	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13094	Analog PLL
+tm:ch:analog-pll	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13120	Analog PLL
 tm:ch:asap7-flow	docs/manual/tm/parts/02-physical-design.tex	5351	ASAP7 flow
 tm:ch:cdc-and-lint-checks	docs/manual/tm/parts/03-verification-infrastructure.tex	13289	CDC and lint checks
 tm:ch:commercial-flow-comparison	docs/manual/tm/parts/02-physical-design.tex	5359	Commercial flow comparison
@@ -2292,118 +2292,118 @@ tm:ch:decision-log	docs/manual/tm/parts/05-decisions.tex	3	Decision log
 tm:ch:dft-architecture	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4	DFT Architecture: scan + MBIST + JTAG for the Sky130 SoC (Stage 0)
 tm:ch:dft-architecture:0-decisions-already-taken-2026-10-10	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	27	Decisions already taken (2026-10-10)
 tm:ch:dft-architecture:1-scan-insertion-tool	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	171	Scan insertion tool
-tm:ch:dft-architecture:10-proposed-architecture-and-staged-plan-restaged-for-decision-5	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1817	Proposed architecture and staged plan (restaged for decision 5)
-tm:ch:dft-architecture:11-go-no-go	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1904	Go / no-go
+tm:ch:dft-architecture:10-proposed-architecture-and-staged-plan-restaged-for-decision-5	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1818	Proposed architecture and staged plan (restaged for decision 5)
+tm:ch:dft-architecture:11-go-no-go	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1905	Go / no-go
 tm:ch:dft-architecture:11-which-openroad	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	173	Which OpenROAD
-tm:ch:dft-architecture:12-open-items	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1960	Open items
+tm:ch:dft-architecture:12-open-items	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1961	Open items
 tm:ch:dft-architecture:12-real-block-experiment-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	223	Real-block experiment {[}M{]}
-tm:ch:dft-architecture:13-not-done-or-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2066	Not done or not verified
+tm:ch:dft-architecture:13-not-done-or-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2067	Not done or not verified
 tm:ch:dft-architecture:13-what-the-module-cannot-do-and-the-defects-found	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	265	What the module cannot do, and the defects found
 tm:ch:dft-architecture:14-alternatives-not-exercised	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	335	Alternatives (not exercised)
-tm:ch:dft-architecture:14-stage-1a-implementation-record-bead-j41m2-scan-ready-fabric-rtl	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2119	\texorpdfstring{Stage 1a implementation record (bead \code{j41m.2}): scan-ready fabric RTL}{Stage 1a implementation record (bead ): scan-ready fabric RTL}
-tm:ch:dft-architecture:141-ports-added-to-soc-top-and-the-internal-seam	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2128	\texorpdfstring{Ports added to \code{soc_top} and the internal seam}{Ports added to and the internal seam}
-tm:ch:dft-architecture:1410-cpu-macro-scantest-boundary-sky130-half-bead-j41m4-rtl-step-only	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2534	\texorpdfstring{CPU macro scan/test boundary, Sky130 half (bead \code{j41m.4}, RTL step only)}{CPU macro scan/test boundary, Sky130 half (bead , RTL step only)}
-tm:ch:dft-architecture:1410-crypto-scan-wipe-hardware-zeroize-on-scan-entry-and-exit-bead-j41m6-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4574	\texorpdfstring{Crypto scan wipe: hardware zeroize on scan entry and exit (bead \code{j41m.6}, 2026-10-17)}{Crypto scan wipe: hardware zeroize on scan entry and exit (bead , 2026-10-17)}
-tm:ch:dft-architecture:1411-pd-re-harden-for-the-cpu-macro-scan-boundary-and-the-cpu-clk-i-sdc-beads-j41m4-pd-step-j41m5-2026-10-16	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2691	\texorpdfstring{PD re-harden for the CPU macro scan boundary and the \code{cpu_clk_i} SDC (beads \code{j41m.4} PD step + \code{j41m.5}, 2026-10-16)}{PD re-harden for the CPU macro scan boundary and the SDC (beads PD step + , 2026-10-16)}
-tm:ch:dft-architecture:1412-stage-2-scan-insertion-method-port-reuse-cpu-macro-result-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2846	\texorpdfstring{Stage 2 scan insertion: method, port reuse, CPU macro result (bead \code{j41m.8}, 2026-10-26)}{Stage 2 scan insertion: method, port reuse, CPU macro result (bead , 2026-10-26)}
-tm:ch:dft-architecture:1413-stage-2-soc-harden-with-scan-run-2026-10-26-09-59-03-vs-run-2026-10-25-08-28-45-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2921	\texorpdfstring{Stage 2 SoC harden with scan: \code{RUN_2026-10-26_09-59-03} vs \code{RUN_2026-10-25_08-28-45} (bead \code{j41m.8}, 2026-10-26)}{Stage 2 SoC harden with scan: vs (bead , 2026-10-26)}
-tm:ch:dft-architecture:1414-scan-en-is-withheld-until-the-crypto-scan-entry-wipe-is-applied-bead-j41m17-user-decision-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3112	\texorpdfstring{\code{scan_en} is withheld until the crypto scan-entry wipe is applied (bead \code{j41m.17}, user decision 2026-10-26)}{is withheld until the crypto scan-entry wipe is applied (bead , user decision 2026-10-26)}
-tm:ch:dft-architecture:14141-re-harden-with-the-crypto-scan-en-withhold-and-scan-out-o-gating-run-2026-10-27-05-40-27-vs-run-2026-10-26-09-59-03-bead-j41m17-2026-10-27	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3312	\texorpdfstring{Re-harden with the crypto \code{scan_en} withhold and \code{scan_out_o} gating: \code{RUN_2026-10-27_05-40-27} vs \code{RUN_2026-10-26_09-59-03} (bead \code{j41m.17}, 2026-10-27)}{Re-harden with the crypto withhold and gating: vs (bead , 2026-10-27)}
-tm:ch:dft-architecture:142-what-each-scope-item-became	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2194	What each scope item became
-tm:ch:dft-architecture:143-findings-the-mask-does-not-close	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2258	Findings the mask does not close
-tm:ch:dft-architecture:144-scan-port-contract-for-stage-2-insertion-a-the-openroad-behaviour-is-untested	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2290	Scan port contract for Stage 2 insertion {[}A: the OpenROAD behaviour is untested{]}
-tm:ch:dft-architecture:145-clockreset-paths-the-new-muxes-sit-on-and-sdc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2309	\texorpdfstring{Clock/\allowbreak{}reset paths the new muxes sit on, and SDC}{Clock/reset paths the new muxes sit on, and SDC}
-tm:ch:dft-architecture:146-cpu-macro-boundary-deliberately-not-changed-superseded-for-the-sky130-rtl-by-1410-bead-j41m4	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2346	\texorpdfstring{CPU macro boundary: deliberately not changed (SUPERSEDED for the Sky130 RTL by 14.10, bead \code{j41m.4})}{CPU macro boundary: deliberately not changed (SUPERSEDED for the Sky130 RTL by 14.10, bead )}
-tm:ch:dft-architecture:147-checks-added	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2360	Checks added
-tm:ch:dft-architecture:148-stage-1a-done-not-done	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2398	Stage 1a done / not done
-tm:ch:dft-architecture:149-gap-closure-results-2026-10-10-after-the-implementing-agent-ran-out-of-turns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2440	Gap-closure results (2026-10-10, after the implementing agent ran out of turns)
+tm:ch:dft-architecture:14-stage-1a-implementation-record-bead-j41m2-scan-ready-fabric-rtl	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2120	\texorpdfstring{Stage 1a implementation record (bead \code{j41m.2}): scan-ready fabric RTL}{Stage 1a implementation record (bead ): scan-ready fabric RTL}
+tm:ch:dft-architecture:141-ports-added-to-soc-top-and-the-internal-seam	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2129	\texorpdfstring{Ports added to \code{soc_top} and the internal seam}{Ports added to and the internal seam}
+tm:ch:dft-architecture:1410-cpu-macro-scantest-boundary-sky130-half-bead-j41m4-rtl-step-only	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2535	\texorpdfstring{CPU macro scan/test boundary, Sky130 half (bead \code{j41m.4}, RTL step only)}{CPU macro scan/test boundary, Sky130 half (bead , RTL step only)}
+tm:ch:dft-architecture:1410-crypto-scan-wipe-hardware-zeroize-on-scan-entry-and-exit-bead-j41m6-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4575	\texorpdfstring{Crypto scan wipe: hardware zeroize on scan entry and exit (bead \code{j41m.6}, 2026-10-17)}{Crypto scan wipe: hardware zeroize on scan entry and exit (bead , 2026-10-17)}
+tm:ch:dft-architecture:1411-pd-re-harden-for-the-cpu-macro-scan-boundary-and-the-cpu-clk-i-sdc-beads-j41m4-pd-step-j41m5-2026-10-16	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2692	\texorpdfstring{PD re-harden for the CPU macro scan boundary and the \code{cpu_clk_i} SDC (beads \code{j41m.4} PD step + \code{j41m.5}, 2026-10-16)}{PD re-harden for the CPU macro scan boundary and the SDC (beads PD step + , 2026-10-16)}
+tm:ch:dft-architecture:1412-stage-2-scan-insertion-method-port-reuse-cpu-macro-result-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2847	\texorpdfstring{Stage 2 scan insertion: method, port reuse, CPU macro result (bead \code{j41m.8}, 2026-10-26)}{Stage 2 scan insertion: method, port reuse, CPU macro result (bead , 2026-10-26)}
+tm:ch:dft-architecture:1413-stage-2-soc-harden-with-scan-run-2026-10-26-09-59-03-vs-run-2026-10-25-08-28-45-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2922	\texorpdfstring{Stage 2 SoC harden with scan: \code{RUN_2026-10-26_09-59-03} vs \code{RUN_2026-10-25_08-28-45} (bead \code{j41m.8}, 2026-10-26)}{Stage 2 SoC harden with scan: vs (bead , 2026-10-26)}
+tm:ch:dft-architecture:1414-scan-en-is-withheld-until-the-crypto-scan-entry-wipe-is-applied-bead-j41m17-user-decision-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3113	\texorpdfstring{\code{scan_en} is withheld until the crypto scan-entry wipe is applied (bead \code{j41m.17}, user decision 2026-10-26)}{is withheld until the crypto scan-entry wipe is applied (bead , user decision 2026-10-26)}
+tm:ch:dft-architecture:14141-re-harden-with-the-crypto-scan-en-withhold-and-scan-out-o-gating-run-2026-10-27-05-40-27-vs-run-2026-10-26-09-59-03-bead-j41m17-2026-10-27	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3313	\texorpdfstring{Re-harden with the crypto \code{scan_en} withhold and \code{scan_out_o} gating: \code{RUN_2026-10-27_05-40-27} vs \code{RUN_2026-10-26_09-59-03} (bead \code{j41m.17}, 2026-10-27)}{Re-harden with the crypto withhold and gating: vs (bead , 2026-10-27)}
+tm:ch:dft-architecture:142-what-each-scope-item-became	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2195	What each scope item became
+tm:ch:dft-architecture:143-findings-the-mask-does-not-close	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2259	Findings the mask does not close
+tm:ch:dft-architecture:144-scan-port-contract-for-stage-2-insertion-a-the-openroad-behaviour-is-untested	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2291	Scan port contract for Stage 2 insertion {[}A: the OpenROAD behaviour is untested{]}
+tm:ch:dft-architecture:145-clockreset-paths-the-new-muxes-sit-on-and-sdc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2310	\texorpdfstring{Clock/\allowbreak{}reset paths the new muxes sit on, and SDC}{Clock/reset paths the new muxes sit on, and SDC}
+tm:ch:dft-architecture:146-cpu-macro-boundary-deliberately-not-changed-superseded-for-the-sky130-rtl-by-1410-bead-j41m4	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2347	\texorpdfstring{CPU macro boundary: deliberately not changed (SUPERSEDED for the Sky130 RTL by 14.10, bead \code{j41m.4})}{CPU macro boundary: deliberately not changed (SUPERSEDED for the Sky130 RTL by 14.10, bead )}
+tm:ch:dft-architecture:147-checks-added	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2361	Checks added
+tm:ch:dft-architecture:148-stage-1a-done-not-done	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2399	Stage 1a done / not done
+tm:ch:dft-architecture:149-gap-closure-results-2026-10-10-after-the-implementing-agent-ran-out-of-turns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2441	Gap-closure results (2026-10-10, after the implementing agent ran out of turns)
 tm:ch:dft-architecture:15-slotting-into-librelane-as-a-project-local-plugin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	358	Slotting into LibreLane as a project-local plugin
-tm:ch:dft-architecture:15-stage-1b-specification-and-implementation-record-bead-j41m3-jtag-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3730	\texorpdfstring{Stage 1b specification and implementation record (bead \code{j41m.3}): JTAG TAP}{Stage 1b specification and implementation record (bead ): JTAG TAP}
-tm:ch:dft-architecture:151-modules-and-ports	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3741	Modules and ports
-tm:ch:dft-architecture:152-tap-rules-ieee-11491-where-implemented	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3781	TAP rules (IEEE 1149.1 where implemented)
-tm:ch:dft-architecture:153-instruction-map-private-codes-frozen-by-user-decision-2026-10-11-q-op-do-not-renumber	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3832	Instruction map (private codes; FROZEN by user decision 2026-10-11, Q-OP: do not renumber)
-tm:ch:dft-architecture:154-what-the-tap-drives-and-how-it-combines-with-the-1a-pins	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3887	What the TAP drives, and how it combines with the 1a pins
-tm:ch:dft-architecture:155-clockreset-treatment-and-the-declared-crossings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3948	\texorpdfstring{Clock/\allowbreak{}reset treatment and the declared crossings}{Clock/reset treatment and the declared crossings}
-tm:ch:dft-architecture:156-documented-deviations-from-ieee-11491-and-from-section-9	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4151	Documented deviations from IEEE 1149.1 and from section 9
-tm:ch:dft-architecture:157-tests-and-checks-required-of-this-stage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4189	Tests and checks required of this stage
-tm:ch:dft-architecture:158-implementation-record-2026-10-11-pr-270	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4202	Implementation record (2026-10-11, PR \#270)
-tm:ch:dft-architecture:159-q-clk-change-record-2026-10-11-glitch-free-test-clock-switch-supersedes-the-plain-mux-statements-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4325	Q-CLK change record (2026-10-11): glitch-free test-clock switch, supersedes the "plain mux" statements above
-tm:ch:dft-architecture:1591-user-decisions-of-2026-10-12-and-the-tester-contract-stated-plainly	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4397	User decisions of 2026-10-12 and the tester contract (stated plainly)
-tm:ch:dft-architecture:1592-cdc-snitch-bad-magic-on-the-two-handshake-synchronisers-investigation-2026-10-12	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4429	\texorpdfstring{cdc\_\allowbreak{}snitch \texttt{BAD\ magic} on the two handshake synchronisers: investigation (2026-10-12)}{cdc\_snitch on the two handshake synchronisers: investigation (2026-10-12)}
-tm:ch:dft-architecture:16-stage-4-specification-beads-j41m14-mbist-j41m10-control-word-crossing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4698	\texorpdfstring{Stage 4 specification (beads \code{j41m.14} MBIST, \code{j41m.10} control-word crossing)}{Stage 4 specification (beads MBIST, control-word crossing)}
-tm:ch:dft-architecture:160-user-decisions-of-2026-10-17-and-what-this-stage-lands	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4708	User decisions of 2026-10-17 and what this stage lands
-tm:ch:dft-architecture:161-memory-inventory-reconciled-with-the-beads-x12-r-re-checked-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4754	Memory inventory, reconciled with the bead\textquotesingle s "x12" {[}R, re-checked 2026-10-17{]}
-tm:ch:dft-architecture:1610-implementation-record-2026-10-18-pr-306	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5482	Implementation record (2026-10-18, PR \#306)
-tm:ch:dft-architecture:1611-cpu-macro-cache-collars-rtl-step-bead-c54a-2026-10-18-pr-313	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5531	\texorpdfstring{CPU-macro cache collars: RTL step (bead \code{c54a}, 2026-10-18, PR \#313)}{CPU-macro cache collars: RTL step (bead , 2026-10-18, PR \#313)}
-tm:ch:dft-architecture:1612-cpu-macro-collar-local-compare-bead-c54a-2026-10-23	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5677	\texorpdfstring{CPU-macro collar-local compare (bead \code{c54a}, 2026-10-23)}{CPU-macro collar-local compare (bead , 2026-10-23)}
-tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5791	Parallel evaluation of Siemens Tessent MemoryBIST (pointer)
-tm:ch:dft-architecture:162-algorithms-encoding-and-architecture-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4819	Algorithms, encoding and architecture decision
-tm:ch:dft-architecture:163-smarchchkb-family-evaluation-decision-d1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4969	SMarchCHKB-family evaluation (decision D1)
-tm:ch:dft-architecture:164-controller-and-collar-interfaces	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5009	Controller and collar interfaces
-tm:ch:dft-architecture:165-tap-registers-control-word-crossing-j41m10-folded-in	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5060	TAP registers, control word, crossing (j41m.10 folded in)
-tm:ch:dft-architecture:166-clocking-scan-mode-pmu	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5261	\texorpdfstring{Clocking, scan\_\allowbreak{}mode, PMU}{Clocking, scan\_mode, PMU}
-tm:ch:dft-architecture:167-cpu-macro-cache-collars-design-proposal-re-harden-need	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5305	CPU-macro cache collars: design, proposal, re-harden need
-tm:ch:dft-architecture:168-verification-required-of-this-stage-non-negotiable-per-the-bead	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5385	Verification required of this stage (non-negotiable per the bead)
-tm:ch:dft-architecture:169-area-m-2026-10-18	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5420	Area {[}M, 2026-10-18{]}
-tm:ch:dft-architecture:17-tessent-scan-atpg-evaluation-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5802	Tessent scan + ATPG evaluation (pointer)
-tm:ch:dft-architecture:18-stage-3-atpg-tool-spike-record-bead-j41m15-2026-10-28	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5814	\texorpdfstring{Stage 3 ATPG tool spike record (bead \code{j41m.15}, 2026-10-28)}{Stage 3 ATPG tool spike record (bead , 2026-10-28)}
-tm:ch:dft-architecture:181-what-quaigh-006-does-step-0-r-quaigh-006srcatpgrs-simfaultrs-equivrs-cmdrs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5847	\texorpdfstring{What Quaigh 0.0.6 does (Step 0) {[}R: \code{quaigh-0.0.6/src/atpg.rs}, \code{sim/fault.rs}, \code{equiv.rs}, \code{cmd.rs}{]}}{What Quaigh 0.0.6 does (Step 0) {[}R: , , , {]}}
-tm:ch:dft-architecture:1810-cell-pin-re-grade	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6587	Cell-pin re-grade (bead \code{j41m.20}, 2026-11-17)
-tm:ch:dft-architecture:1811-untestable-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6665	Audit of the proven-untestable faults (bead \code{j41m.25}, 2026-11-27)
-tm:ch:dft-architecture:1812-scan-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6763	Pattern mapping and gate-level scan replay (bead \code{j41m.19}, 2026-11-28)
-tm:ch:dft-architecture:1813-scan-entry-exclude	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6835	Scan-entry flops excluded from scan (bead \code{j41m.27}, 2026-11-28)
-tm:ch:dft-architecture:1814-chain2-cause	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6911	Cause of the chain 2 flush errors (bead \code{j41m.29}, 2026-11-28)
-tm:ch:dft-architecture:1815-race-free-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6960	Race-free replay and chain test (bead \code{j41m.29}, 2026-11-28)
-tm:ch:dft-architecture:1816-capture-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7022	Capture replay, good machine (bead \code{j41m.19}, 2026-11-28)
-tm:ch:dft-architecture:1817-setup-analysis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7069	Setup loss of the re-harden (bead \code{j41m.31}, 2026-11-28)
-tm:ch:dft-architecture:1818-tap-entry	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7134	TAP scan entry in the replay (bead \code{j41m.30}, 2026-11-29)
-tm:ch:dft-architecture:1819-reset-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7200	Scan-mode reset audit (bead \code{j41m.28}, 2026-11-29)
-tm:ch:dft-architecture:182-method-rm	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5903	Method {[}R/M{]}
-tm:ch:dft-architecture:1820-cut-reset-pin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7247	Reset-tree faults and the cut model (bead \code{j41m.26}, 2026-11-29)
-tm:ch:dft-architecture:1821-sram-obs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7313	SRAM input observe flops (bead \code{j41m.21}, 2026-11-29)
-tm:ch:dft-architecture:1822-cpu-rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7398	ATPG rung of the CPU macro (bead \code{j41m.24}, 2026-12-23, corrected 2026-12-24)
-tm:ch:dft-architecture:1823-flat-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7513	Flat ATPG of the SoC with the CPU macro (bead \code{j41m.19}, 2026-12-23)
-tm:ch:dft-architecture:183-ladder-m-each-metricsjson-and-qreportjson-under-nobackupclaude-sim-buildj41m15rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5969	\texorpdfstring{Ladder {[}M: each \code{metrics.json} and \code{q/report.json} under \code{/nobackup/claude_sim_build/j41m15/<rung>/}{]}}{Ladder {[}M: each and under {]}}
-tm:ch:dft-architecture:184-exclusion-manifest-m-fabricexclusionsjson-hold-mask-1028json	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6060	\texorpdfstring{Exclusion manifest {[}M \code{fabric/exclusions.json}, \code{hold_mask_1028.json}{]}}{Exclusion manifest {[}M , {]}}
-tm:ch:dft-architecture:185-sanity-checks	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6136	Sanity checks
-tm:ch:dft-architecture:186-delta-against-tessent-9417-test-9325-fault-tessent-atpg-flowmd-42-43-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6222	\texorpdfstring{Delta against Tessent (94.17 \% test / 93.25 \% fault, \code{TESSENT_ATPG_FLOW.md} (\cref{tm:flow:tessent-atpg}) 4.2, 4.3) {[}A{]}}{Delta against Tessent (94.17 \% test / 93.25 \% fault, 4.2, 4.3) {[}A{]}}
-tm:ch:dft-architecture:187-limits-and-what-was-not-done-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6291	Limits and what was not done {[}A unless noted{]}
-tm:ch:dft-architecture:188-proposed-restated-target-not-adopted-the-owner-decides	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6343	Proposed restated target (NOT adopted: the owner decides)
-tm:ch:dft-architecture:189-patched-quaigh-fabric-result-bead-j41m18-2026-10-29	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6389	\texorpdfstring{Patched Quaigh: fabric result (bead \code{j41m.18}, 2026-10-29)}{Patched Quaigh: fabric result (bead , 2026-10-29)}
+tm:ch:dft-architecture:15-stage-1b-specification-and-implementation-record-bead-j41m3-jtag-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3731	\texorpdfstring{Stage 1b specification and implementation record (bead \code{j41m.3}): JTAG TAP}{Stage 1b specification and implementation record (bead ): JTAG TAP}
+tm:ch:dft-architecture:151-modules-and-ports	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3742	Modules and ports
+tm:ch:dft-architecture:152-tap-rules-ieee-11491-where-implemented	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3782	TAP rules (IEEE 1149.1 where implemented)
+tm:ch:dft-architecture:153-instruction-map-private-codes-frozen-by-user-decision-2026-10-11-q-op-do-not-renumber	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3833	Instruction map (private codes; FROZEN by user decision 2026-10-11, Q-OP: do not renumber)
+tm:ch:dft-architecture:154-what-the-tap-drives-and-how-it-combines-with-the-1a-pins	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3888	What the TAP drives, and how it combines with the 1a pins
+tm:ch:dft-architecture:155-clockreset-treatment-and-the-declared-crossings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3949	\texorpdfstring{Clock/\allowbreak{}reset treatment and the declared crossings}{Clock/reset treatment and the declared crossings}
+tm:ch:dft-architecture:156-documented-deviations-from-ieee-11491-and-from-section-9	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4152	Documented deviations from IEEE 1149.1 and from section 9
+tm:ch:dft-architecture:157-tests-and-checks-required-of-this-stage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4190	Tests and checks required of this stage
+tm:ch:dft-architecture:158-implementation-record-2026-10-11-pr-270	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4203	Implementation record (2026-10-11, PR \#270)
+tm:ch:dft-architecture:159-q-clk-change-record-2026-10-11-glitch-free-test-clock-switch-supersedes-the-plain-mux-statements-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4326	Q-CLK change record (2026-10-11): glitch-free test-clock switch, supersedes the "plain mux" statements above
+tm:ch:dft-architecture:1591-user-decisions-of-2026-10-12-and-the-tester-contract-stated-plainly	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4398	User decisions of 2026-10-12 and the tester contract (stated plainly)
+tm:ch:dft-architecture:1592-cdc-snitch-bad-magic-on-the-two-handshake-synchronisers-investigation-2026-10-12	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4430	\texorpdfstring{cdc\_\allowbreak{}snitch \texttt{BAD\ magic} on the two handshake synchronisers: investigation (2026-10-12)}{cdc\_snitch on the two handshake synchronisers: investigation (2026-10-12)}
+tm:ch:dft-architecture:16-stage-4-specification-beads-j41m14-mbist-j41m10-control-word-crossing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4699	\texorpdfstring{Stage 4 specification (beads \code{j41m.14} MBIST, \code{j41m.10} control-word crossing)}{Stage 4 specification (beads MBIST, control-word crossing)}
+tm:ch:dft-architecture:160-user-decisions-of-2026-10-17-and-what-this-stage-lands	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4709	User decisions of 2026-10-17 and what this stage lands
+tm:ch:dft-architecture:161-memory-inventory-reconciled-with-the-beads-x12-r-re-checked-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4755	Memory inventory, reconciled with the bead\textquotesingle s "x12" {[}R, re-checked 2026-10-17{]}
+tm:ch:dft-architecture:1610-implementation-record-2026-10-18-pr-306	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5483	Implementation record (2026-10-18, PR \#306)
+tm:ch:dft-architecture:1611-cpu-macro-cache-collars-rtl-step-bead-c54a-2026-10-18-pr-313	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5532	\texorpdfstring{CPU-macro cache collars: RTL step (bead \code{c54a}, 2026-10-18, PR \#313)}{CPU-macro cache collars: RTL step (bead , 2026-10-18, PR \#313)}
+tm:ch:dft-architecture:1612-cpu-macro-collar-local-compare-bead-c54a-2026-10-23	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5678	\texorpdfstring{CPU-macro collar-local compare (bead \code{c54a}, 2026-10-23)}{CPU-macro collar-local compare (bead , 2026-10-23)}
+tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5792	Parallel evaluation of Siemens Tessent MemoryBIST (pointer)
+tm:ch:dft-architecture:162-algorithms-encoding-and-architecture-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4820	Algorithms, encoding and architecture decision
+tm:ch:dft-architecture:163-smarchchkb-family-evaluation-decision-d1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4970	SMarchCHKB-family evaluation (decision D1)
+tm:ch:dft-architecture:164-controller-and-collar-interfaces	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5010	Controller and collar interfaces
+tm:ch:dft-architecture:165-tap-registers-control-word-crossing-j41m10-folded-in	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5061	TAP registers, control word, crossing (j41m.10 folded in)
+tm:ch:dft-architecture:166-clocking-scan-mode-pmu	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5262	\texorpdfstring{Clocking, scan\_\allowbreak{}mode, PMU}{Clocking, scan\_mode, PMU}
+tm:ch:dft-architecture:167-cpu-macro-cache-collars-design-proposal-re-harden-need	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5306	CPU-macro cache collars: design, proposal, re-harden need
+tm:ch:dft-architecture:168-verification-required-of-this-stage-non-negotiable-per-the-bead	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5386	Verification required of this stage (non-negotiable per the bead)
+tm:ch:dft-architecture:169-area-m-2026-10-18	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5421	Area {[}M, 2026-10-18{]}
+tm:ch:dft-architecture:17-tessent-scan-atpg-evaluation-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5803	Tessent scan + ATPG evaluation (pointer)
+tm:ch:dft-architecture:18-stage-3-atpg-tool-spike-record-bead-j41m15-2026-10-28	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5815	\texorpdfstring{Stage 3 ATPG tool spike record (bead \code{j41m.15}, 2026-10-28)}{Stage 3 ATPG tool spike record (bead , 2026-10-28)}
+tm:ch:dft-architecture:181-what-quaigh-006-does-step-0-r-quaigh-006srcatpgrs-simfaultrs-equivrs-cmdrs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5848	\texorpdfstring{What Quaigh 0.0.6 does (Step 0) {[}R: \code{quaigh-0.0.6/src/atpg.rs}, \code{sim/fault.rs}, \code{equiv.rs}, \code{cmd.rs}{]}}{What Quaigh 0.0.6 does (Step 0) {[}R: , , , {]}}
+tm:ch:dft-architecture:1810-cell-pin-re-grade	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6588	Cell-pin re-grade (bead \code{j41m.20}, 2026-11-17)
+tm:ch:dft-architecture:1811-untestable-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6666	Audit of the proven-untestable faults (bead \code{j41m.25}, 2026-11-27)
+tm:ch:dft-architecture:1812-scan-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6764	Pattern mapping and gate-level scan replay (bead \code{j41m.19}, 2026-11-28)
+tm:ch:dft-architecture:1813-scan-entry-exclude	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6836	Scan-entry flops excluded from scan (bead \code{j41m.27}, 2026-11-28)
+tm:ch:dft-architecture:1814-chain2-cause	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6912	Cause of the chain 2 flush errors (bead \code{j41m.29}, 2026-11-28)
+tm:ch:dft-architecture:1815-race-free-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6961	Race-free replay and chain test (bead \code{j41m.29}, 2026-11-28)
+tm:ch:dft-architecture:1816-capture-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7023	Capture replay, good machine (bead \code{j41m.19}, 2026-11-28)
+tm:ch:dft-architecture:1817-setup-analysis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7070	Setup loss of the re-harden (bead \code{j41m.31}, 2026-11-28)
+tm:ch:dft-architecture:1818-tap-entry	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7135	TAP scan entry in the replay (bead \code{j41m.30}, 2026-11-29)
+tm:ch:dft-architecture:1819-reset-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7201	Scan-mode reset audit (bead \code{j41m.28}, 2026-11-29)
+tm:ch:dft-architecture:182-method-rm	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5904	Method {[}R/M{]}
+tm:ch:dft-architecture:1820-cut-reset-pin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7248	Reset-tree faults and the cut model (bead \code{j41m.26}, 2026-11-29)
+tm:ch:dft-architecture:1821-sram-obs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7314	SRAM input observe flops (bead \code{j41m.21}, 2026-11-29)
+tm:ch:dft-architecture:1822-cpu-rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7399	ATPG rung of the CPU macro (bead \code{j41m.24}, 2026-12-23, corrected 2026-12-24)
+tm:ch:dft-architecture:1823-flat-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7539	Flat ATPG of the SoC with the CPU macro (bead \code{j41m.19}, 2026-12-23)
+tm:ch:dft-architecture:183-ladder-m-each-metricsjson-and-qreportjson-under-nobackupclaude-sim-buildj41m15rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5970	\texorpdfstring{Ladder {[}M: each \code{metrics.json} and \code{q/report.json} under \code{/nobackup/claude_sim_build/j41m15/<rung>/}{]}}{Ladder {[}M: each and under {]}}
+tm:ch:dft-architecture:184-exclusion-manifest-m-fabricexclusionsjson-hold-mask-1028json	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6061	\texorpdfstring{Exclusion manifest {[}M \code{fabric/exclusions.json}, \code{hold_mask_1028.json}{]}}{Exclusion manifest {[}M , {]}}
+tm:ch:dft-architecture:185-sanity-checks	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6137	Sanity checks
+tm:ch:dft-architecture:186-delta-against-tessent-9417-test-9325-fault-tessent-atpg-flowmd-42-43-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6223	\texorpdfstring{Delta against Tessent (94.17 \% test / 93.25 \% fault, \code{TESSENT_ATPG_FLOW.md} (\cref{tm:flow:tessent-atpg}) 4.2, 4.3) {[}A{]}}{Delta against Tessent (94.17 \% test / 93.25 \% fault, 4.2, 4.3) {[}A{]}}
+tm:ch:dft-architecture:187-limits-and-what-was-not-done-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6292	Limits and what was not done {[}A unless noted{]}
+tm:ch:dft-architecture:188-proposed-restated-target-not-adopted-the-owner-decides	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6344	Proposed restated target (NOT adopted: the owner decides)
+tm:ch:dft-architecture:189-patched-quaigh-fabric-result-bead-j41m18-2026-10-29	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6390	\texorpdfstring{Patched Quaigh: fabric result (bead \code{j41m.18}, 2026-10-29)}{Patched Quaigh: fabric result (bead , 2026-10-29)}
 tm:ch:dft-architecture:1a-summary	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	101	1a. Summary
 tm:ch:dft-architecture:2-atpg-tool-coverage-target-pattern-export	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	447	ATPG tool, coverage target, pattern export
 tm:ch:dft-architecture:21-coverage-goal-decision-8-a-goal-not-a-commitment-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	450	Coverage goal (decision 8: a GOAL, not a commitment) {[}A{]}
-tm:ch:dft-architecture:22-tools-licences-packaging	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	577	Tools, licences, packaging
-tm:ch:dft-architecture:23-pattern-export-to-a-tester-decision-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	683	Pattern export to a tester (decision 1)
-tm:ch:dft-architecture:24-what-the-open-source-tools-cannot-deliver-strict-list-tape-out-context-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	698	What the open-source tools cannot deliver (strict list, tape-out context) {[}A unless noted{]}
-tm:ch:dft-architecture:3-memory-inventory	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	762	Memory inventory
-tm:ch:dft-architecture:31-hard-macros-12-instances-147456-bits-18-kib	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	764	Hard macros (12 instances, 147,456 bits = 18 KiB)
-tm:ch:dft-architecture:32-not-hard-macros-but-memory-like-flops	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	861	Not hard macros but memory-like (flops)
-tm:ch:dft-architecture:4-scan-readiness-audit-source-reading-plus-netlist-counts	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	873	Scan-readiness audit (source reading plus netlist counts)
-tm:ch:dft-architecture:5-hard-macros	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1048	Hard macros
-tm:ch:dft-architecture:6-mbist-architecture-tester-only-tap-driven-decisions-4-and-5	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1108	MBIST architecture (tester-only, TAP-driven; decisions 4 and 5)
-tm:ch:dft-architecture:61-algorithm-and-coverage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1142	Algorithm and coverage
-tm:ch:dft-architecture:62-control-and-observation-through-the-tap-only-decision-4	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1175	Control and observation through the TAP only (decision 4)
-tm:ch:dft-architecture:63-collar-placement-scan-interaction-sram-boundary-shadowing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1220	Collar placement, scan interaction, SRAM-boundary shadowing
-tm:ch:dft-architecture:7-crypto-key-registers-excluded-from-scan-decision-3	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1270	Crypto key registers: EXCLUDED from scan (decision 3)
-tm:ch:dft-architecture:71-what-is-excluded-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1272	What is excluded {[}M{]}
-tm:ch:dft-architecture:72-coverage-lost-quantified-m-graph-analysis-not-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1285	Coverage lost, quantified {[}M, graph analysis, not ATPG{]}
-tm:ch:dft-architecture:73-exclusion-alone-leaks-the-key-masking-is-mandatory-a-reasoned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1331	Exclusion alone leaks the key; masking is mandatory {[}A, reasoned{]}
-tm:ch:dft-architecture:74-how-the-exclusion-is-enforced-in-the-insertion-flow-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1354	How the exclusion is enforced in the insertion flow {[}M{]}
-tm:ch:dft-architecture:75-how-it-is-checked-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1369	How it is checked {[}M{]}
-tm:ch:dft-architecture:76-residual	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1385	Residual
-tm:ch:dft-architecture:8-cost-estimate	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1393	Cost estimate
-tm:ch:dft-architecture:9-test-access-ieee-11491-tap-decisions-5-and-6	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1578	Test access: IEEE 1149.1 TAP (decisions 5 and 6)
-tm:ch:dft-architecture:91-architecture	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1580	Architecture
-tm:ch:dft-architecture:92-instruction-set-private-codes-to-be-fixed-in-the-rtl-spec	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1599	Instruction set (private codes to be fixed in the RTL spec)
-tm:ch:dft-architecture:93-clocking-domains-reset	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1651	Clocking, domains, reset
-tm:ch:dft-architecture:94-the-taps-own-flops	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1723	The TAP\textquotesingle s own flops
-tm:ch:dft-architecture:95-raw-ports-on-the-core-macro-decisions-6-and-7	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1731	Raw ports on the core macro (decisions 6 and 7)
-tm:ch:dft-architecture:96-throughput-and-at-speed-with-parallel-ports-decision-7-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1764	Throughput and at-speed with parallel ports (decision 7) {[}A unless noted{]}
+tm:ch:dft-architecture:22-tools-licences-packaging	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	578	Tools, licences, packaging
+tm:ch:dft-architecture:23-pattern-export-to-a-tester-decision-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	684	Pattern export to a tester (decision 1)
+tm:ch:dft-architecture:24-what-the-open-source-tools-cannot-deliver-strict-list-tape-out-context-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	699	What the open-source tools cannot deliver (strict list, tape-out context) {[}A unless noted{]}
+tm:ch:dft-architecture:3-memory-inventory	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	763	Memory inventory
+tm:ch:dft-architecture:31-hard-macros-12-instances-147456-bits-18-kib	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	765	Hard macros (12 instances, 147,456 bits = 18 KiB)
+tm:ch:dft-architecture:32-not-hard-macros-but-memory-like-flops	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	862	Not hard macros but memory-like (flops)
+tm:ch:dft-architecture:4-scan-readiness-audit-source-reading-plus-netlist-counts	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	874	Scan-readiness audit (source reading plus netlist counts)
+tm:ch:dft-architecture:5-hard-macros	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1049	Hard macros
+tm:ch:dft-architecture:6-mbist-architecture-tester-only-tap-driven-decisions-4-and-5	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1109	MBIST architecture (tester-only, TAP-driven; decisions 4 and 5)
+tm:ch:dft-architecture:61-algorithm-and-coverage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1143	Algorithm and coverage
+tm:ch:dft-architecture:62-control-and-observation-through-the-tap-only-decision-4	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1176	Control and observation through the TAP only (decision 4)
+tm:ch:dft-architecture:63-collar-placement-scan-interaction-sram-boundary-shadowing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1221	Collar placement, scan interaction, SRAM-boundary shadowing
+tm:ch:dft-architecture:7-crypto-key-registers-excluded-from-scan-decision-3	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1271	Crypto key registers: EXCLUDED from scan (decision 3)
+tm:ch:dft-architecture:71-what-is-excluded-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1273	What is excluded {[}M{]}
+tm:ch:dft-architecture:72-coverage-lost-quantified-m-graph-analysis-not-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1286	Coverage lost, quantified {[}M, graph analysis, not ATPG{]}
+tm:ch:dft-architecture:73-exclusion-alone-leaks-the-key-masking-is-mandatory-a-reasoned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1332	Exclusion alone leaks the key; masking is mandatory {[}A, reasoned{]}
+tm:ch:dft-architecture:74-how-the-exclusion-is-enforced-in-the-insertion-flow-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1355	How the exclusion is enforced in the insertion flow {[}M{]}
+tm:ch:dft-architecture:75-how-it-is-checked-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1370	How it is checked {[}M{]}
+tm:ch:dft-architecture:76-residual	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1386	Residual
+tm:ch:dft-architecture:8-cost-estimate	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1394	Cost estimate
+tm:ch:dft-architecture:9-test-access-ieee-11491-tap-decisions-5-and-6	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1579	Test access: IEEE 1149.1 TAP (decisions 5 and 6)
+tm:ch:dft-architecture:91-architecture	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1581	Architecture
+tm:ch:dft-architecture:92-instruction-set-private-codes-to-be-fixed-in-the-rtl-spec	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1600	Instruction set (private codes to be fixed in the RTL spec)
+tm:ch:dft-architecture:93-clocking-domains-reset	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1652	Clocking, domains, reset
+tm:ch:dft-architecture:94-the-taps-own-flops	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1724	The TAP\textquotesingle s own flops
+tm:ch:dft-architecture:95-raw-ports-on-the-core-macro-decisions-6-and-7	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1732	Raw ports on the core macro (decisions 6 and 7)
+tm:ch:dft-architecture:96-throughput-and-at-speed-with-parallel-ports-decision-7-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1765	Throughput and at-speed with parallel ports (decision 7) {[}A unless noted{]}
 tm:ch:flow-overview	docs/manual/tm/parts/02-physical-design.tex	3	Flow overview
-tm:ch:fpga-prototyping	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9068	FPGA prototyping
+tm:ch:fpga-prototyping	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9094	FPGA prototyping
 tm:ch:freepdk45-flow	docs/manual/tm/parts/02-physical-design.tex	5355	FreePDK45 flow
-tm:ch:high-level-synthesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11236	High-level synthesis
+tm:ch:high-level-synthesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11262	High-level synthesis
 tm:ch:mod-cdc-primitives	docs/manual/tm/parts/chapters/cdc.tex	3	Clock-domain crossing
 tm:ch:mod-cdc-primitives:constraints	docs/manual/tm/parts/chapters/cdc.tex	72	Timing constraints and CDC checks
 tm:ch:mod-cdc-primitives:instances	docs/manual/tm/parts/chapters/cdc.tex	37	Instances in the design
@@ -2427,7 +2427,7 @@ tm:ch:proprietary-simulators	docs/manual/tm/parts/03-verification-infrastructure
 tm:ch:sky130-flow	docs/manual/tm/parts/02-physical-design.tex	4410	Sky130 flow
 tm:ch:standing-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	79	Standing caveats
 tm:ch:synthesis-undefined-value-gate	docs/manual/tm/parts/03-verification-infrastructure.tex	13492	Synthesis undefined-value gate
-tm:ch:tessent-flows	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7713	Tessent flows
+tm:ch:tessent-flows	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7739	Tessent flows
 tm:ch:test-benches-and-suites	docs/manual/tm/parts/03-verification-infrastructure.tex	3	Test benches and suites
 tm:ch:tool-defects	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	334	Tool defects
 tm:ch:tool-defects-and-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	3	Tool defects and caveats
@@ -2458,76 +2458,76 @@ tm:dec:agent-improvement-proposal:priority	docs/manual/tm/parts/05-decisions.tex
 tm:dec:agent-improvement-proposal:proposed-changes	docs/manual/tm/parts/05-decisions.tex	4427	Proposed changes
 tm:dec:agent-improvement-proposal:the-finding-that-matters-most	docs/manual/tm/parts/05-decisions.tex	4330	The finding that matters most
 tm:dec:agent-improvement-proposal:what-happened	docs/manual/tm/parts/05-decisions.tex	4287	What happened
-tm:dec:cpp-to-rtl-hls-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11247	C++ → SystemVerilog (HLS) Flow Evaluation \& RTL-Generation Approach Decision
-tm:dec:cpp-to-rtl-hls-evaluation:1-memory-coalescer-equivalent-with-a-6-control-path-latency-penalty	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11671	\texorpdfstring{\code{memory_coalescer} --- equivalent, with a 6× control-path latency penalty}{--- equivalent, with a 6× control-path latency penalty}
-tm:dec:cpp-to-rtl-hls-evaluation:2-rv32i-hazard-unit-the-control-pole-substituted-and-doubly-negative	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11697	\texorpdfstring{\code{rv32i_hazard_unit} --- the control pole, substituted and doubly negative}{--- the control pole, substituted and doubly negative}
-tm:dec:cpp-to-rtl-hls-evaluation:3-rv32i-cache-arbiter-outside-the-expressible-domain	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11740	\texorpdfstring{\code{rv32i_cache_arbiter} --- outside the expressible domain}{--- outside the expressible domain}
-tm:dec:cpp-to-rtl-hls-evaluation:backlog-item-empirical-confirmation-pilot	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11448	Backlog item --- Empirical confirmation pilot
-tm:dec:cpp-to-rtl-hls-evaluation:baseline-fsm-arm-valu-hls-use-synligtrue-warning-resolved-2026-09-18-confirmed-corrupt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12768	\texorpdfstring{Baseline FSM arm (\code{valu_hls}, \code{USE_SYNLIG:true}) --- \warn{} RESOLVED 2026-09-18: \textbf{CONFIRMED CORRUPT}}{Baseline FSM arm (, ) --- RESOLVED 2026-09-18: CONFIRMED CORRUPT}
-tm:dec:cpp-to-rtl-hls-evaluation:bug-1-found-and-fixed-synth-share-resources-left-enabled	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12242	\texorpdfstring{Bug 1 (found and fixed): \code{SYNTH_SHARE_RESOURCES} left enabled}{Bug 1 (found and fixed): left enabled}
-tm:dec:cpp-to-rtl-hls-evaluation:bug-2-found-not-fixed-the-post-fix-netlist-still-discards-most-of-rs2-i	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12269	\texorpdfstring{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of \code{rs2_i}}{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of }
-tm:dec:cpp-to-rtl-hls-evaluation:comparison-table-rtl-and-hls-only-comb-excluded-per-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12339	\texorpdfstring{Comparison table (\code{rtl} and \code{hls} only --- \code{comb} excluded per above)}{Comparison table ( and only --- excluded per above)}
-tm:dec:cpp-to-rtl-hls-evaluation:corrected-comb-metrics-run-2026-09-15-15-06-29-use-synligfalse-sv2v	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12637	\texorpdfstring{Corrected comb metrics (\code{RUN_2026-09-15_15-06-29}, \code{USE_SYNLIG:false} + sv2v)}{Corrected comb metrics (, + sv2v)}
-tm:dec:cpp-to-rtl-hls-evaluation:cpugpu-hand-rtl-exposure-verdict-not-exposed-to-this-specific-construct	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12932	CPU/GPU hand-RTL exposure verdict: NOT exposed to this specific construct
-tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12013	Effect on the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12177	Effect on the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:gh-119-egt-follow-up-the-combinational-candidate-ppa-attempt-is-invalid-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12215	\texorpdfstring{GH \#119 \code{egt} follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}{GH \#119 follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}
-tm:dec:cpp-to-rtl-hls-evaluation:gh-119-gcd-follow-up-comb-candidate-root-caused-synlig-and-fixed-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12491	\texorpdfstring{GH \#119 \code{gcd} follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}{GH \#119 follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}
-tm:dec:cpp-to-rtl-hls-evaluation:method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11840	Method
-tm:dec:cpp-to-rtl-hls-evaluation:method-the-reference-rtl-body-was-withheld	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11618	Method: the reference RTL body was withheld
-tm:dec:cpp-to-rtl-hls-evaluation:original-superseded-verdict-inconclusive-not-re-fixed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12902	Original (superseded) verdict: INCONCLUSIVE, not re-fixed
-tm:dec:cpp-to-rtl-hls-evaluation:part-1-available-open-source-chls-systemverilog-tools	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11297	Part 1 --- Available open-source C++/HLS → (System)Verilog tools
-tm:dec:cpp-to-rtl-hls-evaluation:part-2-why-not-for-this-projects-core-quality-ppa-timing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11366	Part 2 --- Why not for this project\textquotesingle s core (quality / PPA / timing)
-tm:dec:cpp-to-rtl-hls-evaluation:recommended-approach-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11260	Recommended Approach (decision)
-tm:dec:cpp-to-rtl-hls-evaluation:references	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11411	References
-tm:dec:cpp-to-rtl-hls-evaluation:result-1-the-coalescer-hls-won-on-speed-and-that-was-not-the-hypothesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11910	\texorpdfstring{Result 1 --- the coalescer: HLS \emph{won} on speed, and that was not the hypothesis}{Result 1 --- the coalescer: HLS won on speed, and that was not the hypothesis}
-tm:dec:cpp-to-rtl-hls-evaluation:result-2-the-hazard-unit-regression-on-every-axis-that-matters	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11945	Result 2 --- the hazard unit: regression on every axis that matters
-tm:dec:cpp-to-rtl-hls-evaluation:result-3-netlist-quality-undriven-wires-only-in-the-hls-arms	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11969	Result 3 --- netlist quality: undriven wires, only in the HLS arms
-tm:dec:cpp-to-rtl-hls-evaluation:results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11629	Results
-tm:dec:cpp-to-rtl-hls-evaluation:setup	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12229	Setup
-tm:dec:cpp-to-rtl-hls-evaluation:stage-1-results-the-pilot-was-run-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11580	Stage 1 results --- the pilot was run (2026-09-07)
-tm:dec:cpp-to-rtl-hls-evaluation:stage-2-results-the-ppa-table-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11831	Stage 2 results --- the PPA table (2026-09-07)
-tm:dec:cpp-to-rtl-hls-evaluation:stage-2-what-it-may-and-may-not-claim	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11806	Stage 2 --- what it may and may not claim
-tm:dec:cpp-to-rtl-hls-evaluation:stage-3-results-the-datapath-pole-2026-09-07-bead-gg8	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12044	\texorpdfstring{Stage 3 results --- the datapath pole (2026-09-07, bead \code{gg8})}{Stage 3 results --- the datapath pole (2026-09-07, bead )}
-tm:dec:cpp-to-rtl-hls-evaluation:the-fsm-is-structural-not-an-authoring-or-clock-artifact	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12154	The FSM is structural, not an authoring or clock artifact
-tm:dec:cpp-to-rtl-hls-evaluation:the-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11852	The table
-tm:dec:cpp-to-rtl-hls-evaluation:the-table-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12060	The table
-tm:dec:cpp-to-rtl-hls-evaluation:two-caveats-both-cutting-in-the-hls-arms-favour	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12105	Two caveats, both cutting in the HLS arm\textquotesingle s favour
-tm:dec:cpp-to-rtl-hls-evaluation:verdict	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12464	Verdict
-tm:dec:cpp-to-rtl-hls-evaluation:verification	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12200	Verification
-tm:dec:cpp-to-rtl-hls-evaluation:what-must-not-be-read-into-this-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11994	What must not be read into this table
-tm:dec:cpp-to-rtl-hls-evaluation:what-this-does-to-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11763	What this does to the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:what-was-pinned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11592	What was pinned
-tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-comb-mandatory-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12717	\texorpdfstring{Worst-arc decomposition (\code{comb}, mandatory per the}{Worst-arc decomposition (, mandatory per the}
-tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-mandatory-before-quoting-any-fmax-ratio-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12414	Worst-arc decomposition (mandatory before quoting any fmax ratio, per the
-tm:dec:fpga-board-selection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9079	\texorpdfstring{FPGA board selection (bead \code{hlrm}, GH \#245)}{FPGA board selection (bead , GH \#245)}
-tm:dec:fpga-board-selection:1-how-much-fpga-the-design-needs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9089	How much FPGA the design needs
-tm:dec:fpga-board-selection:2-candidates-with-singapore-price-and-stock	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9158	Candidates, with Singapore price and stock
-tm:dec:fpga-board-selection:3-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9214	Recommendation
-tm:dec:fpga-board-selection:4-second-clock-source-add-on	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9244	Second clock source (add-on)
-tm:dec:fpga-board-selection:5-clock-speed-sanity-check-tool-availability-checked-2026-10-14	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9311	Clock-speed sanity check: tool availability (checked 2026-10-14)
-tm:dec:fpga-board-selection:measured-artix-7-xc7a200t-vivado-20261	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9586	Measured: Artix-7 XC7A200T (Vivado 2026.1)
-tm:dec:fpga-board-selection:measured-ecp5-lower-bound-2026-10-14-cpu-only-build-post-place-and-route	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9369	Measured: ECP5 lower bound (2026-10-14, CPU-only build, post place-and-route)
-tm:dec:fpga-board-selection:measured-kintex-7-xc7k325t-2-vivado-20261-the-genesys-2-part-bead-hlrm1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10054	\texorpdfstring{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead \code{hlrm.1})}{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead )}
-tm:dec:fpga-board-selection:sources	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10362	Sources
-tm:dec:fpga-stage0-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10422	\texorpdfstring{FPGA Stage 0 evaluation (bead \code{hlrm}, GH \#245, PR \#279)}{FPGA Stage 0 evaluation (bead , GH \#245, PR \#279)}
-tm:dec:fpga-stage0-evaluation:1-method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10430	Method
-tm:dec:fpga-stage0-evaluation:10-what-was-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11216	What was NOT verified
-tm:dec:fpga-stage0-evaluation:2-results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10522	Results
-tm:dec:fpga-stage0-evaluation:21-resource-table-measured-yosys-062-stat-json-flatten-no-pr	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10526	\texorpdfstring{Resource table (measured: yosys 0.62 \code{stat} / JSON, \code{-flatten}, no P\&R)}{Resource table (measured: yosys 0.62 / JSON, , no P\&R)}
-tm:dec:fpga-stage0-evaluation:22-which-memories-inferred-block-ram-measured-mapping-memory-lines-in-the-logs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10585	\texorpdfstring{Which memories inferred block RAM (measured: \texttt{mapping\ memory\ .\allowbreak{}.\allowbreak{}.\allowbreak{}} lines in the logs)}{Which memories inferred block RAM (measured: lines in the logs)}
-tm:dec:fpga-stage0-evaluation:23-blackboxes-undefined-modules	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10643	Blackboxes / undefined modules
-tm:dec:fpga-stage0-evaluation:24-latches-measured-latch-inferred-lines	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10654	\texorpdfstring{Latches (measured: \texttt{Latch\ inferred} lines)}{Latches (measured: lines)}
-tm:dec:fpga-stage0-evaluation:25-fmax-not-measured-ecp5-lower-bound-measured-later	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10668	fmax: NOT MEASURED (ECP5 lower bound measured later)
-tm:dec:fpga-stage0-evaluation:3-the-fpga-arms-what-was-written-by-whom-what-each-infers	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10725	The FPGA arms (what was written, by whom, what each infers)
-tm:dec:fpga-stage0-evaluation:4-non-fpga-identity-proof	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10793	Non-FPGA identity proof
-tm:dec:fpga-stage0-evaluation:5-regression-with-the-fpga-define	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10856	Regression with the FPGA define
-tm:dec:fpga-stage0-evaluation:6-clock-gating-no-arm-written-decision-needed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10952	Clock gating: no arm written (decision needed)
-tm:dec:fpga-stage0-evaluation:7-what-does-not-map-to-an-fpga-or-maps-only-conditionally	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11007	What does not map to an FPGA (or maps only conditionally)
-tm:dec:fpga-stage0-evaluation:8-device-class-sizing-inference-from-vendor-datasheet-figures-as-i-remember-them-verify-before-buying	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11065	Device-class sizing (INFERENCE from vendor datasheet figures as I remember them; verify before buying)
-tm:dec:fpga-stage0-evaluation:9-board-options-and-go-no-go-options-for-the-user-not-a-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11127	Board options and go / no-go (options for the user, not a decision)
-tm:dec:fpga-stage0-evaluation:open-human-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11182	Open human decisions
-tm:dec:fpga-stage0-evaluation:tool-versions-and-where-they-came-from	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10476	Tool versions and where they came from
+tm:dec:cpp-to-rtl-hls-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11273	C++ → SystemVerilog (HLS) Flow Evaluation \& RTL-Generation Approach Decision
+tm:dec:cpp-to-rtl-hls-evaluation:1-memory-coalescer-equivalent-with-a-6-control-path-latency-penalty	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11697	\texorpdfstring{\code{memory_coalescer} --- equivalent, with a 6× control-path latency penalty}{--- equivalent, with a 6× control-path latency penalty}
+tm:dec:cpp-to-rtl-hls-evaluation:2-rv32i-hazard-unit-the-control-pole-substituted-and-doubly-negative	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11723	\texorpdfstring{\code{rv32i_hazard_unit} --- the control pole, substituted and doubly negative}{--- the control pole, substituted and doubly negative}
+tm:dec:cpp-to-rtl-hls-evaluation:3-rv32i-cache-arbiter-outside-the-expressible-domain	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11766	\texorpdfstring{\code{rv32i_cache_arbiter} --- outside the expressible domain}{--- outside the expressible domain}
+tm:dec:cpp-to-rtl-hls-evaluation:backlog-item-empirical-confirmation-pilot	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11474	Backlog item --- Empirical confirmation pilot
+tm:dec:cpp-to-rtl-hls-evaluation:baseline-fsm-arm-valu-hls-use-synligtrue-warning-resolved-2026-09-18-confirmed-corrupt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12794	\texorpdfstring{Baseline FSM arm (\code{valu_hls}, \code{USE_SYNLIG:true}) --- \warn{} RESOLVED 2026-09-18: \textbf{CONFIRMED CORRUPT}}{Baseline FSM arm (, ) --- RESOLVED 2026-09-18: CONFIRMED CORRUPT}
+tm:dec:cpp-to-rtl-hls-evaluation:bug-1-found-and-fixed-synth-share-resources-left-enabled	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12268	\texorpdfstring{Bug 1 (found and fixed): \code{SYNTH_SHARE_RESOURCES} left enabled}{Bug 1 (found and fixed): left enabled}
+tm:dec:cpp-to-rtl-hls-evaluation:bug-2-found-not-fixed-the-post-fix-netlist-still-discards-most-of-rs2-i	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12295	\texorpdfstring{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of \code{rs2_i}}{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of }
+tm:dec:cpp-to-rtl-hls-evaluation:comparison-table-rtl-and-hls-only-comb-excluded-per-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12365	\texorpdfstring{Comparison table (\code{rtl} and \code{hls} only --- \code{comb} excluded per above)}{Comparison table ( and only --- excluded per above)}
+tm:dec:cpp-to-rtl-hls-evaluation:corrected-comb-metrics-run-2026-09-15-15-06-29-use-synligfalse-sv2v	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12663	\texorpdfstring{Corrected comb metrics (\code{RUN_2026-09-15_15-06-29}, \code{USE_SYNLIG:false} + sv2v)}{Corrected comb metrics (, + sv2v)}
+tm:dec:cpp-to-rtl-hls-evaluation:cpugpu-hand-rtl-exposure-verdict-not-exposed-to-this-specific-construct	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12958	CPU/GPU hand-RTL exposure verdict: NOT exposed to this specific construct
+tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12039	Effect on the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12203	Effect on the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:gh-119-egt-follow-up-the-combinational-candidate-ppa-attempt-is-invalid-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12241	\texorpdfstring{GH \#119 \code{egt} follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}{GH \#119 follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}
+tm:dec:cpp-to-rtl-hls-evaluation:gh-119-gcd-follow-up-comb-candidate-root-caused-synlig-and-fixed-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12517	\texorpdfstring{GH \#119 \code{gcd} follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}{GH \#119 follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}
+tm:dec:cpp-to-rtl-hls-evaluation:method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11866	Method
+tm:dec:cpp-to-rtl-hls-evaluation:method-the-reference-rtl-body-was-withheld	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11644	Method: the reference RTL body was withheld
+tm:dec:cpp-to-rtl-hls-evaluation:original-superseded-verdict-inconclusive-not-re-fixed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12928	Original (superseded) verdict: INCONCLUSIVE, not re-fixed
+tm:dec:cpp-to-rtl-hls-evaluation:part-1-available-open-source-chls-systemverilog-tools	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11323	Part 1 --- Available open-source C++/HLS → (System)Verilog tools
+tm:dec:cpp-to-rtl-hls-evaluation:part-2-why-not-for-this-projects-core-quality-ppa-timing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11392	Part 2 --- Why not for this project\textquotesingle s core (quality / PPA / timing)
+tm:dec:cpp-to-rtl-hls-evaluation:recommended-approach-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11286	Recommended Approach (decision)
+tm:dec:cpp-to-rtl-hls-evaluation:references	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11437	References
+tm:dec:cpp-to-rtl-hls-evaluation:result-1-the-coalescer-hls-won-on-speed-and-that-was-not-the-hypothesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11936	\texorpdfstring{Result 1 --- the coalescer: HLS \emph{won} on speed, and that was not the hypothesis}{Result 1 --- the coalescer: HLS won on speed, and that was not the hypothesis}
+tm:dec:cpp-to-rtl-hls-evaluation:result-2-the-hazard-unit-regression-on-every-axis-that-matters	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11971	Result 2 --- the hazard unit: regression on every axis that matters
+tm:dec:cpp-to-rtl-hls-evaluation:result-3-netlist-quality-undriven-wires-only-in-the-hls-arms	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11995	Result 3 --- netlist quality: undriven wires, only in the HLS arms
+tm:dec:cpp-to-rtl-hls-evaluation:results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11655	Results
+tm:dec:cpp-to-rtl-hls-evaluation:setup	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12255	Setup
+tm:dec:cpp-to-rtl-hls-evaluation:stage-1-results-the-pilot-was-run-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11606	Stage 1 results --- the pilot was run (2026-09-07)
+tm:dec:cpp-to-rtl-hls-evaluation:stage-2-results-the-ppa-table-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11857	Stage 2 results --- the PPA table (2026-09-07)
+tm:dec:cpp-to-rtl-hls-evaluation:stage-2-what-it-may-and-may-not-claim	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11832	Stage 2 --- what it may and may not claim
+tm:dec:cpp-to-rtl-hls-evaluation:stage-3-results-the-datapath-pole-2026-09-07-bead-gg8	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12070	\texorpdfstring{Stage 3 results --- the datapath pole (2026-09-07, bead \code{gg8})}{Stage 3 results --- the datapath pole (2026-09-07, bead )}
+tm:dec:cpp-to-rtl-hls-evaluation:the-fsm-is-structural-not-an-authoring-or-clock-artifact	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12180	The FSM is structural, not an authoring or clock artifact
+tm:dec:cpp-to-rtl-hls-evaluation:the-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11878	The table
+tm:dec:cpp-to-rtl-hls-evaluation:the-table-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12086	The table
+tm:dec:cpp-to-rtl-hls-evaluation:two-caveats-both-cutting-in-the-hls-arms-favour	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12131	Two caveats, both cutting in the HLS arm\textquotesingle s favour
+tm:dec:cpp-to-rtl-hls-evaluation:verdict	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12490	Verdict
+tm:dec:cpp-to-rtl-hls-evaluation:verification	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12226	Verification
+tm:dec:cpp-to-rtl-hls-evaluation:what-must-not-be-read-into-this-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12020	What must not be read into this table
+tm:dec:cpp-to-rtl-hls-evaluation:what-this-does-to-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11789	What this does to the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:what-was-pinned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11618	What was pinned
+tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-comb-mandatory-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12743	\texorpdfstring{Worst-arc decomposition (\code{comb}, mandatory per the}{Worst-arc decomposition (, mandatory per the}
+tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-mandatory-before-quoting-any-fmax-ratio-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12440	Worst-arc decomposition (mandatory before quoting any fmax ratio, per the
+tm:dec:fpga-board-selection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9105	\texorpdfstring{FPGA board selection (bead \code{hlrm}, GH \#245)}{FPGA board selection (bead , GH \#245)}
+tm:dec:fpga-board-selection:1-how-much-fpga-the-design-needs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9115	How much FPGA the design needs
+tm:dec:fpga-board-selection:2-candidates-with-singapore-price-and-stock	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9184	Candidates, with Singapore price and stock
+tm:dec:fpga-board-selection:3-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9240	Recommendation
+tm:dec:fpga-board-selection:4-second-clock-source-add-on	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9270	Second clock source (add-on)
+tm:dec:fpga-board-selection:5-clock-speed-sanity-check-tool-availability-checked-2026-10-14	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9337	Clock-speed sanity check: tool availability (checked 2026-10-14)
+tm:dec:fpga-board-selection:measured-artix-7-xc7a200t-vivado-20261	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9612	Measured: Artix-7 XC7A200T (Vivado 2026.1)
+tm:dec:fpga-board-selection:measured-ecp5-lower-bound-2026-10-14-cpu-only-build-post-place-and-route	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9395	Measured: ECP5 lower bound (2026-10-14, CPU-only build, post place-and-route)
+tm:dec:fpga-board-selection:measured-kintex-7-xc7k325t-2-vivado-20261-the-genesys-2-part-bead-hlrm1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10080	\texorpdfstring{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead \code{hlrm.1})}{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead )}
+tm:dec:fpga-board-selection:sources	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10388	Sources
+tm:dec:fpga-stage0-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10448	\texorpdfstring{FPGA Stage 0 evaluation (bead \code{hlrm}, GH \#245, PR \#279)}{FPGA Stage 0 evaluation (bead , GH \#245, PR \#279)}
+tm:dec:fpga-stage0-evaluation:1-method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10456	Method
+tm:dec:fpga-stage0-evaluation:10-what-was-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11242	What was NOT verified
+tm:dec:fpga-stage0-evaluation:2-results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10548	Results
+tm:dec:fpga-stage0-evaluation:21-resource-table-measured-yosys-062-stat-json-flatten-no-pr	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10552	\texorpdfstring{Resource table (measured: yosys 0.62 \code{stat} / JSON, \code{-flatten}, no P\&R)}{Resource table (measured: yosys 0.62 / JSON, , no P\&R)}
+tm:dec:fpga-stage0-evaluation:22-which-memories-inferred-block-ram-measured-mapping-memory-lines-in-the-logs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10611	\texorpdfstring{Which memories inferred block RAM (measured: \texttt{mapping\ memory\ .\allowbreak{}.\allowbreak{}.\allowbreak{}} lines in the logs)}{Which memories inferred block RAM (measured: lines in the logs)}
+tm:dec:fpga-stage0-evaluation:23-blackboxes-undefined-modules	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10669	Blackboxes / undefined modules
+tm:dec:fpga-stage0-evaluation:24-latches-measured-latch-inferred-lines	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10680	\texorpdfstring{Latches (measured: \texttt{Latch\ inferred} lines)}{Latches (measured: lines)}
+tm:dec:fpga-stage0-evaluation:25-fmax-not-measured-ecp5-lower-bound-measured-later	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10694	fmax: NOT MEASURED (ECP5 lower bound measured later)
+tm:dec:fpga-stage0-evaluation:3-the-fpga-arms-what-was-written-by-whom-what-each-infers	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10751	The FPGA arms (what was written, by whom, what each infers)
+tm:dec:fpga-stage0-evaluation:4-non-fpga-identity-proof	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10819	Non-FPGA identity proof
+tm:dec:fpga-stage0-evaluation:5-regression-with-the-fpga-define	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10882	Regression with the FPGA define
+tm:dec:fpga-stage0-evaluation:6-clock-gating-no-arm-written-decision-needed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10978	Clock gating: no arm written (decision needed)
+tm:dec:fpga-stage0-evaluation:7-what-does-not-map-to-an-fpga-or-maps-only-conditionally	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11033	What does not map to an FPGA (or maps only conditionally)
+tm:dec:fpga-stage0-evaluation:8-device-class-sizing-inference-from-vendor-datasheet-figures-as-i-remember-them-verify-before-buying	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11091	Device-class sizing (INFERENCE from vendor datasheet figures as I remember them; verify before buying)
+tm:dec:fpga-stage0-evaluation:9-board-options-and-go-no-go-options-for-the-user-not-a-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11153	Board options and go / no-go (options for the user, not a decision)
+tm:dec:fpga-stage0-evaluation:open-human-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11208	Open human decisions
+tm:dec:fpga-stage0-evaluation:tool-versions-and-where-they-came-from	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10502	Tool versions and where they came from
 tm:dec:m10-l2	docs/manual/tm/parts/05-decisions.tex	224	Phase 5 M10 --- L2 Cache Decision Analysis
 tm:dec:m10-l2:1-what-was-measured	docs/manual/tm/parts/05-decisions.tex	240	What was measured
 tm:dec:m10-l2:10-final-decision-2026-06-21-no-go-on-l2-and-2-way-keep-direct-mapped	docs/manual/tm/parts/05-decisions.tex	757	Final Decision (2026-06-21) --- NO-GO on L2 and 2-way; keep direct-mapped
@@ -2560,24 +2560,24 @@ tm:dec:peripheral-bus:alternative-considered-keep-all-axi4-lite	docs/manual/tm/p
 tm:dec:peripheral-bus:the-4-simple-peripherals-are-apb-equivalent	docs/manual/tm/parts/05-decisions.tex	910	The 4 simple peripherals are APB-equivalent
 tm:dec:peripheral-bus:the-ring-carries-two-different-classes-of-slave	docs/manual/tm/parts/05-decisions.tex	877	The ring carries two different classes of slave
 tm:dec:peripheral-bus:which-axi4-lite-features-are-genuinely-used	docs/manual/tm/parts/05-decisions.tex	921	Which AXI4-Lite features are genuinely used
-tm:dec:tessent-mbist-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8288	Siemens Tessent MemoryBIST vs the in-house MBIST (parallel evaluation)
-tm:dec:tessent-mbist-evaluation:1-what-was-built	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8306	What was built
-tm:dec:tessent-mbist-evaluation:10-reproducing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9054	Reproducing
-tm:dec:tessent-mbist-evaluation:2-memory-library-what-is-in-the-tcd-and-what-was-assumed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8379	Memory library: what is in the TCD and what was assumed
-tm:dec:tessent-mbist-evaluation:3-comparison-tessent-vs-in-house	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8451	Comparison, Tessent vs in-house
-tm:dec:tessent-mbist-evaluation:4-rules-violations-and-warnings-triaged	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8575	Rules, violations and warnings triaged
-tm:dec:tessent-mbist-evaluation:5-simulation-and-fault-injection-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8656	Simulation and fault-injection results {[}M{]}
-tm:dec:tessent-mbist-evaluation:51-fault-free-simulation-on-vcs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8658	Fault-free simulation on VCS
-tm:dec:tessent-mbist-evaluation:52-fault-injection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8699	Fault injection
-tm:dec:tessent-mbist-evaluation:53-retention	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8822	Retention
-tm:dec:tessent-mbist-evaluation:6-area	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8857	Area
-tm:dec:tessent-mbist-evaluation:61-method-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8859	Method {[}M{]}
-tm:dec:tessent-mbist-evaluation:62-results-um2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8874	Results (um2)
-tm:dec:tessent-mbist-evaluation:7-integration-findings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8949	Integration findings
-tm:dec:tessent-mbist-evaluation:71-soc-top-as-the-tessent-target	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8952	\texorpdfstring{\code{soc_top} as the Tessent target}{as the Tessent target}
-tm:dec:tessent-mbist-evaluation:72-access-to-the-existing-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8975	Access to the existing TAP
-tm:dec:tessent-mbist-evaluation:8-not-done-and-limits	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8987	Not done, and limits
-tm:dec:tessent-mbist-evaluation:9-recommendation-the-decision-is-the-users	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9016	Recommendation (the decision is the user\textquotesingle s)
+tm:dec:tessent-mbist-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8314	Siemens Tessent MemoryBIST vs the in-house MBIST (parallel evaluation)
+tm:dec:tessent-mbist-evaluation:1-what-was-built	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8332	What was built
+tm:dec:tessent-mbist-evaluation:10-reproducing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9080	Reproducing
+tm:dec:tessent-mbist-evaluation:2-memory-library-what-is-in-the-tcd-and-what-was-assumed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8405	Memory library: what is in the TCD and what was assumed
+tm:dec:tessent-mbist-evaluation:3-comparison-tessent-vs-in-house	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8477	Comparison, Tessent vs in-house
+tm:dec:tessent-mbist-evaluation:4-rules-violations-and-warnings-triaged	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8601	Rules, violations and warnings triaged
+tm:dec:tessent-mbist-evaluation:5-simulation-and-fault-injection-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8682	Simulation and fault-injection results {[}M{]}
+tm:dec:tessent-mbist-evaluation:51-fault-free-simulation-on-vcs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8684	Fault-free simulation on VCS
+tm:dec:tessent-mbist-evaluation:52-fault-injection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8725	Fault injection
+tm:dec:tessent-mbist-evaluation:53-retention	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8848	Retention
+tm:dec:tessent-mbist-evaluation:6-area	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8883	Area
+tm:dec:tessent-mbist-evaluation:61-method-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8885	Method {[}M{]}
+tm:dec:tessent-mbist-evaluation:62-results-um2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8900	Results (um2)
+tm:dec:tessent-mbist-evaluation:7-integration-findings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8975	Integration findings
+tm:dec:tessent-mbist-evaluation:71-soc-top-as-the-tessent-target	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8978	\texorpdfstring{\code{soc_top} as the Tessent target}{as the Tessent target}
+tm:dec:tessent-mbist-evaluation:72-access-to-the-existing-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9001	Access to the existing TAP
+tm:dec:tessent-mbist-evaluation:8-not-done-and-limits	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9013	Not done, and limits
+tm:dec:tessent-mbist-evaluation:9-recommendation-the-decision-is-the-users	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9042	Recommendation (the decision is the user\textquotesingle s)
 tm:dec:xezim	docs/manual/tm/parts/05-decisions.tex	1051	\texorpdfstring{Xezim evaluation: secondary compile + simulation tool (bead \code{qd9l})}{Xezim evaluation: secondary compile + simulation tool (bead )}
 tm:dec:xezim-0-11-5	docs/manual/tm/parts/05-decisions.tex	1694	xezim vs VCS vs Xcelium - evaluation (IN PROGRESS)
 tm:dec:xezim-0-11-5:a10-performance-first-attempt-is-not-usable-sim-compare-outperftxt-summarize-perfpy	docs/manual/tm/parts/05-decisions.tex	2277	\texorpdfstring{A10 performance: first attempt is NOT usable (\texttt{\$SIM\_\allowbreak{}COMPARE\_\allowbreak{}OUT/\allowbreak{}perf/\allowbreak{}*.\allowbreak{}txt}, \code{summarize_perf.py})}{A10 performance: first attempt is NOT usable (, )}
@@ -2791,19 +2791,19 @@ tm:flow:synth-undef-gate:report	docs/manual/tm/parts/03-verification-infrastruct
 tm:flow:synth-undef-gate:sv2v-function-temporaries-on-the-soc-bead-j1b7	docs/manual/tm/parts/03-verification-infrastructure.tex	13620	\texorpdfstring{sv2v function temporaries on the SoC (bead \code{j1b7})}{sv2v function temporaries on the SoC (bead )}
 tm:flow:synth-undef-gate:the-rule-func-temp-dead-init	docs/manual/tm/parts/03-verification-infrastructure.tex	13654	\texorpdfstring{The rule \code{func-temp-dead-init}}{The rule }
 tm:flow:synth-undef-gate:what-the-gate-does-not-cover	docs/manual/tm/parts/03-verification-infrastructure.tex	13878	What the gate does not cover
-tm:flow:tessent-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7720	Tessent scan insertion + ATPG evaluation flow (Sky130 SoC fabric)
-tm:flow:tessent-atpg:1-how-to-run	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7735	How to run
-tm:flow:tessent-atpg:2-flow-and-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7764	Flow and decisions
-tm:flow:tessent-atpg:3-cell-library-liberty-import-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7838	Cell library (Liberty import) {[}M{]}
-tm:flow:tessent-atpg:4-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7888	Results {[}M{]}
-tm:flow:tessent-atpg:41-scan-insertion-and-drc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7890	Scan insertion and DRC
-tm:flow:tessent-atpg:42-coverage-and-patterns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7954	Coverage and patterns
-tm:flow:tessent-atpg:43-where-the-stuck-at-coverage-goes-583-not-detected	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8008	Where the stuck-at coverage goes (5.83 \% not detected)
-tm:flow:tessent-atpg:5-pattern-verification-vcs-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8067	Pattern verification (VCS) {[}M{]}
-tm:flow:tessent-atpg:6-runtime-and-memory-m-reportsruntimetxt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8110	\texorpdfstring{Runtime and memory {[}M \code{reports/runtime.txt}{]}}{Runtime and memory {[}M {]}}
-tm:flow:tessent-atpg:7-testability-findings-proposals-no-rtl-changed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8117	Testability findings (proposals; no RTL changed)
-tm:flow:tessent-atpg:8-notes-on-tooling-for-the-next-person	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8177	Notes on tooling (for the next person)
-tm:flow:tessent-atpg:9-gap-list-toward-real-stage-2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8225	Gap list toward real Stage 2
+tm:flow:tessent-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7746	Tessent scan insertion + ATPG evaluation flow (Sky130 SoC fabric)
+tm:flow:tessent-atpg:1-how-to-run	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7761	How to run
+tm:flow:tessent-atpg:2-flow-and-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7790	Flow and decisions
+tm:flow:tessent-atpg:3-cell-library-liberty-import-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7864	Cell library (Liberty import) {[}M{]}
+tm:flow:tessent-atpg:4-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7914	Results {[}M{]}
+tm:flow:tessent-atpg:41-scan-insertion-and-drc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7916	Scan insertion and DRC
+tm:flow:tessent-atpg:42-coverage-and-patterns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7980	Coverage and patterns
+tm:flow:tessent-atpg:43-where-the-stuck-at-coverage-goes-583-not-detected	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8034	Where the stuck-at coverage goes (5.83 \% not detected)
+tm:flow:tessent-atpg:5-pattern-verification-vcs-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8093	Pattern verification (VCS) {[}M{]}
+tm:flow:tessent-atpg:6-runtime-and-memory-m-reportsruntimetxt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8136	\texorpdfstring{Runtime and memory {[}M \code{reports/runtime.txt}{]}}{Runtime and memory {[}M {]}}
+tm:flow:tessent-atpg:7-testability-findings-proposals-no-rtl-changed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8143	Testability findings (proposals; no RTL changed)
+tm:flow:tessent-atpg:8-notes-on-tooling-for-the-next-person	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8203	Notes on tooling (for the next person)
+tm:flow:tessent-atpg:9-gap-list-toward-real-stage-2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8251	Gap list toward real Stage 2
 tm:mod:aes128-core	docs/manual/tm/parts/01-module-reference.tex	1611	\texttt{periph/aes128\_core.sv}
 tm:mod:apb-cdc-bridge	docs/manual/tm/parts/chapters/cdc.tex	403	\texttt{apb\_cdc\_bridge}
 tm:mod:apb-interconnect	docs/manual/tm/parts/01-module-reference.tex	487	\texttt{soc/apb\_interconnect.sv}
