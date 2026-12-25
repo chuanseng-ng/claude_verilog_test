@@ -3,19 +3,20 @@
   "generator": "make -C sw/bootrom prebuilt   (tools/fw/boot_rom_image.py write)",
   "rom_base": "0x00001000",
   "words": 1024,
-  "bin_bytes": 2144,
-  "free_bytes": 1952,
-  "hex_sha256": "a2876a37824249a2eeb7b8a1aef64dd5e6e2f93637e31d75da6d95bd6d3ab5a8",
-  "dis_sha256": "b20ac43d07bef96a71f5c96fd90001a46d22df8d62ab1215415c62923c174258",
+  "bin_bytes": 2972,
+  "free_bytes": 1124,
+  "hex_sha256": "822b449773a0d83dc6099b457f420d431c2b786c27f1afb031ee0895bbc1c680",
+  "dis_sha256": "e622d06e84cc28be04e673a419d4491fd0c734575c197a04686c93f5e0bac5ed",
   "toolchain": "riscv32-none-elf-gcc (GCC) 15.2.0",
   "sources": {
-    "sw/bootrom/selftest.S": "047505c9647c69b22c3976aee8d38d221090c97ff1201b87d781208c3af28f0e",
-    "sw/bootrom/Makefile": "c3011254ce75d8ba6326572a5707cc125d9e54361f2efaa85b9ac1c59b01f0b4",
+    "sw/bootrom/selftest.S": "4c873d543e1ee60d6cccc66f9eca9db0efaa9edcc2fc08ebb2086c3a5096a54a",
+    "sw/bootrom/flashboot.S": "10823ee669ce766028f3c1622846aea0658de3dffd75c8b62cd76013a942b672",
+    "sw/bootrom/Makefile": "6482f3eca0d48b80ff157a5e58b64c382b2149c08e3ec369f40becfe76c34e0d",
     "sw/bootloader/uart_boot.c": "5dd210109b0693a1cfb262d3003db91effff10f7ebaa2c93b0d6b6c7d9a77ae8",
     "sw/bootloader/crt0.S": "c432ef74b695683a2c2516ca4ac8343a93ab4a694b4b5a5cffe8f50917c27635",
     "sw/bootloader/bootloader.ld.in": "3e5d9a4f184d95eab45766587413008ca30b081289e57919a1bb58dc7d5884c0",
     "sw/bootloader/bl_config.h": "0e5bd925bafcaa85821cce04441ae40b6c56c357ab4e5a4d4aaecd1c67af6f1d",
     "sw/bootloader/uart_boot_proto.h": "53cf60d3fe9480910f8c6d5526077d3979a80a1fa187126a58a4decb7f78e37e",
-    "tools/fw/boot_rom_image.py": "067db84e11d39fc9219c01302692b67a1a31d80ec4177a05866448b598809534"
+    "tools/fw/boot_rom_image.py": "d10326718497247ccbf85ee8103995640972545ef9c78d08428b4b2f44e48c6c"
   }
 }

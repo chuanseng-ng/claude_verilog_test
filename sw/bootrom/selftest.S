@@ -1,9 +1,9 @@
 # selftest.S -- boot ROM entry of the ASIC image: strap check, AES-128 known-answer self-test, then
-# the UART bootloader (_start of sw/bootloader/crt0.S).
+# the UART bootloader (_start of sw/bootloader/crt0.S). Without the strap: flash_boot (flashboot.S).
 #
-# Link this file BEFORE crt0.S: its .text.init must land at RESET_PC 0x0000_1000.
-# Start: gpio_in_i[31:20] == STRAP_MAGIC on two reads. Else the code jumps to _start at once and
-#   writes no register of a peripheral.
+# Link this file BEFORE flashboot.S and crt0.S: its .text.init must land at RESET_PC 0x0000_1000.
+# Start: gpio_in_i[31:20] == STRAP_MAGIC on two reads. Else the code jumps to flash_boot at once
+#   and writes no register of a peripheral.
 # Pins (gpio_oe_o[18:0] = 1):
 #   [15:0] data   one half of a DOUT word, DOUT0[31:16] first
 #   [16]   strobe changes with each new data value
@@ -50,10 +50,10 @@ _rom_entry:
     li      t1, STRAP_MAGIC
     lw      t0, GPIO_DATA_IN(s0)
     srli    t0, t0, STRAP_SHIFT
-    bne     t0, t1, _start
+    bne     t0, t1, flash_boot
     lw      t0, GPIO_DATA_IN(s0)          # second read: an unstable pin does not start the test
     srli    t0, t0, STRAP_SHIFT
-    bne     t0, t1, _start
+    bne     t0, t1, flash_boot
 
     sw      zero, GPIO_DATA_OUT(s0)
     li      t0, PIN_OE

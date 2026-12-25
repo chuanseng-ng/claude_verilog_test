@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make and check the boot ROM image of the ASIC SoC (AES self-test + UART bootloader).
+"""Make and check the boot ROM image of the ASIC SoC (AES self-test, SPI flash boot, UART loader).
 
 The image is sw/bootrom/prebuilt/boot_rom.hex: exactly ROM_WORDS lines, one 32-bit word each, word
 i at byte address ROM_BASE + 4 * i, unused words zero. A manifest next to it holds the SHA-256 of
@@ -32,6 +32,7 @@ MANIFEST = PREBUILT / "boot_rom.manifest.json"
 # Everything that can change the image. Add each new input of the build here.
 SOURCES = (
     "sw/bootrom/selftest.S",
+    "sw/bootrom/flashboot.S",
     "sw/bootrom/Makefile",
     "sw/bootloader/uart_boot.c",
     "sw/bootloader/crt0.S",

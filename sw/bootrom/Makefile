@@ -1,4 +1,5 @@
-# Makefile -- boot ROM image of the ASIC SoC: AES self-test (selftest.S) + UART bootloader.
+# Makefile -- boot ROM image of the ASIC SoC: AES self-test (selftest.S), SPI flash boot
+# (flashboot.S) and UART bootloader.
 #
 #   nix develop <repo>#bench --command make -C sw/bootrom            # build build/boot_rom.bin
 #   nix develop <repo>#bench --command make -C sw/bootrom prebuilt   # refresh prebuilt/ (committed)
@@ -37,11 +38,16 @@ $(BUILD)/bootloader.ld: $(BL)/bootloader.ld.in Makefile
 	mkdir -p $(BUILD)
 	sed -e 's/@RAM_BASE@/$(RAM_BASE)/' -e 's/@RAM_BYTES@/$(RAM_BYTES)/' $< > $@
 
+# flashboot.S reads the CRC table of the bootloader, so that symbol is made global in the object.
+$(BUILD)/uart_boot.o: $(BL)/uart_boot.c $(BL)/bl_config.h $(BL)/uart_boot_proto.h Makefile
+	mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) $(DEFS) -c -o $@ $<
+	$(OBJCOPY) --globalize-symbol=crc_nib $@
+
 # selftest.S comes first: its .text.init is the reset address.
-$(BUILD)/boot_rom.elf: selftest.S $(BL)/crt0.S $(BL)/uart_boot.c $(BL)/bl_config.h \
-                       $(BL)/uart_boot_proto.h $(BUILD)/bootloader.ld
+$(BUILD)/boot_rom.elf: selftest.S flashboot.S $(BL)/crt0.S $(BUILD)/uart_boot.o $(BUILD)/bootloader.ld
 	$(CC) $(CFLAGS) $(DEFS) $(LDFLAGS) -Wl,-T,$(BUILD)/bootloader.ld -Wl,-Map,$(BUILD)/boot_rom.map \
-	    -o $@ selftest.S $(BL)/crt0.S $(BL)/uart_boot.c
+	    -o $@ selftest.S flashboot.S $(BL)/crt0.S $(BUILD)/uart_boot.o
 	$(NM) $@ | grep -q '^00001000 . _rom_entry$$'
 	$(OBJDUMP) -d $@ > $(BUILD)/boot_rom.dis
 
