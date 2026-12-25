@@ -766,9 +766,9 @@ cr:run:phase5:run-campaign	docs/manual/cr/parts/02-run-histories.tex	192	Run cam
 cr:run:phase5:sign-off-result-run-14-accepted	docs/manual/cr/parts/02-run-histories.tex	125	Sign-off result (run 14 --- accepted)
 cr:run:phase5:the-synthesis-blocker-and-fix-the-central-m11-problem	docs/manual/cr/parts/02-run-histories.tex	500	The synthesis blocker and fix (the central M11 problem)
 cr:run:phase5:what-made-cpu-clk-hard-measured-not-inferred	docs/manual/cr/parts/02-run-histories.tex	462	\texorpdfstring{What made \code{cpu_clk} hard (measured, not inferred)}{What made hard (measured, not inferred)}
-cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8487	AI/Human Boundaries
-cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8489	AI MAY assist with
-cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8506	Human MUST
+cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8491	AI/Human Boundaries
+cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8493	AI MAY assist with
+cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8510	Human MUST
 cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7227	Project Overview
 cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7513	Project Phases
 cr:status:phase-history	docs/manual/cr/parts/01-phase-and-status-history.tex	8	Phase History
@@ -1199,7 +1199,7 @@ ds:ch:locked-architecture-decisions	docs/manual/ds/parts/01-architecture.tex	149
 ds:ch:memory-map	docs/manual/ds/parts/01-architecture.tex	11957	Memory map
 ds:ch:mixed-signal-pll	docs/manual/ds/parts/01-architecture.tex	11390	Mixed-signal PLL
 ds:ch:mod-boot	docs/manual/ds/parts/chapters/boot.tex	2	Boot ROM and start of the chip
-ds:ch:mod-boot:board	docs/manual/ds/parts/chapters/boot.tex	55	Rules for the board
+ds:ch:mod-boot:board	docs/manual/ds/parts/chapters/boot.tex	63	Rules for the board
 ds:ch:mod-boot:definitions	docs/manual/ds/parts/chapters/boot.tex	7	Definitions
 ds:ch:mod-boot:rules	docs/manual/ds/parts/chapters/boot.tex	14	Rules for the boot ROM
 ds:ch:mod-boot:scope	docs/manual/ds/parts/chapters/boot.tex	4	Scope
@@ -2049,6 +2049,7 @@ ds:req:boot-003	docs/manual/ds/parts/chapters/boot.tex	29	DS-BOOT-003 Check befo
 ds:req:boot-004	docs/manual/ds/parts/chapters/boot.tex	37	DS-BOOT-004 No endless wait for the flash
 ds:req:boot-005	docs/manual/ds/parts/chapters/boot.tex	42	DS-BOOT-005 State of the flash after a warm reset
 ds:req:boot-006	docs/manual/ds/parts/chapters/boot.tex	47	DS-BOOT-006 AES self-test
+ds:req:boot-007	docs/manual/ds/parts/chapters/boot.tex	55	DS-BOOT-007 Contents of the ROM in the layout
 ds:req:cdc-001	docs/manual/ds/parts/chapters/cdc.tex	27	DS-CDC-001 Crossings use the primitives
 ds:req:cdc-002	docs/manual/ds/parts/chapters/cdc.tex	35	DS-CDC-002 Multi-bit values cross in gray code
 ds:req:cdc-003	docs/manual/ds/parts/chapters/cdc.tex	40	DS-CDC-003 Synchroniser flops carry the attribute
