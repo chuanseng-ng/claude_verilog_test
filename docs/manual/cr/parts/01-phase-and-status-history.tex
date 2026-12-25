@@ -218,7 +218,8 @@ This status replaces the status of 2026-10-15 below. The details are in \cref{tm
   The CPU value is for the pattern set of 2026-12-24. The first set gave 99.91 \%, but it ignored a defect of the CPU scan chains (bead \code{16bm}).
   A review (2026-12-24) shows that these values do not demonstrate the gate.
   With the faults that the cut removes, the fabric estimate is 97.63 \%. Without the faults that only SRAM input pins show, the CPU macro has 96.40 \%.
-  The gate, the X-aware restatement, the chain-test pattern set and the delay faults are open.
+  With unknown SRAM read data (2026-12-25) the committed CPU macro has 91.80 \% and the trial macro with observe flops 94.91 \%.
+  The gate, the X-aware restatement of the fabric, the chain-test pattern set and the delay faults are open.
 \item
   \textbf{Sky130 SoC harden.} \code{RUN_2026-11-28_02-25-03} has clean hold, LVS and routing DRC.
   Setup fails at max\_ss ($-0.376$ ns) and at nom\_ss ($-0.125$ ns) at 40 MHz.

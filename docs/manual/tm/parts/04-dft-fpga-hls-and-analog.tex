@@ -526,7 +526,8 @@ By owner decision these faults count. The audited value with these faults
 is \textbf{97.63 \%} (97.49 to 97.76), below the gate (18.23).
 \item CPU macro: 10,327 detected faults are visible only at the input
 pins of the black-box SRAMs, which no tester can observe. If they count
-as not detected, the value is \textbf{96.40 \%} (18.22).
+as not detected, the value is \textbf{96.40 \%}. If the SRAM read data is
+also unknown, it is \textbf{91.80 \%} (18.22).
 \end{itemize}
 
 The CPU value uses the pattern set of 2026-12-24, which obeys the real
@@ -7500,9 +7501,34 @@ If they count as not detected, the test coverage is \textbf{96.40 \%}.
 Another 11,192 detected faults are in the fan-out of the SRAM outputs;
 this is an upper limit for the faults that need control of these pins.
 The margin above the gate is only about 2,550 faults. Thus the gate is
-\textbf{not demonstrated} for the CPU macro. The observe flops of
-\code{j41m.32} are for the input side; their gain is not measured. The
-memory self-test gets no credit here.
+\textbf{not demonstrated} for the CPU macro. The memory self-test gets no
+credit here.
+
+\textbf{CPU macro with observe flops, 2026-12-25 {[}M{]}.} The trial
+macro of \code{j41m.32} (\code{RUN_2026-12-24_14-08-22}) has 110 observe
+flops on the SRAM input pins. It is not the committed macro.
+\src{tools/dft/atpg/unobserve_bbox.py} removes the SRAM input pins from
+the observation points of a cut. ATPG was run again on both macros:
+
+\begin{tabular}{lrr}
+condition & trial macro & committed macro \\
+\midrule
+SRAM input pins observed & 99.88 \% & 99.85 \% \\
+SRAM input pins not observed & 99.67 \% & 96.35 \% \\
+the same, and SRAM read data unknown & \textbf{94.91 \%} & \textbf{91.80 \%} \\
+\end{tabular}
+
+The scan shift writes pseudo-random data into the SRAMs, because scan
+flops drive their controls. No gate stops this in scan mode, and the read
+data has no bypass. Thus the last row is what a tester can use today. The
+second row needs the expected read data from an SRAM model through each
+shift cycle. If the read data were all 0 and all 1, the trial macro would
+have 98.93 \%. More patterns do not help. The gate is \textbf{not
+demonstrated} for each macro.
+
+A replay of 64 patterns on the gate netlist of the trial macro has 0
+mismatches. Of 61 injected faults, all 32 that the ATPG detects are seen.
+The SRAMs of the fabric have the same problem; its size is not measured.
 
 \textbf{Limits.} Stuck-at only. There is no X around the cache SRAMs.
 The rung treats the macro pins as free inputs and observed outputs, but

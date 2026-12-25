@@ -50,7 +50,8 @@ These caveats always apply. Read them before you quote any result.
   -0.125 ns at 40 MHz. Hold, LVS and routing DRC are clean. KLayout DRC is not part of this result.
 - Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
 - The stuck-at coverage gate is 99.0 % test coverage. The audited estimate for the fabric is 97.63 %, so the gate is open.
-  The CPU macro has 99.85 %, but 96.40 % without the faults that only SRAM input pins show.
+  The CPU macro has 99.85 %, but 96.40 % without the faults that only SRAM input pins show,
+  and 91.80 % if the SRAM read data is also unknown.
 - Sky130 timing uses one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
