@@ -51,6 +51,7 @@ VERILOG_SOURCES += $(PROJ_ROOT)/rtl/mem/rv32i_cache_pkg.sv
 # MBIST (c54a): the CPU macro's cache collars and controller
 VERILOG_SOURCES += $(PROJ_ROOT)/rtl/soc/dft/mem_collar.sv
 VERILOG_SOURCES += $(PROJ_ROOT)/rtl/soc/dft/sram_obs.sv
+VERILOG_SOURCES += $(PROJ_ROOT)/rtl/soc/dft/sram_dout_bypass.sv
 VERILOG_SOURCES += $(PROJ_ROOT)/rtl/soc/dft/mbist_ctrl.sv
 # rv32i_clock_gate.sv: instantiated by rv32i_icache.sv/rv32i_dcache.sv (tag/data bank clock gating)
 VERILOG_SOURCES += $(PROJ_ROOT)/rtl/mem/rv32i_clock_gate.sv

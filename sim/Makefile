@@ -78,6 +78,7 @@ VERILOG_SOURCES := \
 	$(RTL_DIR)/mem/rv32i_cache_pkg.sv \
 	$(RTL_DIR)/soc/dft/mem_collar.sv \
 	$(RTL_DIR)/soc/dft/sram_obs.sv \
+	$(RTL_DIR)/soc/dft/sram_dout_bypass.sv \
 	$(RTL_DIR)/soc/dft/mbist_ctrl.sv \
 	$(RTL_DIR)/cpu/core/rv32i_alu.sv \
 	$(RTL_DIR)/cpu/core/rv32i_imm_gen.sv \
@@ -113,6 +114,7 @@ CACHE_SOURCES := \
 	$(RTL_DIR)/mem/rv32i_cache_pkg.sv \
 	$(RTL_DIR)/soc/dft/mem_collar.sv \
 	$(RTL_DIR)/soc/dft/sram_obs.sv \
+	$(RTL_DIR)/soc/dft/sram_dout_bypass.sv \
 	$(RTL_DIR)/soc/dft/mbist_ctrl.sv \
 	$(RTL_DIR)/mem/rv32i_icache.sv \
 	$(RTL_DIR)/mem/rv32i_dcache.sv \
@@ -346,6 +348,7 @@ SOC_TOP_SOURCES := \
 	$(RTL_DIR)/mem/rv32i_cache_pkg.sv \
 	$(RTL_DIR)/soc/dft/mem_collar.sv \
 	$(RTL_DIR)/soc/dft/sram_obs.sv \
+	$(RTL_DIR)/soc/dft/sram_dout_bypass.sv \
 	$(RTL_DIR)/soc/dft/mbist_ctrl.sv \
 	$(RTL_DIR)/cpu/core/rv32i_alu.sv \
 	$(RTL_DIR)/cpu/core/rv32i_imm_gen.sv \

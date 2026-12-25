@@ -48,6 +48,12 @@ module rv32i_dcache (
     input  logic        test_en_i,
     /* verilator lint_on  UNUSEDSIGNAL */
 
+    // DFT: scan test mode, quasi-static. In the SRAM_SKY130 arm it replaces the read data of the five SRAMs with
+    // scan-flop values (sram_dout_bypass). The other arms have no scan and ignore it.
+    /* verilator lint_off UNUSEDSIGNAL */
+    input  logic        scan_mode_i,
+    /* verilator lint_on  UNUSEDSIGNAL */
+
     // MBIST (Doc: tm:ch:dft-architecture 16.7): the CPU-macro controller's broadcast
     // bus and expected-data tag in, one registered mismatch strobe per macro out ({data[3], data[2], data[1],
     // data[0], tag}). Each mem_collar compares its own macro's port-0 read data locally (LOCAL_CMP), so the
@@ -129,6 +135,11 @@ module rv32i_dcache (
     logic        tag_csb0, tag_web0;
     logic [7:0]  tag_addr0;
     logic [31:0] tag_din0, tag_dout0;
+    logic [31:0] tag_rdata;    // tag_dout0 behind the scan-mode bypass; every consumer reads this
+
+    // SRAM output pipeline registers — capture negedge-launched dout at posedge
+    logic [31:0] tag_dout_r;
+    logic [31:0] data_dout_r [0:LINE_WORDS-1];
 
 `ifdef SRAM_SKY130
     // MBIST collar (HAS_P1 = 0: port 1 stays tied off). bist_en = 0 passes every functional signal through.
@@ -159,7 +170,7 @@ module rv32i_dcache (
         .x_rd_i     (mbist_x_rd_i),
         .x_xm_i     (mbist_x_xm_i),
         .x_bg_i     (mbist_x_bg_i),
-        .dout0_i    (tag_dout0),
+        .dout0_i    (tag_rdata),
         .dout1_i    (32'd0),
         .cmp_fail0_o(tag_cmp_fail),
         .cmp_fail1_o(tag_cmp_fail1_unused),
@@ -193,6 +204,14 @@ module rv32i_dcache (
         .csb1   (tag_csb1_m),
         .addr1  (tag_addr1_m),
         .dout1  ()
+    );
+
+    // Tag bits above TAG_BITS have no capture register, so they borrow those of data bank 0.
+    sram_dout_bypass u_tag_bypass (
+        .scan_mode_i  (scan_mode_i),
+        .macro_dout_i (tag_dout0),
+        .hold_i       ({data_dout_r[0][31:TAG_BITS], tag_dout_r[TAG_BITS-1:0]}),
+        .dout_o       (tag_rdata)
     );
 `elsif SRAM_ASAP7
     logic tag_gclk;
@@ -229,6 +248,10 @@ module rv32i_dcache (
     );
 `endif
 
+`ifndef SRAM_SKY130
+    assign tag_rdata = tag_dout0;
+`endif
+
     // =========================================================================
     // Data SRAM instances (4× 32×256, one per word column)
     // =========================================================================
@@ -237,6 +260,7 @@ module rv32i_dcache (
     logic [7:0]  data_addr0  [0:LINE_WORDS-1];
     logic [31:0] data_din0   [0:LINE_WORDS-1];
     logic [31:0] data_dout0  [0:LINE_WORDS-1];
+    logic [31:0] data_rdata  [0:LINE_WORDS-1];   // see tag_rdata
 `ifdef SRAM_SKY130
     logic        data_cmp_fail [0:LINE_WORDS-1];   // MBIST local-compare strobe of each data collar
 `endif
@@ -272,7 +296,7 @@ module rv32i_dcache (
                 .x_rd_i     (mbist_x_rd_i),
                 .x_xm_i     (mbist_x_xm_i),
                 .x_bg_i     (mbist_x_bg_i),
-                .dout0_i    (data_dout0[gw]),
+                .dout0_i    (data_rdata[gw]),
                 .dout1_i    (32'd0),
                 .cmp_fail0_o(data_cmp_fail[gw]),
                 .cmp_fail1_o(d_cmp_fail1_unused),
@@ -307,6 +331,13 @@ module rv32i_dcache (
                 .addr1  (d_addr1_m),
                 .dout1  ()
             );
+
+            sram_dout_bypass u_data_bypass (
+                .scan_mode_i  (scan_mode_i),
+                .macro_dout_i (data_dout0[gw]),
+                .hold_i       (data_dout_r[gw]),
+                .dout_o       (data_rdata[gw])
+            );
 `elsif SRAM_ASAP7
             logic data_gclk;
             // j41m.4: see u_tag_cg above.
@@ -337,6 +368,9 @@ module rv32i_dcache (
                 .din0   (data_din0[gw]),
                 .dout0  (data_dout0[gw])
             );
+`endif
+`ifndef SRAM_SKY130
+            assign data_rdata[gw] = data_dout0[gw];
 `endif
         end
     endgenerate
@@ -402,17 +436,13 @@ module rv32i_dcache (
     logic        flush_pending_q;
     logic        inval_pending_q;
 
-    // SRAM output pipeline registers — capture negedge-launched dout at posedge
-    logic [31:0] tag_dout_r;
-    logic [31:0] data_dout_r [0:LINE_WORDS-1];
-
     always_ff @(posedge clk) begin
         if (!rst_n) begin
             tag_dout_r <= '0;
             for (int i = 0; i < LINE_WORDS; i++) data_dout_r[i] <= '0;
         end else if (state_q == CS_SRAM_LATCH) begin
-            tag_dout_r <= tag_dout0;
-            for (int i = 0; i < LINE_WORDS; i++) data_dout_r[i] <= data_dout0[i];
+            tag_dout_r <= tag_rdata;
+            for (int i = 0; i < LINE_WORDS; i++) data_dout_r[i] <= data_rdata[i];
         end
     end
 

@@ -49,6 +49,7 @@ case "$ARM" in
       "$R/cpu/core/rv32i_pipeline_pkg.sv" "$R/mem/rv32i_cache_pkg.sv"
       "$R/soc/dft/mem_collar.sv" "$R/soc/dft/mbist_ctrl.sv"
       $([ ! -f "$R/soc/dft/sram_obs.sv" ] || echo "$R/soc/dft/sram_obs.sv")
+      $([ ! -f "$R/soc/dft/sram_dout_bypass.sv" ] || echo "$R/soc/dft/sram_dout_bypass.sv")
       "$R/cpu/core/rv32i_alu.sv" "$R/cpu/core/rv32i_branch_comp.sv"
       "$R/cpu/core/rv32i_imm_gen.sv" "$R/cpu/core/rv32i_regfile.sv"
       "$R/cpu/core/rv32i_decode.sv" "$R/cpu/core/rv32i_forwarding_unit.sv"
