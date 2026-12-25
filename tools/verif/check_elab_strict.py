@@ -105,7 +105,7 @@ ARMS: tuple[Arm, ...] = (
         "soc_sky130_pnr",
         "soc_top",
         (SOC_F, SOC_SIM_F),
-        ("SRAM_SKY130", "__pnr__"),
+        ("SRAM_SKY130", "__pnr__", "BOOT_ROM_IMAGE"),
         ignore_unknown=True,
     ),
     Arm(

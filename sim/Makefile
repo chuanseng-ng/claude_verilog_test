@@ -399,6 +399,7 @@ SOC_TOP_SOURCES := \
 	$(RTL_DIR)/soc/axi4_crossbar.sv \
 	$(RTL_DIR)/soc/axi_lite_interconnect.sv \
 	$(RTL_DIR)/soc/sram_controller.sv \
+	$(RTL_DIR)/soc/boot_rom_image.sv \
 	$(RTL_DIR)/soc/boot_rom.sv \
 	$(RTL_DIR)/soc/axi4_to_axilite.sv \
 	$(RTL_DIR)/soc/axilite_to_axi4.sv \

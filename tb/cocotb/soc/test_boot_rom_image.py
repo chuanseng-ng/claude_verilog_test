@@ -1,7 +1,9 @@
 """
 test_boot_rom_image.py -- the ASIC boot ROM image (sw/bootrom) on the RTL SoC.
 
-The committed image sw/bootrom/prebuilt/boot_rom.hex is loaded into u_boot_rom.mem. Checked:
+The committed image sw/bootrom/prebuilt/boot_rom.hex is loaded into u_boot_rom.mem. With the make
+variable BOOT_ROM_ARM=image the ROM is the synthesis arm instead: nothing is loaded and the CPU
+starts from the constants of boot_rom_image. Checked:
 
   * boot with no flash (MISO low) and no self-test strap: the UART bootloader answers, loads a
     program and jumps to it, gpio_out_o and gpio_oe_o stay 0 and the AES key stays unwritten;
@@ -15,6 +17,7 @@ The expected pin sequence comes from the reference model, not from the table in 
 Doc: ds:mod:crypto-accel
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -31,6 +34,7 @@ from soc_clocks import drive_soc_reset, start_soc_clocks  # noqa: E402
 from sram_backdoor import sram_mem  # noqa: E402
 
 HEX = _ROOT / "sw" / "bootrom" / "prebuilt" / "boot_rom.hex"
+BUILT_IN = os.environ.get("BOOT_ROM_IMAGE") == "1"  # set by BOOT_ROM_ARM=image
 ASIC_DIV = 21  # the divisor that the image programs for its UART clock
 STRAP = 0xA5C << 20
 PIN_OE = 0x7FFFF
@@ -89,6 +93,19 @@ class Pins:
             task.kill()
 
 
+def load_rom(dut) -> None:
+    """Put the image into the ROM array; with BOOT_ROM_ARM=image, check that there is no array."""
+    u_rom = dut.u_soc.u_boot_rom
+    if BUILT_IN:
+        assert not hasattr(u_rom, "mem"), "BOOT_ROM_ARM=image, but the build has a ROM array"
+        return
+    rom = u_rom.mem
+    words = ub._hex_words(HEX)
+    assert len(words) == len(rom), "the image must fill the boot ROM"
+    for i, w in enumerate(words):
+        rom[i].value = w
+
+
 async def boot(dut, gpio_in: int, cpu_period_ns: int = ub.CLK_PERIOD_NS) -> tuple[ub.Env, Pins]:
     """Load the image, hold reset with the strap applied, then release it.
 
@@ -101,11 +118,7 @@ async def boot(dut, gpio_in: int, cpu_period_ns: int = ub.CLK_PERIOD_NS) -> tupl
     dut.uart_rx_i.value = 1
     dut.spi_miso_i.value = 0
     dut.gpio_in_i.value = gpio_in
-    rom = dut.u_soc.u_boot_rom.mem
-    words = ub._hex_words(HEX)
-    assert len(words) == len(rom), "the image must fill the boot ROM"
-    for i, w in enumerate(words):
-        rom[i].value = w
+    load_rom(dut)
     mem = sram_mem(dut)
     for i in range(len(mem)):
         mem[i].value = 0

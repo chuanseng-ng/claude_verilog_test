@@ -11,7 +11,9 @@
   "times are measured from sharded run 39089303895 (the whole module is ~1980 s instrumented, of",
   "which test_load_verify_jump_and_run alone is ~890 s).  The mbist_* suites (added by #306) have",
   "no measurement yet and use default_run_s.  test_load_verify_8n1_back_to_back (shm5, #314) is",
-  "estimated, not measured: 890 s x (384.2 / 448.7 s plain-sim ratio vs test_load_verify_jump_and_run)."
+  "estimated, not measured: 890 s x (384.2 / 448.7 s plain-sim ratio vs test_load_verify_jump_and_run).",
+  "soc_boot_rom, soc_boot_rom_flash (three slices) and soc_pmu_iso_ack (two) are measured from the",
+  "coverage shard logs of the pull request after it."
  ],
  "default_run_s": 40.0,
  "groups": {
@@ -207,10 +209,6 @@
    "run_s": 32.1,
    "group": "tb_soc_top"
   },
-  "soc_pmu_iso_ack": {
-   "run_s": 35.0,
-   "group": "tb_soc_top"
-  },
   "soc_integration": {
    "run_s": 620.0,
    "group": "tb_soc_top"
@@ -229,6 +227,30 @@
   },
   "soc_uart_boot:TESTCASE=test_table_sum_is_independent,test_banner_and_info_sim_divisor,test_oversized_length_nak_then_resync,test_truncated_frame_times_out_and_recovers,test_line_noise_before_sof_is_ignored,test_autoboot_runs_preloaded_image,test_autoboot_refuses_empty_sram_and_stays_serviceable": {
    "run_s": 390.0,
+   "group": "tb_soc_top"
+  },
+  "soc_boot_rom_flash:TESTCASE=test_maximum_size_program": {
+   "run_s": 1275.0,
+   "group": "tb_soc_top"
+  },
+  "soc_boot_rom_flash:TESTCASE=test_one_flipped_bit_is_refused_by_the_crc,test_clock_ratios,test_no_flash_goes_to_the_uart_loader,test_bad_header_fields_are_refused_before_the_copy": {
+   "run_s": 1410.0,
+   "group": "tb_soc_top"
+  },
+  "soc_boot_rom_flash:TESTCASE=test_good_flash_boots_with_real_waits,test_other_load_address_and_entry,test_blank_flash,test_second_slot_and_retry,test_uart_strap_wins_over_a_valid_flash,test_selftest_strap_with_a_valid_flash,test_flash_left_in_a_state_by_a_warm_reset,test_busy_flash_is_waited_for,test_flash_busy_for_ever_ends_in_the_uart_loader,test_cpu_only_reset_with_a_dirty_spi_block": {
+   "run_s": 1335.0,
+   "group": "tb_soc_top"
+  },
+  "soc_boot_rom": {
+   "run_s": 1460.0,
+   "group": "tb_soc_top"
+  },
+  "soc_pmu_iso_ack:TESTCASE=test_iso_before_reset_cpu_3x_slower,test_iso_before_reset_cpu_8x_slower,test_iso_before_reset_ratio_1_1,test_iso_before_reset_cpu_faster,test_back_to_back_power_cycle_no_stale_ack,test_dead_cpu_clock_does_not_hang_pmu,test_gpu_isolation_clamps_follow_pmu_iso_en,test_p4_pmu_reset_from_off_releases_cpu_clamp_last,test_p4_control_sequenced_power_up_releases_cpu_clamp_last,test_cpu_clock_never_ticks_while_pmu_reset_asserted,test_cpu_clock_gate_control_monitor_sees_ticks_and_reset_window,test_cpu_clock_never_ticks_while_forced_pmu_reset_and_clock_enabled,test_cpu_clock_gate_control_forced_reset_window_reached,test_debug_access_while_cpu_off_completes_with_error,test_gif_held_ar_not_driven_in_gpu_reset,test_gif_held_ar_never_reaches_crossbar_after_gpu_reset,test_gif_held_ar_no_r_beat_for_new_gpu,test_gif_r_in_flight_does_not_lock_crossbar_while_gpu_off,test_gif_r_in_flight_no_r_beat_for_new_gpu,test_gif_control_held_ar_without_reset_completes,test_gif_control_gpu_reset_without_fetch_in_flight_is_clean,test_gif_control_r_in_flight_window_is_reached,test_gif_wake_during_power_down_still_resets_and_drains,test_gif_r_beat_after_gpu_power_up_is_drained,test_gif_r_beat_while_gpu_clock_gated_is_not_presented,test_gif_held_ar_fetch_not_lost_kernel_completes,test_gif_kernel_completes_under_sram_contention,test_wake_soc_control_firmware_powers_cpu_down_and_timer_fires_while_off,test_wake_soc_timer_irq_wakes_cpu_and_cpu_takes_it": {
+   "run_s": 1325.0,
+   "group": "tb_soc_top"
+  },
+  "soc_pmu_iso_ack:TESTCASE=test_gif_relaunch_after_held_ar_cycle,test_gif_relaunch_after_r_in_flight_cycle,test_gif_relaunch_after_late_r_beat,test_gif_relaunch_after_back_to_back_power_cycles,test_gif_stale_fetch_cases_with_cpu_slower_than_fabric": {
+   "run_s": 1607.0,
    "group": "tb_soc_top"
   }
  }
