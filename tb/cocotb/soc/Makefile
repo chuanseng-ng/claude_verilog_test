@@ -924,6 +924,12 @@ boot_rom:
 		VERILOG_SOURCES="$(BOOTROM_SOURCES)" \
 		EXTRA_ARGS='-GMEM_INIT_FILE=\"$(SOC_DIR)/boot_rom_init.hex\"' \
 		$(BUILD_ARGS) \
+		sim; \
+	echo "=== boot_rom: layout configuration (__pnr__, BOOT_ROM_IMAGE) ==="; \
+	$(MAKE) MODULE=test_boot_rom_contents TOPLEVEL=boot_rom \
+		VERILOG_SOURCES="$(BOOTROM_SOURCES)" \
+		EXTRA_ARGS='+define+__pnr__ +define+BOOT_ROM_IMAGE' \
+		$(BUILD_ARGS) \
 		sim
 
 dma_lint:
