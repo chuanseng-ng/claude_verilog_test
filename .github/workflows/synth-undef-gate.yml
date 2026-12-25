@@ -14,6 +14,8 @@ on:
       - 'pnr/**'
       - 'tools/verif/**'
       - 'tools/cdc/**'
+      - 'tools/fw/**'
+      - 'sw/bootrom/**'
       - 'sim/sky130_sram_1kbyte_1rw1r_32x256_8.sv'
       - 'tb/tests/fixtures/synth_undef/**'
       - 'tb/tests/test_check_synth_undef*.py'
@@ -25,6 +27,8 @@ on:
       - 'pnr/**'
       - 'tools/verif/**'
       - 'tools/cdc/**'
+      - 'tools/fw/**'
+      - 'sw/bootrom/**'
       - 'sim/sky130_sram_1kbyte_1rw1r_32x256_8.sv'
       - 'tb/tests/fixtures/synth_undef/**'
       - 'tb/tests/test_check_synth_undef*.py'
@@ -83,6 +87,16 @@ jobs:
             timeout 1200 bash tools/verif/synth_gate/ci_smoke.sh "$RUNNER_TEMP/synth_gate" \
             || { rc=$?; grep -E "Elapsed|Maximum resident" "$RUNNER_TEMP/smoke.time" || true; exit $rc; }
           grep -E "Elapsed|Maximum resident" "$RUNNER_TEMP/smoke.time"
+
+      # The gate netlist of boot_rom, from the sv2v output of the Sky130 SoC, equals the approved image on
+      # all words. The control with one changed bit must fail.
+      - name: Boot ROM contents proof (Sky130 SoC sv2v output)
+        env:
+          YOSYS: ${{ github.workspace }}/sim/build/cdc/oss-cad-suite/bin/yosys
+          SV2V: ${{ github.workspace }}/sim/build/cdc/sv2v-Linux/sv2v
+        run: |
+          make -C pnr sky130-soc-sv2v SV2V="$SV2V"
+          timeout 900 python3 tools/verif/check_boot_rom_netlist.py --workdir "$RUNNER_TEMP/synth_gate/boot_rom"
 
       - name: Upload logs
         if: always()
