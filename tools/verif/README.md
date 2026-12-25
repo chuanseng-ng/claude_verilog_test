@@ -38,7 +38,8 @@ Run each script with `--help` for its options. The sections after the index desc
 | `equiv_sv2v_module.sh` | formal equivalence of one sv2v module with its RTL |
 | `equiv_cdc_gray_fifo_depth.sh` | formal equivalence of the deep FIFO with its earlier version |
 | `compare_hazard_traces.py` | compare two traces of the hazard unit |
-| `mutate_cdc_gray_fifo.py`, `mutate_crypto_scan_wipe.py`, `mutate_pmu_iso_ack.py`, `mutate_sram_obs.py` | mutation campaigns for one test suite each |
+| `mutate_cdc_gray_fifo.py`, `mutate_crypto_scan_wipe.py`, `mutate_pmu_iso_ack.py`, `mutate_sram_obs.py`, `mutate_sram_bypass.py` | mutation campaigns for one test suite each |
+| `check_sram_dout_bypass.py` | netlist proof that scan mode cuts the SRAM read data, and that the observe flops see every SRAM input |
 | `gls/` | gate-level simulation against the RTL |
 
 ### Physical design helpers
