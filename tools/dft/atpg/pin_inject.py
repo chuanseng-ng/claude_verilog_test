@@ -42,6 +42,9 @@ def site_pins(cut_blif: str, sites: List[str]) -> Dict[str, Tuple[str, str, str]
         if not name.startswith(DUT) or ".cvtpin_" not in name:
             raise SystemExit(f"site {s}: cannot map to an instance pin (driver {name!r})")
         inst, pin = name[len(DUT):].rsplit(".cvtpin_", 1)
+        # A buffer cell has no gate between its pin buffers: the name read is the INPUT pin.
+        if d == "out" and name in drv:
+            pin = "X"
         ret[s] = (inst, pin, d)
     return ret
 
