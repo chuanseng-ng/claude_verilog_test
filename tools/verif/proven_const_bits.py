@@ -62,7 +62,6 @@ SOURCES = (
     "rtl/soc/dft/dft_rst_mux.sv",
     "rtl/soc/dft/dft_clk_mux.sv",
     "rtl/soc/dft/mem_collar.sv",
-    "rtl/soc/dft/sram_dout_bypass.sv",
     "rtl/soc/dft/sram_obs.sv",
     "rtl/mem/sram_1rw_256x32_freepdk45.sv",
     "rtl/periph/timer.sv",
