@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Mutation campaign for the SRAM read-data bypass suite (tb/cocotb/soc/test_sram_bypass.py).
 
-Each mutant is a textual edit of the bypass module or of one cache, written to OUT_DIR and fed to the same suite
-through `make SRAM_BYPASS_*_RTL=<mutant> sram_bypass_sim`. A mutant is KILLED when the run fails and SURVIVED when
-all tests pass. A pattern that does not occur exactly once is an error, not a survivor.
+Each mutant is a textual edit of the bypass module or of one cache, written to OUT_DIR and fed to
+the same suite through `make SRAM_BYPASS_*_RTL=<mutant> sram_bypass_sim`. A mutant is KILLED when
+the run fails and SURVIVED when all tests pass. A pattern that does not occur exactly once is an
+error, not a survivor.
 
 Usage (inside the nix sim devshell):
     python3 tools/verif/mutate_sram_bypass.py [--out DIR] [--build-root DIR] [--only NAME[,NAME...]]
@@ -102,10 +103,67 @@ MUTANTS = [
         ".scan_mode_i  (scan_mode_i),\n        .macro_dout_i (tag_dout0),",
         ".scan_mode_i  (1'b0),\n        .macro_dout_i (tag_dout0),",
     ),
+    (
+        "dc_tag_collar_raw",
+        "D$ tag compare reads the macro directly",
+        "SRAM_BYPASS_DCACHE_RTL",
+        ".dout0_i    (tag_rdata),",
+        ".dout0_i    (tag_dout0),",
+    ),
+    (
+        "ic_data_collar_raw",
+        "I$ data compares read the macros directly",
+        "SRAM_BYPASS_ICACHE_RTL",
+        ".dout0_i    (data_rdata[gw]),",
+        ".dout0_i    (data_dout0[gw]),",
+    ),
+    (
+        "dc_tag_capture_raw",
+        "D$ tag register loads the macro directly",
+        "SRAM_BYPASS_DCACHE_RTL",
+        "tag_dout_r <= tag_rdata;",
+        "tag_dout_r <= tag_dout0;",
+    ),
+    (
+        "ic_data_capture_raw",
+        "I$ data registers load the macros directly",
+        "SRAM_BYPASS_ICACHE_RTL",
+        "data_dout_r[i] <= data_rdata[i];",
+        "data_dout_r[i] <= data_dout0[i];",
+    ),
+    (
+        "ic_data_hold_wrong_bank",
+        "all I$ banks take the value of bank 0",
+        "SRAM_BYPASS_ICACHE_RTL",
+        ".hold_i       (data_dout_r[gw]),",
+        ".hold_i       (data_dout_r[0]),",
+    ),
+    (
+        "dc_tag_hold_wrong_bank",
+        "D$ tag upper bits come from bank 1",
+        "SRAM_BYPASS_DCACHE_RTL",
+        "data_dout_r[0][31:TAG_BITS], tag_dout_r",
+        "data_dout_r[1][31:TAG_BITS], tag_dout_r",
+    ),
+    (
+        "ic_data_scan_tied_off",
+        "the I$ data bypasses never switch",
+        "SRAM_BYPASS_ICACHE_RTL",
+        ".scan_mode_i  (scan_mode_i),\n                .macro_dout_i (data_dout0[gw]),",
+        ".scan_mode_i  (1'b0),\n                .macro_dout_i (data_dout0[gw]),",
+    ),
+    (
+        "dc_stale_valid_after_reset",
+        "D$ reset keeps the valid bits of the scan test",
+        "SRAM_BYPASS_DCACHE_RTL",
+        "valid_array[j] <= 1'b0;\n                dirty_array[j] <= 1'b0;",
+        "dirty_array[j] <= 1'b0;",
+    ),
 ]
 
 
 def build(name: str, var: str, old: str, new: str, out: pathlib.Path) -> pathlib.Path:
+    """Build."""
     src = SOURCES[var]
     text = src.read_text()
     count = text.count(old)
@@ -119,6 +177,7 @@ def build(name: str, var: str, old: str, new: str, out: pathlib.Path) -> pathlib
 
 
 def main() -> int:
+    """Run the mutants and return 1 if one survives."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/tmp/mut_sram_bypass")
     ap.add_argument("--build-root", default="/tmp/sram_bypass_mut_build")

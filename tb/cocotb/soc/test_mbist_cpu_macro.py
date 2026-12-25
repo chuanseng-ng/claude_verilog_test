@@ -79,6 +79,7 @@ def clear_faults(dut):
 async def setup(dut, pmu_en=1):
     cocotb.start_soon(Clock(dut.clk_i, CLK_NS, units="ns").start())
     dut.scan_clk_i.value = 0
+    dut.cpu_scan_force_i.value = 0
     dut.rst_n_i.value = 0
     dut.pmu_clk_en_i.value = pmu_en
     dut.pmu_rst_n_i.value = 1
@@ -561,3 +562,30 @@ async def test_sram_obs_bist_legs(dut):
         dut._log.info(f"sram_obs bist {OBS_NAMES[i]}: blind stuck taps {stuck}, blind tap exchanges {swaps}")
         assert not stuck and not swaps, f"{OBS_NAMES[i]}: the stimulus cannot show {stuck} {swaps}"
     assert not phase.failing(), f"sram_obs differs from the pair code of the macro pins: {phase.failing()}"
+
+
+@cocotb.test()
+async def test_self_test_with_scan_mode_on_never_passes(dut):
+    """scan_mode_i high during the self-test: the collars compare the bypass value, so every
+    algorithm must fail all ten macros. With scan mode off again, and no reset in between, the same
+    controller tests the real macros."""
+    drv = await setup(dut)
+    dut.cpu_scan_force_i.value = 1
+    await ClockCycles(dut.clk_i, 20)
+    pause = {"pause_mant": 3, "pause_exp": 0}
+    algorithms = [{"alg": 0}, {"alg": 1, **pause}, {"alg": 2, **pause}]
+    algorithms += [{"alg": 3, "bg_sel": 2}, {"alg": 4}, {"alg": 5}]
+    for kw in algorithms:
+        c = (await run(drv, **kw))["cpu"]
+        assert c["done"] == 1 and c["fail_any"] == 1, f"{kw}: passed in scan mode: {c}"
+        assert c["fail"] == (1 << N) - 1, f"{kw}: macros without a failure in scan mode: {c}"
+        await stop(dut, drv)
+    dut.cpu_scan_force_i.value = 0
+    await ClockCycles(dut.clk_i, 20)
+    c = (await run(drv, alg=0))["cpu"]
+    assert c["done"] == 1 and c["fail_any"] == 0 and c["fail"] == 0, f"good macros fail: {c}"
+    await stop(dut, drv)
+    for i in range(N):
+        arm(dut, i, Fault(1, v_addr=7, v_bit=(3 * i) % 32, val=1))
+    c = (await run(drv, alg=0))["cpu"]
+    assert c["done"] == 1 and c["fail"] == (1 << N) - 1, f"a fault is not found: {c}"

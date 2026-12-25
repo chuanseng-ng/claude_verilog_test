@@ -19,6 +19,7 @@ module tb_mbist_cpu_macro (
     input  logic tdi_i,
     input  logic trst_ni,
     input  logic scan_clk_i,   // idle low
+    input  logic cpu_scan_force_i,  // 1 = hold the macro scan_mode_i high; the TAP is not affected
     output logic tdo_o,
     output logic tdo_oe_o,
 
@@ -210,7 +211,7 @@ module tb_mbist_cpu_macro (
         .debug_ebreak_o           (dbg_ebreak),
         .ext_irq_i                (1'b0),
         .timer_irq_i              (1'b0),
-        .scan_mode_i              (dft_scan_mode),
+        .scan_mode_i              (dft_scan_mode | cpu_scan_force_i),
         .scan_en_i                (dft_scan_en),
         .scan_in_i                (2'b00),
         .scan_out_o               (scan_out),

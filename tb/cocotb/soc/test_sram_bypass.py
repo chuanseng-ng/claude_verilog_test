@@ -1,11 +1,11 @@
 """SRAM read-data bypass of the two L1 caches (tb_sram_bypass, SRAM_SKY130 arm).
 
-With scan_mode_i = 1 no flop and no output may depend on an SRAM output; with scan_mode_i = 0 the caches and the
-memory self-test read the real macros. Each run drives the same random stimulus, so two runs that differ only in
-the memory contents must give the same trace with the scan mode on, and different traces with it off.
+With scan_mode_i = 1 no flop and no output may depend on an SRAM output; with scan_mode_i = 0 the
+caches and the memory self-test read the real macros. Each run drives the same random stimulus, so
+two runs that differ only in the memory contents must give the same trace with the scan mode on, and
+different traces with it off.
 
-Doc: tm:ch:dft-architecture
-"""
+Doc: tm:ch:dft-architecture"""
 
 import random
 from collections.abc import Callable
@@ -26,22 +26,27 @@ Trace = list[list[tuple[str, int]]]
 
 
 def cache(dut: Any, name: str) -> Any:
+    """Cache."""
     return getattr(dut, f"u_{name}")
 
 
 def bank(c: Any, i: int) -> Any:
+    """Bank."""
     return c.gen_data_sram[i]
 
 
 def macros(c: Any) -> list[Any]:
+    """Macros."""
     return [c.u_tag_sram] + [bank(c, i).u_data_sram for i in range(WORDS)]
 
 
 def collars(c: Any) -> list[Any]:
+    """Collars."""
     return [c.u_tag_collar] + [bank(c, i).u_data_collar for i in range(WORDS)]
 
 
 def observers(c: Any) -> list[Any]:
+    """Observers."""
     return [c.u_tag_obs] + [bank(c, i).u_data_obs for i in range(WORDS)]
 
 
@@ -56,7 +61,8 @@ def inputs(dut: Any) -> list[tuple[str, Any]]:
 
 
 def state(dut: Any) -> list[tuple[str, int]]:
-    """Everything that can capture or forward SRAM read data: caches' flops, collar flops, observe flops, outputs."""
+    """Everything that can capture or forward SRAM read data: caches' flops, collar flops,
+    observe flops, outputs."""
     rec = []
     for n in CACHES:
         c = cache(dut, n)
@@ -76,11 +82,13 @@ def state(dut: Any) -> list[tuple[str, int]]:
 
 
 def idle_inputs(dut: Any) -> None:
+    """Idle inputs."""
     for _, h in inputs(dut):
         h.value = 0
 
 
 def random_inputs(dut: Any, rng: random.Random) -> None:
+    """Random inputs."""
     for name, h in inputs(dut):
         sig = name.split("_", 1)[1]
         for prefix in ("ic_", "dc_", "axi_"):
@@ -114,10 +122,11 @@ def fill(dut: Any, pattern: str | int) -> None:
             m.dout0.value = 0
             for a in range(256):
                 word = rng.getrandbits(32)
-                m.mem[a].value = {"zero": 0, "one": ALL}.get(pattern, word)
+                m.mem[a].value = {"zero": 0, "one": ALL}.get(str(pattern), word)
 
 
 async def reset(dut: Any, scan: int) -> None:
+    """Reset."""
     idle_inputs(dut)
     dut.test_en_i.value = scan
     dut.scan_mode_i.value = scan
@@ -129,6 +138,7 @@ async def reset(dut: Any, scan: int) -> None:
 
 
 async def drive(dut: Any, rng: random.Random, cycles: int) -> Trace:
+    """Drive."""
     trace = []
     for _ in range(cycles):
         await FallingEdge(dut.clk)
@@ -149,6 +159,7 @@ async def run(dut: Any, pattern: str | int, scan: int, seed: int = 7) -> Trace:
 
 
 def first_difference(a: Trace, b: Trace) -> tuple[int, list[tuple[str, int, int]]] | None:
+    """First difference."""
     for cyc, (x, y) in enumerate(zip(a, b)):
         diff = [(nx, vx, vy) for (nx, vx), (_, vy) in zip(x, y) if vx != vy]
         if diff:
@@ -157,16 +168,19 @@ def first_difference(a: Trace, b: Trace) -> tuple[int, list[tuple[str, int, int]
 
 
 def latches(trace: Trace) -> int:
+    """Latches."""
     return sum(1 for rec in trace for n, v in rec if n.endswith(".state_q") and v == CS_SRAM_LATCH)
 
 
 def start_clock(dut: Any) -> None:
+    """Start clock."""
     cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
 
 
 @cocotb.test()
 async def test_scan_mode_ignores_sram_contents(dut: Any) -> None:
-    """scan_mode_i = 1: all-0, all-1 and two random memory images give the same flops and outputs."""
+    """scan_mode_i = 1: all-0, all-1 and two random memory images give the same flops and
+    outputs."""
     start_clock(dut)
     ref = await run(dut, "zero", 1)
     assert latches(ref) > 50, "stimulus does not reach the SRAM latch state often enough"
@@ -179,7 +193,8 @@ async def test_scan_mode_ignores_sram_contents(dut: Any) -> None:
 
 @cocotb.test()
 async def test_functional_mode_reads_the_sram(dut: Any) -> None:
-    """Negative control of the check above: with scan_mode_i = 0 the same two images must give different traces."""
+    """Negative control of the check above: with scan_mode_i = 0 the same two images must give
+    different traces."""
     start_clock(dut)
     ref = await run(dut, 11, 0)
     diff = first_difference(ref, await run(dut, 22, 0))
@@ -189,7 +204,8 @@ async def test_functional_mode_reads_the_sram(dut: Any) -> None:
 
 
 def scan_load(dut: Any, rng: random.Random) -> None:
-    """Put independent values in the capture registers, as a scan load does. Without it all banks stay equal."""
+    """Put independent values in the capture registers, as a scan load does. Without it all banks
+    stay equal."""
     for n in CACHES:
         c = cache(dut, n)
         c.tag_dout_r.value = rng.getrandbits(32)
@@ -225,11 +241,12 @@ async def step_and_capture(dut: Any, rng: random.Random) -> tuple[dict, dict]:
 async def check_capture(
     dut: Any, scan: int, expected: Callable[[list[int], list[int]], list[int]]
 ) -> None:
+    """Check capture."""
     fill(dut, 33)
     await reset(dut, scan)
     rng = random.Random(9)
     seen = {n: 0 for n in CACHES}
-    hist = {}
+    hist: dict[tuple[str, int], int] = {}
     for cyc in range(CYCLES):
         pre, post = await step_and_capture(dut, rng)
         for n in CACHES:
@@ -243,11 +260,12 @@ async def check_capture(
 
 @cocotb.test()
 async def test_scan_mode_capture_value(dut: Any) -> None:
-    """scan_mode_i = 1: a capture register loads the inverse of its own value; tag bits above the tag width
-    come from data bank 0."""
+    """scan_mode_i = 1: a capture register loads the inverse of its own value; tag bits above the
+    tag width come from data bank 0."""
     start_clock(dut)
 
     def expected(regs: list[int], _dout: list[int]) -> list[int]:
+        """Expected."""
         tag = ~((regs[0] & TAG_MASK) | (regs[1] & ~TAG_MASK)) & ALL
         return [tag] + [~v & ALL for v in regs[1:]]
 
@@ -291,7 +309,8 @@ async def bist(
 
 @cocotb.test()
 async def test_mbist_tests_the_real_sram_after_a_scan_test(dut: Any) -> None:
-    """Scan mode on, then off: the self-test passes on good macros and finds one flipped bit in each macro."""
+    """Scan mode on, then off: the self-test passes on good macros and finds one flipped bit in
+    each macro."""
     start_clock(dut)
     fill(dut, 44)
     await reset(dut, 1)
@@ -318,3 +337,106 @@ async def test_scan_mode_compare_is_content_independent(dut: Any) -> None:
         await reset(dut, 1)
         got.append(await bist(dut, 0, 5, 0, True))
     assert got[0] == got[1], f"collar compare depends on the memory contents: {got}"
+
+
+async def drive_axi_legal(dut: Any, rng: random.Random, cycles: int) -> Trace:
+    """drive() with legal mission stimulus: no self-test, and RLAST on beat ARLEN + 1. The caches
+    trust the slave, so an early RLAST marks a partly filled line valid, and such a line shows what
+    the macro held before."""
+    trace = []
+    beats = {n: 0 for n in CACHES}
+    for _ in range(cycles):
+        await FallingEdge(dut.clk)
+        await Timer(1, "ns")
+        trace.append(state(dut))
+        random_inputs(dut, rng)
+        for n in CACHES:
+            getattr(
+                dut, f"{n}_mbist_en_i"
+            ).value = 0  # MBIST is destructive and never runs beside traffic
+            last = beats[n] == int(getattr(dut, f"{n}_axi_arlen_o").value)
+            getattr(dut, f"{n}_axi_rlast_i").value = int(last)
+        await Timer(1, "ns")
+        for n in CACHES:
+
+            def sig(name: str, prefix: str = n) -> int:
+                return int(getattr(dut, f"{prefix}_axi_{name}").value)
+
+            if sig("arvalid_o") and sig("arready_i"):
+                beats[n] = 0
+            elif sig("rvalid_i") and sig("rready_o"):
+                beats[n] += 1
+    return trace
+
+
+# Payload output -> the output that qualifies it (read data is valid while there is no stall).
+PAYLOAD_VALID = {
+    "rdata_o": "stall_o",
+    "axi_araddr_o": "axi_arvalid_o",
+    "axi_arlen_o": "axi_arvalid_o",
+    "axi_arsize_o": "axi_arvalid_o",
+    "axi_arburst_o": "axi_arvalid_o",
+    "axi_awaddr_o": "axi_awvalid_o",
+    "axi_awlen_o": "axi_awvalid_o",
+    "axi_awsize_o": "axi_awvalid_o",
+    "axi_awburst_o": "axi_awvalid_o",
+    "axi_wdata_o": "axi_wvalid_o",
+    "axi_wstrb_o": "axi_wvalid_o",
+    "axi_wlast_o": "axi_wvalid_o",
+}
+
+
+def functional(trace: Trace) -> Trace:
+    """The port values that a user of the caches reads: each payload only while it is valid."""
+    out = []
+    for rec in trace:
+        values = dict(rec)
+        row = []
+        for name, value in rec:
+            if not name.startswith(CACHES) or "." in name:
+                continue
+            cache_name, port = name.split("_", 1)
+            port = port.removeprefix(f"{cache_name}_")
+            if port in PAYLOAD_VALID:
+                valid_port = PAYLOAD_VALID[port]
+                if port == "rdata_o":
+                    if values[f"{cache_name}_{cache_name}_{valid_port}"]:
+                        continue
+                elif not values[f"{cache_name}_{valid_port}"]:
+                    continue
+            row.append((name, value))
+        out.append(row)
+    return out
+
+
+def match_tags(dut: Any) -> None:
+    """Tags that the stimulus addresses can hit, the same for every data image. Without them a valid
+    bit that survives the reset meets a random tag, hits almost never and stays unnoticed."""
+    rng = random.Random(17)
+    for n in CACHES:
+        tag_macro = macros(cache(dut, n))[0]
+        for a in range(256):
+            tag_macro.mem[a].value = rng.randrange(4)
+
+
+@cocotb.test()
+async def test_reset_after_a_scan_test_hides_what_the_scan_left(dut: Any) -> None:
+    """A scan test leaves unknown data in the macros. After scan mode off and a reset, the caches
+    must behave the same for every memory image: no line may hit before its refill."""
+    start_clock(dut)
+    got = []
+    for pattern in (101, 202):
+        fill(dut, pattern)
+        await reset(dut, 1)
+        await drive_axi_legal(dut, random.Random(5), 600)
+        fill(dut, pattern)
+        match_tags(dut)
+        await reset(dut, 0)
+        got.append(functional(await drive_axi_legal(dut, random.Random(7), CYCLES)))
+    assert any(v for row in got[0] for n, v in row if n.endswith("rdata_o")), (
+        "no read data was compared"
+    )
+    diff = first_difference(got[0], got[1])
+    assert diff is None, (
+        f"state left by a scan test is visible after reset, cycle {diff[0]}: {diff[1][:6]}"
+    )
