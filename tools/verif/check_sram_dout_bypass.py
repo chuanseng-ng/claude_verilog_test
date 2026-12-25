@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 """Netlist check of the SRAM read-data bypass and of the SRAM observe flops.
 
-Input: a Yosys JSON netlist of sky130_fd_sc_hd cells with the SRAM macros as black boxes, and the Liberty file.
-The netlist must be flat: run `setattr -mod -unset keep_hierarchy; flatten` after synthesis, before write_json.
+Input: a Yosys JSON netlist of sky130_fd_sc_hd cells with the SRAM macros as black boxes, and the
+Liberty file. The netlist must be flat: run `setattr -mod -unset keep_hierarchy; flatten` after
+synthesis, before write_json.
 
-1. With scan_mode_i = 1, no flop data pin and no top output may depend on an SRAM read-data net. The check
-   propagates the constant, then follows a read-data net through a cell only if the cell output can change with it.
+1. With scan_mode_i = 1, no flop input pin (data, enable, set, reset, clock) and no top output may
+   depend on an SRAM read-data net. The check
+   propagates the constant, then follows a read-data net through a cell only if the cell output can
+    change with it.
 2. The same walk with scan_mode_i = 0 must reach endpoints (negative control).
 3. Each port-0 input net of each SRAM must have a combinational path to an observe flop (obs_q).
 
-Exit 0 when 1 and 2 hold and, with --require-observed, when 3 holds too. Exit 2 on a netlist it cannot judge.
+Exit 0 when 1 and 2 hold and, with --require-observed, when 3 holds too. Exit 2 on a netlist it
+cannot judge.
 
 Usage:
-    python3 tools/verif/check_sram_dout_bypass.py --netlist net.json --liberty hd.lib [--require-observed]
+    python3 tools/verif/check_sram_dout_bypass.py --netlist net.json --liberty hd.lib
+    [--require-observed]
 
-Doc: tm:ch:dft-architecture
-"""
+Doc: tm:ch:dft-architecture"""
 
 import argparse
 import collections
@@ -52,12 +56,15 @@ def parse_liberty(text: str) -> tuple[dict[str, dict[str, str]], set[str]]:
 
 
 def compile_function(expr: str) -> tuple[list[str], CodeType]:
+    """Return the pin names of a Liberty boolean function and its code object."""
     py = expr.replace("!", "~")
     names = sorted(set(re.findall(r"[A-Za-z_]\w*", py)))
     return names, compile(py, "<liberty>", "eval")
 
 
 class Netlist:
+    """Gates, flops and SRAM macros of one flat Yosys netlist."""
+
     def __init__(self, netlist: dict, liberty: str, top: str) -> None:
         functions, sequential = parse_liberty(liberty)
         module = netlist["modules"][top]
@@ -65,6 +72,7 @@ class Netlist:
         self.netnames = module["netnames"]
         self.gates: list[tuple[list[tuple[str, Bit]], Bit, list[str], CodeType]] = []
         self.flops: list[tuple[Bit, Bit]] = []  # (D, Q)
+        self.seq_inputs: list[set[Bit]] = []  # all input pins of each sequential cell
         self.srams: list[tuple[str, dict[str, list[Bit]]]] = []
         for name, c in module["cells"].items():
             kind, conn = c["type"], c["connections"]
@@ -72,6 +80,9 @@ class Netlist:
                 self.srams.append((name, conn))
             elif kind in sequential:
                 self.flops.append((conn["D"][0], conn.get("Q", conn.get("Q_N"))[0]))
+                self.seq_inputs.append(
+                    {b for p, bits in conn.items() if p not in ("Q", "Q_N") for b in bits}
+                )
             elif kind in functions and functions[kind]:
                 for pin, expr in functions[kind].items():
                     if pin not in conn:
@@ -111,7 +122,8 @@ class Netlist:
 
     def _eval(self, i: int, bits: dict[Bit, int]) -> int:
         inputs, _, _, code = self.gates[i]
-        return int(eval(code, {}, {name: bits[bit] for name, bit in inputs})) & 1  # noqa: S307 - Liberty boolean
+        # Liberty boolean, no builtins. pylint: disable-next=eval-used
+        return int(eval(code, {}, {name: bits[bit] for name, bit in inputs})) & 1
 
     def fanout(self, starts: set[Bit], value: dict[Bit, int]) -> set[Bit]:
         """Nets whose value can depend on a start net, given the constants."""
@@ -132,12 +144,14 @@ class Netlist:
         return reached
 
     def names_of(self, bit: Bit) -> list[str]:
+        """Return every net name of a bit."""
         return [
             f"{n}[{v['bits'].index(bit)}]" for n, v in self.netnames.items() if bit in v["bits"]
         ]
 
     def endpoints(self, nets: set[Bit]) -> tuple[int, int]:
-        flops = sum(d in nets for d, _ in self.flops)
+        """Count the flops and the top output bits that any of the nets reaches."""
+        flops = sum(not nets.isdisjoint(pins) for pins in self.seq_inputs)
         outputs = sum(
             b in nets for p in self.ports.values() if p["direction"] == "output" for b in p["bits"]
         )
@@ -145,6 +159,7 @@ class Netlist:
 
 
 def main() -> int:
+    """Run the three checks and return the exit status."""
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--netlist", type=pathlib.Path, required=True)
     ap.add_argument("--liberty", type=pathlib.Path, required=True)
@@ -170,7 +185,8 @@ def main() -> int:
         good = (flops + outputs == 0) if mode else flops > 0
         ok &= good
         print(
-            f"{'PASS' if good else 'FAIL'}: scan_mode_i={mode}: {flops} flop D pins and {outputs} output bits "
+            f"{'PASS' if good else 'FAIL'}: scan_mode_i={mode}: "
+            f"{flops} flops and {outputs} output bits "
             f"depend on {len(dout)} SRAM read-data nets"
         )
 
@@ -187,7 +203,8 @@ def main() -> int:
                 elif not nl.fanout({bit}, const) & observe_d:
                     missing.append(f"{name} {pin}[{k}]")
     print(
-        f"observe: {len(observe_d)} observe flops; {total} SRAM port-0 input bits, {constant} constant, "
+        f"observe: {len(observe_d)} observe flops; "
+        f"{total} SRAM port-0 input bits, {constant} constant, "
         f"{len(missing)} not observed"
     )
     for m in missing[:20]:
