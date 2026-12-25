@@ -248,10 +248,12 @@ def test_tree_classification(tmp_path: Path) -> None:
             "rtl/mem/sram_1rw_256x32_freepdk45.sv", "sram_1rw_256x32_freepdk45"
         ),  # behavioural model
         rec("sim/sky130_sram_4kbyte_1rw1r_32x1024_8.sv", "sky130_sram"),  # behavioural model
+        rec("rtl/soc/boot_rom_image.sv", "boot_rom_image"),  # generated constants
+        rec("rtl/soc/boot_rom_image_x.sv", "f2"),  # only the exact file name is excluded
     )
     report = cr.build_report(cr.parse_dat(dat), Path(ROOT), [])
     by_name = {m.module: m for m in report.modules}
-    assert set(by_name) == {"a", "b", "c", "d", "e", "f"}
+    assert set(by_name) == {"a", "b", "c", "d", "e", "f", "f2"}
     assert all(by_name[n].triaged for n in "abc")
     assert not any(by_name[n].triaged for n in "def")
     assert by_name["d"].tree == "rtl/cpu"
