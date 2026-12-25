@@ -1656,13 +1656,20 @@ soc_uart_boot: $(call sp_lint,soc_boot_lint)
 		  -Wno-SYNCASYNCNET" \
 		$(BUILD_ARGS)
 
+# BOOT_ROM_ARM=image builds the two suites below with the synthesis arm of the ROM (BOOT_ROM_IMAGE):
+# no backdoor load, the CPU starts from the constants of boot_rom_image.
+ifeq ($(BOOT_ROM_ARM),image)
+  BOOT_ROM_ARM_ARGS := +define+BOOT_ROM_IMAGE
+  export BOOT_ROM_IMAGE := 1
+endif
+
 # The ASIC boot ROM image (sw/bootrom/prebuilt, built by `make -C sw/bootrom prebuilt`): normal boot,
 # AES self-test on the pins of gpio_out_o, and stuck-bit negative controls.
 soc_boot_rom: $(call sp_lint,soc_boot_lint)
 	$(MAKE) MODULE=test_boot_rom_image TOPLEVEL=tb_soc_top \
 		VERILOG_SOURCES="$(SOC_BOOT_SOURCES)" \
 		EXTRA_ARGS="-I$(RTL)/cpu/core -I$(RTL)/mem -I$(RTL)/soc -I$(RTL)/soc/cdc -I$(RTL)/gpu \
-		  -Wno-SYNCASYNCNET" \
+		  -Wno-SYNCASYNCNET $(BOOT_ROM_ARM_ARGS)" \
 		$(BUILD_ARGS)
 
 # SPI flash boot of the same image, with a serial NOR model on the SPI pins.
@@ -1670,7 +1677,7 @@ soc_boot_rom_flash: $(call sp_lint,soc_boot_lint)
 	$(MAKE) MODULE=test_boot_rom_flash TOPLEVEL=tb_soc_top \
 		VERILOG_SOURCES="$(SOC_BOOT_SOURCES)" \
 		EXTRA_ARGS="-I$(RTL)/cpu/core -I$(RTL)/mem -I$(RTL)/soc -I$(RTL)/soc/cdc -I$(RTL)/gpu \
-		  -Wno-SYNCASYNCNET" \
+		  -Wno-SYNCASYNCNET $(BOOT_ROM_ARM_ARGS)" \
 		$(BUILD_ARGS)
 
 # The UART protocol suite of test_uart_boot on the ASIC image. Slow (real divisor and timeouts), so
