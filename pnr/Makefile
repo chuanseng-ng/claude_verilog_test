@@ -743,6 +743,7 @@ SKY130_SOC_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/soc/soc_bus.sv \
 	$(LIBRELANE_SKY130_SOC_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8_stub.sv \
 	$(PROJECT_ROOT)/rtl/soc/sram_controller.sv \
+	$(PROJECT_ROOT)/rtl/soc/boot_rom_image.sv \
 	$(PROJECT_ROOT)/rtl/soc/boot_rom.sv \
 	$(PROJECT_ROOT)/rtl/periph/dma_engine.sv \
 	$(PROJECT_ROOT)/rtl/periph/interrupt_controller.sv \
@@ -773,7 +774,10 @@ SKY130_SOC_SV_FILES := \
 SKY130_SOC_SV2V_OUT := $(abspath $(LIBRELANE_SKY130_SOC_DIR)/soc_top_sv2v.v)
 # One definition, used by the sv2v recipe below AND by sky130-soc-sv2v-inputs (CI), so the gate
 # elaborates exactly what the flow elaborates.
-SKY130_SOC_SV2V_DEFINES := --define=__pnr__ --define=SRAM_SKY130 --define=USE_SKY130_CLKCELLS
+# BOOT_ROM_IMAGE puts the approved boot image into boot_rom. The owner approved it for this SoC only,
+# so no other build sets it. Without the define this SoC has a ROM of zeros and cannot start.
+SKY130_SOC_SV2V_DEFINES := --define=__pnr__ --define=SRAM_SKY130 --define=USE_SKY130_CLKCELLS \
+	--define=BOOT_ROM_IMAGE
 
 sky130-soc-sv2v:
 	@echo "=========================================="
@@ -788,7 +792,12 @@ sky130-soc-sv2v:
 		echo "ERROR: sv2v not found at $(SV2V)"; \
 		echo "Install via: nix-build '<nixpkgs>' -A haskellPackages.sv2v --no-out-link"; \
 		exit 1; fi
+	@# The ROM constants must come from the approved image: stop before sv2v if they do not.
+	python3 $(PROJECT_ROOT)/tools/fw/gen_boot_rom_sv.py --check
 	$(SV2V) $(SKY130_SOC_SV2V_DEFINES) $(SKY130_SOC_SV_FILES) -w $(SKY130_SOC_SV2V_OUT)
+	@grep -q 'boot_rom_image u_image' $(SKY130_SOC_SV2V_OUT) || { \
+		echo "ERROR: boot_rom in $(SKY130_SOC_SV2V_OUT) has no boot image: is BOOT_ROM_IMAGE defined?"; \
+		rm -f $(SKY130_SOC_SV2V_OUT); exit 1; }
 	@echo "sv2v complete: $$(wc -l < $(SKY130_SOC_SV2V_OUT)) lines"
 	@echo "  Clocked always blocks: $$(grep -c 'always.*posedge\|always.*negedge' $(SKY130_SOC_SV2V_OUT))"
 	@echo "  DFF count (reg decls): $$(grep -c '^\s*reg\s' $(SKY130_SOC_SV2V_OUT))"
@@ -1428,6 +1437,7 @@ SOC_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/soc/apb_interconnect.sv \
 	$(PROJECT_ROOT)/rtl/soc/soc_bus.sv \
 	$(PROJECT_ROOT)/rtl/soc/sram_controller.sv \
+	$(PROJECT_ROOT)/rtl/soc/boot_rom_image.sv \
 	$(PROJECT_ROOT)/rtl/soc/boot_rom.sv \
 	$(PROJECT_ROOT)/rtl/periph/dma_engine.sv \
 	$(PROJECT_ROOT)/rtl/periph/interrupt_controller.sv \

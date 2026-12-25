@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-24T22:00:45+08:00",
+  "updated_at": "2026-12-24T21:10:35+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -106,11 +106,6 @@
         "module": "pmu",
         "category": "parameter",
         "claim": "bead 3ogd: ISO_ACK_TIMEOUT=255 covers a cpu_core_clk up to ~80x slower than clk_i by the ~(3R+3) round-trip estimate; measured round trip only at R=1/3/8 (and 3/7)"
-      },
-      {
-        "module": "sram_obs in rv32i_icache/rv32i_dcache",
-        "category": "cdc",
-        "claim": "The observed collar outputs and the observe flops are all in the cache clk domain; no CDC tool was run."
       }
     ]
   },
@@ -652,15 +647,6 @@
         "full_soc_all_ci": "NOT RUN"
       },
       "checked_at": "2026-10-03T03:43:04.230555+00:00"
-    },
-    "j41m32_sram_obs_cpu": {
-      "status": "PASS",
-      "scope": "RTL half of j41m.32; not a signoff",
-      "mbist_cpu_macro": "10/10",
-      "wiring_mutants_killed": "16/16",
-      "cpu_cache_sky130_arm": "193/193",
-      "soc_sky130_arm": "35/36 (1 pre-existing on origin/main)",
-      "checked_at": "2026-12-23T23:34:44+08:00"
     }
   },
   "pipeline_session_id": null,
@@ -715,17 +701,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-05-31T09:28:54Z",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M6 sram_controller hardened regression: TESTS=7 PASS=7 FAIL=0. Added test_burst_crosses_limit_slverr (start=0x0FFFFFF4 last_beat=0x10000000 > SRAM_LIMIT=0x0FFFFFFF) confirming full-span range check returns SLVERR on both write (bresp) and read (rresp). Added verilator_lint Make prereq (-Wall -Wno-IMPORTSTAR) passes 0 warnings. All 6 prior tests unchanged.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-05-31T16:27:00+07:00",
       "agent": "rtl-design-orchestrator",
       "stage": "rtl_coding",
@@ -734,6 +709,17 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "Applied two surgical bug fixes to sram_controller.sv: (1) full-span burst range check via last_addr() function on both write and read accept paths; (2) mem-write and w_idx increment guarded by !w_err in W_DATA. Verilator -Wall: 0 errors, 0 warnings.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-05-31T09:28:54Z",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M6 sram_controller hardened regression: TESTS=7 PASS=7 FAIL=0. Added test_burst_crosses_limit_slverr (start=0x0FFFFFF4 last_beat=0x10000000 > SRAM_LIMIT=0x0FFFFFFF) confirming full-span range check returns SLVERR on both write (bresp) and read (rresp). Added verilator_lint Make prereq (-Wall -Wno-IMPORTSTAR) passes 0 warnings. All 6 prior tests unchanged.",
       "constraint_ref": null
     },
     {
@@ -770,17 +756,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-06-01T08:39:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Phase 5 M4 cocotb suites: interrupt_controller TESTS=5 PASS=5 FAIL=0 (test_irq_ctrl.py); timer TESTS=6 PASS=6 FAIL=0 (test_timer.py). No RTL bugs found. DUT RTL unchanged.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-06-01T08:40:00+07:00",
       "agent": "rtl-design-orchestrator",
       "stage": "lint_check",
@@ -789,6 +764,17 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "Phase 5 M4: interrupt_controller.sv and timer.sv authored and lint-clean on first pass. Verilator 5.028 -Wall -Wno-IMPORTSTAR: 0 errors, 0 warnings for both modules.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-01T08:39:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Phase 5 M4 cocotb suites: interrupt_controller TESTS=5 PASS=5 FAIL=0 (test_irq_ctrl.py); timer TESTS=6 PASS=6 FAIL=0 (test_timer.py). No RTL bugs found. DUT RTL unchanged.",
       "constraint_ref": null
     },
     {
@@ -913,6 +899,17 @@
       "constraint_ref": "fr_null_20260603_052800_00"
     },
     {
+      "timestamp": "2026-06-18T18:05:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "D-cache MMIO bypass + flush/inval CSR gate (go9, branch feature/phase5-m9-periph-loopback): lint clean (0 errors, warnings all pre-existing); dcache 8/8; soc_periph 1/1 (PASS_PC reached); soc_boot 3/3; phase3_all 20/20 (icache 7/7, dcache 8/8, cache_integration 5/5); soc_all 68/68 (crossbar 6, register_bank 6, axil_interconnect 4, sram_controller 7, dma 6, irq 5, timer 6, uart 11, spi 13, soc_boot 3, soc_periph 1). One lint fix applied to soc_addr_map_pkg.sv (UNUSEDPARAM guard for MMIO_BASE and region-bound constants) \u2014 no DUT behavioral change.",
+      "constraint_ref": null
+    },
+    {
       "timestamp": "2026-06-18T11:31:35Z",
       "agent": "verification-orchestrator",
       "stage": "directed_tests",
@@ -946,17 +943,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-06-18T18:05:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "D-cache MMIO bypass + flush/inval CSR gate (go9, branch feature/phase5-m9-periph-loopback): lint clean (0 errors, warnings all pre-existing); dcache 8/8; soc_periph 1/1 (PASS_PC reached); soc_boot 3/3; phase3_all 20/20 (icache 7/7, dcache 8/8, cache_integration 5/5); soc_all 68/68 (crossbar 6, register_bank 6, axil_interconnect 4, sram_controller 7, dma 6, irq 5, timer 6, uart 11, spi 13, soc_boot 3, soc_periph 1). One lint fix applied to soc_addr_map_pkg.sv (UNUSEDPARAM guard for MMIO_BASE and region-bound constants) \u2014 no DUT behavioral change.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-06-19T00:04:00Z",
       "agent": "verification-orchestrator",
       "stage": "directed_tests",
@@ -968,17 +954,6 @@
       "constraint_ref": "fr_null_20260619_000400_00"
     },
     {
-      "timestamp": "2026-06-19T00:09:06Z",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Post-fix regression gate (fr_null_20260619_000400_00 found_wr/found_rd lowest-index capture): soc_all TESTS=70 PASS=70 FAIL=0 across 12 suites (crossbar 6/6 \u2014 test_arbitration_same_slave PASS 32ns no hang; register_bank 6/6; axil_interconnect 4/4; sram_controller 7/7; dma 6/6; irq 5/5; timer 6/6; uart 11/11; spi 13/13; soc_boot 3/3; soc_periph 1/1; soc_coherency 3/3). Standalone: soc_coherency 3/3, soc_periph 1/1, soc_boot 3/3. lint EXIT_CODE=0 (7 pre-existing baseline warnings only; 0 in axi4_crossbar.sv). 0 UVM FATAL, 0 UVM ERROR, 0 RTL bugs found.",
-      "constraint_ref": "fr_null_20260619_000400_00"
-    },
-    {
       "timestamp": "2026-06-19T06:50:00+07:00",
       "agent": "rtl-design-orchestrator",
       "stage": "rtl_coding",
@@ -987,6 +962,17 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "Fixed fr_null_20260619_000400_00: W_IDLE and R_IDLE capture loops now use found_wr/found_rd flag (lowest-index-first, matches aw_priority_winner/ar_priority_winner early-accept). Verilator -Wall: 0 errors, 0 new warnings.",
+      "constraint_ref": "fr_null_20260619_000400_00"
+    },
+    {
+      "timestamp": "2026-06-19T00:09:06Z",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Post-fix regression gate (fr_null_20260619_000400_00 found_wr/found_rd lowest-index capture): soc_all TESTS=70 PASS=70 FAIL=0 across 12 suites (crossbar 6/6 \u2014 test_arbitration_same_slave PASS 32ns no hang; register_bank 6/6; axil_interconnect 4/4; sram_controller 7/7; dma 6/6; irq 5/5; timer 6/6; uart 11/11; spi 13/13; soc_boot 3/3; soc_periph 1/1; soc_coherency 3/3). Standalone: soc_coherency 3/3, soc_periph 1/1, soc_boot 3/3. lint EXIT_CODE=0 (7 pre-existing baseline warnings only; 0 in axi4_crossbar.sv). 0 UVM FATAL, 0 UVM ERROR, 0 RTL bugs found.",
       "constraint_ref": "fr_null_20260619_000400_00"
     },
     {
@@ -1023,17 +1009,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-06-19T10:20:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "test_boot_sram_sentinels strengthened with DUT hardware SRAM backdoor readback (dut.u_soc.u_sram.mem[0]=0xDEADBEEF, mem[1]=0x12345678). Three fixes applied: (1) boot firmware now includes CSRRW x0,0x7C0,x0 (dcache_flush) before EBREAK so dirty D-cache lines are written back to SRAM before halt; (2) rv32i_model.py gained OP_SYSTEM handler (CSRRW no-op, EBREAK halt); (3) 20-cycle AXI burst settling wait before backdoor read. soc_boot TESTS=3 PASS=3 FAIL=0. No RTL changes.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-06-19T11:30:00+07:00",
       "agent": "verification-orchestrator",
       "stage": "regression_signoff",
@@ -1042,6 +1017,17 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "Phase 5 M9 pgf bead stress signoff (STRESS_ITER raised 6\u219210): soc_stress TESTS=1 PASS=1 FAIL=0. 10 outer iterations completed in 1,079,867 sim cycles / 262.0s wall-clock \u2014 exceeds pgf 1,000,000-cycle acceptance bar. Benchmarks (last iteration, unchanged from 6-iter run): CPU 32-word burst 2358 cycles; DMA mem\u2192mem 26587 cycles; GPU kernel+flush 50538 cycles; Timer CNT0 snap 0x00101897. All invariants held: FAIL_PC never committed, ITER_WI=10, DMA BUF_A==BUF_B, GPU SRC==DST==initial+STRESS_ITER, timer nonzero. Master mix (CPU burst/DMA mem\u2192mem/GPU kernel+coherency/UART/SPI/timer) and watchdog+integrity invariants unchanged. No RTL changes.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-19T10:20:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "test_boot_sram_sentinels strengthened with DUT hardware SRAM backdoor readback (dut.u_soc.u_sram.mem[0]=0xDEADBEEF, mem[1]=0x12345678). Three fixes applied: (1) boot firmware now includes CSRRW x0,0x7C0,x0 (dcache_flush) before EBREAK so dirty D-cache lines are written back to SRAM before halt; (2) rv32i_model.py gained OP_SYSTEM handler (CSRRW no-op, EBREAK halt); (3) 20-cycle AXI burst settling wait before backdoor read. soc_boot TESTS=3 PASS=3 FAIL=0. No RTL changes.",
       "constraint_ref": null
     },
     {
@@ -1134,182 +1120,6 @@
       "constraint_ref": "fr_null_20260620_123400_00"
     },
     {
-      "timestamp": "2026-06-21T07:43:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Added SRAM_MEM_WORDS parameter (default 1024) to soc_top and tb_soc_top; lint clean \u2014 0 new errors, 0 new warnings.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-21T09:30:10Z",
-      "agent": "firmware-orchestrator",
-      "stage": "bsp_development",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M10 bench scratch multi-slot append protocol: BENCH_SCRATCH_ADDR moved to 0x41C00 (1 KB region 0x41C00..0x41FFF); bench_init() added; bench_report() now appends to slot[count] (8 words/slot, max 31); __stack_top lowered to 0x41C00 in rv32i.ld; bench_init() called in all three mains. Build clean: hello/matmul/sweep zero -Wall/-Wextra warnings. All symbols below 0x41C00; sweep heap ends 0x122B0.",
-      "constraint_ref": "claude_verilog_test-kdj"
-    },
-    {
-      "timestamp": "2026-06-21T16:22:34.587702+07:00",
-      "agent": "firmware-orchestrator",
-      "stage": "bsp_development",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M10-A3 bench build fixed: -Wl,--no-warn-mismatch added to Makefile; all 3 programs (hello/matmul/sweep) build clean with zero -Wall/-Wextra warnings; all symbols <0x42000; __heap_start below __stack_top/BENCH_SCRATCH_ADDR 0x41F00.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-21T17:02:00+07:00",
-      "agent": "firmware-orchestrator",
-      "stage": "bsp_development",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "crt0.S halt sequence patched: sw a0->__result then csrw 0x7C0 (dcache_flush) + 2048-iter drain spin + fence + ebreak. Build clean: hello/matmul/sweep zero -Wall/-Wextra warnings. sweep.dis confirms 7c001073 + drain loop at 0x2044-0x2054 before ebreak at 0x205c. Unblocks harness bead e4f.",
-      "constraint_ref": "claude_verilog_test-kdj"
-    },
-    {
-      "timestamp": "2026-06-21T17:30:00+07:00",
-      "agent": "firmware-orchestrator",
-      "stage": "peripheral_drivers",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "sweep.c tuned for tractable Verilator sim-time: 8 sizes->7 (max 32KB, 8x L1 cliff visible), 4 passes->1 prime+1 measured, STRIDE capped at 1024 accesses. Build clean zero -Wall/-Wextra warnings. bss ends 0xA320, all symbols < 0x41C00. 14 records (7x2). Bead claude_verilog_test-kdj.",
-      "constraint_ref": "claude_verilog_test-kdj"
-    },
-    {
-      "timestamp": "2026-06-21T19:20:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M10 sweep benchmark complete: TESTS=2 PASS=2 (test_hello_sanity + test_sweep_l2_bench). 14 records: D$miss/1k-instr = 0.00 for <=4KB, jumps to 50.0 SEQ / 189-197 STRIDE for >=8KB. L1 capacity cliff confirmed at 4KB->8KB boundary. l2_bench_results.md written. Bead e4f closed.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T00:07:00.535048+00:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M11 PD synth-readiness RTL rewrites (Synlig/UHDM packed-2D conversion) verified functionally equivalent. lint: 0 errors, 7 pre-existing baseline warnings only. soc_all: TESTS=82 PASS=82 FAIL=0 across 14 suites after 3 TB-only fixes (tb_axi4_crossbar.sv unpacked->packed-2D internals; tb_axi_lite_interconnect.sv same; test_axil_interconnect.py BAD_HIGH 0x2000_7000->0x2000_8000 for Phase 7 PLL slot). No DUT RTL changes required. DUT RTL is safe to commit.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T00:19:15.239447+00:00",
-      "agent": "physical-design-orchestrator",
-      "stage": "floorplan",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "M11 synthesis PASS: 4170 cells / 184.55 um2 peripheral logic; cpu_top + gpu_top as black-box macros confirmed in netlist. Fixes: SYNLIG_DEFER=true, json_header_patched.py wired, hierarchy -check removed from synthesize.py. Next: full P&R run.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T00:20:12.798466+00:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Synlig UHDM intermediate-wire decoupling: all 11 submodule instances (u_cpu, u_gpu, u_dma, u_boot_rom, u_sram, u_periph_bridge, u_uart, u_spi, u_timer, u_irq_ctrl, u_pll_regs) in soc_top.sv now use named logic intermediates + assign bridges instead of indexed packed 2D array expressions in port connections; eliminates rtlil.cc:2150 assert(wire->name not empty). Verilator -Wall: 0 errors, 7 pre-existing baseline warnings only.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T05:50:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "rtl_coding",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Synlig/Surelog UHDM fix: all module-level unpacked arrays in axi4_crossbar.sv converted to packed 2D form (wstate_e[N_SLAVES-1:0], rstate_e[N_SLAVES-1:0], dwstate_e[N_MASTERS-1:0], drstate_e[N_MASTERS-1:0], and all logic [N-1:0][W-1:0] arb/capture/resolution arrays). Typedefs preserved; access syntax unchanged. Verilator 5.048 -Wall: 0 errors, 0 warnings on axi4_crossbar.sv; full make lint exits with 7 pre-existing baseline warnings only.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T06:26:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Synlig/UHDM soc_top.sv packed-2D fix: 66 module-level unpacked array declarations in soc_top.sv, 30 port declarations in axi4_crossbar.sv, and 20 port declarations in axi_lite_interconnect.sv converted to packed 2D form; generate port-bridge blocks replaced with direct whole-array assigns. Verilator 5.048 -Wall: 0 errors, 7 pre-existing baseline warnings (unchanged).",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T11:30:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Working-tree soc_top.sv (Synlig/UHDM intermediate-wire decoupling, 902 ins / 292 del) verified functionally equivalent. lint: 0 errors, 7 pre-existing baseline warnings (no new). soc_all: TESTS=82 PASS=82 FAIL=0 across 14 cocotb suites (crossbar 7/7, register_bank 6/6, axil 4/4, sram 8/8, dma 6/6, irq 5/5, timer 6/6, uart 11/11, spi 13/13, soc_boot 3/3, soc_periph 1/1, soc_coherency 3/3, soc_cpu_gpu 2/2, soc_pll 7/7). Top-level-wiring-critical suites all green. Safe to commit.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-22T14:03:50Z",
-      "agent": "physical-design-orchestrator",
-      "stage": "placement",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "tool_error",
-      "suggested_next_step": "proceed",
-      "reason": "Run 1 died at stage 29: PDN_MACRO_CONNECTIONS '.*u_sram.*' fatal exit \u2014 sram_controller flat-synthesized, not a hard macro. Fix: removed SRAM entry from PDN_MACRO_CONNECTIONS. Run 2 relaunched in tmux soc_pd.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-23T00:15:40.628955Z",
-      "agent": "physical-design-orchestrator",
-      "stage": "synthesis",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "sv2v frontend breakthrough: SYNLIG UHDM cannot synthesize this SoC (SYNLIG_DEFER=true drops peripheral FSMs, SYNLIG_DEFER=false crashes in UHDM). sv2v 0.0.13.1 converts all SoC SV to Verilog-2005; Yosys read_verilog produces 43546 DFFs + 110K cells. Run 13 (RUN_2026-06-23_06-51-22) actively synthesizing.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-23T11:13:31.320931Z",
-      "agent": "physical-design-orchestrator",
-      "stage": "synthesis",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "timing",
-      "suggested_next_step": "proceed",
-      "reason": "Run 13 WNS=-364 ps diagnosed as CTS dual-tree from create_generated_clock; fixes committed and run 14 launched with CTS + SDC + Makefile corrections",
-      "constraint_ref": "phase5_soc.sdc"
-    },
-    {
-      "timestamp": "2026-06-23T22:23:36.085992+00:00",
-      "agent": "physical-design-orchestrator",
-      "stage": "signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "power_area",
-      "suggested_next_step": "proceed",
-      "reason": "Run 14 complete (WNS=0, DRC=0, Util=65.6%) but 8.28M PSM-0069 PG violations from macro abstract LEFs lacking PORT/RECT geometry; fixed by adding M7 perimeter PORT/RECT rings to both CPU and GPU LEFs; Run 15 launched",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-06-24T16:05:00+07:00",
       "agent": "rtl-design-orchestrator",
       "stage": "lint_check",
@@ -1321,17 +1131,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-06-24T22:55:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-4 timer.sv: AXI4-Lite -> APB4 port swap complete. Standalone Verilator -Wall -Wno-IMPORTSTAR: 0 errors, 0 warnings. soc_top PINNOTFOUND on timer expected until PR-6 (ignored per spec).",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-06-24T23:05:00+07:00",
       "agent": "verification-orchestrator",
       "stage": "regression_signoff",
@@ -1340,83 +1139,6 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "APB migration PR-1 (bead o4p): apb4_register_bank TESTS=7 PASS=7 FAIL=0; axil_to_apb TESTS=6 PASS=6 FAIL=0. Both TB wrappers lint-clean (0 errors, 0 warnings). APB4 bank behaviorally equivalent to AXI-Lite bank (same register semantics, WMASK, pstrb, HW injection, OOR policy). No RTL bugs found.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:20:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-2: uart_controller.sv converted from AXI4-Lite slave to APB4 slave (apb4_register_bank, single-cycle APB access-phase snoop). Verilator 5.048 standalone: 0 errors, 0 warnings. make -C sim lint: 7 pre-existing baseline warnings only; all 19 errors are PINNOTFOUND in soc_top.sv (expected \u2014 PR-6 wires APB ports).",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:35:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-2 UART test port update: TESTS=11 PASS=11 FAIL=0. All 11 directed tests pass over APB4Master BFM with identical coverage to the AXI-Lite baseline (TX/RX FIFO, STATUS, baud, IRQ A2, framing error A3, 16x oversample RX A4, byte-lane snoop A1, wstrb=0 no-op). Lint 0 errors 0 warnings (uart_controller standalone with apb4_register_bank). soc_top PINNOTFOUND on UART APB ports is expected until PR-6.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:38:49.199117+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-3: spi_controller.sv converted from AXI4-Lite slave to APB4 slave. axi_pkg import removed; s_axil_* ports replaced with APB4 (psel/penable/pwrite/paddr/pwdata/pstrb/prdata/pready/pslverr); axi_lite_register_bank -> apb4_register_bank; two-channel AXI snoop replaced with combinational apb_access = psel & penable; pstrb_sel_byte direct (no capture regs). Verilator -Wall -Wno-IMPORTSTAR standalone (SPI_SOURCES): 0 errors, 0 warnings. soc_top PINNOTFOUND deferred to PR-6 per task scope.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:40:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-3 (bead 6vf): spi_controller.sv converted to APB4 slave. Lint: 0 errors, 0 warnings (verilator --lint-only -Wall -Wno-IMPORTSTAR --top-module spi_controller on SPI_SOURCES=apb4_register_bank.sv+spi_controller.sv). cocotb suite: TESTS=13 PASS=13 FAIL=0. All 13 tests green: test_reg_rw_wmask, test_status_reset, test_loopback_mode0-3, test_busy_asserts, test_irq_done, test_cs_n_follows_ctrl, test_clk_div_rate, test_real_miso_mode0, test_rx_fifo_overflow, test_byte_lane_snoop. APB4Master BFM (empty prefix, bare psel/penable/... ports) drives spi_controller directly. 0 RTL bugs found. No DUT changes.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:50:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-4 timer cocotb suite: TESTS=6 PASS=6 FAIL=0. Lint clean (0 errors, 0 warnings). All 6 directed tests green: rw_roundtrip, counter_increments (delta=22), prescaler (delta=10/40 clks exact), irq_on_compare (count=7), auto_clear (irq_o=0 count=5), disable_freezes_counter (frozen at count=32). APB4Master BFM with bare prefix works; dut.count_q/irq_o internal signal access confirmed. No RTL bugs found. DUT RTL unchanged. Commit a5a58a8.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:55:00+07:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-5: interrupt_controller.sv AXI4-Lite\u2192APB4 complete. Standalone verilator -Wall -Wno-IMPORTSTAR: 0 errors, 0 warnings. make -C sim lint: 0 errors, 7 pre-existing baseline warnings only (DECLFILENAME x1, UNUSEDPARAM x3, BLKSEQ x3). soc_top PINNOTFOUND (19) expected \u2014 deferred to PR-6. TB: test_irq_ctrl.py BFM swapped to APB4Master, Makefile IRQ_SOURCES updated.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-24T23:59:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-5 IRQ suite (bead claude_verilog_test-jxn): irq_lint 0 errors 0 warnings; TESTS=5 PASS=5 FAIL=0 (test_mask_rw, test_status_mirror, test_masked_pending, test_per_source_sweep, test_multi_source_or). interrupt_controller.sv AXI4-Lite\u2192APB4 migration verified functionally equivalent to prior AXI4-Lite version (M4 irq 5/5 2026-06-01). No RTL bugs found. DUT RTL unchanged.",
       "constraint_ref": null
     },
     {
@@ -1453,14 +1175,14 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-06-25T01:08:59.406205+07:00",
+      "timestamp": "2026-06-25T06:00:00+07:00",
       "agent": "verification-orchestrator",
       "stage": "regression_signoff",
       "decision": "proceed",
       "confidence": "high",
       "failure_class": "none",
       "suggested_next_step": "proceed",
-      "reason": "APB migration PR-7 1M-cycle SoC stress PASS (feat/apb-mig-7-soctop commit 646624b): TESTS=1 PASS=1 FAIL=0. 10/10 outer iterations completed in 1,080,111 sim cycles / 257.7s wall-clock. UART/SPI/Timer/IRQ/PLL now routed through axil_to_apb->apb_interconnect APB4 subtree. Benchmarks (last iter): DMA mem->mem 26587 cycles; GPU kernel+flush 50538 cycles; Timer CNT0 snap 0x000ff926. FAIL_PC never committed. 0 UVM FATAL. 0 UVM ERROR. soc_all 95/95 + 1M-cycle stress clean -> APB migration fully signed off.",
+      "reason": "APB migration PR-7 integration gate: soc_all TESTS=95 PASS=95 FAIL=0 (17 suites). lint 0 errors 7 pre-existing baseline warnings. Makefile wiring fixed (SOC_BOOT_SOURCES/PLL_SOURCES updated for deleted pll_axil_regs.sv + 3 new APB files). axil_interconnect TB/test updated for 3-slave AXI-Lite ring (was 6-slave). No DUT RTL bugs found. APB migration PR-7 functionally complete.",
       "constraint_ref": null
     },
     {
@@ -1472,17 +1194,6 @@
       "failure_class": "none",
       "suggested_next_step": "proceed",
       "reason": "soc_bus wrapper (bead 997): 5 bus modules consolidated into rtl/soc/soc_bus.sv; soc_top -91 lines; make lint 0 errors 7 pre-existing baseline warnings.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-06-25T06:00:00+07:00",
-      "agent": "verification-orchestrator",
-      "stage": "regression_signoff",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "suggested_next_step": "proceed",
-      "reason": "APB migration PR-7 integration gate: soc_all TESTS=95 PASS=95 FAIL=0 (17 suites). lint 0 errors 7 pre-existing baseline warnings. Makefile wiring fixed (SOC_BOOT_SOURCES/PLL_SOURCES updated for deleted pll_axil_regs.sv + 3 new APB files). axil_interconnect TB/test updated for 3-slave AXI-Lite ring (was 6-slave). No DUT RTL bugs found. APB migration PR-7 functionally complete.",
       "constraint_ref": null
     },
     {
@@ -1847,18 +1558,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-08-02T02:02:44.967986+00:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "rtl_coding",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "PR #132 CodeRabbit doc finding on apb_cdc_bridge.sv:275 (m_rst_n_s availability-gating exception) resolved as documentation: traced the race cycle-by-cycle, confirmed benign/bounded (S_WAIT bounded exit, no fabricated destination write via m_rst_sync_n gating, window == SYNC_STAGES_TO_S s_clk_i cycles); added explicit exception documentation + tightened m_rst_n_i minimum-low-width caller contract. lint_soc 0 errors/7 baseline warnings, apb_cdc_bridge_lint 0/0, apb_cdc_bridge cocotb 19/19.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-08-02T07:45:57.977019+07:00",
       "agent": "rtl-design-orchestrator",
       "stage": "rtl_coding",
@@ -1868,6 +1567,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "proceed",
       "reason": "Fixed a confirmed availability bug in rtl/soc/apb_cdc_bridge.sv (CodeRabbit finding on PR #132, branch feat/cpu-domain-cdc-gh93, independently verified): s_rst_sync_n was rooted in rst_both_n = s_rst_n_i & m_rst_n_i, so an APB access to the CPU-domain PLL2 window while m_rst_n_i alone was asserted held the SOURCE FSM in S_IDLE forever, wedging the entire fabric APB tree (UART/SPI/timer/IRQ/PMU/both PLL blocks) until a full SoC reset -- a held-in-reset FSM cannot even emit an error response, so the fix required a reset-structure change, not a new state transition. Fix: s_rst_sync_n now roots on s_rst_n_i only; m_rst_sync_n deliberately stays on rst_both_n (still required to keep req_seen_q/req_toggle_q toggle-parity consistent across an s-only reset -- a fully-decoupled alternative was analysed and rejected for reproducing a silent-drop hang); a new active-high m_rst_n_i status synchronised into the source domain (cdc_2ff_sync) gates request forwarding, bounds S_WAIT, and continuously clamps req_toggle_q to 0 while the destination is observed in reset, closing the fabricated-write hazard. verilator --lint-only: 0 errors, 0 warnings (apb_cdc_bridge_lint); lint_soc baseline unchanged (7 expected warnings). apb_cdc_bridge suite: 14/15 -- test_reset_mid_transaction_m_side now fails BY DESIGN (asserts s_pslverr==0 after an m-only reset, encoding the old silent-drop/hang semantics this fix replaces); left untouched per scope (no test edits), flagged to verification-orchestrator to update. Touched rtl/soc/apb_cdc_bridge.sv only, per explicit scope -- no other files modified.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-08-02T02:02:44.967986+00:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "rtl_coding",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "PR #132 CodeRabbit doc finding on apb_cdc_bridge.sv:275 (m_rst_n_s availability-gating exception) resolved as documentation: traced the race cycle-by-cycle, confirmed benign/bounded (S_WAIT bounded exit, no fabricated destination write via m_rst_sync_n gating, window == SYNC_STAGES_TO_S s_clk_i cycles); added explicit exception documentation + tightened m_rst_n_i minimum-low-width caller contract. lint_soc 0 errors/7 baseline warnings, apb_cdc_bridge_lint 0/0, apb_cdc_bridge cocotb 19/19.",
       "constraint_ref": null
     },
     {
@@ -1907,6 +1618,281 @@
       "constraint_ref": null
     },
     {
+      "timestamp": "2026-06-24T22:55:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-4 timer.sv: AXI4-Lite -> APB4 port swap complete. Standalone Verilator -Wall -Wno-IMPORTSTAR: 0 errors, 0 warnings. soc_top PINNOTFOUND on timer expected until PR-6 (ignored per spec).",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:20:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-2: uart_controller.sv converted from AXI4-Lite slave to APB4 slave (apb4_register_bank, single-cycle APB access-phase snoop). Verilator 5.048 standalone: 0 errors, 0 warnings. make -C sim lint: 7 pre-existing baseline warnings only; all 19 errors are PINNOTFOUND in soc_top.sv (expected \u2014 PR-6 wires APB ports).",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:35:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-2 UART test port update: TESTS=11 PASS=11 FAIL=0. All 11 directed tests pass over APB4Master BFM with identical coverage to the AXI-Lite baseline (TX/RX FIFO, STATUS, baud, IRQ A2, framing error A3, 16x oversample RX A4, byte-lane snoop A1, wstrb=0 no-op). Lint 0 errors 0 warnings (uart_controller standalone with apb4_register_bank). soc_top PINNOTFOUND on UART APB ports is expected until PR-6.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:38:49.199117+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-3: spi_controller.sv converted from AXI4-Lite slave to APB4 slave. axi_pkg import removed; s_axil_* ports replaced with APB4 (psel/penable/pwrite/paddr/pwdata/pstrb/prdata/pready/pslverr); axi_lite_register_bank -> apb4_register_bank; two-channel AXI snoop replaced with combinational apb_access = psel & penable; pstrb_sel_byte direct (no capture regs). Verilator -Wall -Wno-IMPORTSTAR standalone (SPI_SOURCES): 0 errors, 0 warnings. soc_top PINNOTFOUND deferred to PR-6 per task scope.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:40:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-3 (bead 6vf): spi_controller.sv converted to APB4 slave. Lint: 0 errors, 0 warnings (verilator --lint-only -Wall -Wno-IMPORTSTAR --top-module spi_controller on SPI_SOURCES=apb4_register_bank.sv+spi_controller.sv). cocotb suite: TESTS=13 PASS=13 FAIL=0. All 13 tests green: test_reg_rw_wmask, test_status_reset, test_loopback_mode0-3, test_busy_asserts, test_irq_done, test_cs_n_follows_ctrl, test_clk_div_rate, test_real_miso_mode0, test_rx_fifo_overflow, test_byte_lane_snoop. APB4Master BFM (empty prefix, bare psel/penable/... ports) drives spi_controller directly. 0 RTL bugs found. No DUT changes.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:50:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-4 timer cocotb suite: TESTS=6 PASS=6 FAIL=0. Lint clean (0 errors, 0 warnings). All 6 directed tests green: rw_roundtrip, counter_increments (delta=22), prescaler (delta=10/40 clks exact), irq_on_compare (count=7), auto_clear (irq_o=0 count=5), disable_freezes_counter (frozen at count=32). APB4Master BFM with bare prefix works; dut.count_q/irq_o internal signal access confirmed. No RTL bugs found. DUT RTL unchanged. Commit a5a58a8.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:55:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-5: interrupt_controller.sv AXI4-Lite\u2192APB4 complete. Standalone verilator -Wall -Wno-IMPORTSTAR: 0 errors, 0 warnings. make -C sim lint: 0 errors, 7 pre-existing baseline warnings only (DECLFILENAME x1, UNUSEDPARAM x3, BLKSEQ x3). soc_top PINNOTFOUND (19) expected \u2014 deferred to PR-6. TB: test_irq_ctrl.py BFM swapped to APB4Master, Makefile IRQ_SOURCES updated.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-24T23:59:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-5 IRQ suite (bead claude_verilog_test-jxn): irq_lint 0 errors 0 warnings; TESTS=5 PASS=5 FAIL=0 (test_mask_rw, test_status_mirror, test_masked_pending, test_per_source_sweep, test_multi_source_or). interrupt_controller.sv AXI4-Lite\u2192APB4 migration verified functionally equivalent to prior AXI4-Lite version (M4 irq 5/5 2026-06-01). No RTL bugs found. DUT RTL unchanged.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-25T01:08:59.406205+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "APB migration PR-7 1M-cycle SoC stress PASS (feat/apb-mig-7-soctop commit 646624b): TESTS=1 PASS=1 FAIL=0. 10/10 outer iterations completed in 1,080,111 sim cycles / 257.7s wall-clock. UART/SPI/Timer/IRQ/PLL now routed through axil_to_apb->apb_interconnect APB4 subtree. Benchmarks (last iter): DMA mem->mem 26587 cycles; GPU kernel+flush 50538 cycles; Timer CNT0 snap 0x000ff926. FAIL_PC never committed. 0 UVM FATAL. 0 UVM ERROR. soc_all 95/95 + 1M-cycle stress clean -> APB migration fully signed off.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-21T07:43:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Added SRAM_MEM_WORDS parameter (default 1024) to soc_top and tb_soc_top; lint clean \u2014 0 new errors, 0 new warnings.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-21T09:30:10Z",
+      "agent": "firmware-orchestrator",
+      "stage": "bsp_development",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M10 bench scratch multi-slot append protocol: BENCH_SCRATCH_ADDR moved to 0x41C00 (1 KB region 0x41C00..0x41FFF); bench_init() added; bench_report() now appends to slot[count] (8 words/slot, max 31); __stack_top lowered to 0x41C00 in rv32i.ld; bench_init() called in all three mains. Build clean: hello/matmul/sweep zero -Wall/-Wextra warnings. All symbols below 0x41C00; sweep heap ends 0x122B0.",
+      "constraint_ref": "claude_verilog_test-kdj"
+    },
+    {
+      "timestamp": "2026-06-21T16:22:34.587702+07:00",
+      "agent": "firmware-orchestrator",
+      "stage": "bsp_development",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M10-A3 bench build fixed: -Wl,--no-warn-mismatch added to Makefile; all 3 programs (hello/matmul/sweep) build clean with zero -Wall/-Wextra warnings; all symbols <0x42000; __heap_start below __stack_top/BENCH_SCRATCH_ADDR 0x41F00.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-21T17:02:00+07:00",
+      "agent": "firmware-orchestrator",
+      "stage": "bsp_development",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "crt0.S halt sequence patched: sw a0->__result then csrw 0x7C0 (dcache_flush) + 2048-iter drain spin + fence + ebreak. Build clean: hello/matmul/sweep zero -Wall/-Wextra warnings. sweep.dis confirms 7c001073 + drain loop at 0x2044-0x2054 before ebreak at 0x205c. Unblocks harness bead e4f.",
+      "constraint_ref": "claude_verilog_test-kdj"
+    },
+    {
+      "timestamp": "2026-06-21T17:30:00+07:00",
+      "agent": "firmware-orchestrator",
+      "stage": "peripheral_drivers",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "sweep.c tuned for tractable Verilator sim-time: 8 sizes->7 (max 32KB, 8x L1 cliff visible), 4 passes->1 prime+1 measured, STRIDE capped at 1024 accesses. Build clean zero -Wall/-Wextra warnings. bss ends 0xA320, all symbols < 0x41C00. 14 records (7x2). Bead claude_verilog_test-kdj.",
+      "constraint_ref": "claude_verilog_test-kdj"
+    },
+    {
+      "timestamp": "2026-06-21T19:20:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M10 sweep benchmark complete: TESTS=2 PASS=2 (test_hello_sanity + test_sweep_l2_bench). 14 records: D$miss/1k-instr = 0.00 for <=4KB, jumps to 50.0 SEQ / 189-197 STRIDE for >=8KB. L1 capacity cliff confirmed at 4KB->8KB boundary. l2_bench_results.md written. Bead e4f closed.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T00:07:00.535048+00:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M11 PD synth-readiness RTL rewrites (Synlig/UHDM packed-2D conversion) verified functionally equivalent. lint: 0 errors, 7 pre-existing baseline warnings only. soc_all: TESTS=82 PASS=82 FAIL=0 across 14 suites after 3 TB-only fixes (tb_axi4_crossbar.sv unpacked->packed-2D internals; tb_axi_lite_interconnect.sv same; test_axil_interconnect.py BAD_HIGH 0x2000_7000->0x2000_8000 for Phase 7 PLL slot). No DUT RTL changes required. DUT RTL is safe to commit.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T00:19:15.239447+00:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "floorplan",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "M11 synthesis PASS: 4170 cells / 184.55 um2 peripheral logic; cpu_top + gpu_top as black-box macros confirmed in netlist. Fixes: SYNLIG_DEFER=true, json_header_patched.py wired, hierarchy -check removed from synthesize.py. Next: full P&R run.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T00:20:12.798466+00:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Synlig UHDM intermediate-wire decoupling: all 11 submodule instances (u_cpu, u_gpu, u_dma, u_boot_rom, u_sram, u_periph_bridge, u_uart, u_spi, u_timer, u_irq_ctrl, u_pll_regs) in soc_top.sv now use named logic intermediates + assign bridges instead of indexed packed 2D array expressions in port connections; eliminates rtlil.cc:2150 assert(wire->name not empty). Verilator -Wall: 0 errors, 7 pre-existing baseline warnings only.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T05:50:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "rtl_coding",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Synlig/Surelog UHDM fix: all module-level unpacked arrays in axi4_crossbar.sv converted to packed 2D form (wstate_e[N_SLAVES-1:0], rstate_e[N_SLAVES-1:0], dwstate_e[N_MASTERS-1:0], drstate_e[N_MASTERS-1:0], and all logic [N-1:0][W-1:0] arb/capture/resolution arrays). Typedefs preserved; access syntax unchanged. Verilator 5.048 -Wall: 0 errors, 0 warnings on axi4_crossbar.sv; full make lint exits with 7 pre-existing baseline warnings only.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T06:26:00+07:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "lint_check",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Synlig/UHDM soc_top.sv packed-2D fix: 66 module-level unpacked array declarations in soc_top.sv, 30 port declarations in axi4_crossbar.sv, and 20 port declarations in axi_lite_interconnect.sv converted to packed 2D form; generate port-bridge blocks replaced with direct whole-array assigns. Verilator 5.048 -Wall: 0 errors, 7 pre-existing baseline warnings (unchanged).",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T11:30:00+07:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Working-tree soc_top.sv (Synlig/UHDM intermediate-wire decoupling, 902 ins / 292 del) verified functionally equivalent. lint: 0 errors, 7 pre-existing baseline warnings (no new). soc_all: TESTS=82 PASS=82 FAIL=0 across 14 cocotb suites (crossbar 7/7, register_bank 6/6, axil 4/4, sram 8/8, dma 6/6, irq 5/5, timer 6/6, uart 11/11, spi 13/13, soc_boot 3/3, soc_periph 1/1, soc_coherency 3/3, soc_cpu_gpu 2/2, soc_pll 7/7). Top-level-wiring-critical suites all green. Safe to commit.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-22T14:03:50Z",
+      "agent": "physical-design-orchestrator",
+      "stage": "placement",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "tool_error",
+      "suggested_next_step": "proceed",
+      "reason": "Run 1 died at stage 29: PDN_MACRO_CONNECTIONS '.*u_sram.*' fatal exit \u2014 sram_controller flat-synthesized, not a hard macro. Fix: removed SRAM entry from PDN_MACRO_CONNECTIONS. Run 2 relaunched in tmux soc_pd.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-23T00:15:40.628955Z",
+      "agent": "physical-design-orchestrator",
+      "stage": "synthesis",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "suggested_next_step": "proceed",
+      "reason": "sv2v frontend breakthrough: SYNLIG UHDM cannot synthesize this SoC (SYNLIG_DEFER=true drops peripheral FSMs, SYNLIG_DEFER=false crashes in UHDM). sv2v 0.0.13.1 converts all SoC SV to Verilog-2005; Yosys read_verilog produces 43546 DFFs + 110K cells. Run 13 (RUN_2026-06-23_06-51-22) actively synthesizing.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-06-23T11:13:31.320931Z",
+      "agent": "physical-design-orchestrator",
+      "stage": "synthesis",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "timing",
+      "suggested_next_step": "proceed",
+      "reason": "Run 13 WNS=-364 ps diagnosed as CTS dual-tree from create_generated_clock; fixes committed and run 14 launched with CTS + SDC + Makefile corrections",
+      "constraint_ref": "phase5_soc.sdc"
+    },
+    {
+      "timestamp": "2026-06-23T22:23:36.085992+00:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "power_area",
+      "suggested_next_step": "proceed",
+      "reason": "Run 14 complete (WNS=0, DRC=0, Util=65.6%) but 8.28M PSM-0069 PG violations from macro abstract LEFs lacking PORT/RECT geometry; fixed by adding M7 perimeter PORT/RECT rings to both CPU and GPU LEFs; Run 15 launched",
+      "constraint_ref": null
+    },
+    {
       "timestamp": "2026-08-15T00:18:28.365154+00:00",
       "agent": "physical-design-orchestrator",
       "stage": "signoff",
@@ -1943,18 +1929,6 @@
       "constraint_ref": null
     },
     {
-      "timestamp": "2026-09-09T14:05:17.405486+00:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "Bead claude_verilog_test-nan (async_axi_fifo reversed-ratio stall) investigated via a temporary diagnostic module and internal signal tracing (not committed): root-caused to a testbench release-write synchronisation artifact in the diagnostic harness, not a DUT bug -- synchronising the release to a clean s_clk edge resolves it exactly. No fix_request filed; 26/26 test_async_axi_fifo baseline unaffected.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-09-09T20:51:29.213983+07:00",
       "agent": "physical-design-orchestrator",
       "stage": "routing",
@@ -1964,6 +1938,18 @@
       "retry_strategy": "refine",
       "suggested_next_step": "proceed",
       "reason": "Session serviced beads e69/gyx/ocm/zwc against the first-ever passing ASAP7 detailed-routing run (RUN_2026-09-09_14-56-03). Fixed+verified zwc (sta pinned to 2.6.0 via pnr/Makefile shim). Confirmed e69 CPU block is real (61MB SPEF, STAPostPNR consumed it) with GPU/SoC still pending their own full runs. Triaged the 2045 residual DRC violations by rule and quantified the DRC-vs-memory/runtime tradeoff (2045@12GiB/3h25m complete vs 43@13GiB/8h41m incomplete). gyx remains OPEN: analyze_power_grid's PSM-0069 connectivity failure persists on the new OpenROAD 26Q2 toolchain (a shallower positive reading was a false negative caused by an earlier, distinct PSM-0021 zero-resistance abort on M1/M4, now root-caused to a tech-LEF/LAYERS_RC gap). No new full LibreLane flow was launched this session.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-09-09T14:05:17.405486+00:00",
+      "agent": "verification-orchestrator",
+      "stage": "directed_tests",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Bead claude_verilog_test-nan (async_axi_fifo reversed-ratio stall) investigated via a temporary diagnostic module and internal signal tracing (not committed): root-caused to a testbench release-write synchronisation artifact in the diagnostic harness, not a DUT bug -- synchronising the release to a clean s_clk edge resolves it exactly. No fix_request filed; 26/26 test_async_axi_fifo baseline unaffected.",
       "constraint_ref": null
     },
     {
@@ -2375,78 +2361,6 @@
       "constraint_ref": "power.ir_drop_pct_max"
     },
     {
-      "timestamp": "2026-12-23T22:37:36+08:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "design_input_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32 sram_obs on the CPU cache SRAMs: check_design_inputs on rtl/filelist/cpu_top.f gave 0 errors and 0 warnings (30 sources).",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-12-23T22:37:36+08:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "lint_check",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32: Verilator lint of rv32i_cpu_top, both SRAM arms, 0 errors and the same warning set as before the change.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-12-23T22:37:36+08:00",
-      "agent": "rtl-design-orchestrator",
-      "stage": "synth_check",
-      "decision": "proceed",
-      "confidence": "medium",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32: sv2v+Yosys keeps 10 sram_obs instances and 110 flops (5299 to 5409), none without keep; STA, area and cocotb regression NOT RUN, verification is next.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-12-23T23:34:44+08:00",
-      "agent": "verification-orchestrator",
-      "stage": "test_planning",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32 sram_obs on the CPU cache SRAMs (scoped step): every-cycle pin-to-obs_q check in functional and BIST mode, 16 wiring mutants, Sky130-arm equivalence regression. The rtl.unverified cdc entry for sram_obs cannot be closed by functional simulation and still needs a CDC tool run.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-12-23T23:34:44+08:00",
-      "agent": "verification-orchestrator",
-      "stage": "uvm_tb_build",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "mbist_cpu_macro extended with a pin sampler per cache macro and an AXI memory model; Verilator -Wall lint clean.",
-      "constraint_ref": null
-    },
-    {
-      "timestamp": "2026-12-23T23:34:44+08:00",
-      "agent": "verification-orchestrator",
-      "stage": "directed_tests",
-      "decision": "proceed",
-      "confidence": "high",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32: mbist_cpu_macro 10/10, 16/16 wiring mutants killed, CPU/cache cocotb 193/193 and 8 SoC suites 35/36 in the Sky130 arm. The one failure (soc_jtag MBIST test, which assumes an arm with no macro) also fails on origin/main in that arm. SoC suites used a scratch copy with a Sky130 SRAM backdoor path. Full soc_all_ci and signoff NOT RUN.",
-      "constraint_ref": null
-    },
-    {
       "timestamp": "2026-12-24T21:10:35+08:00",
       "agent": "dft-orchestrator",
       "stage": "atpg",
@@ -2457,18 +2371,6 @@
       "suggested_next_step": "escalate",
       "reason": "Scoped fix of the cut accounting, no new ATPG: fabric audited stuck-at test coverage 98.51 % (98.37 to 98.64) with the dropped faults, below 99.0 %; 97.63 % if excluded flops are also controllable; CPU macro alone 99.85 % (SRAM-pin observability caveat 96.40 % still open). Owner must decide the counting rule and the recovery (observe or scan the excluded and hold-masked captures).",
       "constraint_ref": "dft.saf_coverage_pct"
-    },
-    {
-      "timestamp": "2026-12-24T22:00:45+08:00",
-      "agent": "physical-design-orchestrator",
-      "stage": "routing",
-      "decision": "proceed",
-      "confidence": "medium",
-      "failure_class": "none",
-      "retry_strategy": "none",
-      "suggested_next_step": "proceed",
-      "reason": "j41m.32/16bm: CVT_SCAN_REORDER on for the CPU macro; local trial to first global routing gives overflow 0 (both off 2249, with CVT_OBS_PLACE also 459), chain checker 0 edge hops, 5409 scan flops. Detailed routing, DRC, LVS, sign-off STA and the harden NOT RUN.",
-      "constraint_ref": null
     }
   ],
   "fix_requests": [

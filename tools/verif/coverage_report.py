@@ -157,7 +157,9 @@ INFORMATIONAL_TREES = ("rtl/cpu", "rtl/mem", "rtl/gpu")
 # default (GateConfig.line_trees) is empty so a caller opts in explicitly.
 LINE_GATED_TREES = INFORMATIONAL_TREES
 # Behavioural SRAM models are simulation stand-ins for hard macros, not design logic.
-EXCLUDED_BASENAME = re.compile(r"^(sram_1rw_|sky130_sram_)")
+# boot_rom_image is generated constants: it has no line and no control signal to measure. Its test bench and
+# check_boot_rom_netlist.py compare all of its words with the image.
+EXCLUDED_BASENAME = re.compile(r"^(sram_1rw_|sky130_sram_|boot_rom_image\.sv$)")
 EXCLUDED_PREFIXES = ("tb/", "sim/")
 
 KINDS = ("line", "toggle", "any")

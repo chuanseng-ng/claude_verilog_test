@@ -41,23 +41,19 @@ sys.modules["soc_shards"] = ss
 _SPEC.loader.exec_module(ss)
 
 DEFAULT_MAKEFILE_TEXT = (REPO_ROOT / "tb" / "cocotb" / "soc" / "Makefile").read_text()
-# The eight heaviest sharding units, one per shard.  soc_multiclock dropped out when shm5 (#314)
-# split test_load_verify_8n1_back_to_back into its own soc_uart_boot slice (~760 s instrumented).
-HEAVY = [
-    "i2c",
-    "soc_integration",
-    "soc_cpu_gpu",
-    "soc_coherency",
-    "soc_uart_boot:TESTCASE=test_load_verify_jump_and_run",
-    "soc_uart_boot:TESTCASE=test_load_verify_8n1_back_to_back",
-    "soc_uart_boot:TESTCASE=test_bad_crc_is_nakked_and_memory_untouched,"
-    "test_refusals_nak_with_the_right_code,test_banner_and_info_default_115200_at_50mhz",
-    "soc_uart_boot:TESTCASE=test_table_sum_is_independent,test_banner_and_info_sim_divisor,"
-    "test_oversized_length_nak_then_resync,test_truncated_frame_times_out_and_recovers,"
-    "test_line_noise_before_sof_is_ignored,test_autoboot_runs_preloaded_image,"
-    "test_autoboot_refuses_empty_sram_and_stays_serviceable",
-]
 NSHARDS = 8
+# The test file of each suite in SOC_CI_SPLITS.
+SPLIT_MODULES = {
+    "soc_uart_boot": "test_uart_boot",
+    "soc_boot_rom_flash": "test_boot_rom_flash",
+    "soc_pmu_iso_ack": "test_soc_pmu_iso_ack",
+}
+
+
+def _run_s(suite: str, weights: dict) -> float:
+    """Run time of one sharding unit in the cost model."""
+    entry = weights["suites"].get(suite, {})
+    return float(entry.get("run_s", weights["default_run_s"]))
 
 
 @pytest.fixture(scope="module")
@@ -100,8 +96,10 @@ def test_makefile_list_is_sane(suites: list[str]) -> None:
     # The argument-carrying entry stays ONE word.
     assert "sram_controller:SRAM_TARGET=sky130" in suites
     assert all(" " not in s for s in suites)
-    for s in HEAVY:
+    for s in ("i2c", "soc_integration", "soc_cpu_gpu", "soc_coherency"):
         assert s in suites
+    for s in SPLIT_MODULES:
+        assert s not in suites and any(u.startswith(f"{s}:TESTCASE=") for u in suites)
 
 
 def test_weights_name_only_real_suites(suites: list[str], weights: dict) -> None:
@@ -134,7 +132,8 @@ def test_assign_is_deterministic(suites: list[str], weights: dict) -> None:
 def test_heavy_suites_are_in_different_shards(suites: list[str], weights: dict) -> None:
     shards = ss.assign(suites, NSHARDS, weights)
     where = {s: k for k, m in enumerate(shards) for s in m}
-    assert len({where[s] for s in HEAVY}) == len(HEAVY)
+    heavy = sorted(suites, key=lambda s: -_run_s(s, weights))[:NSHARDS]
+    assert len({where[s] for s in heavy}) == NSHARDS
 
 
 def test_shards_are_balanced(suites: list[str], weights: dict) -> None:
@@ -365,7 +364,7 @@ def test_every_split_covers_each_cocotb_test_exactly_once(plain_suites: list[str
     assert "soc_uart_boot" in splits
     for suite, slices in splits.items():
         assert suite in plain_suites
-        module = {"soc_uart_boot": "test_uart_boot"}[suite]
+        module = SPLIT_MODULES[suite]
         src = (SOC_DIR / f"{module}.py").read_text()
         tests = re.findall(r"@cocotb\.test\([^)]*\)\s*\nasync def (\w+)", src)
         assert tests, f"no @cocotb.test found in {module}.py"
@@ -419,15 +418,15 @@ def test_plain_weights_are_a_different_cost_model(weights: dict, plain_weights: 
     assert 1.5 < inst / plain < 20, (inst, plain)
 
 
-def test_plain_shards_are_balanced_and_split_the_uart_boot_slices(
+def test_plain_shards_are_balanced_and_spread_the_heaviest_units(
     suites: list[str], plain_weights: dict
 ) -> None:
     shards = ss.assign(suites, COCOTB_NSHARDS, plain_weights)
     loads = ss.shard_loads(shards, plain_weights)
     assert max(loads) / min(loads) < 1.1, loads
     where = {s: k for k, m in enumerate(shards) for s in m}
-    uart = [u for u in suites if u.startswith("soc_uart_boot:")]
-    assert len({where[u] for u in uart}) == len(uart), "uart_boot slices must not share a shard"
+    heavy = sorted(suites, key=lambda s: -_run_s(s, plain_weights))[:COCOTB_NSHARDS]
+    assert len({where[u] for u in heavy}) == COCOTB_NSHARDS, "the heaviest units share a shard"
     assert ss.check_union(suites, {f"s{k}": m for k, m in enumerate(shards)}) == []
 
 

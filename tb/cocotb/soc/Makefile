@@ -108,6 +108,7 @@ L2A_SOURCES = \
 BOOTROM_SOURCES = \
 	$(RTL)/soc/axi_pkg.sv \
 	$(RTL)/soc/soc_addr_map_pkg.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv
 
 DMA_SOURCES = \
@@ -564,6 +565,7 @@ PLL_SOURCES = \
 	$(RTL)/soc/axi_lite_interconnect.sv \
 	$(RTL)/soc/axi_lite_register_bank.sv \
 	$(RTL)/soc/sram_controller.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv \
 	$(RTL)/soc/axi4_to_axilite.sv \
 	$(RTL)/soc/axilite_to_axi4.sv \
@@ -662,6 +664,7 @@ SOC_BOOT_SOURCES = \
 	$(RTL)/soc/axi_lite_interconnect.sv \
 	$(RTL)/soc/axi_lite_register_bank.sv \
 	$(RTL)/soc/sram_controller.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv \
 	$(RTL)/soc/axi4_to_axilite.sv \
 	$(RTL)/soc/axilite_to_axi4.sv \
@@ -863,7 +866,7 @@ define check_for_results_file
     @$(or $(SIM_PYTHON3),python3) $(PROJ_ROOT)/tools/verif/check_cocotb_results.py $(COCOTB_RESULTS_FILE) || (echo "ERROR: cocotb recorded failures (bead p6t8: cocotb itself cannot set an exit code)" >&2 && exit 1)
 endef
 
-.PHONY: axi4_to_axilite axilite_to_axi4 boot_rom crossbar register_bank axil_interconnect axil_apb_fabric axil_apb_fabric_lint sram_controller dma dma_lint timer timer_lint irq irq_lint uart uart_lint spi spi_lint soc_boot soc_periph soc_coherency soc_cpu_gpu soc_stress soc_pll soc_pll_lint soc_all soc_all_ci verilator_lint soc_boot_lint l2_bench l2_bench_lint apb4_register_bank apb4_register_bank_lint axil_to_apb axil_to_apb_lint pmu pmu_lint pmu_guard_neg async_axi_fifo async_axi_fifo_lint soc_multiclock soc_multiclock_reset soc_pll_multiclock soc_dft_scan soc_scan_en_gate apb_cdc_bridge apb_cdc_bridge_lint apb_cdc_bridge_skew apb_cdc_bridge_skew_lint soc_pmu_multiclock soc_integration cdc_reset_sync_scan cdc_reset_sync_scan_lint cdc_sync cdc_sync_lint sram_obs sram_obs_lint sram_obs_sim sram_obs_guard_neg sram_bypass sram_bypass_lint sram_bypass_sim cdc_sync_stages1_neg cdc_gray_fifo cdc_gray_fifo_sim cdc_gray_fifo_lint cdc_gray_fifo_depth_guard_neg periph_sync_stages clock_gate_scan clock_gate_scan_lint dft_muxes dft_muxes_lint jtag_tap jtag_tap_lint mbist_ctrl mbist_ctrl_lint mbist_tap mbist_tap_lint mbist_soc_slice mbist_soc_slice_lint mbist_fi_equiv mbist_fi_equiv_lint mbist_fi_equiv_1k mbist_fi_equiv_1k_lint mbist_cpu_macro mbist_cpu_macro_lint dft_clk_switch dft_clk_switch_lint dft_clk_switch_plainmux dft_ctrl dft_ctrl_lint soc_jtag gpio gpio_lint soc_gpio gpio_driver apb_interconnect apb_interconnect_lint pwm pwm_lint soc_pwm wdt wdt_lint soc_wdt trng trng_lint soc_trng i2c i2c_lint soc_i2c crypto crypto_lint soc_crypto npu npu_lint soc_npu check-exit-propagation soc_uart_boot soc_pmu_iso_ack
+.PHONY: axi4_to_axilite axilite_to_axi4 boot_rom crossbar register_bank axil_interconnect axil_apb_fabric axil_apb_fabric_lint sram_controller dma dma_lint timer timer_lint irq irq_lint uart uart_lint spi spi_lint soc_boot soc_periph soc_coherency soc_cpu_gpu soc_stress soc_pll soc_pll_lint soc_all soc_all_ci verilator_lint soc_boot_lint l2_bench l2_bench_lint apb4_register_bank apb4_register_bank_lint axil_to_apb axil_to_apb_lint pmu pmu_lint pmu_guard_neg async_axi_fifo async_axi_fifo_lint soc_multiclock soc_multiclock_reset soc_pll_multiclock soc_dft_scan soc_scan_en_gate apb_cdc_bridge apb_cdc_bridge_lint apb_cdc_bridge_skew apb_cdc_bridge_skew_lint soc_pmu_multiclock soc_integration cdc_reset_sync_scan cdc_reset_sync_scan_lint cdc_sync cdc_sync_lint sram_obs sram_obs_lint sram_obs_sim sram_obs_guard_neg cdc_sync_stages1_neg cdc_gray_fifo cdc_gray_fifo_sim cdc_gray_fifo_lint cdc_gray_fifo_depth_guard_neg periph_sync_stages clock_gate_scan clock_gate_scan_lint dft_muxes dft_muxes_lint jtag_tap jtag_tap_lint mbist_ctrl mbist_ctrl_lint mbist_tap mbist_tap_lint mbist_soc_slice mbist_soc_slice_lint mbist_fi_equiv mbist_fi_equiv_lint mbist_fi_equiv_1k mbist_fi_equiv_1k_lint mbist_cpu_macro mbist_cpu_macro_lint dft_clk_switch dft_clk_switch_lint dft_clk_switch_plainmux dft_ctrl dft_ctrl_lint soc_jtag gpio gpio_lint soc_gpio gpio_driver apb_interconnect apb_interconnect_lint pwm pwm_lint soc_pwm wdt wdt_lint soc_wdt trng trng_lint soc_trng i2c i2c_lint soc_i2c crypto crypto_lint soc_crypto npu npu_lint soc_npu check-exit-propagation soc_uart_boot soc_boot_rom soc_boot_rom_flash soc_boot_rom_uart soc_pmu_iso_ack sram_bypass sram_bypass_lint sram_bypass_sim
 crossbar:
 	$(MAKE) MODULE=test_crossbar,test_crossbar_errors,test_crossbar_outstanding,test_crossbar_arbitration TOPLEVEL=tb_axi4_crossbar \
 		$(BUILD_ARGS)
@@ -945,6 +948,12 @@ boot_rom:
 	$(MAKE) MODULE=test_boot_rom_init TOPLEVEL=boot_rom \
 		VERILOG_SOURCES="$(BOOTROM_SOURCES)" \
 		EXTRA_ARGS='-GMEM_INIT_FILE=\"$(SOC_DIR)/boot_rom_init.hex\"' \
+		$(BUILD_ARGS) \
+		sim; \
+	echo "=== boot_rom: layout configuration (__pnr__, BOOT_ROM_IMAGE) ==="; \
+	$(MAKE) MODULE=test_boot_rom_contents TOPLEVEL=boot_rom \
+		VERILOG_SOURCES="$(BOOTROM_SOURCES)" \
+		EXTRA_ARGS='+define+__pnr__ +define+BOOT_ROM_IMAGE' \
 		$(BUILD_ARGS) \
 		sim
 
@@ -1683,6 +1692,39 @@ soc_uart_boot: $(call sp_lint,soc_boot_lint)
 		  -Wno-SYNCASYNCNET" \
 		$(BUILD_ARGS)
 
+# BOOT_ROM_ARM=image builds the two suites below with the synthesis arm of the ROM (BOOT_ROM_IMAGE):
+# no backdoor load, the CPU starts from the constants of boot_rom_image.
+ifeq ($(BOOT_ROM_ARM),image)
+  BOOT_ROM_ARM_ARGS := +define+BOOT_ROM_IMAGE
+  export BOOT_ROM_IMAGE := 1
+endif
+
+# The ASIC boot ROM image (sw/bootrom/prebuilt, built by `make -C sw/bootrom prebuilt`): normal boot,
+# AES self-test on the pins of gpio_out_o, and stuck-bit negative controls.
+soc_boot_rom: $(call sp_lint,soc_boot_lint)
+	$(MAKE) MODULE=test_boot_rom_image TOPLEVEL=tb_soc_top \
+		VERILOG_SOURCES="$(SOC_BOOT_SOURCES)" \
+		EXTRA_ARGS="-I$(RTL)/cpu/core -I$(RTL)/mem -I$(RTL)/soc -I$(RTL)/soc/cdc -I$(RTL)/gpu \
+		  -Wno-SYNCASYNCNET $(BOOT_ROM_ARM_ARGS)" \
+		$(BUILD_ARGS)
+
+# SPI flash boot of the same image, with a serial NOR model on the SPI pins.
+soc_boot_rom_flash: $(call sp_lint,soc_boot_lint)
+	$(MAKE) MODULE=test_boot_rom_flash TOPLEVEL=tb_soc_top \
+		VERILOG_SOURCES="$(SOC_BOOT_SOURCES)" \
+		EXTRA_ARGS="-I$(RTL)/cpu/core -I$(RTL)/mem -I$(RTL)/soc -I$(RTL)/soc/cdc -I$(RTL)/gpu \
+		  -Wno-SYNCASYNCNET $(BOOT_ROM_ARM_ARGS)" \
+		$(BUILD_ARGS)
+
+# The UART protocol suite of test_uart_boot on the ASIC image. Slow (real divisor and timeouts), so
+# it is not in SOC_CI_SUITES: run it after a change of the image.
+soc_boot_rom_uart: $(call sp_lint,soc_boot_lint)
+	$(MAKE) MODULE=test_boot_rom_uart TOPLEVEL=tb_soc_top \
+		VERILOG_SOURCES="$(SOC_BOOT_SOURCES)" \
+		EXTRA_ARGS="-I$(RTL)/cpu/core -I$(RTL)/mem -I$(RTL)/soc -I$(RTL)/soc/cdc -I$(RTL)/gpu \
+		  -Wno-SYNCASYNCNET" \
+		$(BUILD_ARGS)
+
 # SoC-level PWM test. Exercises pwm_controller (APB slave 8, 0x2000_B000) through the same fabric path as soc_gpio;
 # test_pwm/tb_pwm.sv drives the APB4 face directly. pwm_controller.sv is already in SOC_BOOT_SOURCES, so this reuses
 # soc_boot_lint as its hard prerequisite, like soc_gpio. Tests: boundary toggle (pwm_o free-runs at the configured
@@ -1940,6 +1982,8 @@ SOC_CI_SUITES := \
     soc_crypto \
     soc_npu \
     soc_uart_boot \
+    soc_boot_rom \
+    soc_boot_rom_flash \
     soc_pll \
     soc_multiclock \
     soc_multiclock_reset \
@@ -1951,14 +1995,14 @@ SOC_CI_SUITES := \
     soc_pmu_iso_ack \
     soc_integration
 
-# Suites whose ONE module is too heavy for a single shard are run as several TESTCASE slices when
-# sharded (never by soc_all_ci, which runs the whole module).  `suite=slice|slice|...`, a slice is
-# a comma-separated list of the module's cocotb test names.  soc_uart_boot is the one split suite; its slices are balanced on the
-# run times in tools/verif/soc_shard_weights.json.
-# Every @cocotb.test of the module must appear in exactly one slice: tb/tests/test_soc_shards.py
-# checks that against the test file, so a new test cannot silently fall out of the sharded run.
+# Suites too heavy for one shard: `suite=slice|slice|...`, a slice is a comma-separated list of test names.
+# Only the sharded run uses the slices; soc_all_ci runs the whole module. Balance them with the weights files.
+# tb/tests/test_soc_shards.py checks that each test is in exactly one slice.
+# soc_pmu_iso_ack tests share results through caches; a slice computes a missing result again.
 SOC_CI_SPLITS := \
-    soc_uart_boot=test_load_verify_jump_and_run|test_load_verify_8n1_back_to_back|test_bad_crc_is_nakked_and_memory_untouched,test_refusals_nak_with_the_right_code,test_banner_and_info_default_115200_at_50mhz|test_table_sum_is_independent,test_banner_and_info_sim_divisor,test_oversized_length_nak_then_resync,test_truncated_frame_times_out_and_recovers,test_line_noise_before_sof_is_ignored,test_autoboot_runs_preloaded_image,test_autoboot_refuses_empty_sram_and_stays_serviceable
+    soc_uart_boot=test_load_verify_jump_and_run|test_load_verify_8n1_back_to_back|test_bad_crc_is_nakked_and_memory_untouched,test_refusals_nak_with_the_right_code,test_banner_and_info_default_115200_at_50mhz|test_table_sum_is_independent,test_banner_and_info_sim_divisor,test_oversized_length_nak_then_resync,test_truncated_frame_times_out_and_recovers,test_line_noise_before_sof_is_ignored,test_autoboot_runs_preloaded_image,test_autoboot_refuses_empty_sram_and_stays_serviceable \
+    soc_boot_rom_flash=test_maximum_size_program|test_one_flipped_bit_is_refused_by_the_crc,test_clock_ratios,test_no_flash_goes_to_the_uart_loader,test_bad_header_fields_are_refused_before_the_copy|test_good_flash_boots_with_real_waits,test_other_load_address_and_entry,test_blank_flash,test_second_slot_and_retry,test_uart_strap_wins_over_a_valid_flash,test_selftest_strap_with_a_valid_flash,test_flash_left_in_a_state_by_a_warm_reset,test_busy_flash_is_waited_for,test_flash_busy_for_ever_ends_in_the_uart_loader,test_cpu_only_reset_with_a_dirty_spi_block \
+    soc_pmu_iso_ack=test_iso_before_reset_cpu_3x_slower,test_iso_before_reset_cpu_8x_slower,test_iso_before_reset_ratio_1_1,test_iso_before_reset_cpu_faster,test_back_to_back_power_cycle_no_stale_ack,test_dead_cpu_clock_does_not_hang_pmu,test_gpu_isolation_clamps_follow_pmu_iso_en,test_p4_pmu_reset_from_off_releases_cpu_clamp_last,test_p4_control_sequenced_power_up_releases_cpu_clamp_last,test_cpu_clock_never_ticks_while_pmu_reset_asserted,test_cpu_clock_gate_control_monitor_sees_ticks_and_reset_window,test_cpu_clock_never_ticks_while_forced_pmu_reset_and_clock_enabled,test_cpu_clock_gate_control_forced_reset_window_reached,test_debug_access_while_cpu_off_completes_with_error,test_gif_held_ar_not_driven_in_gpu_reset,test_gif_held_ar_never_reaches_crossbar_after_gpu_reset,test_gif_held_ar_no_r_beat_for_new_gpu,test_gif_r_in_flight_does_not_lock_crossbar_while_gpu_off,test_gif_r_in_flight_no_r_beat_for_new_gpu,test_gif_control_held_ar_without_reset_completes,test_gif_control_gpu_reset_without_fetch_in_flight_is_clean,test_gif_control_r_in_flight_window_is_reached,test_gif_wake_during_power_down_still_resets_and_drains,test_gif_r_beat_after_gpu_power_up_is_drained,test_gif_r_beat_while_gpu_clock_gated_is_not_presented,test_gif_held_ar_fetch_not_lost_kernel_completes,test_gif_kernel_completes_under_sram_contention,test_wake_soc_control_firmware_powers_cpu_down_and_timer_fires_while_off,test_wake_soc_timer_irq_wakes_cpu_and_cpu_takes_it|test_gif_relaunch_after_held_ar_cycle,test_gif_relaunch_after_r_in_flight_cycle,test_gif_relaunch_after_late_r_beat,test_gif_relaunch_after_back_to_back_power_cycles,test_gif_stale_fetch_cases_with_cpu_slower_than_fabric
 
 define soc_nl
 

@@ -1,0 +1,64 @@
+% Authored chapter: the boot ROM contents and the start of the chip.
+\chapter{Boot ROM and start of the chip}\label{ds:ch:mod-boot}
+
+\section{Scope}\label{ds:ch:mod-boot:scope}
+This chapter states what the program in the boot ROM of the ASIC must do. The source is in \src{sw/bootrom/}. The ROM is \src{rtl/soc/boot_rom.sv}. The FPGA prototype uses a different image.
+
+\section{Definitions}\label{ds:ch:mod-boot:definitions}
+\begin{description}
+  \item[Strap] The value on \code{gpio_in_i[31:20]} from before the reset release.
+  \item[Slot] One place for a program in the SPI flash. Slot A starts at flash address 0. Slot B starts at \code{0x10000}.
+  \item[UART loader] The program that receives a program on the UART and starts it.
+\end{description}
+
+\section{Rules for the boot ROM}\label{ds:ch:mod-boot:rules}
+
+\begin{requirement}{DS-BOOT-001}{Selection of the start}
+[verify={test:tb/cocotb/soc/test_boot_rom_image.py::test_near_miss_strap_does_not_start; test:tb/cocotb/soc/test_boot_rom_flash.py::test_uart_strap_wins_over_a_valid_flash; test:tb/cocotb/soc/test_boot_rom_flash.py::test_selftest_strap_with_a_valid_flash}]
+The boot ROM must read the strap two times. The value \code{0xA5C} must start the AES self-test and then the UART loader. The value \code{0x5A3} must start the UART loader with no access to the flash. With each other value, the boot ROM must boot from the flash.
+\end{requirement}
+\begin{rationale}
+The two values differ in all 12 bits, and each has ones and zeros. One stuck level on all pins cannot select a special start. The strap \code{0x5A3} is the way out if the flash holds a program that passes the check but does not work.
+\end{rationale}
+
+\begin{requirement}{DS-BOOT-002}{Order of the slots}
+[verify={test:tb/cocotb/soc/test_boot_rom_flash.py::test_good_flash_boots_with_real_waits; test:tb/cocotb/soc/test_boot_rom_flash.py::test_second_slot_and_retry}]
+The boot ROM must try slot A and then slot B. If the two slots fail, it must try them one more time. If they fail again, it must start the UART loader.
+\end{requirement}
+
+\begin{requirement}{DS-BOOT-003}{Check before the start of a program}
+[verify={test:tb/cocotb/soc/test_boot_rom_flash.py::test_bad_header_fields_are_refused_before_the_copy; test:tb/cocotb/soc/test_boot_rom_flash.py::test_one_flipped_bit_is_refused_by_the_crc; test:tb/cocotb/soc/test_boot_rom_flash.py::test_maximum_size_program}]
+The boot ROM must check the magic, the version, the load address, the length and the entry before it copies data. The program must be in the 4 KB SRAM. The boot ROM must not start a program unless the CRC-32 of the header and of the copy in the SRAM is correct.
+\end{requirement}
+\begin{information}
+The CRC finds accidental errors only. The chip has no key storage, so the boot ROM cannot find a changed program. A person who can write the flash or use the UART has full control of the chip.
+\end{information}
+
+\begin{requirement}{DS-BOOT-004}{No endless wait for the flash}
+[verify={test:tb/cocotb/soc/test_boot_rom_flash.py::test_no_flash_goes_to_the_uart_loader; test:tb/cocotb/soc/test_boot_rom_flash.py::test_blank_flash; test:tb/cocotb/soc/test_boot_rom_flash.py::test_flash_busy_for_ever_ends_in_the_uart_loader}]
+Each wait for the flash or for the SPI block must have a limit. With no flash, a blank flash or a flash that stays busy, the boot ROM must start the UART loader.
+\end{requirement}
+
+\begin{requirement}{DS-BOOT-005}{State of the flash after a warm reset}
+[verify={test:tb/cocotb/soc/test_boot_rom_flash.py::test_flash_left_in_a_state_by_a_warm_reset; test:tb/cocotb/soc/test_boot_rom_flash.py::test_busy_flash_is_waited_for; test:tb/cocotb/soc/test_boot_rom_flash.py::test_cpu_only_reset_with_a_dirty_spi_block}]
+The boot ROM must also boot from a flash that is in power-down, in continuous-read mode, in 4-byte address mode or busy with a write. It must not send a software reset to the flash, because this can stop a write.
+\end{requirement}
+
+\begin{requirement}{DS-BOOT-006}{AES self-test}
+[verify={test:tb/cocotb/soc/test_boot_rom_image.py::test_selftest_shows_every_ciphertext_word_and_passes; test:tb/cocotb/soc/test_boot_rom_image.py::test_timeout_shows_no_data_and_wipes_the_key; test:tb/cocotb/soc/test_boot_rom_image.py::test_stuck_key_bit_is_seen}]
+The self-test must use public keys only. It must show each ciphertext on \code{gpio_out_o[15:0]} with a strobe on bit 16, then done on bit 17 and pass on bit 18. It must set the key registers to zero before it shows done.
+\end{requirement}
+\begin{information}
+The block has no command that clears \code{key_valid}, so this bit stays 1 with a zero key. Software must write all four key words before it uses the AES block.
+\end{information}
+
+\begin{requirement}{DS-BOOT-007}{Contents of the ROM in the layout}
+[verify={test:tb/cocotb/soc/test_boot_rom_contents.py::test_every_word_equals_the_image; check:tools/fw/gen_boot_rom_sv.py; check:tools/verif/check_boot_rom_netlist.py}]
+In the Sky130 SoC, the ROM word at address \code{0x1000} + 4i must be equal to line i of the approved image, for all 1024 words. A missing, short, long or changed image must stop the build. Other ASIC builds must not contain the image.
+\end{requirement}
+\begin{rationale}
+\code{boot_rom_image} is generated from the image file and holds constants. A file that synthesis reads with \code{$readmemh} was rejected: if the file is too short, Yosys fills the other words with unknown values and gives no message.
+\end{rationale}
+
+\section{Rules for the board}\label{ds:ch:mod-boot:board}
+A watchdog bite holds the CPU in reset until \code{rst_n_i} is low. A board that must recover without a person must connect \code{wdt_rst_req_o} to its reset circuit. \code{gpio_in_i[31:20]} must have a defined level at reset. \src{sw/bootrom/README.md} gives the wiring of the flash.

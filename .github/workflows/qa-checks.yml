@@ -78,6 +78,11 @@ jobs:
       - name: Boot image drift gate (boot_uart.hex matches the bootloader sources)
         run: python3 tools/fpga/boot_image.py check
 
+      # The boot ROM of the Sky130 SoC is generated RTL. Fails on a missing, short, long or changed image
+      # and on a stale module.
+      - name: Boot ROM constants gate (rtl/soc/boot_rom_image.sv matches the approved image)
+        run: python3 tools/fw/gen_boot_rom_sv.py --check
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
