@@ -49,10 +49,35 @@ module sram_obs #(
     (* keep *) logic [K-1:0] obs_q;
     /* verilator lint_on  UNUSEDSIGNAL */
 
+    // The trees must start at the observed nets themselves. See sram_obs_tap.
+    logic [N-1:0] tap_w;
+
+    sram_obs_tap #(.N(N)) u_tap (
+        .net_i (obs_i),
+        .tap_o (tap_w)
+    );
+
     for (genvar j = 0; j < K; j++) begin : g_flop
         localparam logic [N-1:0] MASK = tap_mask(j);
 
-        always_ff @(posedge clk_i) obs_q[j] <= ^(obs_i & MASK);
+        always_ff @(posedge clk_i) obs_q[j] <= ^(tap_w & MASK);
     end
 
 endmodule : sram_obs
+
+// sram_obs_tap - a feedthrough that synthesis cannot optimize across.
+// Without it, synthesis can rebuild an XOR tree of sram_obs from signals upstream of a macro pin, and then a fault
+// on that pin reaches no flop. The module holds no flop, so the names of the observe flops do not change.
+/* verilator lint_off DECLFILENAME */
+(* keep_hierarchy *)
+module sram_obs_tap #(
+    parameter int unsigned N = 59
+) (
+    input  logic [N-1:0] net_i,
+    output logic [N-1:0] tap_o
+);
+
+    assign tap_o = net_i;
+
+endmodule : sram_obs_tap
+/* verilator lint_on DECLFILENAME */
