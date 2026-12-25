@@ -3,8 +3,8 @@ test_boot_rom_image.py -- the ASIC boot ROM image (sw/bootrom) on the RTL SoC.
 
 The committed image sw/bootrom/prebuilt/boot_rom.hex is loaded into u_boot_rom.mem. Checked:
 
-  * normal boot (strap not set, or wrong by one bit): the UART bootloader answers, loads a program
-    and jumps to it, gpio_out_o and gpio_oe_o stay 0 and the AES key stays unwritten;
+  * boot with no flash (MISO low) and no self-test strap: the UART bootloader answers, loads a
+    program and jumps to it, gpio_out_o and gpio_oe_o stay 0 and the AES key stays unwritten;
   * strap set: gpio_out_o shows every AES-128 ciphertext word in order with a strobe, then done and
     pass, the key and round-key registers are 0, and the bootloader starts after the test;
   * negative controls: a stuck bit in key_q, rk_q or the AES state changes the pin sequence and
@@ -31,7 +31,7 @@ from soc_clocks import drive_soc_reset, start_soc_clocks  # noqa: E402
 from sram_backdoor import sram_mem  # noqa: E402
 
 HEX = _ROOT / "sw" / "bootrom" / "prebuilt" / "boot_rom.hex"
-ASIC_DIV = 21  # 40 MHz / 115200, the divisor that the image programs
+ASIC_DIV = 21  # the divisor that the image programs for its UART clock
 STRAP = 0xA5C << 20
 PIN_OE = 0x7FFFF
 STROBE = 1 << 16
@@ -126,7 +126,7 @@ async def expect_banner(env: ub.Env) -> None:
 
 async def first_uart_activity(dut) -> None:
     """Return when the bootloader starts the banner: the strap decision is then past."""
-    await with_timeout(FallingEdge(dut.uart_tx_o), 100_000, "ns")
+    await with_timeout(FallingEdge(dut.uart_tx_o), 800_000, "ns")
 
 
 def crypto(dut):
@@ -169,7 +169,7 @@ async def test_near_miss_strap_does_not_start(dut):
         try:
             await first_uart_activity(dut)
             dut._log.info(
-                "normal boot: %d clk_i cycles from reset release to the banner start bit",
+                "no flash: %d clk_i cycles from reset release to the banner start bit",
                 pins.cycles(get_sim_time("ns")),
             )
             await ClockCycles(dut.clk_i, 2_000)
