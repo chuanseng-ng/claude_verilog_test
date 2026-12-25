@@ -2,7 +2,12 @@
 // Phase 5 (M8) — Behavioral AXI4 read-only boot ROM.
 //
 // 4 KB (1024 × 32-bit words), mapped at SOC_ROM_BASE = 0x0000_1000.
-// Optionally pre-loaded via $readmemh (MEM_INIT_FILE parameter).
+// Contents, chosen at elaboration:
+//   BOOT_ROM_IMAGE defined — the constants of boot_rom_image (1024 words only, no file, no
+//                            array; MEM_INIT_FILE is not read). The layout flow of an approved
+//                            image sets the define.
+//   else                   — an array, pre-loaded via $readmemh (MEM_INIT_FILE parameter).
+// Doc: ds:ch:mod-boot
 //
 // Protocol:
 //   Read  — INCR bursts of any length supported; returns OKAY.
@@ -35,12 +40,15 @@ module boot_rom
     parameter int unsigned MEM_WORDS    = 1024,
     // MEM_INIT_FILE is a parameter string in both branches.
     // The __pnr__ branch stays split from the sim branch. A PnR build without FPGA never reads MEM_INIT_FILE.
-    // An empty MEM_INIT_FILE gives a ROM of zeros. A PnR build without FPGA always gives a ROM of zeros.
+    // An empty MEM_INIT_FILE gives a ROM of zeros. A PnR build without FPGA and without BOOT_ROM_IMAGE gives a ROM of zeros.
+    // BOOT_ROM_IMAGE builds do not read MEM_INIT_FILE.
+    /* verilator lint_off UNUSEDPARAM */
 `ifndef __pnr__
     parameter string       MEM_INIT_FILE = ""
 `else
     parameter string       MEM_INIT_FILE = ""   // unused in PnR
 `endif
+    /* verilator lint_on  UNUSEDPARAM */
 ) (
     input  logic clk,
     input  logic rst_n,
@@ -96,6 +104,7 @@ module boot_rom
     localparam int unsigned ADDR_LSB = 2;   // 4-byte word addressing
 
     // ── ROM array ────────────────────────────────────────────────────────────
+`ifndef BOOT_ROM_IMAGE
     logic [DW-1:0] mem [MEM_WORDS];
 
     // Pre-load from hex file if provided (behavioral only; ignored by synthesis).
@@ -122,6 +131,7 @@ module boot_rom
 `endif
     end
     /* verilator lint_on  INITIALDLY */
+`endif
 
     // =========================================================================
     // WRITE engine — accept burst, respond SLVERR (ROM is read-only)
@@ -231,7 +241,14 @@ module boot_rom
     assign s_arready = rst_n && (r_state_q == R_IDLE);
     assign s_rvalid  = (r_state_q == R_BUSY);
     assign s_rid     = r_id_q;
+`ifdef BOOT_ROM_IMAGE
+    boot_rom_image u_image (
+        .idx_i  (r_idx),
+        .data_o (s_rdata)
+    );
+`else
     assign s_rdata   = mem[r_idx];
+`endif
     assign s_rresp   = AXI_RESP_OKAY;
     assign s_rlast   = r_last_q;
 

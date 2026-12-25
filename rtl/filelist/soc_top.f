@@ -56,7 +56,7 @@
 +incdir+rtl/soc/dft
 +incdir+rtl/soc/cdc
 
-// ---- RTL (91 files, packages first) ----
+// ---- RTL (92 files, packages first) ----
 rtl/soc/axi_pkg.sv
 rtl/soc/soc_addr_map_pkg.sv
 rtl/soc/soc_periph_map_pkg.sv
@@ -116,6 +116,7 @@ rtl/soc/axi4_crossbar.sv
 rtl/soc/axi_lite_interconnect.sv
 rtl/soc/axi_lite_register_bank.sv
 rtl/soc/sram_controller.sv
+rtl/soc/boot_rom_image.sv
 rtl/soc/boot_rom.sv
 rtl/soc/axi4_to_axilite.sv
 rtl/soc/axilite_to_axi4.sv

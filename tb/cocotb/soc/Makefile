@@ -108,6 +108,7 @@ L2A_SOURCES = \
 BOOTROM_SOURCES = \
 	$(RTL)/soc/axi_pkg.sv \
 	$(RTL)/soc/soc_addr_map_pkg.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv
 
 DMA_SOURCES = \
@@ -544,6 +545,7 @@ PLL_SOURCES = \
 	$(RTL)/soc/axi_lite_interconnect.sv \
 	$(RTL)/soc/axi_lite_register_bank.sv \
 	$(RTL)/soc/sram_controller.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv \
 	$(RTL)/soc/axi4_to_axilite.sv \
 	$(RTL)/soc/axilite_to_axi4.sv \
@@ -641,6 +643,7 @@ SOC_BOOT_SOURCES = \
 	$(RTL)/soc/axi_lite_interconnect.sv \
 	$(RTL)/soc/axi_lite_register_bank.sv \
 	$(RTL)/soc/sram_controller.sv \
+	$(RTL)/soc/boot_rom_image.sv \
 	$(RTL)/soc/boot_rom.sv \
 	$(RTL)/soc/axi4_to_axilite.sv \
 	$(RTL)/soc/axilite_to_axi4.sv \
