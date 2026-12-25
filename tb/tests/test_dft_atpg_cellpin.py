@@ -309,3 +309,27 @@ def test_match_port_order():
     assert ".inputs a b\n" in out and ".outputs z y\n" in out
     with pytest.raises(SystemExit, match="differ"):
         mk_cut.match_port_order(t, ".model r\n.inputs a c\n.outputs z y\n.end\n")
+
+
+def test_site_pins_names_the_output_pin_of_a_buffer_cell():
+    """A buffer cell has no gate between its two pin buffers, so the output-pin buffer reads the input pin name."""
+    blif = "\n".join(
+        [
+            ".names u_dut.a u_dut.b0.cvtpin_A",
+            "1 1",
+            ".names u_dut.b0.cvtpin_A u_dut.b0.X",
+            "1 1",
+            ".names u_dut.b0.X u_dut.g0.cvtpin_A",
+            "1 1",
+            ".names u_dut.g0.cvtpin_A u_dut.g0.cvtpin_Y",
+            "0 1",
+            ".names u_dut.g0.cvtpin_Y u_dut.n1",
+            "1 1",
+        ]
+    )
+    pins = pin_inject.site_pins(blif, ["u_dut.b0.X", "u_dut.n1", "u_dut.g0.cvtpin_A"])
+    assert pins == {
+        "u_dut.b0.X": ("b0", "X", "out"),
+        "u_dut.n1": ("g0", "Y", "out"),
+        "u_dut.g0.cvtpin_A": ("g0", "A", "in"),
+    }
