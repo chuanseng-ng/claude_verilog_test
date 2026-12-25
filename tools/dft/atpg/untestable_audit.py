@@ -296,9 +296,13 @@ def _site_pin(b, cd, site_name: str) -> Tuple[str, str, str]:
     g = b.gin[b.id[site_name]]
     inner = b.name[g[0]] if g else ""
     if ".cvtpin_" not in inner:
-        load_inst, load_pin = site_name[len("u_dut."):].rsplit(".", 1)
-        lc = cd.cells.get(load_inst)
-        drv = cd.driver.get(lc.pins.get(load_pin)) if lc else None
+        rest = site_name[len("u_dut."):]
+        if "." in rest:
+            load_inst, load_pin = rest.rsplit(".", 1)
+            lc = cd.cells.get(load_inst)
+            drv = cd.driver.get(lc.pins.get(load_pin)) if lc else None
+        else:  # site named after the netlist wire itself, not a load pin
+            drv = cd.driver.get(rest)
         if inner not in ("$false", "$true") or drv is None:
             raise SystemExit(f"site {site_name}: no pin buffer behind it")
         return drv[0], drv[1], "out"

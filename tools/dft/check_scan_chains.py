@@ -16,6 +16,9 @@ Checks (exit 1 on any failure, 0 only if all pass):
   4b. with --out-gate-net NET (SoC, bead j41m.17): every scan_out_o[n] is driven by an AND2 (sky130 and2_*) whose one input
       traces, through buffers only, to the chain's last flop Q and whose other input traces, through buffers only, to the net
       NET (the crypto wipe-done net).  A buffer, or any other driver, in place of the AND is an error.
+  4c. no falling-edge flop directly follows a rising-edge flop.  The two flops of such a pair hold the same bit after each
+      shift cycle, so the chain acts one position shorter and ATPG cannot load them separately.  --allow-edge-hops N accepts
+      exactly N of them (a macro that is already hardened).
   5. optional: chain count, per-chain lengths, number of flops that are NOT scan cells (--expect-unscanned).
 Prints chain lengths and the unscanned-flop count so a run record can quote them.
 """
@@ -28,6 +31,7 @@ from collections import defaultdict
 CELL_RE = re.compile(r"\n\s*(sky130_fd_sc_hd__\w+)\s+(\\?\S+)\s*\((.*?)\);", re.S)
 PIN_RE = re.compile(r"\.(\w+)\(([^()]*)\)")
 BUF_RE = re.compile(r"sky130_fd_sc_hd__(buf|clkbuf|dlygate\w*|dlymetal\w*|clkdlybuf\w*)_")
+INV_RE = re.compile(r"sky130_fd_sc_hd__(inv|clkinv|clkinvlp|bufinv|clkdlyinv\w*)_")
 FLOP_RE = re.compile(r"sky130_fd_sc_hd__(sdf|df|edf|sedf)\w*")
 
 
@@ -51,6 +55,7 @@ def main() -> int:
     ap.add_argument("--chains", type=int, default=8, help="number of scan port pairs to look for")
     ap.add_argument("--en-net")
     ap.add_argument("--out-gate-net", help="net every scan_out_o[n] must be ANDed with (crypto wipe-done); omit for the CPU macro")
+    ap.add_argument("--allow-edge-hops", type=int, default=0, help="accepted number of rising-to-falling hops in the chains")
     ap.add_argument("--expect-chains", type=int)
     ap.add_argument("--expect-unscanned", type=int)
     ap.add_argument("--expect-length")
@@ -147,6 +152,22 @@ def main() -> int:
         if kind == "port":
             port_head[who] = c
 
+    def falling(cell):
+        """True when an odd number of inverters is between the clock source and the CLK pin."""
+        net, odd = scan[cell][1].get("CLK", ""), False
+        for _ in range(64):
+            d = driver.get(net)
+            if d is None:
+                break
+            typ, pins = cells[d[0]]
+            if INV_RE.match(typ):
+                odd = not odd
+            elif not BUF_RE.match(typ):
+                break
+            net = pins.get("A", "")
+        return odd
+
+    hops = []
     chains = []
     seen = set()
     for k in range(a.chains):
@@ -161,6 +182,8 @@ def main() -> int:
             length += 1
             last = cur
             cur = nxt.get(cur)
+            if cur is not None and falling(cur) and not falling(last):
+                hops.append((k, length, last, cur))
         if cur is not None:
             problems.append(f"chain {k} loops at {cur}")
         if a.out_gate_net:
@@ -170,6 +193,9 @@ def main() -> int:
             if end != ("flop", last):
                 problems.append(f"chain {k}: {out_net} is driven by {end}, expected the last flop {last}")
         chains.append({"index": k, "length": length, "first": head, "last": last})
+    if len(hops) != a.allow_edge_hops:
+        problems.append(f"{len(hops)} falling-edge flops follow a rising-edge flop, expected {a.allow_edge_hops} "
+                        f"(chain, position, flops: {hops[:3]})")
     orphans = [c for c in scan if c not in seen]
     if orphans:
         problems.append(f"{len(orphans)} scan flops are on no chain (first: {orphans[:3]})")
@@ -261,6 +287,7 @@ def main() -> int:
         "chains": chains,
         "chain_lengths": lengths,
         "sce_roots": dict(roots),
+        "edge_hops": hops,
         "problems": problems,
     }
     print(f"scan flops {len(scan)}  unscanned flops {len(nonscan)}  chains {len(chains)}  lengths {lengths}")

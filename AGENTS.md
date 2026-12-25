@@ -27,7 +27,7 @@ The books in `docs/manual/` are the source of truth. Refer to them. Do not rely 
 | Phase 5 SoC | Done (2026-06-24) | The latest ASAP7 timing point does not close at 1750 ps (see caveats). |
 | Phase 6 IP | Done (2026-10-05) | Sky130 batched harden passed. |
 | Phase 7 PLL | Done | Stages M-a to M-c. |
-| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. The ATPG coverage gate and the delay faults are open. |
+| DFT (scan, JTAG, MBIST) | In progress | JTAG TAP, MBIST and Sky130 scan insertion are done. The 99.0 % ATPG test coverage gate is not demonstrated: the present numbers omit or assume faults at excluded flops and SRAM pins. The X-aware restatement, a chain-test pattern set and the delay faults are open. |
 | FPGA prototype | In progress | The Vivado flow for the Nexys Video board exists. Nothing has run on hardware. |
 | Xezim simulator evaluation | In progress | Xezim is still in development. It is not part of the regression or CI (`tm:dec:xezim-later-evaluations`). |
 
@@ -49,7 +49,9 @@ These caveats always apply. Read them before you quote any result.
 - The latest Sky130 SoC harden (`RUN_2026-11-28_02-25-03`) does not close setup: max_ss is -0.376 ns and nom_ss is
   -0.125 ns at 40 MHz. Hold, LVS and routing DRC are clean. KLayout DRC is not part of this result.
 - Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
-- The stuck-at coverage gate is 99.0 % test coverage. The audited estimate is 98.97 %, so the gate is open.
+- The stuck-at coverage gate is 99.0 % test coverage. The audited estimate for the fabric is 97.63 %, so the gate is open.
+  The CPU macro has 99.85 %, but 96.40 % without the faults that only SRAM input pins show,
+  and 91.80 % if the SRAM read data is also unknown.
 - Sky130 timing uses one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.

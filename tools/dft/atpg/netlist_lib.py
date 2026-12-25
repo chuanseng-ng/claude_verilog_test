@@ -15,6 +15,8 @@ SCAN_FLOP_RE = re.compile(r"sky130_fd_sc_hd__s(df|edf)\w*")
 FILLER_RE = re.compile(r"sky130_(fd|ef)_sc_hd__(fill|decap|tapvpwrvgnd|diode)\w*")
 BUF_RE = re.compile(r"sky130_fd_sc_hd__(buf|clkbuf|dlygate\w*|dlymetal\w*|clkdlybuf\w*)_")
 INV_RE = re.compile(r"sky130_fd_sc_hd__(inv|clkinv\w*)_")
+# Pins that carry a clock.  They are not fault sites of the cell-pin cut (mk_cut.py).
+CLOCK_PINS = ("CLK", "CLK_N", "GATE", "GATE_N")
 
 
 class Cell(NamedTuple):

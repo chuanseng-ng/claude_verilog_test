@@ -1,8 +1,11 @@
 # tools/dft/atpg - DFT Stage 3 ATPG spike (bead j41m.15)
 
 **Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
-capture patterns agree with Quaigh. The coverage gate (99.0 % test coverage) is open: the audited estimate is 98.97 %. The ATPG
-run on the new cut has no recorded result. Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.21. The sections below
+capture patterns agree with Quaigh. The 99.0 % gate is **not demonstrated**.
+Fabric: 97.63 % with the faults that the cut removes (99.69 % without them), below the gate. CPU macro: 99.85 %, but 96.40 % without the faults that
+only SRAM input pins show. A replay of 96 flat patterns and 200 faults on the gate netlist agrees with the grade. Open: the X-aware
+restatement around the SRAMs, and a chain-test pattern set.
+Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.23. The sections below
 keep the history of each step. Where they disagree with this paragraph, this paragraph is correct.
 
 Time-boxed open-tool ATPG spike: Quaigh 0.0.6 on a ladder `npu -> crypto -> dma -> fabric`. Findings, tables and caveats:
@@ -20,6 +23,7 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `derive_hold_mask.py` | the 94 scan-view hold-masked capture flops from STABLE synchroniser Q-net names; `--validate` against the STA's `exempt_pins.txt` |
 | `netlist_prep.py` | deletes physical cells; classifies and applies the exclusions (tck / scan_clk / crypto key / hold mask); writes `exclusions.json` |
 | `mk_cut.py` | Yosys full-scan cut: Sky130 cells -> logic, scan-mode constants, black boxes, `abc -g`, BLIF with `.latch`, dead-logic drop |
+| `unobserve_bbox.py` | drops the black-box (SRAM) input pins from the observation points of a cut; the fault universe stays, so a fault seen only there comes out untestable and `coverage_split.py --baseline-status` counts it |
 | `atpg_coverage_report.py` | Quaigh log -> fault / test coverage with the exclusion statement |
 | `regrade.py` | independent re-grade of the patterns (own simulator + `quaigh simulate` on fault-injected copies); `--sites` samples only the cell-pin sites |
 | `regrade_vl.py` | Verilator + Yosys SAT re-grade of a fault sample (shares nothing with Quaigh); preselected mode for `pin_inject.py` |
@@ -30,6 +34,10 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `race_free.py` | adds shadow copies of the act-only flops to the replay netlist, so that the zero-delay simulation has no race (TM 18.15, 18.18) |
 | `random_patterns.py` | seeded random scan patterns in the Quaigh `.test` format |
 | `idle_clocks.py` | holds the clock inputs of a pattern file at 0, the idle value on the tester |
+| `site_census.py` | a class for every cell-pin site that the cut drops; `mk_cut.py --cellpin` fails if kept + dropped is not the total. For a prepped netlist, pass the netlists before the exclusions with `--full-netlist` |
+| `dropped_audit.py` | SAT verdict for each dropped fault with its capture observed, and with the excluded flops controllable too (needs python-sat) |
+| `coverage_split.py` | audited test coverage, fabric and CPU apart, with the dropped faults. The default `--mode scanned` is the rule of record |
+| `chain_constraint.py` | cut constraint for falling-edge flops in the CPU scan chains |
 | `run_rung.sh`, `Makefile` | the ladder |
 
 Tools: Yosys 0.46 (the flow's), sv2v 0.0.13.1, Quaigh 0.0.6 (pinned external binary, `tools/dft/build_quaigh.sh`).
@@ -78,7 +86,8 @@ pooled 50 for the rest, and 5 detected faults per class as a negative control), 
 `PYTHONPATH=<dir with python-sat> run_capped.sh <out> -- python3 untestable_audit.py analyse --cut-dir cut5 --netlist cut5/netlist_cellpin.v --sample sample.json --out analysis.json`
 (about 5 min, under 1 GiB), then `untestable_audit.py report --analysis analysis.json --md`.  `python-sat` is the only extra
 dependency (`pip install --target DIR python-sat`).  The cell-level constant analysis reads `assign net = 1'bV;` lines of the prepped
-netlist as the cut's exclusion ties; the free-mode counterfactual re-runs each fault with those nets free.
+netlist as the cut's exclusion ties; the free-mode counterfactual re-runs each fault with those nets free.  The netlist can hold
+one macro module below the top (the flat SoC + CPU netlist): the reader prefixes its cells with the instance name, as Yosys does.
 
 ## Pattern mapping and gate-level scan replay (bead j41m.19)
 
@@ -89,6 +98,7 @@ cell-pin cut (`cut5`, 21,660 patterns of run B3).  Heavy outputs: `/nobackup/cla
 | File | Role |
 |---|---|
 | `pattern_map.py` | cut `.inputs` / `.latch` Q / `.outputs` / latch D -> (chain, position) or pin or black-box port or fixed value; chain order from the SCD walk through hold buffers; refuses unmapped bits; masks the 94 hold-masked D bits; checks that a clock PI reaches no data endpoint.  Pure helpers: `chain_load_stream`, `chain_unload_stream`.  Pytest: `tb/tests/test_dft_pattern_map.py` |
+| `flatten_netlist.py` | puts the CPU macro netlist into the SoC netlist as one module for the replay of a flat cut; each macro name gets the prefix `u_cpu.`, as in the cut |
 | `replay_netlist.py` | rewrites the post-fill netlist for simulation: the 3 black boxes and the unscanned free latch become `rp_fv` / `rp_ov` vectors, single stuck-at faults at instance pins get runtime selects `fsel_k` (one build serves all faults), wrapper `replay_top` with `pi_vec` / `po_vec` |
 | `replay_vectors.py` | selected patterns + `quaigh simulate --expose-ff` expected response -> `pi/po/ld/ex/mk.hex` and `params_h.h` |
 | `replay_main.cpp`, `build_replay.sh` | Verilator 5.048 build of the gate netlist with the PDK functional models (`VL_OPT=-O0` about 36 min, `-Os` about 50 min, 3.8 GiB RSS) and a separate C++ harness (seconds to rebuild): modes `flush`, `pat`, `tapid`; `+tap=0|1`, `+fault=k`, `+npat=N`, `+dump=chain`, `+bypass=0` |
