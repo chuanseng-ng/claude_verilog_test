@@ -8371,6 +8371,12 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   JTAG functional tests (2026-12-25) detect 6,033 more faults at chip pins,
   which gives 98.27 \%. The first audit of the flat netlist was not valid, because
   the tool mixed cells of equal name in two modules; the tool is fixed.
+  \textbf{Boot ROM image 2026-12-25} (\code{jzlo}, \cref{ds:ch:mod-boot}):
+  the ROM of the hardened SoC was all zeros. The owner approved an image
+  for the next harden: boot from SPI flash with two slots, the UART
+  loader and an AES self-test (sha256 \code{822b4497}). The program limit
+  is the 4 KB SRAM. An image with the UART loader only was not approved,
+  because the chip must run without a host. \code{PASS_FLOOR} 1087 to 1110.
   \textbf{SRAM observe flops 2026-11-29} (\code{j41m.21},
   \cref{tm:ch:dft-architecture:1821-sram-obs}): new module
   \code{sram_obs} adds 12 observe flops on the input pins of each of

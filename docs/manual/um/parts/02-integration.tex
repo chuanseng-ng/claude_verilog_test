@@ -370,3 +370,24 @@ Tick each line before the review.
   \item[$\square$] The test \code{test_clamp_sets_are_the_rtl_sets} names the clamps of the RTL.
   \item[$\square$] The test suites of the PMU and the clock gate pass.
 \end{itemize}
+
+\section{Program in the SPI flash}\label{um:guide:flash-boot}
+
+The boot ROM of the ASIC copies a program from the SPI flash to the SRAM
+and starts it (\cref{ds:ch:mod-boot}). The program can use 4096 bytes. Link
+it for the SRAM at \code{0x2000}. It starts with no stack.
+
+Make the flash image from an ELF file or a binary file:
+
+\begin{textblock}
+python3 tools/fw/flash_image.py app.elf --ab -o app.flash
+\end{textblock}
+
+Write the file at flash address 0. The option \code{--ab} puts the program in
+the two slots. For an update, write slot A while slot B holds the old
+program. Write slot B after slot A has started correctly.
+
+\src{sw/bootrom/README.md} gives the header, the wiring of the flash and the
+steps for the AES self-test. If the flash holds a program that does not
+work, set \code{gpio_in_i[31:20]} to \code{0x5A3}, reset the chip and use the
+UART loader.

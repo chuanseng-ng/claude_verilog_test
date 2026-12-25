@@ -34,4 +34,4 @@ async def _setup_asic(dut, hexname: str, div: int = ASIC_DIV, sram_image: bytes 
 
 
 ub.setup = _setup_asic
-ub.IDLE_CYCLES_SIM = 800_000  # 20 ms at 40 MHz, the idle timeout of the image
+ub.IDLE_CYCLES_SIM = 800_000  # the idle timeout of the image, in clock cycles
