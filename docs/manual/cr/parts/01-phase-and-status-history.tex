@@ -8383,6 +8383,17 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   The area of \code{boot_rom} alone goes from 1,653 to 15,915~um\textsuperscript{2}.
   A proof shows that its gate netlist is equal to the image. The ASAP7 SoC
   keeps a ROM of zeros. \code{PASS_FLOOR} 1110 to 1112.
+  \textbf{MBIST read-data register 2026-12-28} (\code{7dhp},
+  \cref{tm:ch:dft-architecture:1824-mbist-rdreg}): in the SoC harden of
+  2026-12-27 all 32 setup violators at \code{max_ss} (worst \mbox{$-1.005$~ns})
+  started at the data output of the NPU weight SRAM. The path to the central
+  MBIST comparator had half a cycle. New module \code{mem_collar_rdreg}
+  captures each compared read port beside its macro (96 flops), and
+  \code{soc_mbist} runs its controller with \code{RD_LAT} = 3 (18 more tag
+  flops). A yosys netlist of the CPU top is byte-identical before and after.
+  A test on the old RTL failed, because the read data was not registered.
+  \code{PASS_FLOOR} 1122 to 1140 (18 added passing tests). No
+  harden was run: the timing result and the flop placement are not measured.
   \textbf{SRAM observe flops 2026-11-29} (\code{j41m.21},
   \cref{tm:ch:dft-architecture:1821-sram-obs}): new module
   \code{sram_obs} adds 12 observe flops on the input pins of each of
