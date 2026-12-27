@@ -205,7 +205,7 @@ async def read_reg_monitor(dut, signals, errors, stats):
         prev = (en, [d for _, d in now])
 
 
-@cocotb.test(expect_fail=True)
+@cocotb.test()
 async def test_mbist_read_data_is_registered(dut):
     arm(dut, "sram", Fault())
     arm(dut, "npu", Fault())

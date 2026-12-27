@@ -3,6 +3,8 @@
 // Function: The core domain (core_clk_i) holds the control-word crossing (mbist_xing), mbist_ctrl and the status return
 //   (mbist_status_sync). It tests the sram_controller memory and the NPU weight memory.
 //   The collars stay in the memory wrappers. The module drives them through one broadcast bus.
+//   dout0_i / dout1_i come from a register beside each macro (mem_collar_rdreg), so the core controller
+//   uses RD_LAT = 3: the macro contract of 2 plus that register.
 //   CPU domain (CPU_PRESENT = 1): only the control-word crossing into cpu_clk_i and the status return are here.
 //   The CPU controller and its ten cache collars are inside the CPU hard macro.
 //   The module exports cpu_run_o, cpu_cfg_o and cpu_ctl_rst_n_o and takes cpu_status_i.
@@ -86,7 +88,7 @@ module soc_mbist #(
     mbist_ctrl #(
         .N_MEM   (N_MEM),
         .AW      (AW),
-        .RD_LAT  (2),
+        .RD_LAT  (3),          // the macro latency of 2 plus mem_collar_rdreg in the wrapper
         .P1_MASK (P1_MASK)
     ) u_ctrl_core (
         .clk_i     (core_clk_i),

@@ -9,6 +9,7 @@
 //   alg: 0 MARCH_CM, 1 RETENTION, 2 MARCH_CM_RET, 3 CKBD, 4 LANE, 5 FULL. A reserved alg code finishes at once with cfg_err.
 //   bg_sel: 0 to 5 are valid. A reserved bg_sel code sets cfg_err.
 // Parameters: N_MEM, AW, RD_LAT, P1_MASK, ASYNC_RST and LOCAL_CMP. RD_LAT is 2 by default. It is the Sky130 macro contract.
+//   A register in the read-data path to this module adds 1 to RD_LAT (the soc_mbist instance uses 3).
 //   P1_MASK has one bit per memory. A 1 means the memory has a functional read port 1, which is read and compared too.
 //   LOCAL_CMP=1: the collars compare. The controller broadcasts x_rd_o, x_xm_o and x_bg_o and takes cmp_fail0_i and cmp_fail1_i.
 //   The XOR mask of the failing word (status_o[68:37]) then reads 0.
@@ -47,7 +48,7 @@ module mbist_ctrl #(
     output logic [AW-1:0] b_addr_o,
     output logic [31:0]   b_din_o,
 
-    // ── Read data of every memory (macro outputs, flattened [i*32 +: 32]; LOCAL_CMP = 0 only) ──
+    // ── Read data of every memory (macro outputs or their register, flattened [i*32 +: 32]; LOCAL_CMP = 0 only) ──
     /* verilator lint_off UNUSEDSIGNAL */
     input  logic [N_MEM*32-1:0] dout0_i,
     input  logic [N_MEM*32-1:0] dout1_i,

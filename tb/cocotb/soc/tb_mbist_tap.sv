@@ -187,6 +187,17 @@ module tb_mbist_tap #(
                 .addr1_m_o  (addr1_m)
             );
 
+            logic [31:0]   dout0_m;
+            logic [31:0]   dout1_m;
+
+            // What the SoC wrappers do: the read data is registered beside the macro (soc_mbist: RD_LAT 3).
+            mem_collar_rdreg u_mbist_rd0 (
+                .clk_i(clk_core_i), .bist_en_i(c_bist_en), .dout_i(dout0_m), .dout_q_o(c_dout0[gc*32 +: 32])
+            );
+            mem_collar_rdreg u_mbist_rd1 (
+                .clk_i(clk_core_i), .bist_en_i(c_bist_en), .dout_i(dout1_m), .dout_q_o(c_dout1[gc*32 +: 32])
+            );
+
             sram_fi_core #(.AW(AW_CORE)) u_mem (
                 .clk0   (clk_core_i),
                 .csb0   (csb0_m),
@@ -194,11 +205,11 @@ module tb_mbist_tap #(
                 .wmask0 (wmask0_m),
                 .addr0  (addr0_m),
                 .din0   (din0_m),
-                .dout0  (c_dout0[gc*32 +: 32]),
+                .dout0  (dout0_m),
                 .clk1   (clk_core_i),
                 .csb1   (csb1_m),
                 .addr1  (addr1_m),
-                .dout1  (c_dout1[gc*32 +: 32])
+                .dout1  (dout1_m)
             );
         end
     endgenerate
