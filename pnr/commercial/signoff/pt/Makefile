@@ -21,7 +21,7 @@ untuned:
 
 judge-set: openroad icc2 innovus rcx tables
 
-# SDC variants.  base (default) = pnr/sky130/cpu/constraints/sky130_cpu.sdc (md5 3c69...).  iolat = COMPARISON-ONLY
+# SDC variants.  base (default) = pnr/sky130/cpu/constraints/sky130_cpu.sdc.  iolat = COMPARISON-ONLY
 # pnr/commercial/constraints/sky130_cpu_iolat.sdc (virtual I/O clock, latency 1.778 ns; python3 -I pnr/commercial/constraints/gen_iolat_sdc.py regenerates it).
 #   make untuned-iolat  = iolat SDC on the frozen untuned SPEFs  (runs_untuned_iolat/, reports/untuned_iolat/); openroad + icc2 only
 #   make judge-iolat    = iolat SDC on the current SPEFs         (runs_iolat/, reports/iolat/)

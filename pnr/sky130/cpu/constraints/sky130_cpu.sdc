@@ -173,6 +173,30 @@ set_false_path -to [get_ports debug_pc_src_o]
 set_false_path -to [get_ports {debug_state_o[*]}]
 set_false_path -to [get_ports debug_ebreak_o]
 
+#---------------------------------------------
+# Scan read-data bypass: read capture register -> bypass mux -> falling-edge MBIST compare flop
+# False in function: the mux selects the macro when scan_mode_i = 0, and each compare flop takes data from
+# flops and from the bypass output only. Setup only, because scan capture uses these paths and hold must stay
+# checked. The path from the macro to the compare flop stays timed. A scan test clock must be slower than clk_i.
+# The guard skips tools without the OpenSTA command get_full_name; they keep the paths timed.
+# Doc: tm:ch:dft-architecture
+#---------------------------------------------
+if { [llength [info commands get_full_name]] } {
+    set cvt_hold_nets [get_nets -quiet {*data_dout_r* *tag_dout_r*}]
+    set cvt_fail_d    {}
+    foreach cvt_net [get_nets -quiet {*g_cmp.fail*_n_q}] {
+        foreach cvt_pin [get_pins -quiet -of_objects $cvt_net] {
+            if { [get_property $cvt_pin direction] eq "output" } {
+                lappend cvt_fail_d [regsub {/Q(_N)?$} [get_full_name $cvt_pin] {/D}]
+            }
+        }
+    }
+    puts "cvt bypass exception: [llength $cvt_hold_nets] capture nets, [llength $cvt_fail_d] compare flops"
+    if { [llength $cvt_hold_nets] && [llength $cvt_fail_d] } {
+        set_false_path -setup -through $cvt_hold_nets -to [get_pins $cvt_fail_d]
+    }
+}
+
 
 #---------------------------------------------
 # Path Groups — pipeline critical paths

@@ -23,6 +23,9 @@ module rv32i_core #(
     // only). Quasi-static; tie 1'b0 when not testing. Forwarded to both caches.
     input  logic        test_en_i,
 
+    // DFT: scan test mode, quasi-static. Selects the SRAM read-data bypass of both caches.
+    input  logic        scan_mode_i,
+
     // MBIST (bead claude_verilog_test-c54a, DFT_ARCHITECTURE.md 16.7): broadcast bus from the CPU macro's
     // controller to the ten cache-macro collars, the expected-data tag (x_*) the collars compare their own port-0
     // read data against, and one registered mismatch strobe back per macro ({data[3], data[2], data[1], data[0],
@@ -854,6 +857,7 @@ module rv32i_core #(
         .clk              (clk),
         .rst_n            (rst_n),
         .test_en_i        (test_en_i),
+        .scan_mode_i      (scan_mode_i),
         .mbist_en_i       (mbist_en_i),
         .mbist_ce_i       (mbist_ce_i),
         .mbist_we_i       (mbist_we_i),
@@ -890,6 +894,7 @@ module rv32i_core #(
         .clk              (clk),
         .rst_n            (rst_n),
         .test_en_i        (test_en_i),
+        .scan_mode_i      (scan_mode_i),
         .mbist_en_i       (mbist_en_i),
         .mbist_ce_i       (mbist_ce_i),
         .mbist_we_i       (mbist_we_i),

@@ -267,6 +267,7 @@ module rv32i_cpu_top #(
     .clk            (clk_i),
     .rst_n          (rst_n_i),
     .test_en_i      (test_en_w),
+    .scan_mode_i    (scan_mode_i),
 
     // MBIST broadcast bus and macro read data (section 16.7)
     .mbist_en_i      (mb_en_w),

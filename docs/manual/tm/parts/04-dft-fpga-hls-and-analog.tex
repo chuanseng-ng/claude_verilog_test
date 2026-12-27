@@ -7358,7 +7358,8 @@ pairs than bits. The flops have no output port, so they carry
 \code{(* keep *)}. The module has no reset and only \code{core_clk}. No
 output-side shadow flop and no \code{dout} bypass mux are built: the
 mux would add faults on its own macro leg and would be on the
-half-cycle \code{dout} path of 18.17. Cost {[}A{]}: 24 flops, about
+half-cycle \code{dout} path of 18.17. The CPU caches have such a mux since
+2026-12-25, see 18.22. Cost {[}A{]}: 24 flops, about
 190 XOR2, about 2.3 k µm\textsuperscript{2}.
 
 \textbf{Verification {[}M{]}.} A new cocotb unit suite
@@ -7391,7 +7392,7 @@ census and no ATPG measured the gain; the expected recovery is the
 Quaigh has no X, so it cannot show the gain; an X-aware cut option is
 proposed. The CPU boundary is not changed: the proposal is a flat ATPG
 with the CPU macro netlist (done in 18.23). Observe flops in the CPU
-caches need a CPU macro harden and owner approval. PD risk: each tap
+caches needed a CPU macro harden and owner approval (done, see 18.22). PD risk: each tap
 adds two XOR2 loads to 18 SRAM input pins that already fail max slew at
 max\_ss.
 
@@ -7506,7 +7507,8 @@ credit here.
 
 \textbf{CPU macro with observe flops, 2026-12-25 {[}M{]}.} The trial
 macro of \code{j41m.32} (\code{RUN_2026-12-24_14-08-22}) has 110 observe
-flops on the SRAM input pins. It is not the committed macro.
+flops on the SRAM input pins. It was never committed. ``Committed macro''
+in this block is the macro of \code{RUN_2026-10-26_05-39-04}.
 \src{tools/dft/atpg/unobserve_bbox.py} removes the SRAM input pins from
 the observation points of a cut. ATPG was run again on both macros:
 
@@ -7530,10 +7532,60 @@ A replay of 64 patterns on the gate netlist of the trial macro has 0
 mismatches. Of 61 injected faults, all 32 that the ATPG detects are seen.
 The SRAMs of the fabric have the same problem; its size is not measured.
 
-\textbf{Limits.} Stuck-at only. There is no X around the cache SRAMs.
+\textbf{CPU macro with observe flops and read-data bypass, 2026-12-27 {[}M{]}.}
+The owner approved this macro (\code{RUN_2026-12-25_08-28-37}) on 2026-12-27. It
+replaces the macro of \code{RUN_2026-10-26_05-39-04}. The module
+\src{rtl/soc/dft/sram_dout_bypass.sv} is on the read data of each of the ten
+cache SRAMs. With \code{scan_mode_i} 1 it gives the inverse of the read capture
+register, so the unknown read data does not reach a flop or an output. The
+bypass adds no flop. For the tag bits 31 to 20, which have no capture register,
+it uses the register of data bank 0. The memory self-test needs
+\code{scan_mode_i} 0; with 1 it always reports a failure.
+
+The cut has 317,096 faults. SRAM input pins are not observed.
+
+\begin{tabular}{lrr}
+condition & capture procedure & test coverage \\
+\midrule
+SRAM read data known & normal & 98.02 \% \\
+SRAM read data unknown & normal & 97.92 \% \\
+SRAM read data unknown & normal and falling-edge & \textbf{99.67 \%} \\
+\end{tabular}
+
+The 95 \% interval of the last row is 99.64 to 99.67 \%. The gate of 99.0 \% is
+\textbf{met} with the two capture procedures. The value includes the credit for
+the scan-shift path; without the credit for the estimated 4,189 shift faults it
+is 98.32 \%.
+
+The bypass connects rising-edge capture registers to the compare logic of the
+memory self-test. Thus the normal procedure cannot use the captures of the 18
+falling-edge compare flops, and the grade masks them (5,461 faults). The
+falling-edge procedure stops the clock high after the last shift edge and applies
+only the falling edge. The compare flops then capture the loaded state. 560
+patterns recover 5,430 of the 5,461 faults, for about 6 \% more test cycles.
+
+Replay on the gate netlist with random SRAM read data {[}M{]}: 64 patterns of the
+normal procedure and 64 of the falling-edge procedure have 0 mismatches. For the
+falling-edge procedure, the grade and the replay agree on 68 of 68 injected faults.
+The replay has zero delay. The limit of the SRAM for a long clock-high phase is
+not checked.
+
+\textbf{Netlist proof of this macro {[}M{]}.} The post-fill netlist and the RTL give
+the same result on 6 directed and 48 random programs. The memory self-test finds an
+injected fault in each of the ten SRAMs. The two chains (2,705 and 2,704 flops)
+lose no bit. The observe flops agree in 22,000 checks. Each check has a negative
+control that fails.
+
+The formal comparison of the netlist with the RTL did not
+close. It proved 8,146 of 11,615 points and gave no counterexample. The RTL with
+\code{scan_mode_i} 0 is formally equal to the RTL without the bypass. 67 of the 460 SRAM
+input bits have a buffer between the observe tap and the pin. Scan does not see a
+fault in that buffer. The coverage value includes this.
+
+\textbf{Limits.} Stuck-at only.
 The rung treats the macro pins as free inputs and observed outputs, but
-in the SoC the fabric drives and reads them; 18.23 covers that case. The
-netlist does not have the cache observe flops of \code{j41m.32}.
+in the SoC the fabric drives and reads them; 18.23 covers that case for the
+macro of \code{RUN_2026-10-26_05-39-04}. The SoC with the new macro is not measured.
 
 \subsection{Flat ATPG of the SoC with the CPU macro (bead
 \code{j41m.19}, 2026-12-23)}\label{tm:ch:dft-architecture:1823-flat-atpg}

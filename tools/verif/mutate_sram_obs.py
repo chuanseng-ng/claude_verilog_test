@@ -20,7 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "rtl/soc/dft/sram_obs.sv"
 
 TAP = "if (idx < N && (a == j || b == j)) m[idx] = 1'b1;"
-FLOP = "always_ff @(posedge clk_i) obs_q[j] <= ^(obs_i & MASK);"
+FLOP = "always_ff @(posedge clk_i) obs_q[j] <= ^(tap_w & MASK);"
 # (name, what it breaks, [(old, new), ...]) -- every old must occur exactly once.
 MUTANTS = [
     ("dup_pair_bits_0_1", "bits 0 and 1 share the pair (0,1): a double error on them cancels",
@@ -34,9 +34,9 @@ MUTANTS = [
     ("dropped_last_bit", "the last bit is not tapped",
      [(TAP, "if (idx < N - 1 && (a == j || b == j)) m[idx] = 1'b1;")]),
     ("or_instead_of_xor", "flop holds the OR of its bits: two errors can mask each other",
-     [(FLOP, "always_ff @(posedge clk_i) obs_q[j] <= |(obs_i & MASK);")]),
+     [(FLOP, "always_ff @(posedge clk_i) obs_q[j] <= |(tap_w & MASK);")]),
     ("accumulating_flop", "flop toggles instead of sampling",
-     [(FLOP, "always_ff @(posedge clk_i) obs_q[j] <= obs_q[j] ^ (^(obs_i & MASK));")]),
+     [(FLOP, "always_ff @(posedge clk_i) obs_q[j] <= obs_q[j] ^ (^(tap_w & MASK));")]),
     ("last_flop_missing", "flop K-1 has no driver",
      [("for (genvar j = 0; j < K; j++) begin : g_flop", "for (genvar j = 0; j < K - 1; j++) begin : g_flop")]),
     ("guard_removed", "the elaboration guard accepts an unsupported N, K pair",

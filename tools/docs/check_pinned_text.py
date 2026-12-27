@@ -232,6 +232,10 @@ def check_mutants(ctx: Ctx) -> None:
                 target = rtl_rel(mod.SRC)
                 for name, _why, edits in mutants:
                     _apply_edits(ctx, "a", rel, name, target, ctx.read(target, rel), edits)
+            elif sp.name == "mutate_sram_bypass.py":
+                for name, _why, var, old_text, new_text in mutants:
+                    target = rtl_rel(mod.SOURCES[var])
+                    _apply_edits(ctx, "a", rel, name, target, ctx.read(target, rel), [(old_text, new_text)])
             elif sp.name == "mutate_crypto_scan_wipe.py":
                 files = {k: ctx.read(v, rel) for k, v in mod.FILES.items()}
                 for name, _why, edits in mutants:
