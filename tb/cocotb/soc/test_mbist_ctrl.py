@@ -47,6 +47,8 @@ from mbist_golden import (
 
 CFG = os.environ.get("MBIST_CFG", "small")
 LOCAL = os.environ.get("MBIST_LOCAL", "0") == "1"
+# MBIST_RDREG=1: the SoC-fabric read path, read data through mem_collar_rdreg and RD_LAT = 3.
+RDREG = os.environ.get("MBIST_RDREG", "0") == "1"
 GEOM = {"small": (4, 6, 0b0101), "soc": (2, 10, 0b01), "cpu": (10, 8, 0)}
 N_MEM, AW, P1_MASK = GEOM[CFG]
 N_WORDS = 1 << AW
@@ -180,6 +182,41 @@ async def check_against_golden(dut, alg, faulty, fault, **kw):
 
 
 # ---------------------------------------------------------------------------
+# Read-latency alignment
+# ---------------------------------------------------------------------------
+@cocotb.test()
+async def test_last_read_is_reported_in_the_cycle_done_rises(dut):
+    """The last read of March C- is read 4 of word 0. Its compare is in the last drain cycle, so a drain that
+    is one cycle short gives done before the fail flag. Every compared port is checked, and the first and the
+    last word of each element boundary (read 0 of the last word ends element 1)."""
+    await init(dut)
+    last = N_WORDS - 1
+    for i in (0, MEM_IDX_FAULTY[-1]):
+        for port in (0, 1) if has_p1(i) else (0,):
+            for addr, read_no in ((0, 4), (0, 0), (last, 0), (last, 4)):
+                disarm_all(dut)
+                await clear_all(dut)
+                m = mem(dut, i)
+                m.fi_v_addr.value = addr
+                m.fi_v_bit.value = 13
+                m.fi_dir.value = 1 << port
+                m.fi_ret_t.value = read_no
+                m.fi_nrd0.value = 0
+                m.fi_nrd1.value = 0
+                m.fi_kind.value = 12
+                base = dict(alg=0, mask_sel=i)
+                _, st = await run_bist(dut, **base)
+                at_done = decode_status(st)
+                tag = f"memory {i} port {port} addr {addr} read {read_no}"
+                assert at_done["fail"] == 1 << i, f"{tag}: at done, {at_done}"
+                s = await status_for(dut, i, base)
+                got = {k: s[k] for k in ("addr", "elem", "slot", "bg", "port", "mask")}
+                want = dict(addr=addr, elem=read_no + 1, slot=0, bg=0, port=1 << port, mask=want_mask(1 << 13))
+                assert got == want, f"{tag}: record {got}, want {want}"
+                await stop(dut)
+
+
+# ---------------------------------------------------------------------------
 # Basic behaviour
 # ---------------------------------------------------------------------------
 @cocotb.test(**only_small)
@@ -242,7 +279,8 @@ async def test_cycle_counts_pin_the_sequencing(dut):
     """Cycle count from run to done is a closed formula (regression guard on the sequencer)."""
     await init(dut)
     n = N_WORDS
-    rd_lat = 4 if LOCAL else 2   # LOCAL_CMP: falling-edge capture + rising-edge retime in the collar, two more drain cycles
+    # LOCAL_CMP: falling-edge capture + rising-edge retime in the collar, two more drain cycles. RDREG: one more.
+    rd_lat = 4 if LOCAL else (3 if RDREG else 2)
 
     def formula(alg, pause_cycles=0):
         lo, hi = ALG_RANGE[alg]
