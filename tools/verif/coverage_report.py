@@ -161,6 +161,9 @@ LINE_GATED_TREES = INFORMATIONAL_TREES
 # check_boot_rom_netlist.py compare all of its words with the image.
 EXCLUDED_BASENAME = re.compile(r"^(sram_1rw_|sky130_sram_|boot_rom_image\.sv$)")
 EXCLUDED_PREFIXES = ("tb/", "sim/")
+# (file, module) pairs that hold wires only: no line and no control signal to measure.
+# test_sram_obs.py and mutate_sram_obs.py check the wiring of sram_obs_tap through its flops.
+EXCLUDED_MODULES = frozenset({("rtl/soc/dft/sram_obs.sv", "sram_obs_tap")})
 
 KINDS = ("line", "toggle", "any")
 WAIVABLE_CATEGORIES = ("b",)
@@ -777,7 +780,7 @@ def build_report(points: list[Point], root: Path, waivers: list[Waiver]) -> Repo
     for p in points:
         stat = input_stats.setdefault(p.source, [0, 0])
         rel = _relpath(p.file, root)
-        if rel is None or _classify(rel) is None:
+        if rel is None or (rel, p.module) in EXCLUDED_MODULES or _classify(rel) is None:
             continue
         key = (p.module, rel, p.kind, p.line, p.col, p.name, p.src)
         union[key] = union.get(key, False) or p.count > 0
