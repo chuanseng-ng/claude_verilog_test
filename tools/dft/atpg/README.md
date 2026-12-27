@@ -2,9 +2,9 @@
 
 **Current state.** The latest scan netlist shifts cleanly on all 6 fabric chains, through the pins and after TAP entry. 64 random
 capture patterns agree with Quaigh. The 99.0 % gate is **not demonstrated**.
-Fabric: 97.63 % with the faults that the cut removes (99.69 % without them), below the gate. CPU macro: 99.85 %, but 96.40 % without the faults that
-only SRAM input pins show. A replay of 96 flat patterns and 200 faults on the gate netlist agrees with the grade. Open: the X-aware
-restatement around the SRAMs, and a chain-test pattern set.
+Fabric: 97.63 % with the faults that the cut removes (99.69 % without them), below the gate. CPU macro: 99.67 % with unknown SRAM read data and
+both capture procedures (`falling_capture.py`, `xgrade.py`), above the gate. With unknown SRAM read data the fabric has 96.25 %.
+A replay of 96 flat patterns and 200 faults on the gate netlist agrees with the grade. Open: the fabric gate, and a chain-test pattern set.
 Detail: `Doc: tm:ch:dft-architecture`, sections 18.11 to 18.23. The sections below
 keep the history of each step. Where they disagree with this paragraph, this paragraph is correct.
 

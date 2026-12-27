@@ -56,7 +56,7 @@
 +incdir+rtl/soc/dft
 +incdir+rtl/soc/cdc
 
-// ---- RTL (92 files, packages first) ----
+// ---- RTL (93 files, packages first) ----
 rtl/soc/axi_pkg.sv
 rtl/soc/soc_addr_map_pkg.sv
 rtl/soc/soc_periph_map_pkg.sv
@@ -140,6 +140,7 @@ rtl/soc/dft/mbist_ctl_hold.sv
 rtl/soc/dft/mbist_status_sync.sv
 rtl/soc/dft/mem_collar.sv
 rtl/soc/dft/sram_obs.sv
+rtl/soc/dft/sram_dout_bypass.sv
 rtl/soc/dft/soc_mbist.sv
 rtl/soc/cdc/cdc_sync.sv
 rtl/soc/cdc/cdc_reset_sync.sv
