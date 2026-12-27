@@ -38,6 +38,8 @@ and writes `metrics.json` (rc, wall, maxrss, cgroup peak, oom_kill, timed_out). 
 | `dropped_audit.py` | SAT verdict for each dropped fault with its capture observed, and with the excluded flops controllable too (needs python-sat) |
 | `coverage_split.py` | audited test coverage, fabric and CPU apart, with the dropped faults. The default `--mode scanned` is the rule of record |
 | `chain_constraint.py` | cut constraint for falling-edge flops in the CPU scan chains |
+| `falling_capture.py` | cut of the falling-edge capture procedure, and the joined status of the two procedures |
+| `xgrade.py`, `xgrade.cpp` | 3-valued stuck-at grade of a pattern file with the SRAM read data unknown |
 | `run_rung.sh`, `Makefile` | the ladder |
 
 Tools: Yosys 0.46 (the flow's), sv2v 0.0.13.1, Quaigh 0.0.6 (pinned external binary, `tools/dft/build_quaigh.sh`).
@@ -88,6 +90,41 @@ pooled 50 for the rest, and 5 detected faults per class as a negative control), 
 dependency (`pip install --target DIR python-sat`).  The cell-level constant analysis reads `assign net = 1'bV;` lines of the prepped
 netlist as the cut's exclusion ties; the free-mode counterfactual re-runs each fault with those nets free.  The netlist can hold
 one macro module below the top (the flat SoC + CPU netlist): the reader prefixes its cells with the instance name, as Yosys does.
+
+## Falling-edge capture procedure (CPU macro)
+
+The stuck-at rule of record of the CPU macro has two capture procedures (`Doc: tm:ch:dft-architecture`, section 2.1).
+A fault is detected if one of them detects it. The second procedure:
+
+1. The clock stops high after the last rising shift edge.
+2. `scan_en_i` goes to 0.
+3. Only the falling edge is applied. The falling-edge flops capture. The rising-edge flops keep the loaded state.
+4. `scan_en_i` goes to 1 while the clock is low. The chains unload.
+
+A falling-edge flop at chain position p holds the loaded bit of position p+1 at this capture. The falling-edge flops
+must be at the chain heads; the tool stops with an error if they are not. Only they are observed.
+Limits: the tester must hold the clock high; the simulation has zero delay; a long clock-high phase of the SRAM
+macros is not checked.
+
+Both procedures are graded with `xgrade.py`, which holds the SRAM read data at X. Quaigh has no X, so its `D` is not
+enough. `cut.blif` and `cut_sites.txt` come from `mk_cut.py --cellpin`, `map.json` from `pattern_map.py`, and
+`cut_pair_nobb.blif` from `chain_constraint.py` and then `unobserve_bbox.py`.
+
+```bash
+python3 falling_capture.py cut --cut cut.blif --netlist prep.v --map map.json --out cut_fall.blif
+# optional patterns for this procedure: Quaigh ATPG on cut_fall.blif, --fault-sites = sites that are not yet detected
+quaigh atpg cut_fall.blif --fault-sites left_sites.txt --fault-report fall_atpg.status -o fall.test
+python3 xgrade.py --cut cut_pair_nobb.blif --sites cut_sites.txt --patterns normal.test --out g_normal.status
+python3 xgrade.py --cut cut_fall.blif --sites cut_sites.txt --patterns normal.test --out g_fall.status
+python3 xgrade.py --cut cut_fall.blif --sites cut_sites.txt --patterns fall.test --out g_fall2.status
+python3 falling_capture.py join --atpg normal_atpg.status --normal g_normal.status \
+    --falling g_fall.status g_fall2.status --out joined.status
+python3 coverage_split.py --status joined.status ...   # the other options as for the normal procedure
+```
+
+`join` without `--falling` gives the value of the normal procedure alone. `--atpg` is the status file of the ATPG run of
+`normal.test`: a fault without a detection keeps its code, and an ATPG `D` that no grade confirms becomes `N`.
+`xgrade.py` needs `g++`. The netlist replay of this procedure is not a tool of the repository.
 
 ## Pattern mapping and gate-level scan replay (bead j41m.19)
 

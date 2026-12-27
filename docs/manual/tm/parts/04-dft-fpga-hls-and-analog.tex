@@ -535,6 +535,48 @@ shift behaviour of the CPU chains (18.22). A replay of 96 flat patterns
 and 200 faults on the gate netlist agrees with the grade within its
 limits (18.23).
 
+\textbf{Update 2026-12-27 (owner decision): the rule of record for the CPU
+macro has a second capture procedure.} The stuck-at coverage of the
+Sky130 CPU macro counts a fault as detected if the normal capture or the
+falling-edge capture detects it. The falling-edge capture is:
+
+\begin{enumerate}
+\item The clock stops high after the last rising shift edge.
+\item \code{scan_en_i} goes to 0.
+\item Only the falling edge is applied. The falling-edge flops capture.
+  The rising-edge flops keep the loaded state.
+\item \code{scan_en_i} goes to 1 while the clock is low. The chains
+  unload.
+\end{enumerate}
+
+A falling-edge flop at chain position $p$ holds the loaded bit of position
+$p+1$ at this capture. The falling-edge flops must be at the chain heads.
+Only they are observed: no primary output and no SRAM pin.
+\src{tools/dft/atpg/falling_capture.py} makes the cut and joins the grades.
+\src{tools/dft/atpg/xgrade.py} grades each procedure with the SRAM read
+data unknown (\src{tools/dft/atpg/README.md}).
+
+Conditions and limits:
+
+\begin{itemize}
+\item The tester must hold the clock high between the last rising shift
+  edge and the falling edge.
+\item The grade and the netlist replay use zero delay. The timing of this
+  capture is not analysed. A replay of 64 patterns of this procedure on
+  the gate netlist, with 68 injected faults, agrees with the grade. The
+  replay harness is not in the repository.
+\item It is not checked that the SRAM macros permit a long clock-high
+  phase.
+\item Without the scan-shift credit, the value of the CPU macro is
+  98.32 \%.
+\end{itemize}
+
+\textbf{Condition (2), the CPU macro, is met since 2026-12-27.} The audited
+test coverage is \textbf{99.67 \%} (95 \% interval 99.64 to 99.67) for the
+macro of run \code{RUN_2026-12-25_08-28-37}, with unknown SRAM read data
+and both capture procedures (18.22). The fabric condition stays open at
+97.63 \%.
+
 Why 99.0 \%: the DFT orchestrator\textquotesingle s own sign-off
 criterion in this repo is
 \texttt{saf\_\allowbreak{}coverage\_\allowbreak{}pct\ >=\allowbreak{}\ 99.\allowbreak{}0}
