@@ -10172,10 +10172,10 @@ The constraint file \src{pnr/sky130/cpu/constraints/sky130_cpu.sdc} makes it a f
 Scan capture uses the path, so a scan test clock must be slower than \code{clk_i}. Hold stays checked.
 With the module \code{sram_obs_tap}, each observe XOR tree starts at the SRAM pins. Without it the overflow was 1,427.
 
-The approved harden is \code{RUN_2026-12-25_08-28-37}. The table compares it with the macro that it replaces:
+The approved harden is \code{RUN_2026-12-25_08-28-37}. It replaces the macro of \code{RUN_2026-10-26_05-39-04}:
 
 \begin{tabular}{lrr}
- & \code{RUN_2026-10-26_05-39-04} & \code{RUN_2026-12-25_08-28-37} \\
+ & Replaced macro & New macro \\
 \hline
 Routing DRC, KLayout DRC, LVS & 0 & 0 \\
 Magic DRC (in the SRAM footprints, waived) & 27,733,913 & 27,733,913 \\
