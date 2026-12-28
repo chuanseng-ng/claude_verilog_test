@@ -104,8 +104,10 @@ MUTANTS = [
     ("o2_obs_no_scan_gate", "observe gate without the scan-mode term",
      [("ca", "    assign obs_en_w = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;", "    assign obs_en_w = 1'b1;")]),
     ("o3_obs_key_from_q", "compactor reads key_q instead of its D nets",
-     [("ca", "        .d_o (key_tap_w)\n    );", "        .d_o (key_tap_w)\n    );\n    wire [127:0] key_obs_src_w = key_q;"),
-      ("ca", "key_tap_w[      (j + 32 -  4) % 32] ^ key_tap_w[32 + (j + 32 - 13) % 32]", "key_obs_src_w[  (j + 32 -  4) % 32] ^ key_obs_src_w[32 + (j + 32 - 13) % 32]")]),
+     [("ca", "key_tap_w[      (j + 32 -  4) % 32] ^ key_tap_w[32 + (j + 32 - 13) % 32]",
+       "key_q[          (j + 32 -  4) % 32] ^ key_q[    32 + (j + 32 - 13) % 32]"),
+      ("ca", "key_tap_w[64 + (j + 32 - 22) % 32] ^ key_tap_w[96 + (j + 32 - 31) % 32]",
+       "key_q[    64 + (j + 32 - 22) % 32] ^ key_q[    96 + (j + 32 - 31) % 32]")]),
     ("o4_key_wdata_from_bus", "scan-mode KEY write takes pwdata",
      [("ca", "    assign key_bus_sel_w = ~(scan_mode_i | scan_s1_q | scan_s2_q | scan_prev_q);", "    assign key_bus_sel_w = 1'b1;")]),
 ]
