@@ -3780,3 +3780,23 @@ Three changes to the gate, no new waiver. First, \code{tck_dft} is an alias of \
 Measured on one host, with the CI version of yosys. The merged tree has 0 unwaived registers, and the two waivers match 6 and 65 registers. In a scratch copy, five crossings were injected: three into a \code{clk_i} flop from a flop on \code{tck_i} or \code{tck_dft}, and two from a \code{clk_i} flop into a flop on \code{tck_dft}. The gate reported these five registers and no other. The gate of \code{main} passed the same five crossings, on \code{tck_i}. Limit: \code{cdc_snitch} does not follow the data of a memory read.
 
 \end{record}
+
+\section{Scan enable only in scan mode}\label{cr:status:scan-en-mode-gate}
+
+\begin{record}
+
+Date 2026-12-28. Owner-approved change. \code{scan_wipe_done_o} was a constant 1 in functional mode, so \code{scan_en_i} at 1 with the scan mode off shifted inserted chains on the functional clocks. The output of \code{crypto_accel} is now 1 only in scan mode with the entry wipe applied (\cref{tm:dec:scan-en-scan-mode}). No pin and no CPU macro view changed.
+
+Measured on the scan-inserted Sky130 SoC netlist of the JTAG-side scan branch, gate level, zero delay, CPU and SRAM macros tied to 0. The new gate was patched into that netlist; it was not re-synthesised for this test. Two keys were deposited in the key shadow register, the round key and the second 128-bit AES register, and 3,700 cycles of \code{scan_out_o[7:0]} were compared.
+
+\begin{itemize}
+\item Functional mode, \code{scan_en_i} at 1, earlier gate: the chains shift and 8 output bits differ between the two keys.
+\item Functional mode, new gate: no output bit is 1 and none differs.
+\item Pin scan entry with the key loaded, earlier gate and new gate: no output bit differs.
+\item Pin scan entry with the permission forced to 1 (control): 128 bits differ.
+\end{itemize}
+
+Not covered: copies of a key outside \code{crypto_accel} (CPU registers, bus registers, memories) were not loaded, and scan entry does not clear them. The two chain ends of the CPU macro, \code{scan_out_o[7:6]}, have no gate and show the last flop of each chain in functional mode; this is open.
+
+\end{record}
+

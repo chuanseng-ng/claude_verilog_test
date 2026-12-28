@@ -1021,6 +1021,7 @@ cr:status:roadmap:project-expectations	docs/manual/cr/parts/01-phase-and-status-
 cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-history.tex	5958	Target Technologies
 cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7056	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
 cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5921	Timing Verification
+cr:status:scan-en-mode-gate	docs/manual/cr/parts/03-investigations.tex	3784	Scan enable only in scan mode
 cr:suite:aes128-model	docs/manual/cr/parts/05-source-file-history.tex	4944	\texttt{tb/models/aes128\_model.py}
 cr:suite:bfm-apb4-master	docs/manual/cr/parts/05-source-file-history.tex	5827	\texttt{tb/cocotb/bfm/apb4\_master.py}
 cr:suite:bfm-i2c-slave	docs/manual/cr/parts/05-source-file-history.tex	5841	\texttt{tb/cocotb/bfm/i2c\_slave.py}
