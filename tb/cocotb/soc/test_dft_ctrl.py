@@ -12,8 +12,8 @@ Tests: pins only equal dft_ctrl_ports (all 16 pin combinations, TAP in reset or 
 toggling); TAP serial scan entry (scan_mode and test_en 1, scan_rst_no = pin AND NOT SCAN_RST,
 scan_en_o only in Shift-DR, IDCODE through tdo and tdo_oe); test_clk_o pulses exactly for TCK rising
 edges that end Capture-DR or a Shift-DR cycle; parallel mode hands clock and scan_en to the pins;
-TAP idle with TCK toggling changes nothing; the pin path works in every TAP state; the TAP wins when
-pins and TAP are both active (negative control: leave SCAN and the pins take over).
+TAP idle with TCK toggling changes nothing; the pin path works in every TAP state; the pins win when
+pin scan mode arrives during a serial TAP scan (negative control: outside pin scan mode the TAP wins).
 Glitch-free test-clock switch (unit suite: test_dft_clk_switch.py; here in situ with the same
 edge-time pulse analysis): serial entry on the minimal path (Update-IR, Select-DR, Capture-DR, NO
 Run-Test/Idle) still delivers the capture edge and every shift edge. The TAP leaves exactly two TCK
@@ -86,6 +86,15 @@ async def _setup(dut, hold_reset=False):
     return drv
 
 
+async def _relaunch_tap(drv):
+    """TRST_N cycle. A visit to pin scan mode leaves the TAP reset or moved by the pin reset and pin
+    clock, so the tester resets the TAP before it uses the JTAG port again."""
+    await drv.assert_trst()
+    await Timer(20, "ns")
+    await drv.release_trst()
+    await drv.settle()
+
+
 def _outs(dut):
     return {
         "scan_mode": int(dut.scan_mode_o.value),
@@ -152,6 +161,7 @@ async def test_pins_only_identical_to_dft_ctrl_ports(dut):
     assert n == 32
     # negative control: the comparison is able to fail -- a TAP in scan mode differs from the 1a leg
     _pins(dut)
+    await _relaunch_tap(drv)
     await drv.enter_scan(sel=0, rst=0)
     assert _outs(dut)["scan_mode"] == 1 and _ref(dut)["scan_mode"] == 0, (
         "control: TAP scan must differ"
@@ -303,7 +313,9 @@ async def test_tap_idle_with_tck_toggling_changes_nothing(dut):
         _assert_is_1a(dut, f"tick {ticks['n']} state {drv.ref.state} ir {drv.ref.ir:#x}")
 
     drv.post_tick_hooks.append(hook)
-    for pins in ((0, 0, 1, 0), (1, 1, 0, 0)):  # quiet pins, then mode/en high and reset asserted
+    # quiet pins, then scan_en high and the pin reset asserted. Pin scan mode takes the TAP off TCK:
+    # its pin values follow in the TCK-toggling pass after this loop.
+    for pins in ((0, 0, 1, 0), (0, 1, 0, 0)):
         _pins(dut, *pins)
         await drv.reset_tms()
         for _ in range(20):
@@ -319,6 +331,15 @@ async def test_tap_idle_with_tck_toggling_changes_nothing(dut):
                 await drv.write_tdr(OP_SCAN_RST, rst, 1)
         assert not drv.ref.ir == OP_SCAN
     assert ticks["n"] > 1000, "vacuity guard"
+    _pins(dut, mode=1, en=1, rst=0, clk=0)  # pin scan mode: raw TCK toggles with TMS/TDI noise
+    rng = random.Random(1)
+    for i in range(400):
+        dut.tms_i.value = rng.getrandbits(1)
+        dut.tdi_i.value = rng.getrandbits(1)
+        dut.tck_i.value = i & 1
+        await Timer(TCK_NS / 2, "ns")
+        _assert_is_1a(dut, f"pin scan mode, TCK half cycle {i}")
+    dut.tck_i.value = 0
     assert log.count("test_clk") == 0, "test_clk_o moved with the TAP idle and scan_clk_i low"
     # negative control: the same log sees scan_clk_i-driven edges when the pin clock runs
     clk_task = await _free_clock(dut.scan_clk_i, PIN_CLK_NS)
@@ -338,6 +359,7 @@ async def test_pin_path_works_in_every_tap_state(dut):
     visited = set()
     # (a) IR != SCAN (IDCODE after reset): all five outputs equal the 1a leg in all 16 TAP states
     for s in STATES:
+        await _relaunch_tap(drv)
         await drv.reset_tms()
         await drv.goto(s)
         for g in gray:
@@ -354,6 +376,7 @@ async def test_pin_path_works_in_every_tap_state(dut):
     # and Update-IR must be reached with SCAN shifted in (otherwise the capture pattern 0001 is
     # what gets updated and SCAN is left).
     for s in STATES:
+        await _relaunch_tap(drv)
         await drv.reset_tms()
         await drv.enter_scan(sel=0b001, rst=0)
         if s == "UPIR":
@@ -388,53 +411,47 @@ async def test_pin_path_works_in_every_tap_state(dut):
 
 # ---------------------------------------------------------------------------
 @cocotb.test()
-async def test_tap_wins_when_pins_and_tap_both_active(dut):
+async def test_pin_wins_when_pins_and_tap_both_active(dut):
+    """Pin scan mode arrives while the TAP is in a serial Shift-DR (trst_ni stays high): the pins own
+    scan_en_o and test_clk_o. Outside pin scan mode the serial TAP owns them (negative control)."""
     drv = await _setup(dut)
     log = EdgeLog({"test_clk": dut.test_clk_o}, dut.tck_i, dut.trst_ni).start()
-    await drv.enter_scan(sel=0, rst=0)  # serial; pin scan_clk_i is low while the IR changed
-    assert int(dut.tap_serial_o.value) == 1
-    first = len(drv.tick_log)
-    # Both active: scan_mode_i=1, scan_en_i=1 held high, scan_clk_i free-running
-    _pins(dut, mode=1, en=1, rst=1, clk=0)
-    clk_task = await _free_clock(dut.scan_clk_i, PIN_CLK_NS)
-    n_shift = 0
-    for tms in [0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0]:
-        await drv.tick(tms)
-        in_shift = drv.ref.state == "SHDR"
-        n_shift += in_shift
-        assert int(dut.scan_en_o.value) == int(in_shift), (
-            f"serial TAP must win scan_en_o: {int(dut.scan_en_o.value)} in {drv.ref.state} "
-            "although scan_en_i=1"
-        )
-        assert int(dut.scan_mode_o.value) == 1 and int(dut.test_en_o.value) == 1
-    # pulses only at TCK edges ending Capture-DR/Shift-DR; scan_clk_i edges (period PIN_CLK_NS = 3,
-    # in ns) do not show
-    expected = _expected_pulse_times(drv, first)
-    got_rise = [t for (n, t, old, new) in log.events if n == "test_clk" and new == 1]
-    assert got_rise == expected, (
-        f"test_clk_o pulses {got_rise} != TCK capture/shift edges {expected} "
-        "(a pin clock edge leaked through, or a TCK edge was lost)"
-    )
-    assert n_shift >= 5 and len(expected) == 6, (n_shift, len(expected))  # 1 capture + 5 shifts
-    clk_task.kill()
-    dut.scan_clk_i.value = 0
+    pin_log = EdgeLog({"pin": dut.scan_clk_i}, dut.tck_i).start()
+    await drv.enter_scan(sel=0, rst=0)
+    await drv.walk([1, 0, 0])  # SELDR CAPDR SHDR
+    assert drv.ref.state == "SHDR" and int(dut.scan_en_o.value) == 1
+
+    drv.probe = None  # in pin scan mode the TAP runs on scan_clk_i, not on the model's TCK
+    _pins(dut, mode=1, en=0, rst=1, clk=0)
     await Timer(1, "ns")
-    # negative control: leave SCAN (pin clock quiet while the IR changes), the pins take over again
-    _pins(dut, mode=1, en=1, rst=1, clk=0)
-    await drv.load_ir(OP_IDCODE)
-    assert int(dut.scan_en_o.value) == 1, "after leaving SCAN scan_en_o must be the pin again"
-    n0 = log.count("test_clk")
+    assert int(dut.scan_en_o.value) == 0, "scan_en_o must be the pin in pin scan mode"
     clk_task = await _free_clock(dut.scan_clk_i, PIN_CLK_NS)
-    # serial -> parallel through the glitch-free switch: the pin clock's first two rising edges
-    # (the first 6, in ns) are consumed by the enable handshake and pass from the 3rd, so the
-    # window is Timer(60, "ns") rather than the 30 of the plain-mux version (which passed pin edges
-    # at once)
-    await Timer(60, "ns")
-    clk_task.kill()
-    assert log.count("test_clk") - n0 > 25, (
-        "after leaving SCAN test_clk_o must follow scan_clk_i again"
-    )
+    await Timer(40, "ns")  # the clock switch hands over to the pin clock
+    n0, p0 = log.count("test_clk"), pin_log.count("pin")
+    rng = random.Random(2)
+    for i in range(200):
+        en = rng.getrandbits(1)
+        dut.scan_en_i.value = en
+        dut.tck_i.value = i & 1
+        await Timer(TCK_NS / 2, "ns")
+        assert int(dut.scan_en_o.value) == en, f"half cycle {i}: scan_en_o is not the pin"
+        assert int(dut.scan_mode_o.value) == 1 and int(dut.test_en_o.value) == 1
+    dut.tck_i.value = 0
+    n_out, n_pin = log.count("test_clk") - n0, pin_log.count("pin") - p0
+    assert n_pin > 100 and n_out == n_pin, f"test_clk_o toggled {n_out}x for {n_pin} pin toggles"
+    await _stop_pin_clock(dut, clk_task)
     log.stop()
+    pin_log.stop()
+
+    # negative control: pin scan mode left, the serial TAP owns scan_en_o again
+    _pins(dut)
+    drv.probe = lambda: _probe(dut)
+    await _relaunch_tap(drv)
+    await drv.reset_tms()
+    await drv.enter_scan(sel=0, rst=0)
+    await drv.walk([1, 0, 0])
+    assert drv.ref.state == "SHDR" and int(dut.scan_en_o.value) == 1
+    assert int(dut.scan_en_i.value) == 0
 
 
 # ===========================================================================

@@ -726,6 +726,7 @@ SKY130_SOC_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/soc/dft/dft_clk_switch.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/dft_ctrl.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctrl.sv \
+	$(PROJECT_ROOT)/rtl/soc/dft/dft_lockup.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_xing.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctl_hold.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_status_sync.sv \
@@ -806,7 +807,8 @@ sky130-soc-sv2v:
 # Pin scan mode: the TAP, the MBIST TCK side and the MBIST holding registers hold scanned data. The pin rules below
 # prove that this data moves no control. Doc: tm:ch:dft-architecture, um:dft:sec-pin-scan-jtag-protocol
 DFT_TAP_CHECK_ARGS := --tap-prefix u_dft_ctrl.u_tap --tap-prefix u_dft_ctrl.u_tck_cg \
-	--tap-prefix u_dft_ctrl.u_clk_sw --tap-prefix u_dft_ctrl.u_sw_rst --tap-alt-clock scan_clk_i \
+	--tap-prefix u_dft_ctrl.u_clk_sw --tap-prefix u_dft_ctrl.u_sw_rst --tap-prefix u_dft_ctrl.u_tck_rm \
+	--tap-alt-clock scan_clk_i \
 	--scan-mode-net u_dft_ctrl.scan_mode_o --expect-tap-flops 20 \
 	--tap-clock-mux-port scan_mode_i --tap-muxed-prefix u_dft_ctrl.u_tap \
 	--tap-allowed-nets u_dft_ctrl.tap_scan --tap-allowed-nets u_dft_ctrl.tap_serial \
@@ -1434,6 +1436,7 @@ SOC_SV_FILES := \
 	$(PROJECT_ROOT)/rtl/soc/dft/dft_clk_switch.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/dft_ctrl.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctrl.sv \
+	$(PROJECT_ROOT)/rtl/soc/dft/dft_lockup.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_xing.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_ctl_hold.sv \
 	$(PROJECT_ROOT)/rtl/soc/dft/mbist_status_sync.sv \

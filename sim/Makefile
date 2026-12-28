@@ -425,6 +425,7 @@ SOC_TOP_SOURCES := \
 	$(RTL_DIR)/soc/dft/dft_clk_switch.sv \
 	$(RTL_DIR)/soc/dft/dft_ctrl.sv \
 	$(RTL_DIR)/soc/dft/mbist_ctrl.sv \
+	$(RTL_DIR)/soc/dft/dft_lockup.sv \
 	$(RTL_DIR)/soc/dft/mbist_xing.sv \
 	$(RTL_DIR)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL_DIR)/soc/dft/mbist_status_sync.sv \

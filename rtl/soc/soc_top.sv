@@ -178,6 +178,7 @@ module soc_top
     logic [28:0]  mbist_ctl;
     logic         mbist_wr;
     logic         mbist_force;
+    logic         tck_dft;           // TCK-domain clock: tck_i, or scan_clk_i in pin scan mode
     logic         mbist_rst_tck_n;
     logic         mbist_wr_ready;
     logic [138:0] mbist_status;
@@ -209,6 +210,7 @@ module soc_top
         .scan_rst_no (dft_scan_rst_n),
         .test_en_o   (dft_test_en),
         .test_clk_o  (dft_test_clk),
+        .tck_dft_o   (tck_dft),
         .mbist_ctl_o       (mbist_ctl),
         .mbist_wr_o        (mbist_wr),
         .mbist_force_o     (mbist_force),
@@ -1356,7 +1358,7 @@ module soc_top
         .AW          (10),
         .P1_MASK     (2'b01)
     ) u_mbist (
-        .tck_i            (tck_i),
+        .tck_i            (tck_dft),
         .rst_tck_n_i      (mbist_rst_tck_n),
         .mbist_ctl_i      (mbist_ctl),
         .mbist_wr_i       (mbist_wr),
@@ -1365,6 +1367,7 @@ module soc_top
         .trst_ni          (trst_ni),
         .scan_mode_i      (dft_scan_mode),
         .scan_rst_ni      (dft_scan_rst_n),
+        .pin_scan_i       (scan_mode_i),
         .core_clk_i       (core_clk),
         .core_rst_n_i     (core_rst_n),
         .bist_en_o        (mb_bist_en),

@@ -369,8 +369,10 @@ MBIST_TAP_SOURCES = \
 	$(RTL)/soc/dft/jtag_tap.sv \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
 	$(RTL)/soc/dft/dft_rst_mux.sv \
+	$(RTL)/soc/dft/dft_clk_mux.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(RTL)/soc/dft/mbist_ctrl.sv \
+	$(RTL)/soc/dft/dft_lockup.sv \
 	$(RTL)/soc/dft/mbist_xing.sv \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
@@ -393,8 +395,10 @@ MBIST_SOC_SLICE_SOURCES = \
 	$(RTL)/soc/dft/jtag_tap.sv \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
 	$(RTL)/soc/dft/dft_rst_mux.sv \
+	$(RTL)/soc/dft/dft_clk_mux.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(RTL)/soc/dft/mbist_ctrl.sv \
+	$(RTL)/soc/dft/dft_lockup.sv \
 	$(RTL)/soc/dft/mbist_xing.sv \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
@@ -453,8 +457,10 @@ MBIST_CPU_MACRO_SOURCES = \
 	$(RTL)/soc/dft/jtag_tap.sv \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
 	$(RTL)/soc/dft/dft_rst_mux.sv \
+	$(RTL)/soc/dft/dft_clk_mux.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(RTL)/soc/dft/mbist_ctrl.sv \
+	$(RTL)/soc/dft/dft_lockup.sv \
 	$(RTL)/soc/dft/mbist_xing.sv \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
@@ -482,6 +488,8 @@ DFT_CTRL_SOURCES = \
 	$(RTL)/soc/dft/dft_ctrl_ports.sv \
 	$(RTL)/soc/dft/jtag_tap.sv \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
+	$(RTL)/soc/dft/dft_clk_mux.sv \
+	$(RTL)/soc/dft/dft_rst_mux.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(SOC_DIR)/tb_dft_ctrl.sv
 
@@ -584,6 +592,7 @@ PLL_SOURCES = \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(RTL)/soc/dft/mbist_ctrl.sv \
+	$(RTL)/soc/dft/dft_lockup.sv \
 	$(RTL)/soc/dft/mbist_xing.sv \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
@@ -683,6 +692,7 @@ SOC_BOOT_SOURCES = \
 	$(RTL)/soc/dft/dft_clk_switch.sv \
 	$(RTL)/soc/dft/dft_ctrl.sv \
 	$(RTL)/soc/dft/mbist_ctrl.sv \
+	$(RTL)/soc/dft/dft_lockup.sv \
 	$(RTL)/soc/dft/mbist_xing.sv \
 	$(RTL)/soc/dft/mbist_ctl_hold.sv \
 	$(RTL)/soc/dft/mbist_status_sync.sv \
