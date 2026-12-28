@@ -3244,8 +3244,8 @@ deliberately.
 \item
   The only asynchronous ingredient is the raw \code{scan_mode_i} in the
   combinational term, the same quasi-static level that already drives
-  the 256 key masks and that \src{tools/cdc/cdc_config.yml} lists under
-  \code{reset_domains} (set before the first test-clock edge, not
+  the 256 key masks and that \src{tools/cdc/cdc_config.yml} holds at 0
+  in \code{functional_ties} (set before the first test-clock edge, not
   toggled while a clock runs). It is needed: with flops only,
   \code{done} would still be 1 at edge 1 and a tester that raised
   \code{scan_en} together with \code{scan_mode} could shift at edge 1.
@@ -4180,7 +4180,15 @@ crossings}{Clock/reset treatment and the declared crossings}}\label{tm:ch:dft-ar
   \src{tools/cdc/cdc_config.yml} lists \code{tck_i} under
   \code{reset_domains}, with the justification as a comment; that
   removes the TCK source from the domain count of the registers behind
-  these controls. It is \textbf{not} a \code{waivers:} entry (the
+  these controls. The net \code{tck_dft}, the TCK clock after the test
+  clock multiplexer, is an alias of \code{tck_i} in \code{domain_aliases}
+  and gets the same treatment. The netlist that the gate reads holds the
+  pin \code{scan_mode_i} at 0 (\code{functional_ties}). The exclusion is
+  limited by \code{guarded_domains}: only \code{tap_scan} and
+  \code{tap_rst_assert} may reach a functional flip-flop (with the
+  synchroniser stage \code{scan_s1_q} of \code{crypto_accel}), and a
+  functional clock may reach a TCK flip-flop only through a
+  \code{magic_cdc} synchroniser. It is \textbf{not} a \code{waivers:} entry (the
   file\textquotesingle s only two waivers are
   \texttt{kind:\allowbreak{}\ tool-\allowbreak{}limitation}, for the
   bridge reset and the APB response payload, neither for TCK) and not
