@@ -4183,7 +4183,11 @@ crossings}{Clock/reset treatment and the declared crossings}}\label{tm:ch:dft-ar
   these controls. The net \code{tck_dft}, the TCK clock after the test
   clock multiplexer, is an alias of \code{tck_i} in \code{domain_aliases}
   and gets the same treatment. The netlist that the gate reads holds the
-  pin \code{scan_mode_i} at 0 (\code{functional_ties}). It is \textbf{not} a \code{waivers:} entry (the
+  pin \code{scan_mode_i} at 0 (\code{functional_ties}). The exclusion is
+  limited by \code{guarded_domains}: only \code{tap_scan} and
+  \code{tap_rst_assert} may reach a functional flip-flop, and a
+  functional clock may reach a TCK flip-flop only through a
+  \code{magic_cdc} synchroniser. It is \textbf{not} a \code{waivers:} entry (the
   file\textquotesingle s only two waivers are
   \texttt{kind:\allowbreak{}\ tool-\allowbreak{}limitation}, for the
   bridge reset and the APB response payload, neither for TCK) and not
