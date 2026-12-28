@@ -10204,17 +10204,74 @@ After clock tree synthesis no net violated the slew or capacitance limit in the 
 the scan view or a view without case analysis. The 56 latch data pins met hold in the scan view.
 
 \paragraph{Scan view at sign-off.}
-The flow repairs and checks timing in the functional view only.
-A hop between two clock trees that the functional view does not time is therefore neither repaired nor checked.
-Run \src{tools/dft/scan_view_sta.py} on each finished run.
-It reads the final netlist and the routed parasitics of all corners, and it fails on a slew or capacitance violation
-and on a hold violation at a scan data pin or a latch data pin.
+The flow times the functional view. A hop between two clock trees that the functional view does not time
+is therefore neither checked nor repaired by the stock steps.
+Run \src{tools/dft/scan_view_sta.py} on each finished run, after the download from the harden host:
+
+\begin{lstlisting}[language=bash]
+python3 tools/dft/scan_view_sta.py <run directory> --sta <sta binary> --out <report directory>
+\end{lstlisting}
+
+It reads the final netlist and the routed parasitics of all corners, and it needs nothing else from the host.
+It fails on a slew or capacitance violation and on a hold violation at a scan data pin or a latch data pin.
+It cuts hold from the primary inputs, because the tester holds them through capture.
+It groups the violating paths by the clock tree of the launch flop and of the capture flop.
 One corner with two views took 142 seconds, so nine corners take about 21 minutes.
 
-\paragraph{Open.}
-One scan hop from the ungated CPU tree to the gated CPU tree fails hold after timing repair.
-The gated tree is about 2.6 ns later, and \code{repair_timing} added one buffer and stopped.
-Post-route repair and the sign-off check must show the state of this hop.
+A harden from before the JTAG splice gave these results in the scan view with routed parasitics:
+
+\begin{itemize}
+  \item No hold violation at a scan data pin.
+  \item A hold violation at 17 data pins, all on paths from a core flop to a flop of the gated CPU tree.
+        The worst slack was from $-2.9$~ns at the fast corner to $-6.8$~ns at the slow corner.
+        These are real capture failures: the tester drives both trees from one clock.
+  \item A setup violation of up to $-0.82$~ns at the slow corners on paths inside the core tree.
+\end{itemize}
+
+\paragraph{Shift order of the two CPU trees.}
+The gated CPU tree is later than the ungated tree, and one chain holds flops of both.
+A hop from the ungated to the gated tree has an early launch and a late capture, and its hold depends on repair.
+\code{CVT_SCAN_SHIFT_FIRST_CLKNET_RX} names the late clock net.
+The scan step moves the flops of that net to the head of their chain, so the one hop between the trees
+has a late launch and an early capture. The order inside each group does not change, and no latch is needed.
+The head of the chain is fed by the falling-edge JTAG flops, which give half a clock of hold margin.
+The tail goes from the ungated tree to the JTAG tree, and both arrive at about the same time.
+The step stops when no flop matches the pattern, so a renamed clock net cannot pass without a message.
+
+\paragraph{Scan view hold repair.}
+\code{CVT.ScanHoldPostCTS} and \code{CVT.ScanHoldPostGRT} run after the two timing repair steps.
+Each one writes the scan view constraints with the script of \code{CVT_SCAN_HOLD_SDC_SCRIPT},
+cuts hold from the primary inputs, and runs hold repair only.
+It writes no constraint file into the state, so the next step reads the functional constraints again.
+Without the variable the two steps pass the state through. The CPU macro flow does not use them.
+The scan view holds \code{scan_mode_i} at 1, so it does not see the functional paths that this value blocks.
+A delay cell on a data pin can add delay to such a path. Read the functional setup slack after each harden.
+
+A local run from the scan step through both post-CTS repair steps, with placement parasitics and the resizer at
+the typical corner only, gave these results in the scan view with hold cut from the primary inputs:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Data-pin hold violations & after CTS & after timing repair & after scan hold repair \\
+\hline
+CPU ungated to CPU gated & 690 & 0 & 0 \\
+core to CPU gated & 63 & 17 & 0 \\
+CPU ungated to core & 34 & 0 & 0 \\
+JTAG to core & 2 & 2 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+No scan data pin failed hold at any of the three points.
+The scan hold step found 61 violating endpoints and added 154 buffers,
+and the functional setup and hold slack did not change (0.00~ns and 0.10~ns).
+After the step, no net violated the slew or capacitance limit at the typical or the slow corner,
+in the scan view or in the view without case analysis.
+
+The scan enable tree of the JTAG flops is slow: at the slow corner its delay from a core flop to a falling-edge flop
+exceeds half of a 25~ns period by 4.8~ns.
+Keep \code{scan_en_i} stable for a full tester cycle before the next clock edge.
 
 Clock arrival in the scan view at the typical and the slow corner, in ns:
 
