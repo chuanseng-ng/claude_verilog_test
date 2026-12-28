@@ -770,6 +770,7 @@ cr:run:phase5:what-made-cpu-clk-hard-measured-not-inferred	docs/manual/cr/parts/
 cr:status:ai-human-boundaries	docs/manual/cr/parts/01-phase-and-status-history.tex	8527	AI/Human Boundaries
 cr:status:ai-human-boundaries:ai-may-assist-with	docs/manual/cr/parts/01-phase-and-status-history.tex	8529	AI MAY assist with
 cr:status:ai-human-boundaries:human-must	docs/manual/cr/parts/01-phase-and-status-history.tex	8546	Human MUST
+cr:status:cdc-gate-tck-guard	docs/manual/cr/parts/03-investigations.tex	3772	The CDC gate and the muxed TCK clock
 cr:status:claude-md-overview	docs/manual/cr/parts/01-phase-and-status-history.tex	7229	Project Overview
 cr:status:claude-md-overview:project-phases	docs/manual/cr/parts/01-phase-and-status-history.tex	7515	Project Phases
 cr:status:phase-history	docs/manual/cr/parts/01-phase-and-status-history.tex	8	Phase History
