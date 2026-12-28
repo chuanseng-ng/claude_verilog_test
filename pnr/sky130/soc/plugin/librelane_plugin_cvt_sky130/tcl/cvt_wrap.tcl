@@ -27,6 +27,24 @@ if { [info exists ::env(CVT_RSZ_CASE_FREE_PORTS)] && $::env(CVT_RSZ_CASE_FREE_PO
     }
 }
 
+# Scan-view hold pass (CVT.ScanHold*): the step loaded the scan view constraints, so only hold repair may run.
+# Primary inputs are held by the tester through capture, so hold from a port is not a real path.
+if { [info exists ::env(CVT_SCAN_HOLD_PASS)] && $::env(CVT_SCAN_HOLD_PASS) eq "1" } {
+    set ::cvt_port_hold_cut 0
+    rename repair_timing ::cvt_orig_repair_timing
+    proc repair_timing {args} {
+        if { [lsearch -exact $args -setup] >= 0 && [lsearch -exact $args -hold] < 0 } {
+            puts "\[INFO\] cvt: scan view hold pass, setup repair skipped"
+            return
+        }
+        if { !$::cvt_port_hold_cut } {
+            set_false_path -hold -from [all_inputs -no_clocks]
+            set ::cvt_port_hold_cut 1
+        }
+        uplevel 1 [list ::cvt_orig_repair_timing {*}$args]
+    }
+}
+
 if { [info exists ::env(CVT_RC_CALIBRATION)] && $::env(CVT_RC_CALIBRATION) ne "" } {
     rename source ::cvt_orig_source
     proc source {args} {

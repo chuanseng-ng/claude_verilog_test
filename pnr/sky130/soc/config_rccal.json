@@ -5,8 +5,10 @@
         "substituting_steps": {
             "OpenROAD.RepairDesignPostGPL": "CVT.RepairDesignPostGPL",
             "OpenROAD.ResizerTimingPostCTS": "CVT.ResizerTimingPostCTS",
+            "+CVT.ResizerTimingPostCTS": "CVT.ScanHoldPostCTS",
             "OpenROAD.RepairDesignPostGRT": "CVT.RepairDesignPostGRT",
             "OpenROAD.ResizerTimingPostGRT": "CVT.ResizerTimingPostGRT",
+            "+CVT.ResizerTimingPostGRT": "CVT.ScanHoldPostGRT",
             "Checker.MaxCapViolations": "CVT.MaxCapViolations"
         }
     },
@@ -175,6 +177,10 @@
     "// SCAN_CONSTANT_NET_NOTE": "The SDC case analysis hides the DFT ports from repair_design, and no step buffers a gated clock. CVT_RSZ_CASE_FREE_PORTS repeats the case list of the SDC for a second repair pass. CVT_SCAN_LATCH_GATE_FANOUT copies the lock-up latch gate cell.",
     "CVT_RSZ_CASE_FREE_PORTS": "scan_mode_i 0 scan_en_i 0 scan_rst_ni 1",
     "CVT_SCAN_LATCH_GATE_FANOUT": 16,
+    "// SCAN_HOLD_NOTE": "The functional constraints do not time the core to gated CPU clock capture paths of the scan view. A second hold repair runs with the scan view constraints after the functional one.",
+    "CVT_SCAN_HOLD_SDC_SCRIPT": "dir::../../../tools/dft/make_scan_analysis_sdc.py",
+    "// SCAN_SHIFT_ORDER_NOTE": "The gated CPU clock tree is later than the ungated one. Its flops shift first in the chain, so no scan hop goes from the early tree to the late tree and shift hold does not depend on repair.",
+    "CVT_SCAN_SHIFT_FIRST_CLKNET_RX": "^cpu_gated_clk$",
     "// SCAN_OUT_GATE_NOTE": "j41m.17 decision 5a: every scan_out_o[n] is an AND2 of the chain's last Q and the crypto wipe-done net (crypto_accel scan_wipe_done_o, soc_top crypto_wipe_done), so no chain end shows un-wiped crypto state before the scan-entry wipe. The step fails if the net is missing. SoC only: the CPU macro has no crypto.",
     "CVT_SCAN_OUT_GATE_NET": "crypto_wipe_done",
     "CVT_SCAN_OUT_GATE_CELL": "sky130_fd_sc_hd__and2_2"

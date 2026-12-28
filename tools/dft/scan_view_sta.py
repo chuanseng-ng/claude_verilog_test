@@ -23,6 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CASE_PORTS = "scan_mode_i scan_en_i scan_rst_ni"
+ROOT_NETS = {"core_clk", "cpu_core_clk", "cpu_gated_clk", "tck_dft"}
 DRV_RE = re.compile(r"^(\S+)\s+([\d.]+)\s+([\d.]+)\s+-[\d.]+\s+\(VIOLATED\)")
 PIN_CLASSES = ("SCD", "SCE", "D", "latchD", "other")
 
@@ -34,6 +35,45 @@ def pin_class(endpoint: str) -> str:
         return "latchD"
     pin = name.rpartition("/")[2]
     return pin if pin in ("SCD", "SCE", "D") else "other"
+
+
+def clock_trees(netlist: str) -> dict:
+    """{instance: root net of its clock pin}, traced back through buffers and clock inverters."""
+    cells = {}
+    for typ, inst, body in re.findall(
+        r"\n\s*([A-Za-z]\w+)\s+(\\\S+|\w+)\s*\((.*?)\);", netlist, re.S
+    ):
+        pins = {p: n.replace("\\", "").strip() for p, n in re.findall(r"\.(\w+)\(([^()]*)\)", body)}
+        cells[inst.replace("\\", "")] = (typ, pins)
+    driver = {}
+    for typ, pins in cells.values():
+        if re.search(r"__(clkbuf|buf|clkinv|inv|clkdlybuf\w*|dly\w*)_\d+$", typ):
+            for out in ("X", "Y"):
+                if out in pins:
+                    driver[pins[out]] = pins.get("A", "")
+    trees = {}
+    for name, (_typ, pins) in cells.items():
+        net = next((pins[c] for c in ("CLK", "CLK_N", "clk0", "clk1", "clk_i") if c in pins), None)
+        if net is None:
+            continue
+        # stop at the named clock roots, so the trees behind one mux stay apart
+        while net in driver and net not in ROOT_NETS:
+            net = driver[net]
+        trees[name] = net
+    return trees
+
+
+def tree_pairs(paths: dict, trees: dict) -> dict:
+    """Count and worst slack of {endpoint: (slack, startpoint)} by (launch tree, capture tree)."""
+    out: dict = {}
+    for end, (slack, start) in paths.items():
+        key = "->".join(
+            trees.get(p.replace("\\", "").rpartition("/")[0] or p, "port") for p in (start, end)
+        )
+        row = out.setdefault(key, {"count": 0, "worst": 0.0})
+        row["count"] += 1
+        row["worst"] = min(row["worst"], slack)
+    return dict(sorted(out.items(), key=lambda kv: kv[1]["worst"]))
 
 
 def parse_report(text: str) -> dict:
@@ -48,9 +88,10 @@ def parse_report(text: str) -> dict:
         elif line.startswith("max capacitance"):
             kind = "cap"
         elif line.startswith("PATH "):
-            _tag, delay, endpoint, slack = line.split()
-            group = out["hold" if delay == "min" else "setup"]
-            group.setdefault(pin_class(endpoint), {})[endpoint] = float(slack)
+            _tag, delay, start, endpoint, slack = line.split()
+            group = out["hold" if delay == "min" else "setup"].setdefault(pin_class(endpoint), {})
+            if endpoint not in group or float(slack) < group[endpoint][0]:
+                group[endpoint] = (float(slack), start)
         else:
             m = DRV_RE.match(line)
             if m and kind:
@@ -58,16 +99,20 @@ def parse_report(text: str) -> dict:
     return out
 
 
-def summarise(parsed: dict) -> dict:
-    """Counts and worst values of one parsed report."""
+def summarise(parsed: dict, trees: dict | None = None) -> dict:
+    """Counts and worst values of one parsed report; with `trees`, also by clock tree pair."""
     out: dict = {}
     for kind in ("slew", "cap"):
         rows = parsed[kind]
         out[kind] = {"count": len(rows), "worst": max((v for _p, v in rows), default=0.0)}
     for kind in ("hold", "setup"):
         out[kind] = {
-            c: {"count": len(v), "worst": min(v.values())} for c, v in sorted(parsed[kind].items())
+            c: {"count": len(v), "worst": min(s for s, _p in v.values())}
+            for c, v in sorted(parsed[kind].items())
         }
+        if trees is not None:
+            for c, v in parsed[kind].items():
+                out[kind][c]["trees"] = tree_pairs(v, trees)
     return out
 
 
@@ -123,11 +168,15 @@ def tcl_script(cfg: dict, run: Path, corner: str, view: str, sdc: Path) -> str:
     if view == "nocase":
         lines.append(f"unset_case_analysis [get_ports {{{CASE_PORTS}}}]")
     lines.append("report_check_types -max_slew -max_capacitance -violators")
+    # The tester holds the primary inputs through capture: hold from a port is not a real path, and its
+    # worst path would hide the flop to flop path to the same pin.
+    lines.append("set_false_path -hold -from [all_inputs -no_clocks]")
     for delay in ("min", "max"):
         lines.append(
             f"foreach p [find_timing_paths -path_delay {delay} -slack_max 0.0 "
             "-group_path_count 100000 -endpoint_path_count 1] "
-            f'{{puts "PATH {delay} [get_full_name [get_property $p endpoint]] '
+            f'{{puts "PATH {delay} [get_full_name [get_property $p startpoint]] '
+            "[get_full_name [get_property $p endpoint]] "
             '[get_property $p slack]"}'
         )
     lines.append('puts "== done"')
@@ -161,6 +210,10 @@ def main(argv: list[str] | None = None) -> int:
         check=True,
     )
     corners = a.corners.split(",") if a.corners else cfg["STA_CORNERS"]
+    netlist = sorted(a.run_dir.glob("*-openroad-fillinsertion/*.nl.v")) or sorted(
+        a.run_dir.glob("final/nl/*.nl.v")
+    )
+    trees = clock_trees(netlist[-1].read_text(encoding="utf-8")) if netlist else {}
     result: dict = {}
     bad: list[str] = []
     for corner in corners:
@@ -180,7 +233,7 @@ def main(argv: list[str] | None = None) -> int:
                     check=False,
                 )
             try:
-                summary = summarise(parse_report(log.read_text(encoding="utf-8")))
+                summary = summarise(parse_report(log.read_text(encoding="utf-8")), trees)
             except ValueError as err:
                 print(f"{tag}: ERROR {err}, see {log}")
                 return 2

@@ -54,6 +54,7 @@ set mux_cell   [env_or CVT_SCAN_JTAG_MUX_CELL sky130_fd_sc_hd__mux2_2]
 set se_cell    [env_or CVT_SCAN_JTAG_SE_CELL sky130_fd_sc_hd__and2_2]
 set se_fanout  [env_or CVT_SCAN_JTAG_SE_FANOUT 32]
 set lg_fanout  [env_or CVT_SCAN_LATCH_GATE_FANOUT 0]
+set first_rx   [env_or CVT_SCAN_SHIFT_FIRST_CLKNET_RX {}]
 if {$jtag_rx ne ""} {
     if {$jtag_class eq "" || $jtag_port eq ""} {
         puts "CVT-SCAN-ERROR: CVT_SCAN_JTAG_CLKROOT_RX needs CVT_SCAN_JTAG_SPLICE_CLASS and CVT_SCAN_JTAG_SEL_PORT"
@@ -222,6 +223,30 @@ proc restitch_chain {sin sout flops groups} {
     return [list $order $n_fall]
 }
 
+# Scan shift hold by construction: the flops whose clock tree is late shift first, so the one hop between the two
+# trees has a late launch and an early capture. The order inside each group does not change.
+proc late_tree_first {sin sout flops rx} {
+    set late {}
+    set other {}
+    foreach f $flops {
+        set cn [pin_net $f CLK]
+        if {$cn ne "NULL" && [regexp -- $rx [string map {\\ {}} [$cn getName]]]} { lappend late $f } else { lappend other $f }
+    }
+    if {![llength $late] || ![llength $other]} { return [list $flops [llength $late]] }
+    set order [concat $late $other]
+    set net [$sin getNet]
+    foreach f $flops { [$f findITerm SCD] disconnect }
+    foreach f $order {
+        [$f findITerm SCD] connect $net
+        set net [pin_net $f Q]
+    }
+    if {$sout ne "NULL"} {
+        $sout disconnect
+        $sout connect $net
+    }
+    return [list $order [llength $late]]
+}
+
 # ---------------------------------------------------------------- exclusions
 array set exclnet {}
 foreach n $excl_nets { set exclnet($n) 1 }
@@ -282,6 +307,7 @@ execute_dft_plan
 set se_bterm [$block findBTerm scan_enable_0]
 if {$se_bterm eq "NULL"} { puts "CVT-SCAN-ERROR: tool created no scan_enable_0 (nothing to scan?)"; exit 2 }
 set chains {}
+set n_late_total 0
 set jtag_tool_chains {}
 array set is_jtag {}
 set k 0
@@ -360,10 +386,18 @@ while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
         set cur [lindex $flops end]
         rpt "chain_order.$k" "falling=$n_fall rising=[expr {$len - $n_fall}]"
     }
+    if {$first_rx ne ""} {
+        lassign [late_tree_first $sin $sout $flops $first_rx] flops n_late
+        set first [lindex $flops 0]
+        set cur [lindex $flops end]
+        incr n_late_total $n_late
+        if {$n_late > 0} { rpt "shift_first.$k" $n_late }
+    }
     lappend chains [list $cls $k $len $clknet $first $cur]
     incr k
 }
 if {[llength $chains] == 0} { puts "CVT-SCAN-ERROR: no chains"; exit 2 }
+if {$first_rx ne "" && $n_late_total == 0} { puts "CVT-SCAN-ERROR: no scan flop matches CVT_SCAN_SHIFT_FIRST_CLKNET_RX $first_rx"; exit 2 }
 set chains [lsort -integer -index 0 [lsort -integer -index 1 $chains]]
 
 # JTAG flops: take them out of the chains of the tool. The falling ones go in front of the splice chain, the rising ones behind it.
