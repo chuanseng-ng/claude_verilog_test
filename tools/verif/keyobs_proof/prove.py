@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Non-interference proof for the crypto_accel key observe compactor (Doc: tm:ch:dft-architecture).
+"""Non-interference proof for the crypto_accel key observe compactor (Doc: tm:mod:crypto-key-
+observe).
 
 Flow per variant: sv2v (the front end of the physical design flow), then yosys flattens crypto_accel
 to flops and word cells. A JSON pass CUTS every flop: Q becomes an input, D an output, with the scan
@@ -10,7 +11,8 @@ combinational problem.
 The secret: pwdata of copy B may differ on any APB write to a KEY address, at any time, in any mode.
 
 Proof (unbounded, one-step induction). Invariant:
-  I1  every flop except key_q, rk_q, the AES state and DOUT0-3 is equal in both copies (obs_q included)
+  I1  every flop except key_q, rk_q, the AES state and DOUT0-3 is equal in both copies (obs_q
+      included)
   I2  the edge detector reads all ones  ->  key_q, rk_q, AES state and DOUT0-3 are equal too
 Base: both copies power up in the same arbitrary state, so I1 and I2 hold. Step: from ANY state with
 I1 and I2, and any inputs, the next state has I1 and I2. I1 contains P1 (obs_q equal). Also proven:
@@ -20,7 +22,8 @@ Negative controls unroll the same transition from a shared arbitrary state that 
 functional mode, and must find a trace with a different obs_q.
 
 usage: prove.py [--work DIR] [--only NAME[,NAME...]] [--engine sat|smt] [--jobs N]
-  smt (default) = yosys-smtbmc with bitwuzla; sat = yosys built-in MiniSAT (independent second solver, slow).
+  smt (default) = yosys-smtbmc with bitwuzla; sat = yosys built-in MiniSAT (independent second
+      solver, slow).
 Tools: env YOSYS, SV2V, SMT_BIN (directory with bitwuzla).
 """
 
@@ -100,21 +103,24 @@ GLITCH = [
     (
         CA,
         "(pwdata & {32{key_bus_sel_w}}) | (msg_q[31:0] & {32{~key_bus_sel_w}});",
-        "(pwdata & ~(g_i[319:288] | {32{scan_s1_q | scan_s2_q | scan_prev_q}}))\n"
-        "                         | (msg_q[31:0] & (g_i[319:288] | {32{scan_s1_q | scan_s2_q | scan_prev_q}}));",
+        "(pwdata & ~(g_i[319:288] | {32{scan_s1_q | scan_s2_q | scan_prev_q}}))"
+        "\n                         | (msg_q[31:0]\n"
+        "                            & (g_i[319:288]"
+        " | {32{scan_s1_q | scan_s2_q | scan_prev_q}}));",
     ),
 ]
 
 # name -> (SBOX_PARALLEL, edits, options, expected verdict)
-#   options: meta = the first synchroniser flop samples a free value; same_bus = pwdata may differ only
-#   while scan_mode_i = 0; reset = the trace starts in reset, in functional mode (negative controls).
+#   options: meta = the first synchroniser flop samples a free value; same_bus = pwdata may differ
+#   only while scan_mode_i = 0; glitch = the inputs g_i of GLITCH are free and so is the shift
+#   enable.
 VARIANTS = {
     "proof_sbox16": (16, [], (), "PASS"),
     "proof_sbox4": (4, [], (), "PASS"),
     "proof_sync_meta": (16, [], ("meta",), "PASS"),
     # Also: the shift enable is free (not gated by wipe done), so P3 does not apply.
     "proof_mode_glitch": (16, GLITCH, ("meta", "glitch"), "PASS"),
-    # Control for the variant above: the write-data select without the edge-detector flops must leak.
+    # Control for the variant above: a write-data select without the edge-detector flops must leak.
     "nc_mode_glitch_select": (
         16,
         GLITCH[:-1]
@@ -163,18 +169,8 @@ VARIANTS = {
 def is_secret_data(net: str) -> bool:
     """Scanned flops that hold key-derived data in functional mode: the AES state and DOUT0-3.
 
-    A wrong name here cannot hide a leak of obs_q: a flop left in the public class gets a STRONGER invariant.
-    """
-    if re.search(r"(^|\.)s_q(\[|$)", net):
-        return True
-    m = re.fullmatch(r"regs_o\[(\d+)\]", net)
-    return bool(m) and 14 * 32 <= int(m.group(1)) < 18 * 32
-
-
-def is_secret_data(net: str) -> bool:
-    """Scanned flops that hold key-derived data in functional mode: the AES state and DOUT0-3.
-
-    A wrong name here cannot hide a leak of obs_q: a flop left in the public class gets a STRONGER invariant.
+    A wrong name here cannot hide a leak of obs_q: a flop left in the public class gets a STRONGER
+    invariant.
     """
     if re.search(r"(^|\.)s_q(\[|$)", net):
         return True
@@ -195,7 +191,7 @@ def run(cmd: list[str], log: Path, cwd: Path) -> int:
 
 
 def cut(js: dict, meta: bool) -> dict[str, list[str]]:
-    """Remove every flop: Q bits become inputs s_<class>, D bits (behind the scan mux) outputs n_<class>."""
+    """Remove every flop: Q becomes an input s_<class>, D (behind the scan mux) output n_<class>."""
     (mod,) = [m for m in js["modules"].values() if m.get("cells")]
     names: dict[int, list[str]] = {}
     for net, info in mod["netnames"].items():
@@ -311,7 +307,7 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
             body.append(f"wire se{t} = {req} & wd_a{t};")
         for c in "ab":
             conn = [
-                f".clk(1'b0)",
+                ".clk(1'b0)",
                 f".rst_n({rst})",
                 f".scan_mode_i({mode})",
                 f".psel({psel})",
@@ -355,20 +351,14 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
                 f"  i1_public: assert ({eq});",
                 "  p1_obs: assert (n_obs_a0 == n_obs_b0);",
                 f"  i2_clean: assert (!(&n_sync_a0) || ({eqs}));",
-                *(
-                    []
-                    if "glitch" in opts
-                    else ["  p2_zero: assert ((scan_mode0 && wd_a0) || se0 || n_obs_a0 == 0);"]
-                ),
-                *(
-                    []
-                    if "glitch" in opts
-                    else [
-                        f"  p3_scan: assert (!(scan_mode0 && wd_a0) || (s0_sec == b0_sec && {outs}));"
-                    ]
-                ),
-                "end",
             ]
+            if "glitch" not in opts:
+                wiped = "scan_mode0 && wd_a0"
+                body += [
+                    f"  p2_zero: assert (({wiped}) || se0 || n_obs_a0 == 0);",
+                    f"  p3_scan: assert (!({wiped}) || (s0_sec == b0_sec && {outs}));",
+                ]
+            body.append("end")
         else:
             body.append(f"always @* p1_obs{t}: assert ({obs_now});")
             if t == 0:
@@ -399,8 +389,10 @@ def variant(name: str, work: Path, engine: str) -> tuple[str, str, str]:
         (out / Path(rel).name).write_text(text)
         srcs.append(Path(rel).name)
     (out / "front.ys").write_text(
-        f"read_verilog -sv dut.v\nchparam -set SBOX_PARALLEL {sbox} crypto_accel\nhierarchy -top crypto_accel\n"
-        "setattr -mod -unset keep_hierarchy\nproc -norom\nflatten\nchformal -remove\nmemory -nordff\n"
+        f"read_verilog -sv dut.v\nchparam -set SBOX_PARALLEL {sbox} crypto_accel\n"
+        "hierarchy -top crypto_accel\n"
+        "setattr -mod -unset keep_hierarchy\nproc -norom\nflatten\nchformal -remove\n"
+        "memory -nordff\n"
         "opt -keepdc\ndffunmap\nopt_clean -purge\nwrite_json flat.json\n"
     )
     if run([SV2V, "-w", "dut.v", *srcs], out / "sv2v.log", out) or run(
@@ -417,7 +409,8 @@ def variant(name: str, work: Path, engine: str) -> tuple[str, str, str]:
     steps = 0 if induct else BMC_STEPS
     (out / "miter.sv").write_text(miter(w, opts, steps))
     build = (
-        "read_json cut.json\nread_verilog -sv -formal miter.sv\nhierarchy -top miter\nproc\nflatten\n"
+        "read_json cut.json\nread_verilog -sv -formal miter.sv\nhierarchy -top miter\n"
+        "proc\nflatten\n"
         "opt_expr -keepdc\nopt_merge\nopt_clean\n"
     )
     if engine == "sat":
