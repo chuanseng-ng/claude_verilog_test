@@ -17,6 +17,7 @@ import ast
 import json
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -282,9 +283,16 @@ def test_tcl_fails_loudly_when_the_net_is_missing_and_never_falls_back_to_a_buff
     )
 
 
+# A synthesis state of the SoC with the JTAG scan RTL. CVT_SCAN_GATE_STATE names another one.
 GATE_STATE = Path(
-    "/nobackup/sky130_soc_runs/jtagpd_synth_keep/06-checker-netlistassignstatements/state_out.json"
+    os.environ.get(
+        "CVT_SCAN_GATE_STATE",
+        "/nobackup/sky130_soc_runs/jtagpd_synth_keep/"
+        "06-checker-netlistassignstatements/state_out.json",
+    )
 )
+# LibreLane writes a run under the design directory (in most worktrees a link to a shared disk).
+RUNS_DIR = ROOT / "pnr" / "sky130" / "soc" / "runs"
 
 
 def _rebased(value, run_dir: Path):
@@ -315,8 +323,38 @@ def _gate_state(tmp_path: Path, edit_netlist=None) -> Path:
 
 needs_gate_state = pytest.mark.skipif(
     not (GATE_STATE.is_file() and OPENROAD.is_file() and LIBRELANE.is_dir()),
-    reason="needs LibreLane, OpenROAD 26Q2 and a synthesis state that keeps crypto_wipe_done",
+    reason=(
+        "needs LibreLane, OpenROAD 26Q2 and a SoC synthesis state with the JTAG scan RTL: run "
+        "the SoC flow to Checker.NetlistAssignStatements and set CVT_SCAN_GATE_STATE to its "
+        "state_out.json"
+    ),
 )
+
+
+def _run_step(tag: str, state: Path) -> tuple[subprocess.CompletedProcess, str]:
+    """Run the scan step alone under a run tag of this process. Return the result and its log."""
+    tag = f"{tag}_{os.getpid()}"
+    log = Path(os.environ.get("TMPDIR", "/tmp")) / f"run_scan_step_isolated.{tag}.log"
+    r = subprocess.run(
+        [
+            "bash",
+            str(ROOT / "tools" / "dft" / "run_scan_step_isolated.sh"),
+            str(SOC_CFG),
+            str(state),
+            tag,
+            str(RUNS_DIR),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=900,
+        check=False,
+    )
+    return r, log.read_text() if log.is_file() else ""
+
+
+def _remove_run(tag: str) -> None:
+    """Delete the run directory of this process."""
+    shutil.rmtree(RUNS_DIR / f"{tag}_{os.getpid()}", ignore_errors=True)
 
 
 @needs_gate_state
@@ -327,43 +365,18 @@ def test_step_fails_loudly_when_the_net_was_optimised_away(tmp_path):
         assert "crypto_wipe_done" in text
         return text.replace("crypto_wipe_done", "crypto_wipe_gone")
 
-    r = subprocess.run(
-        [
-            "bash",
-            str(ROOT / "tools" / "dft" / "run_scan_step_isolated.sh"),
-            str(SOC_CFG),
-            str(_gate_state(tmp_path, lose_the_net)),
-            "pytest_scan_gate_missing",
-            "/nobackup/sky130_soc_runs",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=900,
-    )
-    assert r.returncode == 1, r.stdout + r.stderr
-    log = (
-        Path(os.environ.get("TMPDIR", "/tmp"))
-        / "run_scan_step_isolated.pytest_scan_gate_missing.log"
-    )
-    assert "CVT-SCAN-ERROR: scan_out gate net 'crypto_wipe_done' not found" in log.read_text()
+    try:
+        r, log = _run_step("pytest_scan_gate_missing", _gate_state(tmp_path, lose_the_net))
+        assert r.returncode == 1, r.stdout + r.stderr
+        assert "CVT-SCAN-ERROR: scan_out gate net 'crypto_wipe_done' not found" in log
+    finally:
+        _remove_run("pytest_scan_gate_missing")
 
 
 @needs_gate_state
 def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
     """Step builds the gate end to end and the checker accepts it."""
-    r = subprocess.run(
-        [
-            "bash",
-            str(ROOT / "tools" / "dft" / "run_scan_step_isolated.sh"),
-            str(SOC_CFG),
-            str(_gate_state(tmp_path)),
-            "pytest_scan_gate_ok",
-            "/nobackup/sky130_soc_runs",
-        ],
-        capture_output=True,
-        text=True,
-        timeout=900,
-    )
+    r, _log = _run_step("pytest_scan_gate_ok", _gate_state(tmp_path))
     assert r.returncode == 0, r.stdout + r.stderr
     nl = next(
         line.split(" ", 1)[1] for line in r.stdout.splitlines() if line.startswith("NETLIST ")
@@ -431,6 +444,7 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
         text=True,
     )
     assert bad.returncode == 1 and "no wipe-done gate" in bad.stdout
+    _remove_run("pytest_scan_gate_ok")  # a failed run stays for the post-mortem
 
 
 def test_rtl_keeps_the_wipe_done_net_through_synthesis():
