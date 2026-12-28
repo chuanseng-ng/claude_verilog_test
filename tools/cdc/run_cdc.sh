@@ -65,6 +65,9 @@ echo "== [1/3] sv2v: SystemVerilog -> Verilog-2005 =="
 sv2v "${INC_FLAGS[@]}" "--top=$CDC_TOP" "${FILES[@]}" > "$CDC_CACHE/${CDC_TOP}_flat.v"
 
 echo "== [2/3] yosys: elaborate + flatten -> JSON =="
+# cdc_snitch reads one module. The DFT observe taps carry keep_hierarchy for synthesis, so drop it here.
+# It is removed from the text: yosys reads the attribute again when it derives a parameterised module.
+sed -i 's/(\* keep_hierarchy \*) module/module/' "$CDC_CACHE/${CDC_TOP}_flat.v"
 yosys -q -p "read_verilog $CDC_CACHE/${CDC_TOP}_flat.v; script $CDC_CACHE/cdc_snitch_proc.ys; write_json $CDC_CACHE/${CDC_TOP}_yosys.json"
 
 echo "== [3/4] cdc_snitch: categorize registers =="
