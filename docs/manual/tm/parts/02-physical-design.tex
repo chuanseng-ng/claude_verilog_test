@@ -10126,6 +10126,57 @@ defective stitcher, Doc: tm:ch:dft-architecture 1.1/1.3).  Everything is paramet
 
 \end{relocated}
 
+\subsection{JTAG flops in one fabric chain}
+
+The SoC configuration \src{pnr/sky130/soc/config_rccal.json} scans the flops of the JTAG clock (bead \code{j41m}).
+The CPU macro configuration does not set these variables, so its netlist does not change.
+
+\begin{tabular}{ll}
+Variable & Function \\
+\hline
+\code{CVT_SCAN_JTAG_CLKROOT_RX} & A flop whose clock walk reaches this instance is a JTAG flop. \\
+\code{CVT_SCAN_JTAG_SPLICE_CLASS} & Clock class of the chain that takes the JTAG flops (the CPU chain). \\
+\code{CVT_SCAN_JTAG_SEL_PORT} & Port that selects the JTAG flops into the chain (\code{scan_mode_i}). \\
+\code{CVT_SCAN_JTAG_MUX_CELL}, \code{_SE_CELL} & Masters of the two bypass muxes and of the scan-enable AND2. \\
+\code{CVT_SCAN_EXPECT_CLK_EXCL} & Expected count of flops excluded by their clock (step variable
+\code{CVT_SCAN_EXPECT_CLK_EXCLUDED}). \\
+\end{tabular}
+
+The script removes the tool chains that hold only JTAG flops and splices their members into the CPU chain.
+With the port at 1, the order is: scan input, falling-edge JTAG flops, mux, CPU chain, rising-edge JTAG flops, mux, wipe gate.
+With the port at 0, both muxes pass the CPU chain only and the JTAG flops get no scan enable.
+Thus a TAP scan sees the same chain as before, and the TAP cannot shift its own state.
+The script stops when the reorder switch is on, when no flop matches, when the chains exceed the free port pairs
+or when the spliced chain is longer than \code{CVT_SCAN_MAX_LENGTH}.
+
+Measured on the synthesized netlist (scan insertion only, no layout):
+
+\begin{tabular}{lr}
+Item & Count \\
+\hline
+Scan flops & 19965 \\
+Unscanned flops (6 by clock, 259 key and scan-entry flops by net name) & 265 \\
+Fabric chains 0 to 4, each & 3655 \\
+Chain 5 with pin scan (52 falling + 1028 CPU + 610 rising) & 1690 \\
+Chain 5 with TAP scan & 1028 \\
+\end{tabular}
+
+The fabric chains are 45 flops below the limit of 3700 each. 32 more core-clock flops give an inferred length of 3662.
+
+Three tools check the netlist. \src{tools/dft/check_scan_chains.py} checks the structure.
+\src{tools/dft/scan_shift_sim.py} shifts random bits through both modes with the cell functions of the Liberty file.
+In pin mode, it starts from a clock switch that selects the test clock (the state of the tester protocol).
+Six edits of the real netlist failed both tools: a JTAG flop on the shared enable, a flop out of the chain,
+a falling-edge flop behind the rising-edge flops, swapped mux legs, an inverted select and an enable without the port term.
+
+The lock-up latches of the self-test crossings sit between the FIFO read data and the holding registers.
+The hold exemption procedure of \src{pnr/sky130/soc/constraints/sky130_soc.sdc} follows the path through these latches.
+Without that step, the constraint file stops the flow at the first static timing step.
+The exemption binds 94 capture pins, as before.
+
+The buffer of the test-clock multiplexer is a fourth \code{buf_16} clock root, so \code{RSZ_DONT_TOUCH_RX} includes it.
+The lock-up latches are not in that list. Read the latch gate nets after clock tree synthesis and repair.
+
 \subsection{Chain order and observe-flop placement}
 
 The plugin has two switches. Both are off by default. The SoC flow sets neither of them.

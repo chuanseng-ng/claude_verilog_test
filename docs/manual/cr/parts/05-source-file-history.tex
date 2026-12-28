@@ -5434,6 +5434,17 @@ the two waivers pinned to RUN_2026-10-27_05-40-27 were deleted (stale on the nex
 
 \end{record}
 
+\section{\texttt{tb/tests/test\_cvt\_scan\_jtag.py}}\label{cr:suite:test-cvt-scan-jtag}
+
+The suite runs the scan insertion script in OpenROAD on a small netlist with a core clock, a CPU clock and a test-clock
+multiplexer. It was added with the splice of the JTAG flops into one fabric chain.
+Its negative controls edit the output netlist or the variables of the script.
+
+The same change fixed three faults that the first run on the SoC netlist showed.
+The clock walk of the script ran once for each flop and did not finish in the step time, so it now runs once for each clock net.
+The hold exemption of the self-test crossing did not pass the lock-up latches, and the constraint file stopped the flow.
+The step test used a synthesis state without the JTAG scan logic.
+
 \section{\texttt{tb/tests/test\_cvt\_scan\_step.py}}\label{cr:suite:test-cvt-scan-step}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

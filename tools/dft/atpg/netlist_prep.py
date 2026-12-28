@@ -160,10 +160,10 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
             continue
         typ, inst, body = m.group(1), m.group(2), m.group(3)
         if a[0] == "wire":
-            d = re.search(r"\.D\(([^()]*)\)", body)
-            q = re.search(r"\.Q\(([^()]*)\)", body)
-            if d and q:
-                pieces.append(f"\n sky130_fd_sc_hd__buf_1 {inst} (.A({d.group(1)}), .X({q.group(1)}));")
+            d_m = re.search(r"\.D\(([^()]*)\)", body)
+            q_m = re.search(r"\.Q\(([^()]*)\)", body)
+            if d_m and q_m:
+                pieces.append(f"\n sky130_fd_sc_hd__buf_1 {inst} (.A({d_m.group(1)}), .X({q_m.group(1)}));")
             continue
         if a[0] == "tie_d":
             pieces.append(f"\n {typ} {inst} ({const_sub(body, 'D', 0)});")

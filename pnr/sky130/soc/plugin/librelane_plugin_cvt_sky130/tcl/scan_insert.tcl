@@ -11,8 +11,7 @@
 #     Inverters and buffers fed only from these nets are followed (negedge-tck flops).
 #   CVT_SCAN_EXCL_QRX: regex on the Q net name of flops that are not scanned (crypto key registers).
 #   CVT_SCAN_EXPECT_QEXCL: expected count of those flops. -1 skips the check. A mismatch aborts.
-#   CVT_SCAN_MAX_LENGTH: set_dft_config -max_length.
-#   CVT_SCAN_PORT_ORDER: Tcl list of regexes on the clock net of a chain's first flop. Chains get port indices in this class order.
+#   CVT_SCAN_MAX_LENGTH: set_dft_config -max_length. CVT_SCAN_PORT_ORDER: Tcl list of regexes on the clock net of a chain's first flop. Chains get port indices in this class order.
 #   CVT_SCAN_IN_FMT, CVT_SCAN_OUT_FMT: existing top ports in printf style, for example scan_in_i[%d].
 #   CVT_SCAN_EN_NET: existing net that every SCE pin joins (soc_top: dft_scan_en, macro: scan_en_i).
 #   CVT_SCAN_BUF_CELL: buffer master between the last Q net of a chain and its scan_out port.
@@ -22,15 +21,7 @@
 #   CVT_SCAN_OUT_GATE_CELL: the AND2 master (default sky130_fd_sc_hd__and2_2).
 #   CVT_SCAN_REORDER (optional): 1 restitches every chain in the order of scan_order.tcl (same members and lengths).
 #   CVT_SCAN_OBSERVE_GROUPS: list of {observe_regex mate_regex} on Q net names; equal captures name one group.
-#   CVT_SCAN_EXPECT_CLK_EXCL (optional): expected count of flops excluded by their clock. -1 skips the check.
-#   CVT_SCAN_JTAG_CLKROOT_RX (optional, SoC only): regex on an instance name. A flop whose clock walk reaches such an
-#     instance is a JTAG flop. The JTAG flops get their own scan enable and join one fabric chain through two muxes.
-#     Empty leaves the netlist as before. It needs CVT_SCAN_JTAG_SPLICE_CLASS and CVT_SCAN_JTAG_SEL_PORT.
-#   CVT_SCAN_JTAG_SPLICE_CLASS: regex on the clock net of the first flop of the chain that takes the JTAG flops.
-#   CVT_SCAN_JTAG_SEL_PORT: top port that selects the JTAG flops into the chain (soc_top: scan_mode_i).
-#     Port 1: scan_in -> falling JTAG flops -> mux -> chain -> rising JTAG flops -> mux -> scan_out.
-#     Port 0: scan_in -> mux -> chain -> mux -> scan_out, and the JTAG flops do not shift.
-#   CVT_SCAN_JTAG_MUX_CELL, CVT_SCAN_JTAG_SE_CELL: masters of the two muxes and of the scan-enable AND2.
+#   CVT_SCAN_EXPECT_CLK_EXCL, CVT_SCAN_JTAG_* (SoC only, off when empty): clock-excluded count and the JTAG flop splice.
 # Doc: tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert
 
 proc env_or {name default} {

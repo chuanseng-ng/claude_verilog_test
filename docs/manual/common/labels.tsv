@@ -139,7 +139,7 @@ cr:arc:tm-rv32i-clock-gate	docs/manual/cr/parts/06-source-archive.tex	2447	\text
 cr:ch:about	docs/manual/cr/parts/00-about.tex	5	About this book
 cr:ch:archive	docs/manual/cr/parts/04-fix-log-and-archive.tex	7516	Archive
 cr:ch:asap7-cpu-gpu-and-soc-runs	docs/manual/cr/parts/02-run-histories.tex	2447	ASAP7 CPU, GPU and SoC runs
-cr:ch:build-files	docs/manual/cr/parts/05-source-file-history.tex	10017	Build files
+cr:ch:build-files	docs/manual/cr/parts/05-source-file-history.tex	10028	Build files
 cr:ch:fix-log	docs/manual/cr/parts/04-fix-log-and-archive.tex	3	Fix log
 cr:ch:investigations	docs/manual/cr/parts/03-investigations.tex	3	Investigations
 cr:ch:phase-5-soc-runs	docs/manual/cr/parts/02-run-histories.tex	3	Phase 5 SoC runs
@@ -565,12 +565,12 @@ cr:fix:timing-analysis:possibility-3-debug-writes-require-cpu-to-be-halted-warni
 cr:fix:timing-analysis:problem-statement	docs/manual/cr/parts/04-fix-log-and-archive.tex	3606	Problem Statement
 cr:fix:timing-analysis:state-machine-flow	docs/manual/cr/parts/04-fix-log-and-archive.tex	3618	State Machine Flow
 cr:fix:timing-analysis:testing-hypothesis-what-if-branch-taken-0	docs/manual/cr/parts/04-fix-log-and-archive.tex	4204	\texorpdfstring{Testing Hypothesis: What if branch\_\allowbreak{}taken = 0?}{Testing Hypothesis: What if branch\_taken = 0?}
-cr:flow:ci-cocotb	docs/manual/cr/parts/05-source-file-history.tex	10022	\texttt{.github/workflows/cocotb.yml}
-cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10403	\texttt{.github/workflows/qa-checks.yml}
-cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10494	\texttt{.github/workflows/random\_tests.yml}
-cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10513	\texttt{.github/workflows/rtl-checks.yml}
-cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10684	\texttt{.github/workflows/soc\_coverage.yml}
-cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10948	\texttt{.github/workflows/synth-undef-gate.yml}
+cr:flow:ci-cocotb	docs/manual/cr/parts/05-source-file-history.tex	10033	\texttt{.github/workflows/cocotb.yml}
+cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10414	\texttt{.github/workflows/qa-checks.yml}
+cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10505	\texttt{.github/workflows/random\_tests.yml}
+cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10524	\texttt{.github/workflows/rtl-checks.yml}
+cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10695	\texttt{.github/workflows/soc\_coverage.yml}
+cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10959	\texttt{.github/workflows/synth-undef-gate.yml}
 cr:mod:apb-cdc-bridge	docs/manual/cr/parts/05-source-file-history.tex	31	\texttt{soc/apb\_cdc\_bridge.sv}
 cr:mod:apb4-register-bank	docs/manual/cr/parts/05-source-file-history.tex	8	\texttt{soc/apb4\_register\_bank.sv}
 cr:mod:axi-lite-interconnect	docs/manual/cr/parts/05-source-file-history.tex	71	\texttt{soc/axi\_lite\_interconnect.sv}
@@ -1021,129 +1021,129 @@ cr:status:roadmap:target-technologies	docs/manual/cr/parts/01-phase-and-status-h
 cr:status:roadmap:technology-node-cross-comparison-pd-results-estimates	docs/manual/cr/parts/01-phase-and-status-history.tex	7056	\texorpdfstring{Phase 6+ --- IP Expansion \& Technology Node Exploration (\ok{} 6a--6c complete; Gate B \ok{} 2026-10-05)}{Phase 6+ --- IP Expansion \& Technology Node Exploration ( 6a--6c complete; Gate B 2026-10-05)}
 cr:status:roadmap:timing-verification	docs/manual/cr/parts/01-phase-and-status-history.tex	5921	Timing Verification
 cr:suite:aes128-model	docs/manual/cr/parts/05-source-file-history.tex	4944	\texttt{tb/models/aes128\_model.py}
-cr:suite:bfm-apb4-master	docs/manual/cr/parts/05-source-file-history.tex	5827	\texttt{tb/cocotb/bfm/apb4\_master.py}
-cr:suite:bfm-i2c-slave	docs/manual/cr/parts/05-source-file-history.tex	5841	\texttt{tb/cocotb/bfm/i2c\_slave.py}
-cr:suite:common-clock-reset	docs/manual/cr/parts/05-source-file-history.tex	5855	\texttt{tb/cocotb/common/clock\_reset.py}
-cr:suite:common-sim-portability-mk	docs/manual/cr/parts/05-source-file-history.tex	5869	\texttt{tb/cocotb/common/sim\_portability.mk}
-cr:suite:cpu-makefile	docs/manual/cr/parts/05-source-file-history.tex	5883	\texttt{tb/cocotb/cpu/Makefile}
-cr:suite:cpu-phase2-test-utils	docs/manual/cr/parts/05-source-file-history.tex	5912	\texttt{tb/cocotb/cpu/phase2\_test\_utils.py}
-cr:suite:cpu-test-csr-access	docs/manual/cr/parts/05-source-file-history.tex	5956	\texttt{tb/cocotb/cpu/test\_csr\_access.py}
-cr:suite:cpu-test-decode-corners	docs/manual/cr/parts/05-source-file-history.tex	5976	\texttt{tb/cocotb/cpu/test\_decode\_corners.py}
-cr:suite:cpu-test-example-counter	docs/manual/cr/parts/05-source-file-history.tex	5996	\texttt{tb/cocotb/cpu/test\_example\_counter.py}
-cr:suite:cpu-test-hazard-unit	docs/manual/cr/parts/05-source-file-history.tex	6010	\texttt{tb/cocotb/cpu/test\_hazard\_unit.py}
-cr:suite:cpu-test-interrupts	docs/manual/cr/parts/05-source-file-history.tex	6024	\texttt{tb/cocotb/cpu/test\_interrupts.py}
-cr:suite:cpu-test-perf-counters	docs/manual/cr/parts/05-source-file-history.tex	6038	\texttt{tb/cocotb/cpu/test\_perf\_counters.py}
+cr:suite:bfm-apb4-master	docs/manual/cr/parts/05-source-file-history.tex	5838	\texttt{tb/cocotb/bfm/apb4\_master.py}
+cr:suite:bfm-i2c-slave	docs/manual/cr/parts/05-source-file-history.tex	5852	\texttt{tb/cocotb/bfm/i2c\_slave.py}
+cr:suite:common-clock-reset	docs/manual/cr/parts/05-source-file-history.tex	5866	\texttt{tb/cocotb/common/clock\_reset.py}
+cr:suite:common-sim-portability-mk	docs/manual/cr/parts/05-source-file-history.tex	5880	\texttt{tb/cocotb/common/sim\_portability.mk}
+cr:suite:cpu-makefile	docs/manual/cr/parts/05-source-file-history.tex	5894	\texttt{tb/cocotb/cpu/Makefile}
+cr:suite:cpu-phase2-test-utils	docs/manual/cr/parts/05-source-file-history.tex	5923	\texttt{tb/cocotb/cpu/phase2\_test\_utils.py}
+cr:suite:cpu-test-csr-access	docs/manual/cr/parts/05-source-file-history.tex	5967	\texttt{tb/cocotb/cpu/test\_csr\_access.py}
+cr:suite:cpu-test-decode-corners	docs/manual/cr/parts/05-source-file-history.tex	5987	\texttt{tb/cocotb/cpu/test\_decode\_corners.py}
+cr:suite:cpu-test-example-counter	docs/manual/cr/parts/05-source-file-history.tex	6007	\texttt{tb/cocotb/cpu/test\_example\_counter.py}
+cr:suite:cpu-test-hazard-unit	docs/manual/cr/parts/05-source-file-history.tex	6021	\texttt{tb/cocotb/cpu/test\_hazard\_unit.py}
+cr:suite:cpu-test-interrupts	docs/manual/cr/parts/05-source-file-history.tex	6035	\texttt{tb/cocotb/cpu/test\_interrupts.py}
+cr:suite:cpu-test-perf-counters	docs/manual/cr/parts/05-source-file-history.tex	6049	\texttt{tb/cocotb/cpu/test\_perf\_counters.py}
 cr:suite:cpu-uvm-test-isa-uvm	docs/manual/cr/parts/05-source-file-history.tex	4930	\texttt{tb/cpu\_uvm/tests/test\_isa\_uvm.py}
 cr:suite:csr-model	docs/manual/cr/parts/05-source-file-history.tex	4960	\texttt{tb/models/csr\_model.py}
-cr:suite:gpu-gpu-ref-model	docs/manual/cr/parts/05-source-file-history.tex	6052	\texttt{tb/cocotb/gpu/gpu\_ref\_model.py}
+cr:suite:gpu-gpu-ref-model	docs/manual/cr/parts/05-source-file-history.tex	6063	\texttt{tb/cocotb/gpu/gpu\_ref\_model.py}
 cr:suite:gpu-kernel-model	docs/manual/cr/parts/05-source-file-history.tex	4998	\texttt{tb/models/gpu\_kernel\_model.py}
-cr:suite:gpu-kernels-kernel-control-paths	docs/manual/cr/parts/05-source-file-history.tex	6066	\texttt{tb/cocotb/gpu/kernels/kernel\_control\_paths.py}
-cr:suite:gpu-test-vector-alu	docs/manual/cr/parts/05-source-file-history.tex	6086	\texttt{tb/cocotb/gpu/test\_vector\_alu.py}
-cr:suite:gpu-test-warp-scheduler	docs/manual/cr/parts/05-source-file-history.tex	6106	\texttt{tb/cocotb/gpu/test\_warp\_scheduler.py}
-cr:suite:mem-test-icache	docs/manual/cr/parts/05-source-file-history.tex	6126	\texttt{tb/cocotb/mem/test\_icache.py}
+cr:suite:gpu-kernels-kernel-control-paths	docs/manual/cr/parts/05-source-file-history.tex	6077	\texttt{tb/cocotb/gpu/kernels/kernel\_control\_paths.py}
+cr:suite:gpu-test-vector-alu	docs/manual/cr/parts/05-source-file-history.tex	6097	\texttt{tb/cocotb/gpu/test\_vector\_alu.py}
+cr:suite:gpu-test-warp-scheduler	docs/manual/cr/parts/05-source-file-history.tex	6117	\texttt{tb/cocotb/gpu/test\_warp\_scheduler.py}
+cr:suite:mem-test-icache	docs/manual/cr/parts/05-source-file-history.tex	6137	\texttt{tb/cocotb/mem/test\_icache.py}
 cr:suite:npu-model	docs/manual/cr/parts/05-source-file-history.tex	5018	\texttt{tb/models/npu\_model.py}
 cr:suite:sim-cxx-shim-sh	docs/manual/cr/parts/05-source-file-history.tex	4894	\texttt{sim/cxx\_shim.sh}
 cr:suite:sim-makefile	docs/manual/cr/parts/05-source-file-history.tex	4647	\texttt{sim/Makefile}
 cr:suite:sim-sky130-sram-4kbyte-1rw1r-32x1024-8-sv	docs/manual/cr/parts/05-source-file-history.tex	4908	\texttt{sim/sky130\_sram\_4kbyte\_1rw1r\_32x1024\_8.sv}
-cr:suite:soc-axi4-fabric-bfm	docs/manual/cr/parts/05-source-file-history.tex	6140	\texttt{tb/cocotb/soc/axi4\_fabric\_bfm.py}
-cr:suite:soc-axil-stall-bfm	docs/manual/cr/parts/05-source-file-history.tex	6166	\texttt{tb/cocotb/soc/axil\_stall\_bfm.py}
-cr:suite:soc-makefile	docs/manual/cr/parts/05-source-file-history.tex	8967	\texttt{tb/cocotb/soc/Makefile}
-cr:suite:soc-mbist-golden	docs/manual/cr/parts/05-source-file-history.tex	6180	\texttt{tb/cocotb/soc/mbist\_golden.py}
-cr:suite:soc-pll2-fw-gen-pll2-decode-hex	docs/manual/cr/parts/05-source-file-history.tex	6194	\texttt{tb/cocotb/soc/pll2\_fw/gen\_pll2\_decode\_hex.py}
-cr:suite:soc-pmu-cycle-fw-gen-pmu-cycle-hex	docs/manual/cr/parts/05-source-file-history.tex	6208	\texttt{tb/cocotb/soc/pmu\_cycle\_fw/gen\_pmu\_cycle\_hex.py}
-cr:suite:soc-reg-maps	docs/manual/cr/parts/05-source-file-history.tex	6222	\texttt{tb/cocotb/soc/reg\_maps.py}
-cr:suite:soc-sky130-sram-fi-wrappers-sv	docs/manual/cr/parts/05-source-file-history.tex	6242	\texttt{tb/cocotb/soc/sky130\_sram\_fi\_wrappers.sv}
-cr:suite:soc-soc-clocks	docs/manual/cr/parts/05-source-file-history.tex	6256	\texttt{tb/cocotb/soc/soc\_clocks.py}
-cr:suite:soc-sram-fi-core-sv	docs/manual/cr/parts/05-source-file-history.tex	6276	\texttt{tb/cocotb/soc/sram\_fi\_core.sv}
-cr:suite:soc-tb-apb-cdc-bridge-sv	docs/manual/cr/parts/05-source-file-history.tex	6310	\texttt{tb/cocotb/soc/tb\_apb\_cdc\_bridge.sv}
-cr:suite:soc-tb-apb-interconnect-sv	docs/manual/cr/parts/05-source-file-history.tex	6330	\texttt{tb/cocotb/soc/tb\_apb\_interconnect.sv}
-cr:suite:soc-tb-apb4-register-bank-sv	docs/manual/cr/parts/05-source-file-history.tex	6290	\texttt{tb/cocotb/soc/tb\_apb4\_register\_bank.sv}
-cr:suite:soc-tb-async-axi-fifo-sv	docs/manual/cr/parts/05-source-file-history.tex	6344	\texttt{tb/cocotb/soc/tb\_async\_axi\_fifo.sv}
-cr:suite:soc-tb-axi-lite-register-bank-sv	docs/manual/cr/parts/05-source-file-history.tex	6370	\texttt{tb/cocotb/soc/tb\_axi\_lite\_register\_bank.sv}
-cr:suite:soc-tb-axil-apb-fabric-sv	docs/manual/cr/parts/05-source-file-history.tex	6390	\texttt{tb/cocotb/soc/tb\_axil\_apb\_fabric.sv}
-cr:suite:soc-tb-cdc-gray-fifo-sv	docs/manual/cr/parts/05-source-file-history.tex	6404	\texttt{tb/cocotb/soc/tb\_cdc\_gray\_fifo.sv}
-cr:suite:soc-tb-cdc-reset-sync-scan-sv	docs/manual/cr/parts/05-source-file-history.tex	6418	\texttt{tb/cocotb/soc/tb\_cdc\_reset\_sync\_scan.sv}
-cr:suite:soc-tb-cdc-sync-sv	docs/manual/cr/parts/05-source-file-history.tex	6432	\texttt{tb/cocotb/soc/tb\_cdc\_sync.sv}
-cr:suite:soc-tb-clock-gate-scan-sv	docs/manual/cr/parts/05-source-file-history.tex	6446	\texttt{tb/cocotb/soc/tb\_clock\_gate\_scan.sv}
-cr:suite:soc-tb-crypto-sv	docs/manual/cr/parts/05-source-file-history.tex	6460	\texttt{tb/cocotb/soc/tb\_crypto.sv}
-cr:suite:soc-tb-dft-clk-switch-sv	docs/manual/cr/parts/05-source-file-history.tex	6492	\texttt{tb/cocotb/soc/tb\_dft\_clk\_switch.sv}
-cr:suite:soc-tb-dft-ctrl-sv	docs/manual/cr/parts/05-source-file-history.tex	6506	\texttt{tb/cocotb/soc/tb\_dft\_ctrl.sv}
-cr:suite:soc-tb-dft-muxes-sv	docs/manual/cr/parts/05-source-file-history.tex	6520	\texttt{tb/cocotb/soc/tb\_dft\_muxes.sv}
-cr:suite:soc-tb-gpio-sv	docs/manual/cr/parts/05-source-file-history.tex	6534	\texttt{tb/cocotb/soc/tb\_gpio.sv}
-cr:suite:soc-tb-i2c-sv	docs/manual/cr/parts/05-source-file-history.tex	6554	\texttt{tb/cocotb/soc/tb\_i2c.sv}
-cr:suite:soc-tb-jtag-tap-sv	docs/manual/cr/parts/05-source-file-history.tex	6574	\texttt{tb/cocotb/soc/tb\_jtag\_tap.sv}
-cr:suite:soc-tb-mbist-cpu-macro-sv	docs/manual/cr/parts/05-source-file-history.tex	6588	\texttt{tb/cocotb/soc/tb\_mbist\_cpu\_macro.sv}
-cr:suite:soc-tb-mbist-domain-sv	docs/manual/cr/parts/05-source-file-history.tex	6602	\texttt{tb/cocotb/soc/tb\_mbist\_domain.sv}
-cr:suite:soc-tb-mbist-soc-slice-sv	docs/manual/cr/parts/05-source-file-history.tex	6622	\texttt{tb/cocotb/soc/tb\_mbist\_soc\_slice.sv}
-cr:suite:soc-tb-mbist-tap-sv	docs/manual/cr/parts/05-source-file-history.tex	6636	\texttt{tb/cocotb/soc/tb\_mbist\_tap.sv}
-cr:suite:soc-tb-npu-sv	docs/manual/cr/parts/05-source-file-history.tex	6650	\texttt{tb/cocotb/soc/tb\_npu.sv}
-cr:suite:soc-tb-pmu-sv	docs/manual/cr/parts/05-source-file-history.tex	6664	\texttt{tb/cocotb/soc/tb\_pmu.sv}
-cr:suite:soc-tb-pwm-sv	docs/manual/cr/parts/05-source-file-history.tex	6690	\texttt{tb/cocotb/soc/tb\_pwm.sv}
-cr:suite:soc-tb-soc-pll-sv	docs/manual/cr/parts/05-source-file-history.tex	6710	\texttt{tb/cocotb/soc/tb\_soc\_pll.sv}
-cr:suite:soc-tb-soc-top-sv	docs/manual/cr/parts/05-source-file-history.tex	6754	\texttt{tb/cocotb/soc/tb\_soc\_top.sv}
-cr:suite:soc-tb-trng-sv	docs/manual/cr/parts/05-source-file-history.tex	6810	\texttt{tb/cocotb/soc/tb\_trng.sv}
-cr:suite:soc-tb-wdt-sv	docs/manual/cr/parts/05-source-file-history.tex	6830	\texttt{tb/cocotb/soc/tb\_wdt.sv}
-cr:suite:soc-test-apb-cdc-bridge	docs/manual/cr/parts/05-source-file-history.tex	6900	\texttt{tb/cocotb/soc/test\_apb\_cdc\_bridge.py}
-cr:suite:soc-test-apb4-register-bank	docs/manual/cr/parts/05-source-file-history.tex	6850	\texttt{tb/cocotb/soc/test\_apb4\_register\_bank.py}
-cr:suite:soc-test-async-axi-fifo	docs/manual/cr/parts/05-source-file-history.tex	7172	\texttt{tb/cocotb/soc/test\_async\_axi\_fifo.py}
-cr:suite:soc-test-axi4-to-axilite	docs/manual/cr/parts/05-source-file-history.tex	7282	\texttt{tb/cocotb/soc/test\_axi4\_to\_axilite.py}
-cr:suite:soc-test-axil-apb-fabric	docs/manual/cr/parts/05-source-file-history.tex	7296	\texttt{tb/cocotb/soc/test\_axil\_apb\_fabric.py}
-cr:suite:soc-test-axil-interconnect	docs/manual/cr/parts/05-source-file-history.tex	7316	\texttt{tb/cocotb/soc/test\_axil\_interconnect.py}
-cr:suite:soc-test-axil-to-apb	docs/manual/cr/parts/05-source-file-history.tex	7348	\texttt{tb/cocotb/soc/test\_axil\_to\_apb.py}
-cr:suite:soc-test-axilite-to-axi4	docs/manual/cr/parts/05-source-file-history.tex	7386	\texttt{tb/cocotb/soc/test\_axilite\_to\_axi4.py}
-cr:suite:soc-test-boot	docs/manual/cr/parts/05-source-file-history.tex	7400	\texttt{tb/cocotb/soc/test\_boot.py}
-cr:suite:soc-test-boot-diag	docs/manual/cr/parts/05-source-file-history.tex	7426	\texttt{tb/cocotb/soc/test\_boot\_diag.py}
-cr:suite:soc-test-boot-rom	docs/manual/cr/parts/05-source-file-history.tex	7440	\texttt{tb/cocotb/soc/test\_boot\_rom.py}
-cr:suite:soc-test-boot-rom-init	docs/manual/cr/parts/05-source-file-history.tex	7454	\texttt{tb/cocotb/soc/test\_boot\_rom\_init.py}
-cr:suite:soc-test-cdc-reset-sync-scan	docs/manual/cr/parts/05-source-file-history.tex	7468	\texttt{tb/cocotb/soc/test\_cdc\_reset\_sync\_scan.py}
-cr:suite:soc-test-clock-gate-scan	docs/manual/cr/parts/05-source-file-history.tex	7482	\texttt{tb/cocotb/soc/test\_clock\_gate\_scan.py}
-cr:suite:soc-test-crossbar	docs/manual/cr/parts/05-source-file-history.tex	7496	\texttt{tb/cocotb/soc/test\_crossbar.py}
-cr:suite:soc-test-crossbar-errors	docs/manual/cr/parts/05-source-file-history.tex	7510	\texttt{tb/cocotb/soc/test\_crossbar\_errors.py}
-cr:suite:soc-test-crypto	docs/manual/cr/parts/05-source-file-history.tex	7524	\texttt{tb/cocotb/soc/test\_crypto.py}
-cr:suite:soc-test-dft-clk-switch	docs/manual/cr/parts/05-source-file-history.tex	7586	\texttt{tb/cocotb/soc/test\_dft\_clk\_switch.py}
-cr:suite:soc-test-dft-ctrl	docs/manual/cr/parts/05-source-file-history.tex	7648	\texttt{tb/cocotb/soc/test\_dft\_ctrl.py}
-cr:suite:soc-test-dft-muxes	docs/manual/cr/parts/05-source-file-history.tex	7686	\texttt{tb/cocotb/soc/test\_dft\_muxes.py}
-cr:suite:soc-test-dma	docs/manual/cr/parts/05-source-file-history.tex	7700	\texttt{tb/cocotb/soc/test\_dma.py}
-cr:suite:soc-test-gpio	docs/manual/cr/parts/05-source-file-history.tex	7732	\texttt{tb/cocotb/soc/test\_gpio.py}
-cr:suite:soc-test-gpio-driver	docs/manual/cr/parts/05-source-file-history.tex	7764	\texttt{tb/cocotb/soc/test\_gpio\_driver.py}
-cr:suite:soc-test-i2c	docs/manual/cr/parts/05-source-file-history.tex	7778	\texttt{tb/cocotb/soc/test\_i2c.py}
-cr:suite:soc-test-irq-ctrl	docs/manual/cr/parts/05-source-file-history.tex	7858	\texttt{tb/cocotb/soc/test\_irq\_ctrl.py}
-cr:suite:soc-test-jtag-tap	docs/manual/cr/parts/05-source-file-history.tex	7878	\texttt{tb/cocotb/soc/test\_jtag\_tap.py}
-cr:suite:soc-test-l2-bench	docs/manual/cr/parts/05-source-file-history.tex	7892	\texttt{tb/cocotb/soc/test\_l2\_bench.py}
-cr:suite:soc-test-mbist-cpu-macro	docs/manual/cr/parts/05-source-file-history.tex	7906	\texttt{tb/cocotb/soc/test\_mbist\_cpu\_macro.py}
-cr:suite:soc-test-mbist-soc-slice	docs/manual/cr/parts/05-source-file-history.tex	7933	\texttt{tb/cocotb/soc/test\_mbist\_soc\_slice.py}
-cr:suite:soc-test-mbist-tap	docs/manual/cr/parts/05-source-file-history.tex	7947	\texttt{tb/cocotb/soc/test\_mbist\_tap.py}
-cr:suite:soc-test-npu	docs/manual/cr/parts/05-source-file-history.tex	7967	\texttt{tb/cocotb/soc/test\_npu.py}
-cr:suite:soc-test-periph-loopback	docs/manual/cr/parts/05-source-file-history.tex	7999	\texttt{tb/cocotb/soc/test\_periph\_loopback.py}
-cr:suite:soc-test-periph-sync-stages	docs/manual/cr/parts/05-source-file-history.tex	8019	\texttt{tb/cocotb/soc/test\_periph\_sync\_stages.py}
-cr:suite:soc-test-pll-apb-regs	docs/manual/cr/parts/05-source-file-history.tex	8033	\texttt{tb/cocotb/soc/test\_pll\_apb\_regs.py}
-cr:suite:soc-test-pll-lock	docs/manual/cr/parts/05-source-file-history.tex	8101	\texttt{tb/cocotb/soc/test\_pll\_lock.py}
-cr:suite:soc-test-pll-regs	docs/manual/cr/parts/05-source-file-history.tex	8157	\texttt{tb/cocotb/soc/test\_pll\_regs.py}
-cr:suite:soc-test-pmu	docs/manual/cr/parts/05-source-file-history.tex	8171	\texttt{tb/cocotb/soc/test\_pmu.py}
-cr:suite:soc-test-pwm	docs/manual/cr/parts/05-source-file-history.tex	8215	\texttt{tb/cocotb/soc/test\_pwm.py}
-cr:suite:soc-test-register-bank	docs/manual/cr/parts/05-source-file-history.tex	8253	\texttt{tb/cocotb/soc/test\_register\_bank.py}
-cr:suite:soc-test-soc-crypto	docs/manual/cr/parts/05-source-file-history.tex	8315	\texttt{tb/cocotb/soc/test\_soc\_crypto.py}
-cr:suite:soc-test-soc-gpio	docs/manual/cr/parts/05-source-file-history.tex	8329	\texttt{tb/cocotb/soc/test\_soc\_gpio.py}
-cr:suite:soc-test-soc-i2c	docs/manual/cr/parts/05-source-file-history.tex	8343	\texttt{tb/cocotb/soc/test\_soc\_i2c.py}
-cr:suite:soc-test-soc-integration	docs/manual/cr/parts/05-source-file-history.tex	8387	\texttt{tb/cocotb/soc/test\_soc\_integration.py}
-cr:suite:soc-test-soc-multiclock	docs/manual/cr/parts/05-source-file-history.tex	8419	\texttt{tb/cocotb/soc/test\_soc\_multiclock.py}
-cr:suite:soc-test-soc-multiclock-pll2	docs/manual/cr/parts/05-source-file-history.tex	8463	\texttt{tb/cocotb/soc/test\_soc\_multiclock\_pll2.py}
-cr:suite:soc-test-soc-multiclock-reset	docs/manual/cr/parts/05-source-file-history.tex	8483	\texttt{tb/cocotb/soc/test\_soc\_multiclock\_reset.py}
-cr:suite:soc-test-soc-npu	docs/manual/cr/parts/05-source-file-history.tex	8497	\texttt{tb/cocotb/soc/test\_soc\_npu.py}
-cr:suite:soc-test-soc-pmu-iso-ack	docs/manual/cr/parts/05-source-file-history.tex	8511	\texttt{tb/cocotb/soc/test\_soc\_pmu\_iso\_ack.py}
-cr:suite:soc-test-soc-pmu-multiclock	docs/manual/cr/parts/05-source-file-history.tex	8531	\texttt{tb/cocotb/soc/test\_soc\_pmu\_multiclock.py}
-cr:suite:soc-test-soc-pwm	docs/manual/cr/parts/05-source-file-history.tex	8587	\texttt{tb/cocotb/soc/test\_soc\_pwm.py}
-cr:suite:soc-test-soc-stress	docs/manual/cr/parts/05-source-file-history.tex	8601	\texttt{tb/cocotb/soc/test\_soc\_stress.py}
-cr:suite:soc-test-soc-trng	docs/manual/cr/parts/05-source-file-history.tex	8615	\texttt{tb/cocotb/soc/test\_soc\_trng.py}
-cr:suite:soc-test-soc-wdt	docs/manual/cr/parts/05-source-file-history.tex	8629	\texttt{tb/cocotb/soc/test\_soc\_wdt.py}
-cr:suite:soc-test-spi	docs/manual/cr/parts/05-source-file-history.tex	8655	\texttt{tb/cocotb/soc/test\_spi.py}
-cr:suite:soc-test-sram-controller	docs/manual/cr/parts/05-source-file-history.tex	8687	\texttt{tb/cocotb/soc/test\_sram\_controller.py}
-cr:suite:soc-test-sram-fi-equiv	docs/manual/cr/parts/05-source-file-history.tex	8785	\texttt{tb/cocotb/soc/test\_sram\_fi\_equiv.py}
-cr:suite:soc-test-timer	docs/manual/cr/parts/05-source-file-history.tex	8799	\texttt{tb/cocotb/soc/test\_timer.py}
-cr:suite:soc-test-trng	docs/manual/cr/parts/05-source-file-history.tex	8825	\texttt{tb/cocotb/soc/test\_trng.py}
-cr:suite:soc-test-uart	docs/manual/cr/parts/05-source-file-history.tex	8851	\texttt{tb/cocotb/soc/test\_uart.py}
-cr:suite:soc-test-uart-boot	docs/manual/cr/parts/05-source-file-history.tex	8889	\texttt{tb/cocotb/soc/test\_uart\_boot.py}
-cr:suite:soc-test-wdt	docs/manual/cr/parts/05-source-file-history.tex	8933	\texttt{tb/cocotb/soc/test\_wdt.py}
+cr:suite:soc-axi4-fabric-bfm	docs/manual/cr/parts/05-source-file-history.tex	6151	\texttt{tb/cocotb/soc/axi4\_fabric\_bfm.py}
+cr:suite:soc-axil-stall-bfm	docs/manual/cr/parts/05-source-file-history.tex	6177	\texttt{tb/cocotb/soc/axil\_stall\_bfm.py}
+cr:suite:soc-makefile	docs/manual/cr/parts/05-source-file-history.tex	8978	\texttt{tb/cocotb/soc/Makefile}
+cr:suite:soc-mbist-golden	docs/manual/cr/parts/05-source-file-history.tex	6191	\texttt{tb/cocotb/soc/mbist\_golden.py}
+cr:suite:soc-pll2-fw-gen-pll2-decode-hex	docs/manual/cr/parts/05-source-file-history.tex	6205	\texttt{tb/cocotb/soc/pll2\_fw/gen\_pll2\_decode\_hex.py}
+cr:suite:soc-pmu-cycle-fw-gen-pmu-cycle-hex	docs/manual/cr/parts/05-source-file-history.tex	6219	\texttt{tb/cocotb/soc/pmu\_cycle\_fw/gen\_pmu\_cycle\_hex.py}
+cr:suite:soc-reg-maps	docs/manual/cr/parts/05-source-file-history.tex	6233	\texttt{tb/cocotb/soc/reg\_maps.py}
+cr:suite:soc-sky130-sram-fi-wrappers-sv	docs/manual/cr/parts/05-source-file-history.tex	6253	\texttt{tb/cocotb/soc/sky130\_sram\_fi\_wrappers.sv}
+cr:suite:soc-soc-clocks	docs/manual/cr/parts/05-source-file-history.tex	6267	\texttt{tb/cocotb/soc/soc\_clocks.py}
+cr:suite:soc-sram-fi-core-sv	docs/manual/cr/parts/05-source-file-history.tex	6287	\texttt{tb/cocotb/soc/sram\_fi\_core.sv}
+cr:suite:soc-tb-apb-cdc-bridge-sv	docs/manual/cr/parts/05-source-file-history.tex	6321	\texttt{tb/cocotb/soc/tb\_apb\_cdc\_bridge.sv}
+cr:suite:soc-tb-apb-interconnect-sv	docs/manual/cr/parts/05-source-file-history.tex	6341	\texttt{tb/cocotb/soc/tb\_apb\_interconnect.sv}
+cr:suite:soc-tb-apb4-register-bank-sv	docs/manual/cr/parts/05-source-file-history.tex	6301	\texttt{tb/cocotb/soc/tb\_apb4\_register\_bank.sv}
+cr:suite:soc-tb-async-axi-fifo-sv	docs/manual/cr/parts/05-source-file-history.tex	6355	\texttt{tb/cocotb/soc/tb\_async\_axi\_fifo.sv}
+cr:suite:soc-tb-axi-lite-register-bank-sv	docs/manual/cr/parts/05-source-file-history.tex	6381	\texttt{tb/cocotb/soc/tb\_axi\_lite\_register\_bank.sv}
+cr:suite:soc-tb-axil-apb-fabric-sv	docs/manual/cr/parts/05-source-file-history.tex	6401	\texttt{tb/cocotb/soc/tb\_axil\_apb\_fabric.sv}
+cr:suite:soc-tb-cdc-gray-fifo-sv	docs/manual/cr/parts/05-source-file-history.tex	6415	\texttt{tb/cocotb/soc/tb\_cdc\_gray\_fifo.sv}
+cr:suite:soc-tb-cdc-reset-sync-scan-sv	docs/manual/cr/parts/05-source-file-history.tex	6429	\texttt{tb/cocotb/soc/tb\_cdc\_reset\_sync\_scan.sv}
+cr:suite:soc-tb-cdc-sync-sv	docs/manual/cr/parts/05-source-file-history.tex	6443	\texttt{tb/cocotb/soc/tb\_cdc\_sync.sv}
+cr:suite:soc-tb-clock-gate-scan-sv	docs/manual/cr/parts/05-source-file-history.tex	6457	\texttt{tb/cocotb/soc/tb\_clock\_gate\_scan.sv}
+cr:suite:soc-tb-crypto-sv	docs/manual/cr/parts/05-source-file-history.tex	6471	\texttt{tb/cocotb/soc/tb\_crypto.sv}
+cr:suite:soc-tb-dft-clk-switch-sv	docs/manual/cr/parts/05-source-file-history.tex	6503	\texttt{tb/cocotb/soc/tb\_dft\_clk\_switch.sv}
+cr:suite:soc-tb-dft-ctrl-sv	docs/manual/cr/parts/05-source-file-history.tex	6517	\texttt{tb/cocotb/soc/tb\_dft\_ctrl.sv}
+cr:suite:soc-tb-dft-muxes-sv	docs/manual/cr/parts/05-source-file-history.tex	6531	\texttt{tb/cocotb/soc/tb\_dft\_muxes.sv}
+cr:suite:soc-tb-gpio-sv	docs/manual/cr/parts/05-source-file-history.tex	6545	\texttt{tb/cocotb/soc/tb\_gpio.sv}
+cr:suite:soc-tb-i2c-sv	docs/manual/cr/parts/05-source-file-history.tex	6565	\texttt{tb/cocotb/soc/tb\_i2c.sv}
+cr:suite:soc-tb-jtag-tap-sv	docs/manual/cr/parts/05-source-file-history.tex	6585	\texttt{tb/cocotb/soc/tb\_jtag\_tap.sv}
+cr:suite:soc-tb-mbist-cpu-macro-sv	docs/manual/cr/parts/05-source-file-history.tex	6599	\texttt{tb/cocotb/soc/tb\_mbist\_cpu\_macro.sv}
+cr:suite:soc-tb-mbist-domain-sv	docs/manual/cr/parts/05-source-file-history.tex	6613	\texttt{tb/cocotb/soc/tb\_mbist\_domain.sv}
+cr:suite:soc-tb-mbist-soc-slice-sv	docs/manual/cr/parts/05-source-file-history.tex	6633	\texttt{tb/cocotb/soc/tb\_mbist\_soc\_slice.sv}
+cr:suite:soc-tb-mbist-tap-sv	docs/manual/cr/parts/05-source-file-history.tex	6647	\texttt{tb/cocotb/soc/tb\_mbist\_tap.sv}
+cr:suite:soc-tb-npu-sv	docs/manual/cr/parts/05-source-file-history.tex	6661	\texttt{tb/cocotb/soc/tb\_npu.sv}
+cr:suite:soc-tb-pmu-sv	docs/manual/cr/parts/05-source-file-history.tex	6675	\texttt{tb/cocotb/soc/tb\_pmu.sv}
+cr:suite:soc-tb-pwm-sv	docs/manual/cr/parts/05-source-file-history.tex	6701	\texttt{tb/cocotb/soc/tb\_pwm.sv}
+cr:suite:soc-tb-soc-pll-sv	docs/manual/cr/parts/05-source-file-history.tex	6721	\texttt{tb/cocotb/soc/tb\_soc\_pll.sv}
+cr:suite:soc-tb-soc-top-sv	docs/manual/cr/parts/05-source-file-history.tex	6765	\texttt{tb/cocotb/soc/tb\_soc\_top.sv}
+cr:suite:soc-tb-trng-sv	docs/manual/cr/parts/05-source-file-history.tex	6821	\texttt{tb/cocotb/soc/tb\_trng.sv}
+cr:suite:soc-tb-wdt-sv	docs/manual/cr/parts/05-source-file-history.tex	6841	\texttt{tb/cocotb/soc/tb\_wdt.sv}
+cr:suite:soc-test-apb-cdc-bridge	docs/manual/cr/parts/05-source-file-history.tex	6911	\texttt{tb/cocotb/soc/test\_apb\_cdc\_bridge.py}
+cr:suite:soc-test-apb4-register-bank	docs/manual/cr/parts/05-source-file-history.tex	6861	\texttt{tb/cocotb/soc/test\_apb4\_register\_bank.py}
+cr:suite:soc-test-async-axi-fifo	docs/manual/cr/parts/05-source-file-history.tex	7183	\texttt{tb/cocotb/soc/test\_async\_axi\_fifo.py}
+cr:suite:soc-test-axi4-to-axilite	docs/manual/cr/parts/05-source-file-history.tex	7293	\texttt{tb/cocotb/soc/test\_axi4\_to\_axilite.py}
+cr:suite:soc-test-axil-apb-fabric	docs/manual/cr/parts/05-source-file-history.tex	7307	\texttt{tb/cocotb/soc/test\_axil\_apb\_fabric.py}
+cr:suite:soc-test-axil-interconnect	docs/manual/cr/parts/05-source-file-history.tex	7327	\texttt{tb/cocotb/soc/test\_axil\_interconnect.py}
+cr:suite:soc-test-axil-to-apb	docs/manual/cr/parts/05-source-file-history.tex	7359	\texttt{tb/cocotb/soc/test\_axil\_to\_apb.py}
+cr:suite:soc-test-axilite-to-axi4	docs/manual/cr/parts/05-source-file-history.tex	7397	\texttt{tb/cocotb/soc/test\_axilite\_to\_axi4.py}
+cr:suite:soc-test-boot	docs/manual/cr/parts/05-source-file-history.tex	7411	\texttt{tb/cocotb/soc/test\_boot.py}
+cr:suite:soc-test-boot-diag	docs/manual/cr/parts/05-source-file-history.tex	7437	\texttt{tb/cocotb/soc/test\_boot\_diag.py}
+cr:suite:soc-test-boot-rom	docs/manual/cr/parts/05-source-file-history.tex	7451	\texttt{tb/cocotb/soc/test\_boot\_rom.py}
+cr:suite:soc-test-boot-rom-init	docs/manual/cr/parts/05-source-file-history.tex	7465	\texttt{tb/cocotb/soc/test\_boot\_rom\_init.py}
+cr:suite:soc-test-cdc-reset-sync-scan	docs/manual/cr/parts/05-source-file-history.tex	7479	\texttt{tb/cocotb/soc/test\_cdc\_reset\_sync\_scan.py}
+cr:suite:soc-test-clock-gate-scan	docs/manual/cr/parts/05-source-file-history.tex	7493	\texttt{tb/cocotb/soc/test\_clock\_gate\_scan.py}
+cr:suite:soc-test-crossbar	docs/manual/cr/parts/05-source-file-history.tex	7507	\texttt{tb/cocotb/soc/test\_crossbar.py}
+cr:suite:soc-test-crossbar-errors	docs/manual/cr/parts/05-source-file-history.tex	7521	\texttt{tb/cocotb/soc/test\_crossbar\_errors.py}
+cr:suite:soc-test-crypto	docs/manual/cr/parts/05-source-file-history.tex	7535	\texttt{tb/cocotb/soc/test\_crypto.py}
+cr:suite:soc-test-dft-clk-switch	docs/manual/cr/parts/05-source-file-history.tex	7597	\texttt{tb/cocotb/soc/test\_dft\_clk\_switch.py}
+cr:suite:soc-test-dft-ctrl	docs/manual/cr/parts/05-source-file-history.tex	7659	\texttt{tb/cocotb/soc/test\_dft\_ctrl.py}
+cr:suite:soc-test-dft-muxes	docs/manual/cr/parts/05-source-file-history.tex	7697	\texttt{tb/cocotb/soc/test\_dft\_muxes.py}
+cr:suite:soc-test-dma	docs/manual/cr/parts/05-source-file-history.tex	7711	\texttt{tb/cocotb/soc/test\_dma.py}
+cr:suite:soc-test-gpio	docs/manual/cr/parts/05-source-file-history.tex	7743	\texttt{tb/cocotb/soc/test\_gpio.py}
+cr:suite:soc-test-gpio-driver	docs/manual/cr/parts/05-source-file-history.tex	7775	\texttt{tb/cocotb/soc/test\_gpio\_driver.py}
+cr:suite:soc-test-i2c	docs/manual/cr/parts/05-source-file-history.tex	7789	\texttt{tb/cocotb/soc/test\_i2c.py}
+cr:suite:soc-test-irq-ctrl	docs/manual/cr/parts/05-source-file-history.tex	7869	\texttt{tb/cocotb/soc/test\_irq\_ctrl.py}
+cr:suite:soc-test-jtag-tap	docs/manual/cr/parts/05-source-file-history.tex	7889	\texttt{tb/cocotb/soc/test\_jtag\_tap.py}
+cr:suite:soc-test-l2-bench	docs/manual/cr/parts/05-source-file-history.tex	7903	\texttt{tb/cocotb/soc/test\_l2\_bench.py}
+cr:suite:soc-test-mbist-cpu-macro	docs/manual/cr/parts/05-source-file-history.tex	7917	\texttt{tb/cocotb/soc/test\_mbist\_cpu\_macro.py}
+cr:suite:soc-test-mbist-soc-slice	docs/manual/cr/parts/05-source-file-history.tex	7944	\texttt{tb/cocotb/soc/test\_mbist\_soc\_slice.py}
+cr:suite:soc-test-mbist-tap	docs/manual/cr/parts/05-source-file-history.tex	7958	\texttt{tb/cocotb/soc/test\_mbist\_tap.py}
+cr:suite:soc-test-npu	docs/manual/cr/parts/05-source-file-history.tex	7978	\texttt{tb/cocotb/soc/test\_npu.py}
+cr:suite:soc-test-periph-loopback	docs/manual/cr/parts/05-source-file-history.tex	8010	\texttt{tb/cocotb/soc/test\_periph\_loopback.py}
+cr:suite:soc-test-periph-sync-stages	docs/manual/cr/parts/05-source-file-history.tex	8030	\texttt{tb/cocotb/soc/test\_periph\_sync\_stages.py}
+cr:suite:soc-test-pll-apb-regs	docs/manual/cr/parts/05-source-file-history.tex	8044	\texttt{tb/cocotb/soc/test\_pll\_apb\_regs.py}
+cr:suite:soc-test-pll-lock	docs/manual/cr/parts/05-source-file-history.tex	8112	\texttt{tb/cocotb/soc/test\_pll\_lock.py}
+cr:suite:soc-test-pll-regs	docs/manual/cr/parts/05-source-file-history.tex	8168	\texttt{tb/cocotb/soc/test\_pll\_regs.py}
+cr:suite:soc-test-pmu	docs/manual/cr/parts/05-source-file-history.tex	8182	\texttt{tb/cocotb/soc/test\_pmu.py}
+cr:suite:soc-test-pwm	docs/manual/cr/parts/05-source-file-history.tex	8226	\texttt{tb/cocotb/soc/test\_pwm.py}
+cr:suite:soc-test-register-bank	docs/manual/cr/parts/05-source-file-history.tex	8264	\texttt{tb/cocotb/soc/test\_register\_bank.py}
+cr:suite:soc-test-soc-crypto	docs/manual/cr/parts/05-source-file-history.tex	8326	\texttt{tb/cocotb/soc/test\_soc\_crypto.py}
+cr:suite:soc-test-soc-gpio	docs/manual/cr/parts/05-source-file-history.tex	8340	\texttt{tb/cocotb/soc/test\_soc\_gpio.py}
+cr:suite:soc-test-soc-i2c	docs/manual/cr/parts/05-source-file-history.tex	8354	\texttt{tb/cocotb/soc/test\_soc\_i2c.py}
+cr:suite:soc-test-soc-integration	docs/manual/cr/parts/05-source-file-history.tex	8398	\texttt{tb/cocotb/soc/test\_soc\_integration.py}
+cr:suite:soc-test-soc-multiclock	docs/manual/cr/parts/05-source-file-history.tex	8430	\texttt{tb/cocotb/soc/test\_soc\_multiclock.py}
+cr:suite:soc-test-soc-multiclock-pll2	docs/manual/cr/parts/05-source-file-history.tex	8474	\texttt{tb/cocotb/soc/test\_soc\_multiclock\_pll2.py}
+cr:suite:soc-test-soc-multiclock-reset	docs/manual/cr/parts/05-source-file-history.tex	8494	\texttt{tb/cocotb/soc/test\_soc\_multiclock\_reset.py}
+cr:suite:soc-test-soc-npu	docs/manual/cr/parts/05-source-file-history.tex	8508	\texttt{tb/cocotb/soc/test\_soc\_npu.py}
+cr:suite:soc-test-soc-pmu-iso-ack	docs/manual/cr/parts/05-source-file-history.tex	8522	\texttt{tb/cocotb/soc/test\_soc\_pmu\_iso\_ack.py}
+cr:suite:soc-test-soc-pmu-multiclock	docs/manual/cr/parts/05-source-file-history.tex	8542	\texttt{tb/cocotb/soc/test\_soc\_pmu\_multiclock.py}
+cr:suite:soc-test-soc-pwm	docs/manual/cr/parts/05-source-file-history.tex	8598	\texttt{tb/cocotb/soc/test\_soc\_pwm.py}
+cr:suite:soc-test-soc-stress	docs/manual/cr/parts/05-source-file-history.tex	8612	\texttt{tb/cocotb/soc/test\_soc\_stress.py}
+cr:suite:soc-test-soc-trng	docs/manual/cr/parts/05-source-file-history.tex	8626	\texttt{tb/cocotb/soc/test\_soc\_trng.py}
+cr:suite:soc-test-soc-wdt	docs/manual/cr/parts/05-source-file-history.tex	8640	\texttt{tb/cocotb/soc/test\_soc\_wdt.py}
+cr:suite:soc-test-spi	docs/manual/cr/parts/05-source-file-history.tex	8666	\texttt{tb/cocotb/soc/test\_spi.py}
+cr:suite:soc-test-sram-controller	docs/manual/cr/parts/05-source-file-history.tex	8698	\texttt{tb/cocotb/soc/test\_sram\_controller.py}
+cr:suite:soc-test-sram-fi-equiv	docs/manual/cr/parts/05-source-file-history.tex	8796	\texttt{tb/cocotb/soc/test\_sram\_fi\_equiv.py}
+cr:suite:soc-test-timer	docs/manual/cr/parts/05-source-file-history.tex	8810	\texttt{tb/cocotb/soc/test\_timer.py}
+cr:suite:soc-test-trng	docs/manual/cr/parts/05-source-file-history.tex	8836	\texttt{tb/cocotb/soc/test\_trng.py}
+cr:suite:soc-test-uart	docs/manual/cr/parts/05-source-file-history.tex	8862	\texttt{tb/cocotb/soc/test\_uart.py}
+cr:suite:soc-test-uart-boot	docs/manual/cr/parts/05-source-file-history.tex	8900	\texttt{tb/cocotb/soc/test\_uart\_boot.py}
+cr:suite:soc-test-wdt	docs/manual/cr/parts/05-source-file-history.tex	8944	\texttt{tb/cocotb/soc/test\_wdt.py}
 cr:suite:test-aes128-model	docs/manual/cr/parts/05-source-file-history.tex	5050	\texttt{tb/tests/test\_aes128\_model.py}
 cr:suite:test-asap7-macro-power-inject	docs/manual/cr/parts/05-source-file-history.tex	5064	\texttt{tb/tests/test\_asap7\_macro\_power\_inject.py}
 cr:suite:test-beads-checkout-guard	docs/manual/cr/parts/05-source-file-history.tex	5091	\texttt{tb/tests/test\_beads\_checkout\_guard.py}
@@ -1160,24 +1160,25 @@ cr:suite:test-coverage-report	docs/manual/cr/parts/05-source-file-history.tex	52
 cr:suite:test-coverage-waiver-anchors	docs/manual/cr/parts/05-source-file-history.tex	5358	\texttt{tb/tests/test\_coverage\_waiver\_anchors.py}
 cr:suite:test-csr-model	docs/manual/cr/parts/05-source-file-history.tex	5385	\texttt{tb/tests/test\_csr\_model.py}
 cr:suite:test-cvt-maxcap-waiver	docs/manual/cr/parts/05-source-file-history.tex	5411	\texttt{tb/tests/test\_cvt\_maxcap\_waiver.py}
-cr:suite:test-cvt-scan-step	docs/manual/cr/parts/05-source-file-history.tex	5437	\texttt{tb/tests/test\_cvt\_scan\_step.py}
-cr:suite:test-dft-atpg-coverage	docs/manual/cr/parts/05-source-file-history.tex	5457	\texttt{tb/tests/test\_dft\_atpg\_coverage.py}
-cr:suite:test-dft-atpg-hold-mask	docs/manual/cr/parts/05-source-file-history.tex	5483	\texttt{tb/tests/test\_dft\_atpg\_hold\_mask.py}
-cr:suite:test-dft-atpg-prep	docs/manual/cr/parts/05-source-file-history.tex	5503	\texttt{tb/tests/test\_dft\_atpg\_prep.py}
-cr:suite:test-dft-atpg-regrade	docs/manual/cr/parts/05-source-file-history.tex	5517	\texttt{tb/tests/test\_dft\_atpg\_regrade.py}
-cr:suite:test-dft-atpg-regrade-vl	docs/manual/cr/parts/05-source-file-history.tex	5531	\texttt{tb/tests/test\_dft\_atpg\_regrade\_vl.py}
-cr:suite:test-dft-atpg-untestable-audit	docs/manual/cr/parts/05-source-file-history.tex	5545	\texttt{tb/tests/test\_dft\_atpg\_untestable\_audit.py}
-cr:suite:test-dft-scan-check	docs/manual/cr/parts/05-source-file-history.tex	5555	\texttt{tb/tests/test\_dft\_scan\_check.py}
-cr:suite:test-eda-summarize	docs/manual/cr/parts/05-source-file-history.tex	5599	\texttt{tb/tests/test\_eda\_summarize.py}
-cr:suite:test-functional-coverage-report	docs/manual/cr/parts/05-source-file-history.tex	5657	\texttt{tb/tests/test\_functional\_coverage\_report.py}
-cr:suite:test-gen-filelist	docs/manual/cr/parts/05-source-file-history.tex	5671	\texttt{tb/tests/test\_gen\_filelist.py}
-cr:suite:test-gpu-model	docs/manual/cr/parts/05-source-file-history.tex	5685	\texttt{tb/tests/test\_gpu\_model.py}
-cr:suite:test-gpu-ref-model-block	docs/manual/cr/parts/05-source-file-history.tex	5705	\texttt{tb/tests/test\_gpu\_ref\_model\_block.py}
-cr:suite:test-npu-model	docs/manual/cr/parts/05-source-file-history.tex	5725	\texttt{tb/tests/test\_npu\_model.py}
-cr:suite:test-pin-lock	docs/manual/cr/parts/05-source-file-history.tex	5739	\texttt{tb/tests/test\_pin\_lock.py}
-cr:suite:test-sim-build-key	docs/manual/cr/parts/05-source-file-history.tex	5759	\texttt{tb/tests/test\_sim\_build\_key.py}
-cr:suite:test-soc-shards	docs/manual/cr/parts/05-source-file-history.tex	5791	\texttt{tb/tests/test\_soc\_shards.py}
-cr:suite:test-sync-rtk-config	docs/manual/cr/parts/05-source-file-history.tex	5811	\texttt{tb/tests/test\_sync\_rtk\_config.py}
+cr:suite:test-cvt-scan-jtag	docs/manual/cr/parts/05-source-file-history.tex	5437	\texttt{tb/tests/test\_cvt\_scan\_jtag.py}
+cr:suite:test-cvt-scan-step	docs/manual/cr/parts/05-source-file-history.tex	5448	\texttt{tb/tests/test\_cvt\_scan\_step.py}
+cr:suite:test-dft-atpg-coverage	docs/manual/cr/parts/05-source-file-history.tex	5468	\texttt{tb/tests/test\_dft\_atpg\_coverage.py}
+cr:suite:test-dft-atpg-hold-mask	docs/manual/cr/parts/05-source-file-history.tex	5494	\texttt{tb/tests/test\_dft\_atpg\_hold\_mask.py}
+cr:suite:test-dft-atpg-prep	docs/manual/cr/parts/05-source-file-history.tex	5514	\texttt{tb/tests/test\_dft\_atpg\_prep.py}
+cr:suite:test-dft-atpg-regrade	docs/manual/cr/parts/05-source-file-history.tex	5528	\texttt{tb/tests/test\_dft\_atpg\_regrade.py}
+cr:suite:test-dft-atpg-regrade-vl	docs/manual/cr/parts/05-source-file-history.tex	5542	\texttt{tb/tests/test\_dft\_atpg\_regrade\_vl.py}
+cr:suite:test-dft-atpg-untestable-audit	docs/manual/cr/parts/05-source-file-history.tex	5556	\texttt{tb/tests/test\_dft\_atpg\_untestable\_audit.py}
+cr:suite:test-dft-scan-check	docs/manual/cr/parts/05-source-file-history.tex	5566	\texttt{tb/tests/test\_dft\_scan\_check.py}
+cr:suite:test-eda-summarize	docs/manual/cr/parts/05-source-file-history.tex	5610	\texttt{tb/tests/test\_eda\_summarize.py}
+cr:suite:test-functional-coverage-report	docs/manual/cr/parts/05-source-file-history.tex	5668	\texttt{tb/tests/test\_functional\_coverage\_report.py}
+cr:suite:test-gen-filelist	docs/manual/cr/parts/05-source-file-history.tex	5682	\texttt{tb/tests/test\_gen\_filelist.py}
+cr:suite:test-gpu-model	docs/manual/cr/parts/05-source-file-history.tex	5696	\texttt{tb/tests/test\_gpu\_model.py}
+cr:suite:test-gpu-ref-model-block	docs/manual/cr/parts/05-source-file-history.tex	5716	\texttt{tb/tests/test\_gpu\_ref\_model\_block.py}
+cr:suite:test-npu-model	docs/manual/cr/parts/05-source-file-history.tex	5736	\texttt{tb/tests/test\_npu\_model.py}
+cr:suite:test-pin-lock	docs/manual/cr/parts/05-source-file-history.tex	5750	\texttt{tb/tests/test\_pin\_lock.py}
+cr:suite:test-sim-build-key	docs/manual/cr/parts/05-source-file-history.tex	5770	\texttt{tb/tests/test\_sim\_build\_key.py}
+cr:suite:test-soc-shards	docs/manual/cr/parts/05-source-file-history.tex	5802	\texttt{tb/tests/test\_soc\_shards.py}
+cr:suite:test-sync-rtk-config	docs/manual/cr/parts/05-source-file-history.tex	5822	\texttt{tb/tests/test\_sync\_rtk\_config.py}
 cr:suite:trng-lfsr-model	docs/manual/cr/parts/05-source-file-history.tex	5034	\texttt{tb/models/trng\_lfsr\_model.py}
 ds:ch:about	docs/manual/ds/parts/00-about.tex	5	About this book
 ds:ch:cpu-phases-0-to-3	docs/manual/ds/parts/01-architecture.tex	133	CPU phases 0 to 3
@@ -2452,7 +2453,7 @@ tm:ch:mod-soc-fabric	docs/manual/tm/parts/01-module-reference.tex	443	SoC fabric
 tm:ch:pd-constraint-notes	docs/manual/tm/parts/02-physical-design.tex	6521	Constraint file notes
 tm:ch:pd-flow-script-notes	docs/manual/tm/parts/02-physical-design.tex	9088	PDN and flow script notes
 tm:ch:pd-macro-placement-notes	docs/manual/tm/parts/02-physical-design.tex	8761	Macro placement and pin order notes
-tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10247	pnr Makefile notes
+tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10298	pnr Makefile notes
 tm:ch:proprietary-simulators	docs/manual/tm/parts/03-verification-infrastructure.tex	13940	Proprietary simulators
 tm:ch:sky130-flow	docs/manual/tm/parts/02-physical-design.tex	4410	Sky130 flow
 tm:ch:standing-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	79	Standing caveats
@@ -3021,7 +3022,7 @@ tm:pd:constraints-sdc-files-summary:synthesis-stage	docs/manual/tm/parts/02-phys
 tm:pd:constraints-sdc-files-summary:total-port-count	docs/manual/tm/parts/02-physical-design.tex	4074	Total Port Count
 tm:pd:constraints-sdc-files-summary:verification-checklist	docs/manual/tm/parts/02-physical-design.tex	4162	Verification Checklist
 tm:pd:constraints-sdc-files-summary:workflow-recommendations	docs/manual/tm/parts/02-physical-design.tex	4086	Workflow Recommendations
-tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10201	\texttt{freepdk45/gen\_via\_stubs.py}
+tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10252	\texttt{freepdk45/gen\_via\_stubs.py}
 tm:pd:freepdk45-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8952	\texttt{freepdk45/macro\_placement.cfg}
 tm:pd:freepdk45-sdc	docs/manual/tm/parts/02-physical-design.tex	8312	\texttt{freepdk45/constraints/freepdk45.sdc}
 tm:pd:librelane-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8989	\texttt{librelane/macro\_placement.cfg}
@@ -3032,7 +3033,7 @@ tm:pd:librelane-patching:pros-of-patching-for-a-post-rcx-repair-stage	docs/manua
 tm:pd:librelane-patching:recommendation	docs/manual/tm/parts/02-physical-design.tex	1395	Recommendation
 tm:pd:librelane-patching:the-cautionary-case-drttcl	docs/manual/tm/parts/02-physical-design.tex	1299	\texorpdfstring{The cautionary case: \code{drt.tcl}}{The cautionary case: }
 tm:pd:librelane-patching:the-question	docs/manual/tm/parts/02-physical-design.tex	1238	The question
-tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10255	\texttt{Makefile}
+tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10306	\texttt{Makefile}
 tm:pd:node-strategy	docs/manual/tm/parts/02-physical-design.tex	6309	Technology Node Strategy
 tm:pd:node-strategy:asap7-phase-23-sign-off-achieved-at-run-43-2026-05-20	docs/manual/tm/parts/02-physical-design.tex	6483	ASAP7 (Phase 2+3 sign-off achieved at Run 43, 2026-05-20)
 tm:pd:node-strategy:commercial-flows-pnrcommercial-sky130-only-indicative	docs/manual/tm/parts/02-physical-design.tex	6365	\texorpdfstring{Commercial flows (\src{pnr/commercial/}, Sky130 only, indicative)}{Commercial flows (, Sky130 only, indicative)}
