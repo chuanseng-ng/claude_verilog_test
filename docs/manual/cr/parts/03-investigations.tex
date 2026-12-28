@@ -3818,8 +3818,7 @@ scan mode now expect that word.
 independent formal review of the proof was requested.
 
 \textbf{Independent review.} The review confirmed the no-leak result for revision \code{f723316c}, alone and
-combined with the scan-enable gate. One combined run with free reads of \code{scan_mode_i} was still open
-when this text was written; this record does not contain its result. The review set these conditions:
+combined with the scan-enable gate. The last run of the review is described below. The review set these conditions:
 \begin{itemize}
 \item The three flops of the edge detector stay out of the scan chains, as \code{key_q} and \code{rk_q} do.
 \item The scan-enable gate is in the design (\cref{cr:status:scan-en-mode-gate}).
@@ -3827,6 +3826,21 @@ when this text was written; this record does not contain its result. The review 
 \item A glitch on \code{scan_mode} in functional mode can make software use a wrong key: a KEY write then
   stores a DIN word. It cannot make the key visible.
 \end{itemize}
+
+\textbf{Review result with free reads of the scan mode.} The review harness is not part of the repository.
+It ran on a synthesized gate netlist of \code{crypto_accel}, from revision \code{f723316c} combined with the
+scan-enable gate (\code{66e3fee0}). Each of the 338 cell pins that read \code{scan_mode_i} had its own free
+value. The shift enable was the request AND \code{scan_wipe_done_o}. Two copies started in the same
+arbitrary state, and only the data of a KEY write differed. ABC \code{pdr} reported \code{Property proved}
+(1378 s, 1743 clauses). At every cycle after the first:
+\begin{itemize}
+\item all flops except \code{key_q}, \code{rk_q}, the AES state flops and DOUT0--DOUT3 were equal;
+\item \code{scan_wipe_done_o}, \code{irq_o}, \code{pready} and \code{pslverr} were equal;
+\item while \code{scan_wipe_done_o} was 1, all flops and \code{prdata} were equal.
+\end{itemize}
+The run does not cover more than the model: one clean clock edge per step, two-valued logic, no free sample
+of a synchroniser flop, no clock glitch and no fault injection. It does not remove the effect of a glitch in
+functional mode: software can then use a wrong key.
 
 \textbf{Measured, proof.} Every variant of \code{prove.py} gave the expected verdict: induction passes for
 both S-box widths, for a free synchroniser sample and for free \code{scan_mode_i} reads; every negative
