@@ -43,6 +43,16 @@ clock_domains:
   - clk_i          # fabric / GPU / peripheral domain reference (sys_clk, 571 MHz)
   - cpu_clk_i      # CPU domain reference (cpu_clk, 1282 MHz)
 
+# --- 0b. Test-mode ports held at their functional value ----------------------
+# run_cdc.sh ties these in the netlist before it analyses it. scan_mode_i is the pin scan mode select: 0 in every
+# functional mode, and a path that exists only with it at 1 is not a functional crossing. With the tie, the test clock
+# muxes pass their functional clock, the reset muxes pass their functional reset and the DFT lock-up latches are
+# transparent, which is what the silicon does in functional mode. Pin scan mode itself is checked on the netlist by
+# tools/dft/check_scan_clk_rst.py (`make -C pnr dft-scan-check`). This tie does NOT cover the TAP-requested scan mode,
+# which is selected by flip-flops, not by a pin.
+functional_ties:
+  scan_mode_i: 0
+
 # --- 1. Clock nets that are the SAME physical domain as their root ----------
 # Mirrors phase5_soc_multiclock.sdc, which deliberately declares clocks on the
 # two top-level PORTS only and creates NO generated clocks for the PLL-stub or
@@ -53,6 +63,9 @@ domain_aliases:
   gpu_gated_clk:  clk_i          # rv32i_clock_gate u_gpu_cg output
   cpu_core_clk:   cpu_clk_i      # PLL-stub passthrough, CPU domain
   cpu_gated_clk:  cpu_clk_i      # rv32i_clock_gate u_cpu_cg output
+  # DFT test-clock mux of the TCK domain (dft_ctrl.u_tck_mux). Its select is the scan_mode_i pin, so in functional
+  # mode the net is tck_i. tck_i is listed under reset_domains below, and this alias gives tck_dft the same treatment.
+  tck_dft:        tck_i
 
 # --- 2. Ports that are resets, not clock domains ---------------------------
 # Mirrors phase5_soc_multiclock.sdc section 4, which set_false_paths both.
@@ -61,16 +74,13 @@ domain_aliases:
 reset_domains:
   - rst_n_i
   - cpu_rst_n_i
-  # DFT test controls (bead j41m.2). cdc_snitch has no notion of a quasi-static mode pin, so
-  # the scan reset and the scan-mode select would be modelled as two extra clock domains on
-  # every flop behind a dft_rst_mux / cdc_reset_sync output mux and on the crypto key mask.
-  # They are not data: scan_rst_ni is a reset (asynchronous by definition, like rst_n_i) and
-  # scan_mode_i is a test-mode level that the tester sets before the first test clock edge
-  # and never toggles while a clock runs (the contract documented in dft_clk_mux.sv /
-  # dft_rst_mux.sv / Doc: tm:ch:dft-architecture sec.14). Listing them here removes them from the
-  # domain count; it does NOT waive any clock-to-clock crossing.
+  # DFT test control (bead j41m.2). cdc_snitch has no notion of a reset pin, so the scan reset
+  # would be modelled as an extra clock domain on every flop behind a dft_rst_mux /
+  # cdc_reset_sync output mux. It is a reset (asynchronous by definition, like rst_n_i).
+  # Listing it here removes it from the domain count; it does NOT waive any clock-to-clock
+  # crossing. The scan-mode pin is not listed: `functional_ties` above removes it from the
+  # netlist, and a scan_mode_i that came back would fail the gate as a port domain.
   - scan_rst_ni
-  - scan_mode_i
   # JTAG TAP (bead j41m.3, DFT Stage 1b), DECLARED CROSSING 2 of Doc: tm:ch:dft-architecture sec.15.5.
   # The TAP is clocked by tck_i, a third asynchronous root. Its static controls (scan_mode,
   # test_en, scan_rst assert, scan_en, the gated TCK) are flop outputs that reach every async
@@ -78,7 +88,7 @@ reset_domains:
   # add `tck_i` to the source set of ~29 k registers. They are deliberately NOT synchronised
   # into a functional clock: in scan mode the functional clocks are stopped and replaced by the
   # test clock, and the key mask must act before the first test-clock edge. Same quasi-static
-  # contract as scan_mode_i / scan_rst_ni above (set while the functional clocks are stopped,
+  # contract as the scan_mode_i pin (set while the functional clocks are stopped,
   # not toggled while one runs). Listing tck_i here removes it from the domain count; it does
   # NOT waive any other crossing, and the list of TAP-launched nets allowed to reach non-TAP
   # logic is ENFORCED SEPARATELY by tools/dft/check_scan_clk_rst.py --tap-allowed-nets

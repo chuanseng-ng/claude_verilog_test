@@ -54,6 +54,15 @@ OK1: 17009   CDC: 37   OKX: 464   BAD: 16233
 
 …of which **15962 (98.3%) are pure modelling artifacts**.
 
+### The netlist is the functional view
+
+`run_cdc.sh` holds the ports in `cdc_config.yml` `functional_ties` at their
+functional value (`scan_mode_i: 0`) before it analyses the netlist. The test
+clock muxes, test reset muxes and DFT lock-up latches then fold away. A path
+that exists only in pin scan mode is not a functional crossing. Pin scan mode
+is checked separately by `make -C pnr dft-scan-check`. The tie does not cover
+the TAP-requested scan mode, which flip-flops select.
+
 ### What `cdc_gate.py` does
 
 1. **Canonicalizes** each source domain using [`cdc_config.yml`](cdc_config.yml)

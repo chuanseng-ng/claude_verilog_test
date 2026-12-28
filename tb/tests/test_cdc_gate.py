@@ -539,3 +539,60 @@ def test_repo_config_requires_the_pll_bridge_synchronisers():
         assert rid in ents, rid
         assert ents[rid].get("same_domain_ok") is True
         assert "u_apb_pll_cdc" in ents[rid]["dest"]
+
+
+# --------------------------------------------------------------------------
+# test-mode clock muxes and functional ties
+# --------------------------------------------------------------------------
+
+
+def test_alias_of_a_reset_domain_is_not_a_domain(tmp_path):
+    """A muxed test clock of a domain that is listed as a reset gets the same treatment."""
+    cfg = load(
+        tmp_path,
+        BASE_CFG.replace(
+            "  gpu_gated_clk: clk_i", "  gpu_gated_clk: clk_i\n  tck_dft: tck_i"
+        ).replace("cpu_rst_n_i]", "cpu_rst_n_i, tck_i]"),
+    )
+    assert cdc_gate.canonical_domains("1 x clk_i, 9 x tck_dft", cfg) == {"clk_i"}
+
+
+def test_alias_of_a_clock_domain_still_counts(tmp_path):
+    cfg = load(tmp_path)
+    doms = cdc_gate.canonical_domains("1 x clk_i, 2 x cpu_gated_clk", cfg)
+    assert doms == {"clk_i", "cpu_clk_i"}
+
+
+TIE_CFG = BASE_CFG + "functional_ties: {scan_mode_i: 0, other_i: 1}\n"
+
+
+def test_yosys_ties_are_empty_without_ties(tmp_path):
+    assert cdc_gate.yosys_ties(load(tmp_path), "soc_top") == ""
+
+
+def test_yosys_ties_remove_the_port_and_drive_the_value(tmp_path):
+    cmds = cdc_gate.yosys_ties(load(tmp_path, TIE_CFG), "soc_top")
+    assert cmds.startswith("hierarchy -top soc_top; proc; cd soc_top; ")
+    assert "delete -input w:scan_mode_i; connect -set scan_mode_i 1'b0; " in cmds
+    assert "delete -input w:other_i; connect -set other_i 1'b1; " in cmds
+    assert cmds.endswith("cd ..;")
+
+
+@pytest.mark.parametrize("ties", ["{'a b': 0}", "{scan_mode_i: 2}", "{clk_i: 0}"])
+def test_bad_functional_tie_is_rejected(tmp_path, ties):
+    with pytest.raises(cdc_gate.ConfigError, match="functional_ties"):
+        load(tmp_path, BASE_CFG + f"functional_ties: {ties}\n")
+
+
+def test_yosys_ties_command_line(tmp_path, capsys):
+    cfg = write(tmp_path, "cfg.yml", TIE_CFG)
+    assert cdc_gate.main(["--yosys-ties", "soc_top", "-c", str(cfg)]) == 0
+    assert "connect -set scan_mode_i 1'b0" in capsys.readouterr().out
+
+
+def test_repo_config_holds_pin_scan_mode_off_and_maps_the_muxed_tck():
+    """The tie replaces the reset-domain entry, so a tie that fails shows as a port domain."""
+    cfg = cdc_gate.load_config(_GATE_PATH.with_name("cdc_config.yml"))
+    assert cfg["functional_ties"] == {"scan_mode_i": 0}
+    assert "scan_mode_i" not in cfg["reset_domains"]
+    assert cfg["domain_aliases"]["tck_dft"] == "tck_i"

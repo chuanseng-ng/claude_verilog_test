@@ -26,6 +26,7 @@ whose crossing is no longer being checked.  Both are failures.
 
 Config format and the rationale for each rule: tools/cdc/cdc_config.yml
 Usage:  cdc_gate.py <report> [-c config] [--json out] [-v]
+        cdc_gate.py --yosys-ties <top> [-c config]     (functional view, used by run_cdc.sh)
 Exit:   0 = clean, 1 = unwaived BAD or stale waiver, 2 = bad usage/parse
 """
 
@@ -52,6 +53,8 @@ _DOM_RE = re.compile(r"^\s*\d+\s+x\s+")
 _BITSEL_RE = re.compile(r"\[\d+\]$")
 
 _VALID_KINDS = ("tool-limitation", "accepted-risk")
+# A port name that can be written into a yosys command without quoting.
+_PORT_RE = re.compile(r"^[A-Za-z_]\w*$")
 
 
 class ConfigError(Exception):
@@ -76,6 +79,14 @@ def load_config(path: Path) -> dict:
     cfg.setdefault("port_domains", {})
     cfg.setdefault("waivers", [])
     cfg.setdefault("required_synchronisers", [])
+    cfg.setdefault("functional_ties", {})
+
+    for name, value in cfg["functional_ties"].items():
+        if not _PORT_RE.match(str(name)) or value not in (0, 1):
+            raise ConfigError(f"functional_ties: '{name}: {value}' must be a port name with 0 or 1")
+        # A tie removes the port from the netlist, so it must not also be a clock or a mapped bus.
+        if name in cfg["clock_domains"] or name in cfg["port_domains"]:
+            raise ConfigError(f"functional_ties: '{name}' is also a clock domain or a port domain")
 
     for i, rs in enumerate(cfg["required_synchronisers"]):
         for field in ("id", "dest", "reason"):
@@ -110,6 +121,21 @@ def load_config(path: Path) -> dict:
     return cfg
 
 
+def yosys_ties(cfg: dict, top: str) -> str:
+    """Yosys commands that hold each `functional_ties` port of `top` at its functional value.
+
+    Empty without ties. The commands run after `read_verilog` and before the flatten and optimise script, so the muxes
+    and latches that the port controls fold away. Yosys stops with an error on a port name that does not exist."""
+    if not cfg["functional_ties"]:
+        return ""
+    # `proc` first: `connect` refuses a module that still holds processes.
+    cmds = [f"hierarchy -top {top}", "proc", f"cd {top}"]
+    for name, value in cfg["functional_ties"].items():
+        cmds += [f"delete -input w:{name}", f"connect -set {name} 1'b{value}"]
+    cmds.append("cd ..")
+    return "; ".join(cmds) + ";"
+
+
 def resolve_alias(dom: str, aliases: dict) -> str:
     """Follow the alias chain (cpu_gated_clk -> cpu_clk_i), guarding cycles."""
     seen = {dom}
@@ -135,8 +161,8 @@ def canonical_domains(raw_inputs: str, cfg: dict) -> set[str]:
         if not dom:
             continue
         base = _BITSEL_RE.sub("", dom)  # collapse bus bits to the bus
-        if base in resets:
-            continue  # a reset is not a clock domain
+        if base in resets or resolve_alias(base, aliases) in resets:
+            continue  # a reset is not a clock domain (nor is an alias of one)
         if base in ports:
             out.add(resolve_alias(ports[base], aliases))
             continue
@@ -249,7 +275,9 @@ def apply_waivers(residue, cfg):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("report", type=Path, help="cdc_snitch report (soc_top_cdc.txt)")
+    ap.add_argument("report", type=Path, nargs="?", help="cdc_snitch report (soc_top_cdc.txt)")
+    ap.add_argument("--yosys-ties", metavar="TOP",
+                    help="print the yosys commands for the functional ties of TOP, then exit")
     ap.add_argument(
         "-c",
         "--config",
@@ -262,6 +290,16 @@ def main(argv=None) -> int:
         "-v", "--verbose", action="store_true", help="list every waived register"
     )
     args = ap.parse_args(argv)
+
+    if args.yosys_ties:
+        try:
+            print(yosys_ties(load_config(args.config), args.yosys_ties))
+        except ConfigError as exc:
+            print(f"ERROR: {args.config}: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if args.report is None:
+        ap.error("the report argument is required")
 
     if not args.report.is_file():
         print(f"ERROR: report not found: {args.report}", file=sys.stderr)
