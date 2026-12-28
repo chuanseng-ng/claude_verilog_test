@@ -8408,6 +8408,22 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   gates and 20,472 cone ends equal. The same comparison reports two changed
   cones if the flush also applies to the CPU controller.
   \code{PASS_FLOOR} 1140 to 1183 (\cref{cr:flow:ci-cocotb}).
+  \textbf{CPU macro, changes before the next harden 2026-12-29}
+  (\code{78wp}, \code{9pjy}, \code{q1is}, \code{6hnt},
+  \cref{tm:mod:macro-param-check}, \cref{ds:mod:mbist-ctrl-abort}). The committed
+  macro resets to PC 0, but the boot ROM is at \code{0x1000}. The macro flow now
+  sets \code{RESET_PC}. Its MBIST read the SRAM data one high phase late.
+  Circuit simulation showed that a read 1 is lost by then. The simulation models
+  now invert the read data at the next rising edge. With them the old RTL failed
+  9 of 12 CPU-macro MBIST tests, with all ten SRAMs reported bad on a fault-free
+  chip. Each collar now registers the read data with \code{mem_collar_rdreg}.
+  The controller empties its tags in both compare builds. With
+  \code{LOCAL_CMP} = 0 a yosys sequential equivalence check of old and new
+  controller passes for three parameter sets. A yosys elaboration gives 5,717
+  flops in the CPU macro against 5,409, and no falling-edge flop against 18.
+  \code{CVT_SCAN_MAX_LENGTH} of the macro goes from 2720 to 2900. The two CPU
+  chain outputs are now gated in \code{soc_top}. \code{PASS_FLOOR} 1209 to 1210.
+  No harden was run.
   \textbf{Fabric SRAM read bypass 2026-12-28}
   (\cref{tm:ch:dft-architecture:1826-fabric-read-bypass}): the read ports of the
   two fabric SRAMs had no scan bypass, unlike the CPU caches. The module

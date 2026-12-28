@@ -9630,6 +9630,31 @@ skip the shell redirect.)
 
 \end{relocated}
 
+\section{\texttt{tools/verif/check\_macro\_params.py}}\label{tm:mod:macro-param-check}
+
+An SoC flow black-boxes each hard macro. The parameters at the instance in \code{soc_top} then have no effect.
+The macro has the values that its own flow built. RTL simulation does not show a difference, because the
+parameters work there. This occurred with \code{RESET_PC} of the CPU macro: \code{soc_top} passes
+\code{0x1000} and the macro reset to 0, so the chip did not boot.
+
+The value for the Sky130 CPU macro is in \code{SYNTH_PARAMETERS} of \src{pnr/sky130/cpu/config.json}. LibreLane
+applies it with \code{chparam}. The RTL default stays 0, because the block tests use it.
+
+The check compares, for each parameter of each hard macro, the value in \code{soc_top} with:
+\begin{itemize}
+\item each macro flow config \code{pnr/*/cpu/config*.json} and \code{pnr/*/gpu/config*.json};
+\item the PC after reset of the committed Sky130 CPU netlist. \src{tools/verif/sky130_netlist_reset.py}
+simulates the netlist from reset in three-valued logic and reads the PC on APB address \code{0x008}.
+\end{itemize}
+
+A known difference needs a line in \src{tools/verif/macro_param_expected_mismatch.txt}. A line for a netlist
+holds the sha256 of the file. A line that no longer matches makes the check fail. So a change that adds new
+macro views must remove the line in the same change. The lines at present are the committed Sky130 netlist and
+the two ASAP7 CPU configs, which have no override.
+
+Limits: the check does not read the ASAP7 netlists, and it does not check \code{VERILOG_DEFINES}. The netlist
+simulation gives every flop one update for each clock and does not model timing.
+
 \section{\texttt{scripts/check\_cdc\_timing.tcl}}\label{tm:pd:scripts-check-cdc-timing-tcl}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
