@@ -53,7 +53,7 @@ export PYTHONPATH := $(TB):$(SOC_DIR):$(PYTHONPATH)
 #   make sram_controller SRAM_TARGET=sky130   # sky130_sram_4kbyte_1rw1r_32x1024_8
 SRAM_TARGET ?= freepdk45
 ifeq ($(SRAM_TARGET),sky130)
-    SRAM_CTRL_SIM_MODEL := $(SIM_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8.sv $(RTL)/soc/dft/mem_collar.sv $(RTL)/soc/dft/sram_obs.sv
+    SRAM_CTRL_SIM_MODEL := $(SIM_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8.sv $(RTL)/soc/dft/mem_collar.sv $(RTL)/soc/dft/sram_obs.sv $(RTL)/soc/dft/sram_dout_bypass.sv
     COMPILE_ARGS += +define+SRAM_SKY130
 else
     SRAM_CTRL_SIM_MODEL :=
@@ -312,6 +312,26 @@ SRAM_BYPASS_SOURCES = \
 	$(SRAM_BYPASS_ICACHE_RTL) \
 	$(SRAM_BYPASS_DCACHE_RTL) \
 	$(SOC_DIR)/tb_sram_bypass.sv
+
+# SRAM read-data bypass of the two SoC-fabric memories, sram_controller and npu_weight_mem. The RTL paths are
+# overridable for the mutation campaign (tools/verif/mutate_sram_bypass.py). The behavioural arm is a second build.
+SRAM_BYPASS_CTRL_RTL ?= $(RTL)/soc/sram_controller.sv
+SRAM_BYPASS_WMEM_RTL ?= $(RTL)/npu/npu_weight_mem.sv
+SOC_SRAM_BYPASS_COMMON = \
+	$(RTL)/soc/axi_pkg.sv \
+	$(RTL)/soc/soc_addr_map_pkg.sv \
+	$(SRAM_BYPASS_CTRL_RTL) \
+	$(SRAM_BYPASS_WMEM_RTL) \
+	$(SOC_DIR)/tb_soc_sram_bypass.sv
+SOC_SRAM_BYPASS_SOURCES = \
+	$(RTL)/soc/dft/mem_collar.sv \
+	$(RTL)/soc/dft/sram_obs.sv \
+	$(SRAM_BYPASS_RTL) \
+	$(SIM_DIR)/sky130_sram_4kbyte_1rw1r_32x1024_8.sv \
+	$(SOC_SRAM_BYPASS_COMMON)
+SOC_SRAM_BYPASS_BEHAV_SOURCES = \
+	$(RTL)/mem/sram_1rw_256x32_freepdk45.sv \
+	$(SOC_SRAM_BYPASS_COMMON)
 
 # Standalone cdc_gray_fifo (DEPTH=2 variant + DEPTH=4 control)
 # unit-test sources. CDC_GRAY_FIFO_RTL is overridable so the mutation campaign can point the very
@@ -866,7 +886,7 @@ define check_for_results_file
     @$(or $(SIM_PYTHON3),python3) $(PROJ_ROOT)/tools/verif/check_cocotb_results.py $(COCOTB_RESULTS_FILE) || (echo "ERROR: cocotb recorded failures (bead p6t8: cocotb itself cannot set an exit code)" >&2 && exit 1)
 endef
 
-.PHONY: axi4_to_axilite axilite_to_axi4 boot_rom crossbar register_bank axil_interconnect axil_apb_fabric axil_apb_fabric_lint sram_controller dma dma_lint timer timer_lint irq irq_lint uart uart_lint spi spi_lint soc_boot soc_periph soc_coherency soc_cpu_gpu soc_stress soc_pll soc_pll_lint soc_all soc_all_ci verilator_lint soc_boot_lint l2_bench l2_bench_lint apb4_register_bank apb4_register_bank_lint axil_to_apb axil_to_apb_lint pmu pmu_lint pmu_guard_neg async_axi_fifo async_axi_fifo_lint soc_multiclock soc_multiclock_reset soc_pll_multiclock soc_dft_scan soc_scan_en_gate apb_cdc_bridge apb_cdc_bridge_lint apb_cdc_bridge_skew apb_cdc_bridge_skew_lint soc_pmu_multiclock soc_integration cdc_reset_sync_scan cdc_reset_sync_scan_lint cdc_sync cdc_sync_lint sram_obs sram_obs_lint sram_obs_sim sram_obs_guard_neg cdc_sync_stages1_neg cdc_gray_fifo cdc_gray_fifo_sim cdc_gray_fifo_lint cdc_gray_fifo_depth_guard_neg periph_sync_stages clock_gate_scan clock_gate_scan_lint dft_muxes dft_muxes_lint jtag_tap jtag_tap_lint mbist_ctrl mbist_ctrl_lint mbist_tap mbist_tap_lint mbist_soc_slice mbist_soc_slice_lint mbist_fi_equiv mbist_fi_equiv_lint mbist_fi_equiv_1k mbist_fi_equiv_1k_lint mbist_cpu_macro mbist_cpu_macro_lint dft_clk_switch dft_clk_switch_lint dft_clk_switch_plainmux dft_ctrl dft_ctrl_lint soc_jtag gpio gpio_lint soc_gpio gpio_driver apb_interconnect apb_interconnect_lint pwm pwm_lint soc_pwm wdt wdt_lint soc_wdt trng trng_lint soc_trng i2c i2c_lint soc_i2c crypto crypto_lint soc_crypto npu npu_lint soc_npu check-exit-propagation soc_uart_boot soc_boot_rom soc_boot_rom_flash soc_boot_rom_uart soc_pmu_iso_ack sram_bypass sram_bypass_lint sram_bypass_sim
+.PHONY: axi4_to_axilite axilite_to_axi4 boot_rom crossbar register_bank axil_interconnect axil_apb_fabric axil_apb_fabric_lint sram_controller dma dma_lint timer timer_lint irq irq_lint uart uart_lint spi spi_lint soc_boot soc_periph soc_coherency soc_cpu_gpu soc_stress soc_pll soc_pll_lint soc_all soc_all_ci verilator_lint soc_boot_lint l2_bench l2_bench_lint apb4_register_bank apb4_register_bank_lint axil_to_apb axil_to_apb_lint pmu pmu_lint pmu_guard_neg async_axi_fifo async_axi_fifo_lint soc_multiclock soc_multiclock_reset soc_pll_multiclock soc_dft_scan soc_scan_en_gate apb_cdc_bridge apb_cdc_bridge_lint apb_cdc_bridge_skew apb_cdc_bridge_skew_lint soc_pmu_multiclock soc_integration cdc_reset_sync_scan cdc_reset_sync_scan_lint cdc_sync cdc_sync_lint sram_obs sram_obs_lint sram_obs_sim sram_obs_guard_neg cdc_sync_stages1_neg cdc_gray_fifo cdc_gray_fifo_sim cdc_gray_fifo_lint cdc_gray_fifo_depth_guard_neg periph_sync_stages clock_gate_scan clock_gate_scan_lint dft_muxes dft_muxes_lint jtag_tap jtag_tap_lint mbist_ctrl mbist_ctrl_lint mbist_tap mbist_tap_lint mbist_soc_slice mbist_soc_slice_lint mbist_fi_equiv mbist_fi_equiv_lint mbist_fi_equiv_1k mbist_fi_equiv_1k_lint mbist_cpu_macro mbist_cpu_macro_lint dft_clk_switch dft_clk_switch_lint dft_clk_switch_plainmux dft_ctrl dft_ctrl_lint soc_jtag gpio gpio_lint soc_gpio gpio_driver apb_interconnect apb_interconnect_lint pwm pwm_lint soc_pwm wdt wdt_lint soc_wdt trng trng_lint soc_trng i2c i2c_lint soc_i2c crypto crypto_lint soc_crypto npu npu_lint soc_npu check-exit-propagation soc_uart_boot soc_boot_rom soc_boot_rom_flash soc_boot_rom_uart soc_pmu_iso_ack sram_bypass sram_bypass_lint sram_bypass_sim soc_sram_bypass soc_sram_bypass_lint soc_sram_bypass_sim soc_sram_bypass_behav_sim
 crossbar:
 	$(MAKE) MODULE=test_crossbar,test_crossbar_errors,test_crossbar_outstanding,test_crossbar_arbitration TOPLEVEL=tb_axi4_crossbar \
 		$(BUILD_ARGS)
@@ -1360,6 +1380,30 @@ sram_bypass_sim:
 
 sram_bypass: $(call sp_lint,sram_bypass_lint)
 	$(MAKE) sram_bypass_sim
+
+SOC_SRAM_BYPASS_LINT = verilator --lint-only -Wall -Wno-IMPORTSTAR -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-BLKSEQ \
+		-Wno-DECLFILENAME -Wno-PINCONNECTEMPTY --top-module tb_soc_sram_bypass
+
+soc_sram_bypass_lint:
+	$(SOC_SRAM_BYPASS_LINT) +define+SRAM_SKY130 $(SOC_SRAM_BYPASS_SOURCES)
+	$(SOC_SRAM_BYPASS_LINT) $(SOC_SRAM_BYPASS_BEHAV_SOURCES)
+
+# soc_sram_bypass_sim is the Sky130-arm simulation alone, for the mutation campaign.
+soc_sram_bypass_sim:
+	$(MAKE) MODULE=test_soc_sram_bypass TOPLEVEL=tb_soc_sram_bypass \
+		VERILOG_SOURCES="$(SOC_SRAM_BYPASS_SOURCES)" \
+		EXTRA_ARGS="+define+SRAM_SKY130 $(SRAM_BYPASS_EXTRA_ARGS)" \
+		$(BUILD_ARGS)
+
+soc_sram_bypass_behav_sim:
+	$(MAKE) MODULE=test_soc_sram_bypass_behav TOPLEVEL=tb_soc_sram_bypass \
+		VERILOG_SOURCES="$(SOC_SRAM_BYPASS_BEHAV_SOURCES)" \
+		EXTRA_ARGS="$(SRAM_BYPASS_EXTRA_ARGS)" \
+		$(BUILD_ARGS)
+
+soc_sram_bypass: $(call sp_lint,soc_sram_bypass_lint)
+	$(MAKE) soc_sram_bypass_sim
+	$(MAKE) soc_sram_bypass_behav_sim
 
 # cdc_gray_fifo DEPTH=2 lint + sim.
 # Lint of the wrapper (both depths) plus the bare primitive at every legal depth, so the depth-2
@@ -1961,6 +2005,7 @@ SOC_CI_SUITES := \
     cdc_sync \
     sram_obs \
     sram_bypass \
+    soc_sram_bypass \
     cdc_gray_fifo \
     periph_sync_stages \
     clock_gate_scan \
