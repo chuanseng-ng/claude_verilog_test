@@ -87,6 +87,7 @@ module sram_controller
 
     // ── MBIST (DFT Stage 4, Doc: tm:ch:dft-architecture:16-stage-4-specification-beads-j41m14-mbist-j41m10-control-word-crossing): collar select/bus in, macro read data out.
     //    Active only in the SRAM_SKY130 arm; every other arm ignores the inputs and drives 0.
+    //    mb_dout0_o / mb_dout1_o are the macro data one clock late (mem_collar_rdreg), 0 while mb_en_i is 0.
     input  logic            mb_en_i,
     input  logic            mb_ce_i,
     input  logic            mb_we_i,
@@ -679,8 +680,20 @@ module sram_controller
 
     // dout0 (port 0 read data) is never consumed functionally — port 0 is write-only here. It is read by
     // the MBIST controller (and so is dout1, which is also the functional read path).
-    assign mb_dout0_o = mem_dout0_unused;
-    assign mb_dout1_o = mem_dout1;
+    // MBIST read data is registered here, beside the macro. The functional read path keeps mem_dout1.
+    mem_collar_rdreg u_mbist_rd0 (
+        .clk_i     (clk),
+        .bist_en_i (mb_en_i),
+        .dout_i    (mem_dout0_unused),
+        .dout_q_o  (mb_dout0_o)
+    );
+
+    mem_collar_rdreg u_mbist_rd1 (
+        .clk_i     (clk),
+        .bist_en_i (mb_en_i),
+        .dout_i    (mem_dout1),
+        .dout_q_o  (mb_dout1_o)
+    );
 `elsif FPGA
     // ── FPGA: inferred block RAM (hlrm) ──────────────────────────────────────
     // Same two-port contract as the Sky130 macro arm above: write port = the write FSM (byte-enabled, committed

@@ -7860,6 +7860,50 @@ flow has no X.
 \end{relocated}
 
 
+\section{MBIST read data: one register beside each SoC-fabric SRAM}\label{tm:ch:dft-architecture:1824-mbist-rdreg}
+
+The Sky130 SRAM macro captures its inputs on the rising edge. It drives its read data on the falling edge.
+The SoC-fabric controller compares the read data centrally. Without a register, the path from the macro to
+the compare logic has half a clock cycle. That path can be long, because the NPU weight memory is far from
+the controller.
+
+\code{mem\_collar\_rdreg} (\cref{ds:mod:mem-collar-rdreg}) captures each compared read port on the next rising
+edge. The half-cycle path then ends at this flop. The route to the comparator starts at a rising-edge flop
+and has a full cycle.
+
+\begin{itemize}
+\item \textbf{Sequence.} The controller issues a read in cycle T. The collar drives the macro in T+1. The
+macro drives its data at the falling edge in T+2. The register captures at the end of T+2. The controller
+compares in T+3. \code{RD\_LAT} is 3.
+\item \textbf{Cost.} Each March element takes one more drain cycle. The functional read path does not change.
+\item \textbf{CPU macro.} Its collars compare beside their own SRAMs (\code{LOCAL\_CMP} = 1). They do not use
+this register, and the CPU netlist does not change.
+\item \textbf{Scan.} The new flops are ordinary \code{core\_clk} flops with no reset. The AND with the BIST
+enable holds them still in functional mode. In a scan capture with the enable at 0, it also keeps the
+unknown macro output out of them.
+\item \textbf{Placement.} The flops have the names \code{u\_mbist\_rd0.rd\_q} and \code{u\_mbist\_rd1.rd\_q}
+below the memory wrapper. The observe-flop placement step (\code{CVT\_OBS\_PLACE}) does not place them: it
+looks for another macro instance name and it targets the macro inputs. A harden must confirm that the
+placer keeps the flops near enough to the macro.
+\end{itemize}
+
+\section{MBIST abort and restart}\label{tm:ch:dft-architecture:1825-mbist-abort}
+
+The controller keeps one tag for each read until it compares that read. An abort leaves the tags of the last
+reads in the pipeline. If the next run starts before they leave, the controller compares them against the data
+of the new run. The fail flag is sticky, so the new run then reports a false failure. A longer read latency
+gives a longer pipeline and a longer window.
+
+\begin{itemize}
+\item \textbf{SoC fabric.} Each tag stage loads 0 while \code{run\_i} = 0. There is no minimum time at
+\code{run} = 0.
+\item \textbf{CPU macro.} Its controller keeps its logic, because the macro is hardened. Hold \code{run} = 0
+for at least 5 \code{cpu\_clk} cycles before a restart (\cref{ds:mod:mbist-ctrl-abort}).
+\item \textbf{Tests.} \code{test_abort_and_restart_at_every_cycle} aborts a run at every cycle and restarts it.
+\code{test_local_compare_needs_the_documented_low_time} holds the CPU limit: it needs a false failure for each
+shorter time.
+\end{itemize}
+
 \chapter{Tessent flows}\label{tm:ch:tessent-flows}
 
 This chapter describes the Tessent flows for test insertion and pattern generation.

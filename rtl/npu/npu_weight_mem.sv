@@ -12,6 +12,7 @@
 // Parameters: WEIGHT_WORDS (must be 1024; any other value is an elaboration $fatal).
 // Ports: write port wr_en_i, wr_addr_i, wr_data_i (full 32-bit word). Read port rd_en_i, rd_addr_i, rd_data_o.
 //   mb_* is the MBIST collar bus. It is active only in the SRAM_SKY130 arm. mb_dout0_o is 0 in the other arms.
+//   mb_dout0_o is the macro data one clock late (mem_collar_rdreg). It is 0 while mb_en_i is 0.
 // Clocks and resets: clk is the only clock. There is no reset. The array is not resettable.
 //   rd_data_o and the bank select are datapath, qualified by the consumer.
 // Caller rules:
@@ -137,7 +138,13 @@ module npu_weight_mem #(
         .dout1  (dout1_unused_w)
     );
 
-    assign mb_dout0_o = mux_dout_w;
+    // MBIST read data is registered here, beside the macro. rd_data_o below stays the functional capture.
+    mem_collar_rdreg u_mbist_rd0 (
+        .clk_i     (clk),
+        .bist_en_i (mb_en_i),
+        .dout_i    (mux_dout_w),
+        .dout_q_o  (mb_dout0_o)
+    );
 
     logic unused_dout1_w;
     assign unused_dout1_w = &{1'b0, dout1_unused_w};

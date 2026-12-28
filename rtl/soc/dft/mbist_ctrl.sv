@@ -9,6 +9,7 @@
 //   alg: 0 MARCH_CM, 1 RETENTION, 2 MARCH_CM_RET, 3 CKBD, 4 LANE, 5 FULL. A reserved alg code finishes at once with cfg_err.
 //   bg_sel: 0 to 5 are valid. A reserved bg_sel code sets cfg_err.
 // Parameters: N_MEM, AW, RD_LAT, P1_MASK, ASYNC_RST and LOCAL_CMP. RD_LAT is 2 by default. It is the Sky130 macro contract.
+//   A register in the read-data path to this module adds 1 to RD_LAT (the soc_mbist instance uses 3).
 //   P1_MASK has one bit per memory. A 1 means the memory has a functional read port 1, which is read and compared too.
 //   LOCAL_CMP=1: the collars compare. The controller broadcasts x_rd_o, x_xm_o and x_bg_o and takes cmp_fail0_i and cmp_fail1_i.
 //   The XOR mask of the failing word (status_o[68:37]) then reads 0.
@@ -16,7 +17,9 @@
 // Caller rules:
 //   - Drive run_i and cfg_i from the holding register of mbist_xing. The module does not see pulses.
 //   - alg, bg_sweep, bg_sel, pause_* and mask_sel are latched at start. rd_sel is live.
-// Doc: ds:mod:mbist-ctrl, tm:mod:mbist-ctrl
+//   - Restart after an abort: with LOCAL_CMP = 0 one clock of run_i = 0 is enough. With LOCAL_CMP = 1 keep
+//     run_i = 0 for at least 5 clocks, or the new run can report a false failure.
+// Doc: ds:mod:mbist-ctrl, ds:mod:mbist-ctrl-abort, tm:mod:mbist-ctrl
 
 module mbist_ctrl #(
     parameter int unsigned        N_MEM   = 2,
@@ -47,7 +50,7 @@ module mbist_ctrl #(
     output logic [AW-1:0] b_addr_o,
     output logic [31:0]   b_din_o,
 
-    // ── Read data of every memory (macro outputs, flattened [i*32 +: 32]; LOCAL_CMP = 0 only) ──
+    // ── Read data of every memory (macro outputs or their register, flattened [i*32 +: 32]; LOCAL_CMP = 0 only) ──
     /* verilator lint_off UNUSEDSIGNAL */
     input  logic [N_MEM*32-1:0] dout0_i,
     input  logic [N_MEM*32-1:0] dout1_i,
@@ -76,7 +79,7 @@ module mbist_ctrl #(
 
     // ── Reset ────────────────────────────────────────────────────────────────
     // ASYNC_RST = 0: with the async clause tied inactive, synthesis removes it (constant arst) and every flop
-    // is a plain D flop. That is safe because run_i = 0 flushes ALL state within RD_LAT + 2 clocks: st_d is
+    // is a plain D flop. That is safe because 5 clocks of run_i = 0 flush ALL state (LOCAL_CMP = 1): st_d is
     // IDLE (so st_q, bist_en_q, issue and b_ce_q fall), cfg_err_q, every fail / record flop and mask_q are
     // cleared by !run_i, the read-tag pipeline shifts out the cleared issue, and the data/address registers
     // are only observable while bist_en_q = 1. The instantiator holds run_i low through reset.
@@ -327,6 +330,11 @@ module mbist_ctrl #(
     logic          issue;
     assign issue = (st_q == S_SWEEP);
 
+    // 0 empties the read tags, so that no read of an aborted run is compared in the next one. LOCAL_CMP = 1
+    // does not do this: its caller keeps run_i = 0 until the tags have left.
+    logic          tg_keep;
+    assign tg_keep = LOCAL_CMP || run_i;
+
     // ── Next-state logic ─────────────────────────────────────────────────────
     logic cfg_bad;
     logic last_pc;
@@ -459,7 +467,7 @@ module mbist_ctrl #(
                         tg_xm_q[0]   <= 4'd0;
                         tg_slot_q[0] <= 3'd0;
                     end else begin
-                        tg_rd_q[0]   <= issue && op_rd;
+                        tg_rd_q[0]   <= issue && op_rd && tg_keep;
                         tg_addr_q[0] <= addr_q;
                         tg_xm_q[0]   <= xm_now;
                         tg_slot_q[0] <= slot_q;
@@ -473,7 +481,7 @@ module mbist_ctrl #(
                         tg_xm_q[gl]   <= 4'd0;
                         tg_slot_q[gl] <= 3'd0;
                     end else begin
-                        tg_rd_q[gl]   <= tg_rd_q[gl-1];
+                        tg_rd_q[gl]   <= tg_rd_q[gl-1] && tg_keep;
                         tg_addr_q[gl] <= tg_addr_q[gl-1];
                         tg_xm_q[gl]   <= tg_xm_q[gl-1];
                         tg_slot_q[gl] <= tg_slot_q[gl-1];

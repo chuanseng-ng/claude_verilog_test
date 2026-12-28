@@ -5,11 +5,14 @@
 // LOCAL_CMP = 1 builds the collar-local compare: the collars compare their own macro's read data and
 // return one registered mismatch strobe per port, the controller sees no read data. Default 0 (compare in the
 // controller, as in the SoC fabric instance).
+// RDREG = 1 builds the SoC-fabric read path: each read port goes through mem_collar_rdreg and the controller
+// counts it (RD_LAT = 3). It needs LOCAL_CMP = 0.
 module tb_mbist_domain #(
     parameter int unsigned      N_MEM   = 4,
     parameter int unsigned      AW      = 6,
     parameter logic [N_MEM-1:0] P1_MASK = 4'b0101,
-    parameter bit               LOCAL_CMP = 1'b0
+    parameter bit               LOCAL_CMP = 1'b0,
+    parameter bit               RDREG     = 1'b0
 ) (
     input  logic                 clk_i,
     input  logic                 rst_n_i,
@@ -39,11 +42,13 @@ module tb_mbist_domain #(
     logic [2:0]    x_bg;
     logic [N_MEM-1:0] cmp_fail0;
     logic [N_MEM-1:0] cmp_fail1;
+    logic [N_MEM*32-1:0] c_dout0;    // read data as the controller sees it
+    logic [N_MEM*32-1:0] c_dout1;
 
     mbist_ctrl #(
         .N_MEM   (N_MEM),
         .AW      (AW),
-        .RD_LAT  (2),
+        .RD_LAT  (RDREG ? 3 : 2),
         .P1_MASK (P1_MASK),
         .LOCAL_CMP (LOCAL_CMP)
     ) u_ctrl (
@@ -57,8 +62,8 @@ module tb_mbist_domain #(
         .b_wmask_o (b_wmask),
         .b_addr_o  (b_addr),
         .b_din_o   (b_din),
-        .dout0_i   (f_dout0_o),
-        .dout1_i   (f_dout1_o),
+        .dout0_i   (c_dout0),
+        .dout1_i   (c_dout1),
         .x_rd_o    (x_rd),
         .x_xm_o    (x_xm),
         .x_bg_o    (x_bg),
@@ -77,6 +82,20 @@ module tb_mbist_domain #(
             logic [31:0]   din0_m;
             logic          csb1_m;
             logic [AW-1:0] addr1_m;
+
+            if (RDREG) begin : g_rdreg
+                mem_collar_rdreg u_mbist_rd0 (
+                    .clk_i(clk_i), .bist_en_i(bist_en_o), .dout_i(f_dout0_o[gi*32 +: 32]),
+                    .dout_q_o(c_dout0[gi*32 +: 32])
+                );
+                mem_collar_rdreg u_mbist_rd1 (
+                    .clk_i(clk_i), .bist_en_i(bist_en_o), .dout_i(f_dout1_o[gi*32 +: 32]),
+                    .dout_q_o(c_dout1[gi*32 +: 32])
+                );
+            end else begin : g_direct
+                assign c_dout0[gi*32 +: 32] = f_dout0_o[gi*32 +: 32];
+                assign c_dout1[gi*32 +: 32] = f_dout1_o[gi*32 +: 32];
+            end
 
             mem_collar #(
                 .AW     (AW),

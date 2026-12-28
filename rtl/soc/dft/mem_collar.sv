@@ -3,6 +3,7 @@
 // Function: A 2:1 mux on every macro input is selected by bist_en_i. bist_en_i must be a flop output of mbist_ctrl.
 //   With bist_en_i = 0 every output equals its functional input. The collar is a pass-through.
 //   Macro read data is not muxed. It goes to the functional logic and to mbist_ctrl.
+//   This file also holds mem_collar_rdreg, the register of that data for a controller that compares centrally.
 // Parameters: AW, HAS_P1 and LOCAL_CMP.
 //   HAS_P1 = 1: the BIST read element reads port 0 and port 1 at the same address.
 //   HAS_P1 = 0: the port-1 outputs are constant tie-offs. Use it when the functional design ties port 1 off.
@@ -124,3 +125,29 @@ module mem_collar #(
     end
 
 endmodule : mem_collar
+
+// mem_collar_rdreg - register of one macro read port, beside the macro, on the way to the MBIST comparator.
+// dout_q_o is dout_i of the cycle before while bist_en_i was 1, else 0; mbist_ctrl counts it in RD_LAT. It ends
+// the half-cycle path of the falling-edge macro output. No reset: every read mbist_ctrl tags was captured with
+// bist_en_i = 1. The AND keeps the data still outside BIST, and the unknown macro output out of a scan capture.
+// One instance per compared port, only in the arm with the macro, named u_mbist_rd<port> (placement match).
+// Doc: ds:mod:mem-collar
+
+/* verilator lint_off DECLFILENAME */
+module mem_collar_rdreg (
+    input  logic        clk_i,
+    input  logic        bist_en_i,
+    input  logic [31:0] dout_i,       // macro read data
+    output logic [31:0] dout_q_o      // to mbist_ctrl
+);
+
+    (* keep *) logic [31:0] rd_q;
+
+    always_ff @(posedge clk_i) begin
+        rd_q <= dout_i & {32{bist_en_i}};
+    end
+
+    assign dout_q_o = rd_q;
+
+endmodule : mem_collar_rdreg
+/* verilator lint_on DECLFILENAME */
