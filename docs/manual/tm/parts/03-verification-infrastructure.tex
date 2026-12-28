@@ -6790,6 +6790,8 @@ and compared against the value the firmware itself already verified.
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
 
+The relocated text below is the earlier module docstring. Its statements about functional mode are no longer true: \code{crypto_wipe_done} and \code{dft_scan_en} are now 0 whenever the scan mode is 0 (\cref{tm:dec:scan-en-scan-mode}). The tests \code{test_functional_mode_ignores_scan_en_tap_idle}, \code{test_functional_mode_ignores_scan_en_tap_active} and \code{test_scan_mode_toggles_with_scan_en_held} check it.
+
 \begin{relocated}{tb/cocotb/soc/test_soc_scan_en_gate.py}
 
 \subsection*{Module docstring}

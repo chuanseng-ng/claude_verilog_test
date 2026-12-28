@@ -3197,17 +3197,10 @@ instead of the cleared value. Labels: \textbf{{[}R{]}} read from source,
 \item
   \code{crypto_accel} has a new output \code{scan_wipe_done_o}
   (\src{rtl/periph/crypto_accel.sv}):
-  \texttt{\textasciitilde{}((scan\_\allowbreak{}mode\_\allowbreak{}i\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q)\ |\ (scan\_\allowbreak{}s1\_\allowbreak{}q\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q)\ |\ wipe\_\allowbreak{}w)}
-  with
-  \texttt{wipe\_\allowbreak{}w\ =\allowbreak{}\ scan\_\allowbreak{}s2\_\allowbreak{}q\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q}.
-  It is 0 from the moment \code{scan_mode_i} differs from the settled
-  value (the raw level is in the term, so it falls before any clock
-  edge), stays 0 while the change walks
-  \texttt{s1\ -\allowbreak{}>\ s2\ -\allowbreak{}>\ prev}, and rises
-  just after edge 3, the same edge at which the \code{wipe_w}-qualified
-  clears take effect. In functional mode it is a constant 1. It also
-  drops for 3 \code{core_clk} edges after scan \textbf{exit} (the exit
-  wipe), when \code{scan_en} is 0 anyway.
+  \code{scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q}. It is 1 only
+  in scan mode. It rises just after edge 3 of a scan entry, the same edge
+  at which the \code{wipe_w}-qualified clears take effect. It falls with no
+  clock edge when \code{scan_mode_i} falls. In functional mode it is 0.
 \item
   \code{soc_top} (\src{rtl/soc/soc_top.sv}, next to the
   \code{dft_scan_en} declaration):
@@ -3221,11 +3214,22 @@ instead of the cleared value. Labels: \textbf{{[}R{]}} read from source,
   covers pin mode and TAP-serial mode alike, because it sits after the
   \code{dft_ctrl} combiner.
 \item
-  Functional mode: \code{dft_scan_en} equals \code{dft_scan_en_req} once
-  \code{scan_mode} has been 0 for 3 \code{core_clk} edges (the three
-  edge-detect flops are unreset and track the level through reset).
-  \code{scan_en} is 0 in functional mode, so the net stays 0.
+  Functional mode: \code{dft_scan_en} is 0, whatever \code{scan_en_i} and
+  the TAP do. The CPU macro\textquotesingle s \code{scan_en_i} takes the
+  same net, so it is covered. The inserted \code{scan_out_o} AND gates take
+  \code{crypto_wipe_done}, so the six fabric chain ends also read 0.
 \end{itemize}
+
+\paragraph{Scan enable only in scan mode.}\label{tm:dec:scan-en-scan-mode}
+The earlier gate was 1 in functional mode, so \code{scan_en_i} at 1 shifted the chains on the functional clocks with no wipe. The mode term is at the output of \code{crypto_accel}, not in \code{dft_ctrl} or beside the AND in \code{soc_top}, for two reasons. The one net \code{crypto_wipe_done} gates the shift enable and the \code{scan_out_o} AND gates of the insertion step, so one change closes both. The synchronised term that the hazard analysis needs is the flop \code{scan_prev_q}, which is already off the chains.
+
+Hazard analysis of the AND of \code{scan_mode}, \code{s1}, \code{s2} and \code{prev}:
+\begin{itemize}
+\item Scan entry with \code{scan_en_i} already 1: the three flops are 0 until clock edges arrive, so the output cannot move when \code{scan_mode} rises. It rises once, after edge 3, when the last flop has loaded.
+\item Scan exit: \code{scan_mode} at 0 holds the output at 0 while the flops change in any order. This matters for the \code{cpu_core_clk} chain, whose clock is not related to \code{core_clk} in functional mode.
+\item Scanned contents: the enable has no scanned flop in its cone except the TAP decode flops behind \code{scan_mode}. The three edge-detect flops are not on a chain.
+\end{itemize}
+A form that looks at \code{prev} only through an XOR, as the earlier one did, has no such held-low input, and a mode term added outside it would pulse on entry until the XOR path had settled.
 
 \textbf{CDC / clocking rationale {[}R, A{]}.} No synchroniser was added,
 deliberately.
@@ -3244,8 +3248,8 @@ deliberately.
 \item
   The only asynchronous ingredient is the raw \code{scan_mode_i} in the
   combinational term, the same quasi-static level that already drives
-  the 256 key masks and that \src{tools/cdc/cdc_config.yml} lists under
-  \code{reset_domains} (set before the first test-clock edge, not
+  the 256 key masks and that \src{tools/cdc/cdc_config.yml} holds at 0
+  in \code{functional_ties} (set before the first test-clock edge, not
   toggled while a clock runs). It is needed: with flops only,
   \code{done} would still be 1 at edge 1 and a tester that raised
   \code{scan_en} together with \code{scan_mode} could shift at edge 1.
@@ -4013,8 +4017,73 @@ PARALLEL=1 hands
 \code{scan_clk_i}/\code{scan_en_i}/\code{scan_in_i}/\code{scan_out_o} to
 the pins (the TAP still supplies \code{scan_mode}). The TAP
 \textbf{never gates the pin path}: with the TAP idle, or in TLR, the 1a
-pins work exactly as before. If a pin and the TAP are both in scan, the
-TAP wins \code{test_clk}/\code{scan_en} while \code{serial} is set.
+pins work exactly as before. If the TAP is in serial scan and the pin
+\code{scan_mode_i} is 1, the pins own \code{test_clk}/\code{scan_en}
+(\cref{tm:ch:dft-architecture:pin-scan-jtag}). With the pin at 0 the TAP owns
+them while \code{serial} is set.
+
+\subsection{Pin scan of the JTAG-side and held MBIST flops}\label{tm:ch:dft-architecture:pin-scan-jtag}
+
+The TAP flops, the TCK-domain flops of the MBIST crossings and the two MBIST
+holding registers are scannable in pin scan mode. Three things make this safe.
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Test clock and reset.} \code{u_tck_mux} in \code{dft_ctrl} selects
+  \code{scan_clk_i} with the pin. \code{u_trst_sync} and \code{u_tck_rm}
+  select \code{scan_rst_ni} with the pin.
+\item
+  \textbf{Pin masks.} Each control that TAP or holding state could move is
+  masked with the pin (\cref{ds:mod:dft-ctrl-pin-scan}).
+\item
+  \textbf{Lock-up latch.} In pin scan mode the launch side and the capture side
+  of the MBIST crossing get one clock through two trees. The latch in
+  \code{mbist_xing} closes while the test clock is high
+  (\cref{ds:mod:dft-lockup}). The latch gate comes from the root of the TCK
+  tree, so it closes before the FIFO storage can change. The clock tree and the
+  resizer can treat the gate net. Check it after layout.
+\end{enumerate}
+
+\textbf{Proof on the elaborated design.}
+\code{tools/dft/check_scan_clk_rst.py} evaluates the flattened netlist with the
+pin at 1 and every other input unknown. It does not sample random values, so the
+result holds for every content of the scanned flops.
+
+\begin{itemize}
+\tightlist
+\item
+  \code{--tap-clock-mux-port}: every TAP and TCK-domain flop has the pin mux in
+  its clock and in its reset.
+\item
+  \code{--pin-quiet}: the cone of a named control reaches no sequential cell.
+\item
+  \code{--pin-contained}: no scanned TAP, holding or latch state reaches a
+  clock, a latch enable, a latch data pin, an asynchronous set or reset, a
+  memory clock, a hard-macro input or an output port other than \code{tdo_o} and
+  \code{tdo_oe_o}. It can reach flip-flop data pins, which scan observes.
+\item
+  \code{--pin-lockup}: each latch is transparent with the pin at 0, closed with
+  the pin at 1 and the test clock high, and open with the test clock low.
+\end{itemize}
+
+Limits of the proof. It is a zero-delay check of logic. It does not prove timing,
+hold on the scan chains, recovery and removal between the reset of
+\code{u_sw_rst} on raw TCK and the TCK tree, or the value that the tester drives.
+
+\textbf{Exit from pin scan mode.} With \code{trst_ni} = 0 the TAP state clears.
+With \code{trst_ni} = 1, state that was scanned in stays. A scanned-in
+\code{SCAN} instruction then holds the chip in the TAP-requested scan mode, and
+the functional safe-entry sequence of that mode does not run. The tester rule in
+\cref{um:guide:pin-scan-jtag-protocol} prevents this.
+\code{scan_mode_o} stays 1 through such an exit, so the crypto state was already
+wiped (inferred from the combiner, not simulated).
+
+\textbf{Proposed hardening, not implemented.} One unscanned flag that
+\code{scan_mode_i} sets and that only \code{trst_ni} = 0 clears (with the pin at
+0), used to hold the TAP in reset. It needs no pin and does not change JTAG use
+that resets the TAP at power-up. It adds one cell that scan insertion must
+exclude.
 
 \subsection{\texorpdfstring{Clock/\allowbreak{}reset treatment and
 the declared
@@ -4115,7 +4184,15 @@ crossings}{Clock/reset treatment and the declared crossings}}\label{tm:ch:dft-ar
   \src{tools/cdc/cdc_config.yml} lists \code{tck_i} under
   \code{reset_domains}, with the justification as a comment; that
   removes the TCK source from the domain count of the registers behind
-  these controls. It is \textbf{not} a \code{waivers:} entry (the
+  these controls. The net \code{tck_dft}, the TCK clock after the test
+  clock multiplexer, is an alias of \code{tck_i} in \code{domain_aliases}
+  and gets the same treatment. The netlist that the gate reads holds the
+  pin \code{scan_mode_i} at 0 (\code{functional_ties}). The exclusion is
+  limited by \code{guarded_domains}: only \code{tap_scan} and
+  \code{tap_rst_assert} may reach a functional flip-flop (with the
+  synchroniser stage \code{scan_s1_q} of \code{crypto_accel}), and a
+  functional clock may reach a TCK flip-flop only through a
+  \code{magic_cdc} synchroniser. It is \textbf{not} a \code{waivers:} entry (the
   file\textquotesingle s only two waivers are
   \texttt{kind:\allowbreak{}\ tool-\allowbreak{}limitation}, for the
   bridge reset and the APB response payload, neither for TCK) and not

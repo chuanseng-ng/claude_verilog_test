@@ -114,6 +114,8 @@ async def setup(dut, cfg, hold_reset_cycles=6):
     core_clk = cocotb.start_soon(Clock(dut.clk_core_i, core_ns, units="ns").start())
     cpu_clk = cocotb.start_soon(Clock(dut.clk_cpu_i, cpu_ns, units="ns").start())
     dut.scan_clk_i.value = 0
+    dut.scan_mode_i.value = 0
+    dut.scan_rst_ni.value = 1
     dut.rst_core_n_i.value = 0
     dut.rst_cpu_n_i.value = 0
     drv = JtagDriver(dut.tck_i, dut.tms_i, dut.tdi_i, dut.trst_ni, dut.tdo_o,
@@ -325,8 +327,106 @@ async def t_control_word_never_silently_lost(dut, cfg):
     dut._log.info(f"cfg {cfg}: {lost_seen}/40 bursts reported an overflow")
 
 
+async def set_pin_scan(dut, value):
+    """The tester protocol: scan_mode_i changes while tck_i and scan_clk_i are low."""
+    dut.tck_i.value = 0
+    dut.scan_clk_i.value = 0
+    await Timer(2, "ns")
+    dut.scan_mode_i.value = value
+    await Timer(2, "ns")
+
+
+async def t_pin_scan_gates_cpu_macro_inputs(dut, cfg):
+    """A running CPU MBIST (run, a non-zero cfg word, the clock-gate force): pin scan mode drives the
+    macro's run/cfg inputs and the force to 0 and leaves the holding registers as they are."""
+    t = await setup(dut, cfg)
+    kw = dict(run=1, dom_core=1, dom_cpu=1, alg=3, bg_sel=5, pause_mant=0xA5, mask_sel=9, rd_sel=6)
+    await t.write_ctl(**kw)
+    await ClockCycles(dut.clk_core_i, 8)
+    await ClockCycles(dut.clk_cpu_i, 8)
+    word = ctl_word(**kw)
+    want_cfg = (word >> 1) & ((1 << 26) - 1)
+    assert want_cfg and int(dut.cpu_run_o.value) == 1 and int(dut.cpu_cfg_o.value) == want_cfg
+    assert int(dut.mbist_force_o.value) == 1
+    held = ctl_q(dut, "cpu")
+    await set_pin_scan(dut, 1)
+    for _ in range(4):
+        assert int(dut.cpu_run_o.value) == 0, "cpu_run_o must be 0 in pin scan mode"
+        assert int(dut.cpu_cfg_o.value) == 0, "cpu_cfg_o must be 0 in pin scan mode"
+        assert int(dut.mbist_force_o.value) == 0, "mbist_force_o must be 0 in pin scan mode"
+        await ClockCycles(dut.clk_cpu_i, 3)
+    assert ctl_q(dut, "cpu") == held and held == word, "the gate is after the holding register"
+    await set_pin_scan(dut, 0)
+    assert int(dut.cpu_run_o.value) == 1 and int(dut.cpu_cfg_o.value) == want_cfg
+    assert int(dut.mbist_force_o.value) == 1
+
+
+async def t_pin_scan_lockup_holds_old_word(dut, cfg):
+    """Pin scan mode, scan clock high: the FIFO storage changes on the rising edge, and the holding register
+    must still take the word that was there while the clock was low (the lock-up latch). Without the latch,
+    or with a latch of the wrong polarity, it takes the new word."""
+    t = await setup(dut, cfg)
+    words = [ctl_word(run=0, alg=a, bg_sel=b, pause_mant=m, mask_sel=s, rd_sel=r, dom_core=1, dom_cpu=1)
+             for a, b, m, s, r in ((1, 2, 0x11, 3, 4), (5, 6, 0x66, 7, 8), (2, 5, 0x99, 12, 13))]  # fmt: skip
+    for w in words[:2]:  # two functional writes: both FIFO slots hold a known word, the next write hits words[0]
+        await t.drv.write_tdr(OP_MBIST_CTRL, w, 29)
+        await ClockCycles(dut.clk_core_i, 8)
+        await ClockCycles(dut.clk_cpu_i, 8)
+        assert ctl_q(dut, "core") == w and ctl_q(dut, "cpu") == w
+    await t.drv.goto("RTI")
+    await set_pin_scan(dut, 1)
+    pin = JtagDriver(dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o,
+                     period_ns=cfg[0], probe=None, name="mbist_pin")  # fmt: skip
+    pin.ref = t.drv.ref  # same TAP flops, now clocked by scan_clk_i
+    await pin.load_ir(OP_MBIST_CTRL)
+    await pin.shift_dr(words[2], 29, end="UPDR")  # ends with the write strobe up and the clock low
+    dut.scan_clk_i.value = 1  # the write edge; the latch closes
+    await ClockCycles(dut.clk_core_i, 10)
+    await ClockCycles(dut.clk_cpu_i, 10)
+    got = {d: ctl_q(dut, d) for d in ("core", "cpu")}
+    assert got == {"core": words[0], "cpu": words[0]}, (
+        f"holding registers {got['core']:#x}/{got['cpu']:#x} with the scan clock high: expected the old word "
+        f"{words[0]:#x}, the word written on this edge is {words[2]:#x}"
+    )
+    dut.scan_clk_i.value = 0
+    await set_pin_scan(dut, 0)
+
+
+async def t_pin_scan_lockup_opens_while_clock_low(dut, cfg):
+    """Pin scan mode, one short scan clock pulse for the write: no destination edge falls in the high phase, so the
+    holding registers must take the NEW word once the scan clock is low again. A latch that stays closed in pin
+    scan mode keeps the old word."""
+    t = await setup(dut, cfg)
+    old, new = (ctl_word(run=0, alg=a, bg_sel=b, pause_mant=m, mask_sel=s, rd_sel=r, dom_core=1, dom_cpu=1)
+                for a, b, m, s, r in ((1, 2, 0x11, 3, 4), (2, 5, 0x99, 12, 13)))  # fmt: skip
+    for _ in range(2):  # both FIFO slots hold the old word
+        await t.drv.write_tdr(OP_MBIST_CTRL, old, 29)
+        await ClockCycles(dut.clk_core_i, 8)
+        await ClockCycles(dut.clk_cpu_i, 8)
+    await t.drv.goto("RTI")
+    await set_pin_scan(dut, 1)
+    pin = JtagDriver(dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o,
+                     period_ns=cfg[0], probe=None, name="mbist_pin")  # fmt: skip
+    pin.ref = t.drv.ref  # same TAP flops, now clocked by scan_clk_i
+    await pin.load_ir(OP_MBIST_CTRL)
+    await pin.shift_dr(new, 29, end="UPDR")  # ends with the write strobe up and the clock low
+    dut.scan_clk_i.value = 1  # the write edge
+    await Timer(1, "ns")
+    dut.scan_clk_i.value = 0  # the latch opens again before the destination clocks sample
+    await ClockCycles(dut.clk_core_i, 10)
+    await ClockCycles(dut.clk_cpu_i, 10)
+    got = {d: ctl_q(dut, d) for d in ("core", "cpu")}
+    assert got == {"core": new, "cpu": new}, (
+        f"holding registers {got['core']:#x}/{got['cpu']:#x} with the scan clock low: expected {new:#x}"
+    )
+    await set_pin_scan(dut, 0)
+
+
 for _fn in (
     t_idle_and_readback,
+    t_pin_scan_gates_cpu_macro_inputs,
+    t_pin_scan_lockup_holds_old_word,
+    t_pin_scan_lockup_opens_while_clock_low,
     t_no_fault_both_domains,
     t_faults_read_through_the_tap,
     t_domain_select,

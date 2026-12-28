@@ -55,6 +55,7 @@ module tb_mbist_soc_slice (
     logic         mbist_wr;
     logic         mbist_rst_tck_n;
     logic         mbist_wr_ready;
+    logic         tck_dft;
     logic [138:0] mbist_status;
     logic         dft_scan_mode;
     logic         dft_scan_rst_n;
@@ -81,6 +82,7 @@ module tb_mbist_soc_slice (
         .scan_rst_no       (dft_scan_rst_n),
         .test_en_o         (dft_test_en),
         .test_clk_o        (dft_test_clk),
+        .tck_dft_o         (tck_dft),
         .mbist_ctl_o       (mbist_ctl),
         .mbist_wr_o        (mbist_wr),
         .mbist_force_o     (unused_force),
@@ -110,7 +112,8 @@ module tb_mbist_soc_slice (
         .AW          (10),
         .P1_MASK     (2'b01)
     ) u_mbist (
-        .tck_i            (tck_i),
+        .tck_i            (tck_dft),
+        .pin_scan_i       (1'b0),
         .rst_tck_n_i      (mbist_rst_tck_n),
         .mbist_ctl_i      (mbist_ctl),
         .mbist_wr_i       (mbist_wr),

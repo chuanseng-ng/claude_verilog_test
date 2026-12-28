@@ -849,3 +849,143 @@ def test_expect_clock_gates_guard_fails_when_no_gate_is_checked(tmp_path: Path) 
     res = _blk_run(tmp_path, tail, head=_ICG_HEAD, args=(*_ICG_ARGS, "--expect-clock-gates", "1"))
     assert res.returncode == 1, res.stdout
     assert "expected at least 1 clock gates" in res.stdout
+
+
+# --------------------------------------------------------------------------------------------
+# Pin scan mode with scanned TAP flops
+# --------------------------------------------------------------------------------------------
+# A miniature of the pin-scan structure: u_tap runs on a TCK/test-clock mux and a reset mux that
+# select on the PIN, `ctl_w` is a TAP control masked with the pin, and the TAP word reaches a
+# holding flop (u_hold, another clock) through a lock-up latch (u_lk). Each control below removes
+# one protection, and the rule that names it must fail.
+_PIN_TOP = """
+module tapmod (input wire tck_i, input wire trst_ni, input wire tms_i, output reg q_o);
+    always @(posedge tck_i or negedge trst_ni) if (!trst_ni) q_o <= 1'b0; else q_o <= tms_i;
+endmodule
+
+module lkmod (input wire clk_i, input wire pin_i, input wire d_i, output reg q_o);
+    wire g = LATCH_GATE;
+    always @* if (g) q_o = d_i;
+endmodule
+
+module holdmod (input wire clk_i, input wire rst_ni, input wire d_i, output reg q_o);
+    always @(posedge clk_i or negedge rst_ni) if (!rst_ni) q_o <= 1'b0; else q_o <= d_i;
+endmodule
+
+module top (
+    input  wire clk_i, input wire rst_ni, input wire scan_mode_i, input wire scan_clk_i,
+    input  wire scan_rst_ni, input wire tck_i, input wire trst_ni, input wire tms_i, input wire d,
+    output wire tdo_o, output wire q, output wire bad_o
+);
+    wire tck_dft = TCK_MUX;
+    wire trst_dft = TRST_MUX;
+    wire tap_q;
+    tapmod u_tap (.tck_i(tck_dft), .trst_ni(trst_dft), .tms_i(tms_i), .q_o(tap_q));
+    assign tdo_o = tap_q;
+    wire ctl_w = tap_q & CTL_GATE;
+
+    wire clk_w = scan_mode_i ? scan_clk_i : clk_i;
+    wire rst_w = scan_mode_i ? scan_rst_ni : rst_ni;
+    wire lk_q;
+    lkmod u_lk (.clk_i(tck_dft), .pin_i(scan_mode_i), .d_i(tap_q), .q_o(lk_q));
+    wire hold_q;
+    holdmod u_hold (.clk_i(clk_w), .rst_ni(rst_w), .d_i(HOLD_D), .q_o(hold_q));
+
+    wire func_rst_w = FUNC_RST;
+    holdmod u_func (.clk_i(clk_w), .rst_ni(func_rst_w), .d_i(ctl_w ^ hold_q ^ d), .q_o(q));
+    assign bad_o = BAD_OUT;
+endmodule
+"""
+_PIN_GOOD = {
+    "LATCH_GATE": "~(clk_i & pin_i)",
+    "TCK_MUX": "scan_mode_i ? scan_clk_i : tck_i",
+    "TRST_MUX": "scan_mode_i ? scan_rst_ni : trst_ni",
+    "CTL_GATE": "~scan_mode_i",
+    "HOLD_D": "lk_q",
+    "FUNC_RST": "rst_w",
+    "BAD_OUT": "d",
+}
+_PIN_ARGS = (
+    "--tap-prefix", "u_tap", "--tap-allowed-nets", "tap_q", "--tap-allowed-nets", "tdo_o",
+    "--tap-clock-mux-port", "scan_mode_i", "--tap-muxed-prefix", "u_tap",
+    "--pin-quiet", "ctl_w",
+    "--pin-lockup", "u_lk", "--expect-lockup-bits", "1",
+    "--pin-contained", "u_tap", "--pin-contained", "u_lk", "--pin-contained", "u_hold",
+    "--pin-contained-port", "tdo_o", "--pin-contained-port", "q",
+)  # fmt: skip
+
+
+def _pin_run(
+    tmp_path: Path, broken: dict[str, str] | None = None, args: tuple[str, ...] = _PIN_ARGS
+) -> subprocess.CompletedProcess:
+    src = _PIN_TOP
+    for token, text in {**_PIN_GOOD, **(broken or {})}.items():
+        src = src.replace(token, text)
+    netlist = tmp_path / "pin.v"
+    netlist.write_text(src)
+    env = dict(os.environ, YOSYS=str(YOSYS))
+    return subprocess.run(
+        [sys.executable, str(CHECKER), "--netlist", str(netlist), "--top", "top", *args],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+
+
+def test_pin_scan_clean_design_passes(tmp_path: Path) -> None:
+    res = _pin_run(tmp_path)
+    assert res.returncode == 0, res.stdout
+    assert "violations: 0" in res.stdout
+    assert "1 lock-up latch bit(s)" in res.stdout
+
+
+@pytest.mark.parametrize(
+    ("broken", "expect"),
+    [
+        ({"TCK_MUX": "tck_i"}, "TCK-domain clock is not the scan_mode_i mux"),
+        ({"TCK_MUX": "1'b0 ? scan_clk_i : tck_i"}, "TCK-domain clock is not the scan_mode_i mux"),
+        ({"TCK_MUX": "scan_mode_i ? clk_i : tck_i"}, "TCK-domain clock is not"),
+        ({"TRST_MUX": "trst_ni"}, "TCK-domain reset is not the scan_mode_i mux"),
+        ({"CTL_GATE": "1'b1"}, "PIN_QUIET"),
+        ({"CTL_GATE": "scan_mode_i"}, "PIN_QUIET"),
+        ({"LATCH_GATE": "clk_i & pin_i"}, "not transparent in functional mode"),
+        ({"LATCH_GATE": "clk_i | ~pin_i"}, "must be closed while scan_clk_i is high"),
+        ({"LATCH_GATE": "clk_i | ~clk_i"}, "must be closed while scan_clk_i is high"),
+        ({"HOLD_D": "tap_q"}, "no latch under this prefix"),
+        ({"FUNC_RST": "rst_w & hold_q"}, "pin ARST"),
+        ({"BAD_OUT": "hold_q"}, "output port bad_o"),
+        ({"BAD_OUT": "tap_q"}, "output port bad_o"),
+    ],
+    ids=[
+        "tck-mux-removed", "tck-mux-select-tied", "tck-mux-wrong-leg", "reset-mux-removed",
+        "control-gate-removed", "control-gate-inverted", "latch-inverted", "latch-open-when-high",
+        "latch-tied-open", "latch-bypassed", "holding-flop-reaches-reset",
+        "holding-flop-reaches-port",
+        "tap-flop-reaches-port",
+    ],
+)  # fmt: skip
+def test_pin_scan_broken_protection_fails(
+    tmp_path: Path, broken: dict[str, str], expect: str
+) -> None:
+    res = _pin_run(tmp_path, broken)
+    assert res.returncode == 1, res.stdout
+    assert expect in res.stdout
+
+
+@pytest.mark.parametrize(
+    ("args", "expect"),
+    [
+        ((*_PIN_ARGS, "--tap-muxed-prefix", "u_none"), "matches no TAP cell"),
+        ((*_PIN_ARGS, "--pin-contained", "u_none"), "matches no sequential cell"),
+        ((*_PIN_ARGS, "--pin-lockup", "u_none"), "no latch under this prefix"),
+        ((*_PIN_ARGS, "--pin-quiet", "no_such_net"), "net not found"),
+        ((*_PIN_ARGS, "--expect-lockup-bits", "2"), "expected at least 2 lock-up latch bits"),
+        (("--tap-prefix", "u_tap", "--pin-quiet", "ctl_w"), "need --tap-clock-mux-port"),
+    ],
+    ids=["muxed-prefix", "contained-prefix", "lockup-prefix", "quiet-net", "latch-bits", "no-port"],
+)
+def test_pin_scan_guard_against_a_vacuous_rule(tmp_path: Path, args: tuple, expect: str) -> None:
+    res = _pin_run(tmp_path, args=args)
+    assert res.returncode == 1, res.stdout
+    assert expect in res.stdout

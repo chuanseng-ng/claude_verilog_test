@@ -12,7 +12,7 @@
 // Parameters: ADDR_W (APB address width, default 12), EN_AES, EN_SHA (0 drops the core),
 //   SBOX_PARALLEL (16 or 4, used when EN_AES = 1).
 // Clocks and resets: clk is the only clock. rst_n is active low and synchronous. Reset clears the key shadow.
-//   scan_mode_i is quasi-static. scan_wipe_done_o is 0 from a scan_mode_i change until the wipe is applied.
+//   scan_mode_i is quasi-static. scan_wipe_done_o is 1 only in scan mode with the entry wipe applied.
 // Caller rules:
 //   - Write the mode and SHA_CONT first, and START in a later transfer. A write that carries START runs the old mode and SHA_CONT.
 //   - SHA_CONT = 0 starts from the FIPS 180-4 H0. SHA_CONT = 1 continues from DIGEST. Software does padding and the block loop.
@@ -29,8 +29,8 @@
 //   - This block is NOT production cryptography. It has no side-channel or fault-injection hardening and no certification.
 //   - Any bus master can write and use the key and read the results. Treat the block as an unprotected shared oracle.
 //   - Residual state (key, message, DOUT, DIGEST, IV) persists between users.
-//   - The scan wipe takes 3 clk edges after a scan_mode_i change. soc_top gates scan_en with scan_wipe_done_o.
-//     Before the first edge, scan_out shows the Q of each chain's last flop.
+//   - The scan wipe takes 3 clk edges after a scan_mode_i change. soc_top gates scan_en with scan_wipe_done_o,
+//     so scan_en has no effect in functional mode.
 //   - The wipe does not clear CTRL, done or key_write_rejected. During it a START takes the illegal path, an operation
 //     in flight ends with done and no data, and KEY and DIN writes are dropped.
 //   - Treat any debug or scan path that observes flop state as key access.
@@ -55,7 +55,7 @@ module crypto_accel
     // Tie it to 1'b0 where there is no scan-aware parent. See ds:mod:crypto-accel.
     input  logic scan_mode_i,
 
-    // scan_wipe_done_o is 0 from a scan_mode_i change until the wipe is applied. Leave it open
+    // scan_wipe_done_o is 1 only while scan_mode_i = 1 and the entry wipe is applied. Leave it open
     // where there is no scan-aware parent. soc_top ANDs the scan enable with it.
     // See ds:mod:crypto-accel.
     output logic scan_wipe_done_o,
@@ -339,9 +339,10 @@ module crypto_accel
     logic wipe_w;   // one cycle per scan_mode_i edge (entry and exit); clears all key/data state
     assign wipe_w = scan_s2_q ^ scan_prev_q;
 
-    // scan_wipe_done_o is 0 from a scan_mode_i change until the edge that loads scan_prev_q.
-    // That edge also applies the wipe_w clears. It is a constant 1 after 3 clk edges of a steady scan_mode_i.
-    assign scan_wipe_done_o = ~((scan_mode_i ^ scan_prev_q) | (scan_s1_q ^ scan_prev_q) | wipe_w);
+    // Permission to shift: the edge that loads scan_prev_q with 1 also applies the entry wipe_w clears.
+    // It must stay one AND of the port and the three flops. scan_mode_i = 0 holds it low in functional mode and
+    // on exit. A flop at 0 holds it low when scan_mode_i rises, so no input change can pulse it.
+    assign scan_wipe_done_o = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;
 
     logic op_legal_w;
     assign op_legal_w = (((mode_w == 2'd0) || (mode_w == 2'd1)) && EN_AES && key_valid_w)

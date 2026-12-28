@@ -10369,6 +10369,13 @@ RTL file must regenerate the model, and a failing suite in a SHARED directory mu
 the run.  A separate job so it overlaps the regression instead of lengthening it.
 \end{textblock}
 
+\subsection{PASS\_FLOOR 1206}
+
+1206 = 1204 (the figure above) + 2 (\code{soc_scan_en_gate} has 14 tests and had 12:
+\code{test_functional_mode_is_a_pass_through} became \code{test_functional_mode_ignores_scan_en_tap_idle},
+\code{test_functional_mode_ignores_scan_en_tap_active} and \code{test_scan_mode_toggles_with_scan_en_held}). The
+suite passes in a local run; the sum over all shards was not measured before CI.
+
 \end{record}
 
 \subsection{PASS\_FLOOR 1183}
@@ -10387,11 +10394,13 @@ the same number, and no record names a test that depends on the host. The floor 
 (\code{test_soc_sram_bypass_behav}, behavioural arm). Both counts are from a local run of
 \code{make soc_sram_bypass}; the CI sum on the branch is not yet measured.
 
-\subsection{PASS\_FLOOR 1193}
+\subsection{PASS\_FLOOR 1204}
 
-The floor follows the three tests of the key observe compactor in the \code{crypto} suite, on top of the
-floor of \code{main}: 1193 = 1190 + 3. The \code{crypto} suite passed 56 of 56 tests on the host (53
-before the change). The full \code{soc_all_ci} count of the merged tree was not measured there.
+1204 = 1190 (the figure above, on \code{main}) + 5 (\code{dft_ctrl}: the four pin-scan tests of the TAP and
+\code{test_tap_wins_over_pins_outside_pin_scan}) + 9 (\code{mbist_tap}: \code{t_pin_scan_gates_cpu_macro_inputs},
+\code{t_pin_scan_lockup_holds_old_word} and \code{t_pin_scan_lockup_opens_while_clock_low}, three builds each). One
+\code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all shards
+was not measured before CI.
 
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 

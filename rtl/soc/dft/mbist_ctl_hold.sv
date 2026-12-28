@@ -1,7 +1,7 @@
 // mbist_ctl_hold - holding register of the MBIST control word in the destination domain.
 //
 // Function: The register holds a control word of CTL_W bits and loads it when load_i is 1. mbist_xing uses it.
-//   It is a module of its own so that a check can name it as one of the only two cells that read the TCK-domain FIFO storage.
+//   It is a module of its own so that a check can name the register that takes the TCK-domain word, behind the lock-up latch.
 // Clocks and resets: clk_i is the destination clock. rst_n_i is the reset.
 // Doc: ds:mod:mbist-ctl-hold
 

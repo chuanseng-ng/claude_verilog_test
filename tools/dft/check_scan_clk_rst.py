@@ -77,6 +77,27 @@ Sky130 sdlclkp, the ASAP7 ICG and the behavioural rv32i_clock_gate, because all 
 A finding names the gate INSTANCE. --waive-clock-gate PREFIX (repeatable) accepts a documented exception by flattened
 instance-name prefix; a waiver that matches no gate fails (stale).
 
+PIN SCAN MODE WITH SCANNED TAP FLOPS. In pin scan mode (the --scan-mode PORT = 1) the TCK domain runs on the pin
+test clock and reset, and its flops hold scanned data. These options prove that nothing that data can reach moves
+a control of the SoC. All of them evaluate the netlist with the pin at 1 and every other input unknown.
+
+  --tap-clock-mux-port PORT  the pin that selects the TCK-domain test clock and reset. With it, a cell under
+                     --tap-muxed-prefix, and a TCK-domain cell under --tck-prefix, MUST be clocked by a $mux with
+                     select PORT, leg 0 the old rule (exactly --tck) and leg 1 exactly --scan-clk, and its async
+                     reset must be a $mux with select PORT, leg 0 the old TAP reset rule and leg 1 exactly
+                     --scan-rst. A removed or constant-select mux fails. A `@pinmux` suffix on --expect-reset-sync
+                     asks the same form of that synchroniser; without the suffix the old exact rule applies.
+  --pin-quiet NET    with the pin at 1, the cone of NET (through the selected mux legs) must reach no sequential
+                     cell: NET follows pins and constants only.
+  --pin-contained PREFIX  (repeatable) the sequential cells under PREFIX, every --tck-prefix TCK-domain cell and the
+                     memories they write are SOURCES of scanned data. With the pin at 1 no source may reach a clock,
+                     latch-enable, latch-data or async set/reset pin of any sequential cell, an input of a hard macro,
+                     or an output port not named by --pin-contained-port. It may reach flip-flop data pins (they are
+                     observed by scan). --pin-contained-sink PREFIX names unscanned cells whose data pins count too.
+  --pin-lockup PREFIX  every latch under PREFIX is a lock-up latch on the TCK-to-core crossing: transparent with the
+                     pin at 0, and with the pin at 1 closed while --scan-clk is high and open while it is low. Its
+                     data pin may carry scanned data. --expect-lockup-bits N fails if fewer latch bits are found.
+
 Exit 0 only if there are no violations AND (with --expect-gates) the number of scan-mode muxes
 found is at least N, so that a design in which the muxes were optimised away or renamed cannot
 pass vacuously. A cell type with no definition (a library cell or hard macro the netlist instantiates
@@ -152,7 +173,7 @@ def flat_name(cname):
     return cname.replace("$flatten", "").replace("\\", "")
 
 
-def check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, violations):
+def check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, mux_form, violations):
     """--expect-reset-sync (see the module docstring). Appends to `violations`; returns the number of verified chains."""
 
     def fail(spec, msg):
@@ -163,8 +184,15 @@ def check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, violat
 
     pairs = []
     anyclk = set()
+    pinmux = set()
     for spec in a.expect_reset_sync:
         sync_p, _, cons_p = spec.partition("=")
+        if cons_p.endswith("@pinmux"):
+            cons_p = cons_p[: -len("@pinmux")]
+            pinmux.add(sync_p)
+            if not a.tap_clock_mux_port:
+                fail(spec, "@pinmux needs --tap-clock-mux-port")
+                continue
         if cons_p.endswith("@any"):
             # A chain in a FUNCTIONAL clock domain (the MBIST control-word FIFO's read-side reset): its clock is the
             # scan-muxed core clock and its reset input carries the scan-mode override, so the TAP-chain rules
@@ -206,9 +234,17 @@ def check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, violat
                     fail(sync_p, f"flop {flat_name(cn)} has no clock")
                 else:
                     good.add(cn)
-            elif not arst or any(cone_leaves(b) != ({a.trst}, set()) for b in arst):
+            elif sync_p in pinmux and (
+                not arst
+                or not all(mux_form(b, lambda x: cone_leaves(x) == ({a.trst}, set()), a.scan_rst) for b in arst)
+                or not clk
+                or not all(mux_form(b, lambda x: cone_leaves(x) == ({a.tck}, set()), a.scan_clk) for b in clk)
+            ):
+                fail(sync_p, f"flop {flat_name(cn)}: clock/reset is not the {a.tap_clock_mux_port} mux of "
+                             f"{a.tck}/{a.scan_clk} and {a.trst}/{a.scan_rst}")
+            elif sync_p not in pinmux and (not arst or any(cone_leaves(b) != ({a.trst}, set()) for b in arst)):
                 fail(sync_p, f"flop {flat_name(cn)} async reset is not exactly port {a.trst}")
-            elif not clk or any(cone_leaves(b) != ({a.tck}, set()) for b in clk):
+            elif sync_p not in pinmux and (not clk or any(cone_leaves(b) != ({a.tck}, set()) for b in clk)):
                 fail(sync_p, f"flop {flat_name(cn)} clock is not exactly port {a.tck}")
             else:
                 good.add(cn)
@@ -386,6 +422,18 @@ def main():
         default=0,
         help="fail if fewer TCK-domain flops are found under --tck-prefix (renamed/optimised-away guard)",
     )
+    ap.add_argument("--tap-clock-mux-port", default=None, metavar="PORT",
+                    help="pin selecting the TCK-domain test clock and reset; see PIN SCAN MODE")
+    ap.add_argument("--scan-clk", default="scan_clk_i", help="pin test clock port (leg 1 of the TCK mux)")
+    ap.add_argument("--scan-rst", default="scan_rst_ni", help="pin test reset port (leg 1 of the reset mux)")
+    ap.add_argument("--tap-muxed-prefix", action="append", default=[], metavar="PREFIX",
+                    help="TAP-domain cells that MUST have the pin-mux clock and reset form (repeatable)")
+    ap.add_argument("--pin-quiet", action="append", default=[], metavar="NET")
+    ap.add_argument("--pin-contained", action="append", default=[], metavar="PREFIX")
+    ap.add_argument("--pin-contained-sink", action="append", default=[], metavar="PREFIX")
+    ap.add_argument("--pin-contained-port", action="append", default=[], metavar="PORT")
+    ap.add_argument("--pin-lockup", action="append", default=[], metavar="PREFIX")
+    ap.add_argument("--expect-lockup-bits", type=int, default=0)
     ap.add_argument(
         "--models",
         action="append",
@@ -548,95 +596,100 @@ def main():
             sm_id_cache.append({vnum(b) for b in sm_bits})
         return sm_id_cache[0]
 
-    fv_memo = {}
+    def make_tv(assume):
+        """Three-valued evaluator: the returned function gives 0, 1 or None (unknown) for a bit, when the bits for
+        which `assume(bit)` is 0 or 1 have that value. Ports, sequential outputs, undefined and unsupported cells
+        are unknown, so the result is conservative: a returned value holds whatever the other inputs are."""
+        memo = {}
 
-    def tv(bit):
-        """Three-valued value (0, 1 or None = unknown) of `bit` when every scan-mode bit is 1.
+        def tv(bit):
+            if isinstance(bit, str):
+                return {"0": 0, "1": 1}.get(bit)
+            stack, visiting = [bit], set()
+            while stack:
+                b = stack[-1]
+                if b in memo:
+                    stack.pop()
+                elif assume(b) is not None:
+                    memo[b] = assume(b)
+                elif b in in_bits or b not in drivers or is_seq(cells[drivers[b][0]]["type"]):
+                    memo[b] = None
+                else:
+                    c = cells[drivers[b][0]]
+                    pend = [x for _, x in cell_inputs(c) if x not in memo and assume(x) is None]
+                    if pend and b not in visiting:
+                        visiting.add(b)
+                        stack.extend(pend)
+                    else:  # all inputs known, or a combinational loop (unevaluated inputs read as unknown)
+                        memo[b] = eval_cell(c, b)
+            return memo.get(bit)
 
-        Ports, sequential outputs, undefined and unsupported cells are unknown, so the result is conservative:
-        `tv(b) == 1` means b is 1 in scan mode whatever the functional inputs are."""
-        if isinstance(bit, str):
-            return {"0": 0, "1": 1}.get(bit)
-        stack, visiting = [bit], set()
-        while stack:
-            b = stack[-1]
-            if b in fv_memo:
-                stack.pop()
-            elif b in sm_bits or vnum(b) in sm_ids():
-                fv_memo[b] = 1
-            elif b in in_bits or b not in drivers or is_seq(cells[drivers[b][0]]["type"]):
-                fv_memo[b] = None
+        def in_val(c, port, i):
+            bits = c["connections"].get(port, [])
+            signed = str(c.get("parameters", {}).get(port + "_SIGNED", "0")).strip("0") != ""
+            if i < len(bits):
+                x = bits[i]
+            elif signed and bits:
+                x = bits[-1]
             else:
-                c = cells[drivers[b][0]]
-                pend = [x for _, x in cell_inputs(c) if x not in fv_memo and x not in sm_bits]
-                if pend and b not in visiting:
-                    visiting.add(b)
-                    stack.extend(pend)
-                else:  # all inputs known, or a combinational loop (unevaluated inputs read as unknown)
-                    fv_memo[b] = eval_cell(c, b)
-        return fv_memo.get(bit)
-
-    def in_val(c, port, i):
-        bits = c["connections"].get(port, [])
-        signed = str(c.get("parameters", {}).get(port + "_SIGNED", "0")).strip("0") != ""
-        if i < len(bits):
-            x = bits[i]
-        elif signed and bits:
-            x = bits[-1]
-        else:
-            return 0
-        if isinstance(x, str):
-            return {"0": 0, "1": 1}.get(x)
-        return 1 if x in sm_bits else fv_memo.get(x)
-
-    def red(c, port, op):
-        vals = [in_val(c, port, i) for i in range(len(c["connections"].get(port, [])))]
-        if op == "or":
-            return 1 if 1 in vals else (0 if all(v == 0 for v in vals) else None)
-        return 0 if 0 in vals else (1 if all(v == 1 for v in vals) else None)
-
-    def t_not(v):
-        return None if v is None else 1 - v
-
-    def t_and(x, y):
-        return 0 if (x == 0 or y == 0) else (1 if (x == 1 and y == 1) else None)
-
-    def t_or(x, y):
-        return 1 if (x == 1 or y == 1) else (0 if (x == 0 and y == 0) else None)
-
-    def eval_cell(c, b):
-        t = c["type"]
-        ybits = c["connections"].get("Y", [])
-        if b not in ybits:
-            return None
-        i = ybits.index(b)
-        if t in ("$and", "$or", "$not", "$pos", "$buf"):
-            av = in_val(c, "A", i)
-            if t in ("$pos", "$buf"):
-                return av
-            if t == "$not":
-                return t_not(av)
-            bv = in_val(c, "B", i)
-            return t_and(av, bv) if t == "$and" else t_or(av, bv)
-        if t in ("$reduce_or", "$reduce_bool", "$logic_not", "$reduce_and"):
-            if i > 0:
                 return 0
-            r = red(c, "A", "and" if t == "$reduce_and" else "or")
-            return t_not(r) if t == "$logic_not" else r
-        if t in ("$logic_and", "$logic_or"):
-            if i > 0:
-                return 0
-            ra, rb = red(c, "A", "or"), red(c, "B", "or")
-            return t_and(ra, rb) if t == "$logic_and" else t_or(ra, rb)
-        if t == "$mux":
-            sv = in_val(c, "S", 0)
-            av, bv = in_val(c, "A", i), in_val(c, "B", i)
-            if sv == 0:
-                return av
-            if sv == 1:
-                return bv
-            return av if (av is not None and av == bv) else None
-        return None  # $xor, $eq, $pmux, arithmetic, ...: unknown (conservative)
+            if isinstance(x, str):
+                return {"0": 0, "1": 1}.get(x)
+            return assume(x) if assume(x) is not None else memo.get(x)
+
+        def red(c, port, op):
+            vals = [in_val(c, port, i) for i in range(len(c["connections"].get(port, [])))]
+            if op == "or":
+                return 1 if 1 in vals else (0 if all(v == 0 for v in vals) else None)
+            return 0 if 0 in vals else (1 if all(v == 1 for v in vals) else None)
+
+        def t_not(v):
+            return None if v is None else 1 - v
+
+        def t_and(x, y):
+            return 0 if (x == 0 or y == 0) else (1 if (x == 1 and y == 1) else None)
+
+        def t_or(x, y):
+            return 1 if (x == 1 or y == 1) else (0 if (x == 0 and y == 0) else None)
+
+        def eval_cell(c, b):
+            t = c["type"]
+            ybits = c["connections"].get("Y", [])
+            if b not in ybits:
+                return None
+            i = ybits.index(b)
+            if t in ("$and", "$or", "$not", "$pos", "$buf"):
+                av = in_val(c, "A", i)
+                if t in ("$pos", "$buf"):
+                    return av
+                if t == "$not":
+                    return t_not(av)
+                bv = in_val(c, "B", i)
+                return t_and(av, bv) if t == "$and" else t_or(av, bv)
+            if t in ("$reduce_or", "$reduce_bool", "$logic_not", "$reduce_and"):
+                if i > 0:
+                    return 0
+                r = red(c, "A", "and" if t == "$reduce_and" else "or")
+                return t_not(r) if t == "$logic_not" else r
+            if t in ("$logic_and", "$logic_or"):
+                if i > 0:
+                    return 0
+                ra, rb = red(c, "A", "or"), red(c, "B", "or")
+                return t_and(ra, rb) if t == "$logic_and" else t_or(ra, rb)
+            if t == "$mux":
+                sv = in_val(c, "S", 0)
+                av, bv = in_val(c, "A", i), in_val(c, "B", i)
+                if sv == 0:
+                    return av
+                if sv == 1:
+                    return bv
+                return av if (av is not None and av == bv) else None
+            return None  # $xor, $eq, $pmux, arithmetic, ...: unknown (conservative)
+
+        return tv
+
+    # tv(b) == 1 means b is 1 in scan mode whatever the functional inputs are.
+    tv = make_tv(lambda b: 1 if (b in sm_bits or vnum(b) in sm_ids()) else None)
 
     used_waivers = set()
     gates_seen = set()
@@ -710,7 +763,43 @@ def main():
     violations = []
     n_async = n_seq = n_tap = 0
 
+    def port_bits(name):
+        if name not in ports:
+            violations.append((name, "port", "PIN_SCAN", "port not found"))
+            return set()
+        return {b for b in ports[name]["bits"] if isinstance(b, int)}
+
+    def under_any(cname, prefixes):
+        n = flat_name(cname)
+        return any(n.startswith(p + ".") for p in prefixes)
+
+    pin_mux_bits = port_bits(a.tap_clock_mux_port) if a.tap_clock_mux_port else set()
+
+    def mux_form(bit, leg0_ok, leg1_port):
+        """`bit` is the output of a $mux with select = the pin, leg 0 accepted by leg0_ok, leg 1 = port leg1_port."""
+        if bit not in drivers:
+            return False
+        c = cells[drivers[bit][0]]
+        if c["type"] != "$mux" or not (set(c["connections"]["S"]) <= pin_mux_bits):
+            return False
+        i = c["connections"]["Y"].index(bit)
+        a0, a1 = c["connections"]["A"][i], c["connections"]["B"][i]
+        return (
+            isinstance(a0, int)
+            and isinstance(a1, int)
+            and leg0_ok(a0)
+            and cone_leaves(a1) == ({leg1_port}, set())
+        )
+
     tap_cells = {cn for cn, c in cells.items() if is_seq(c["type"]) and in_tap(cn)}
+    muxed_cells = set()  # cells that MUST have the pin-mux clock and reset form
+    if a.tap_clock_mux_port:
+        muxed_cells = {cn for cn in tap_cells if under_any(cn, a.tap_muxed_prefix)}
+        for p_ in a.tap_muxed_prefix:
+            if not any(under_any(cn, [p_]) for cn in muxed_cells):
+                violations.append((p_, "prefix", "PIN_SCAN", "--tap-muxed-prefix matches no TAP cell (renamed?)"))
+    elif a.tap_muxed_prefix or a.pin_quiet or a.pin_contained or a.pin_lockup:
+        violations.append(("args", "cli", "PIN_SCAN", "the pin-scan rules need --tap-clock-mux-port"))
 
     # TAP boundary: the TCK domain may drive the rest of the SoC through the DECLARED nets only. This is the
     # compensating check for tools/cdc/cdc_config.yml, where `tck_i` is listed in reset_domains (cdc_snitch can then
@@ -749,7 +838,11 @@ def main():
     tap_sync = set()
     for cn in tap_cells:
         rb = [b for b in cells[cn]["connections"].get("ARST", []) if isinstance(b, int)]
-        if rb and all(cone_leaves(b) == ({a.trst}, set()) for b in rb):
+        if rb and all(
+            cone_leaves(b) == ({a.trst}, set())
+            or (a.tap_clock_mux_port and mux_form(b, lambda x: cone_leaves(x) == ({a.trst}, set()), a.scan_rst))
+            for b in rb
+        ):
             tap_sync.add(cn)
 
     # Mixed-domain blocks (bead j41m.14/j41m.10, the MBIST control-word FIFO): TCK-clocked flops under --tck-prefix join
@@ -765,9 +858,15 @@ def main():
             if is_seq(c["type"]) and cn not in tap_cells and under(cn, a.tck_prefix):
                 ck = [b for b in (c["connections"].get("CLK") or c["connections"].get("EN") or [])
                       if isinstance(b, int)]
-                if ck and all(cone_leaves(b) == ({a.tck}, set()) for b in ck):
+                if a.tap_clock_mux_port:
+                    ok_ck = all(mux_form(b, lambda x: cone_leaves(x) == ({a.tck}, set()), a.scan_clk) for b in ck)
+                else:
+                    ok_ck = all(cone_leaves(b) == ({a.tck}, set()) for b in ck)
+                if ck and ok_ck:
                     tck_cells.add(cn)
         tap_cells |= tck_cells
+        if a.tap_clock_mux_port:
+            muxed_cells |= tck_cells
         if len(tck_cells) < a.expect_tck_flops:
             violations.append(("tck", "block", "TCK_FLOPS",
                                f"expected at least {a.expect_tck_flops} TCK-domain flops under {a.tck_prefix}, "
@@ -787,7 +886,10 @@ def main():
                     if isinstance(b, int):
                         out_bit_port[b] = pn
         reached = {}
-        for tc in sorted(tck_cells):
+        tck_mems = {cells[cn]["parameters"]["MEMID"] for cn in tck_cells if cells[cn]["type"].startswith("$memwr")}
+        tck_reads = {cn for cn, c in cells.items()
+                     if c["type"].startswith("$memrd") and c["parameters"]["MEMID"] in tck_mems}
+        for tc in sorted(tck_cells | tck_reads):
             seen_c, stack = set(), [b for pn2, bs in cells[tc]["connections"].items()
                                     if cells[tc]["port_directions"].get(pn2) == "output"
                                     for b in bs if isinstance(b, int)]
@@ -811,7 +913,7 @@ def main():
                                      if c2["port_directions"].get(pn2) == "output"
                                      for x in bs if isinstance(x, int))
         for cn2, tc in sorted(reached.items()):
-            if cn2 not in tap_cells and not under(cn2, a.tck_sink):
+            if cn2 not in tap_cells and cn2 not in tck_reads and not under(cn2, a.tck_sink):
                 violations.append((cn2, cells[cn2]["type"], "TCK_SINK",
                                    f"reads TCK-domain flop {tc} without a declared synchroniser/holding register"))
 
@@ -845,7 +947,12 @@ def main():
             n_tap += 1
             ck = c["connections"].get("CLK") or c["connections"].get("EN") or []
             for b in ck:
-                if isinstance(b, int) and cone_leaves(b) not in [
+                if cname in muxed_cells:
+                    if not (isinstance(b, int) and mux_form(
+                            b, lambda x: cone_leaves(x) == ({a.tck}, set()), a.scan_clk)):
+                        violations.append((cname, t, "CLK", f"TCK-domain clock is not the {a.tap_clock_mux_port} "
+                                           f"mux of {a.tck} and {a.scan_clk}"))
+                elif isinstance(b, int) and cone_leaves(b) not in [
                     ({p_}, set()) for p_ in [a.tck, *a.tap_alt_clock]
                 ]:
                     ph, sh = cone_leaves(b)
@@ -863,7 +970,16 @@ def main():
                     if isinstance(b, int):
                         n_async += 1
                         ports_hit, seqs_hit = cone_leaves(b)
-                        if not (ports_hit <= {a.trst} and seqs_hit <= tap_sync):
+
+                        def trst_only(x):
+                            px, sx = cone_leaves(x)
+                            return px <= {a.trst} and sx <= tap_sync
+
+                        if cname in muxed_cells:
+                            if not mux_form(b, trst_only, a.scan_rst):
+                                violations.append((cname, t, p, f"TCK-domain reset is not the "
+                                                   f"{a.tap_clock_mux_port} mux of the TAP reset and {a.scan_rst}"))
+                        elif not trst_only(b):
                             violations.append(
                                 (
                                     cname,
@@ -874,6 +990,8 @@ def main():
                                 )
                             )
             continue
+        if t.startswith("$dlatch") and under_any(cname, a.pin_lockup):
+            continue  # a lock-up latch has its own rule below
         # clock / latch enable
         ck = c["connections"].get("CLK") or c["connections"].get("EN") or []
         for b in ck:
@@ -890,7 +1008,7 @@ def main():
 
     n_latch = 0
     for cname, c in cells.items():
-        if c["type"].startswith("$dlatch") and cname not in tap_cells:
+        if c["type"].startswith("$dlatch") and cname not in tap_cells and not under_any(cname, a.pin_lockup):
             n_latch += 1
             if a.all_latches_need_scan_mode:
                 for v in gate_findings(cname):
@@ -904,7 +1022,177 @@ def main():
 
     n_rs_ok = 0
     if a.expect_reset_sync:
-        n_rs_ok = check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, violations)
+        n_rs_ok = check_reset_syncs(a, cells, ports, drivers, cell_inputs, cone_leaves, mux_form, violations)
+
+    # ── Pin scan mode: nothing that scanned TCK-domain or holding flops can reach may move a control ──
+    if pin_mux_bits and (a.pin_quiet or a.pin_contained or a.pin_lockup):
+        pin_bits = port_bits(a.scan_mode)
+        clk_bits = port_bits(a.scan_clk)
+        tv_pin = make_tv(lambda b: 1 if b in pin_bits else None)
+
+        def relevant(c, b):
+            """Input bits that can move output bit `b` of combinational cell `c` with the pin at 1."""
+            t, conn = c["type"], c["connections"]
+            if t.startswith("$memrd"):
+                return [x for x in conn.get("ADDR", []) if isinstance(x, int)]
+            ybits = conn.get("Y", [])
+            i = ybits.index(b) if b in ybits else None
+            if i is not None and t == "$mux":
+                sel = tv_pin(conn["S"][0])
+                legs = {0: ["A"], 1: ["B"]}.get(sel, ["S", "A", "B"])
+                out = [conn[p][0 if p == "S" else i] for p in legs]
+            elif i is not None and t in ("$and", "$or", "$xor", "$not", "$pos", "$buf"):
+                out = []
+                for p in ("A", "B"):
+                    bits = conn.get(p, [])
+                    if i < len(bits):
+                        out.append(bits[i])
+                    elif bits:
+                        out.append(bits[-1])  # sign extension (or a zero fill): over-approximate
+            else:
+                out = [x for _, x in cell_inputs(c)]
+            return [x for x in out if isinstance(x, int)]
+
+        def comb_read(c):
+            return c["type"].startswith("$memrd") and int(str(c["parameters"].get("CLK_ENABLE", "0")), 2) == 0
+
+        def make_dep(source_cells):
+            memo = {}
+
+            def dep(bit):
+                """True if `bit` can depend on the state of a source cell while the pin is 1."""
+                stack, visiting = [bit], set()
+                while stack:
+                    b = stack[-1]
+                    if b in memo:
+                        stack.pop()
+                        continue
+                    if tv_pin(b) is not None or b in in_bits or b not in drivers:
+                        memo[b] = False
+                        continue
+                    cn = drivers[b][0]
+                    c = cells[cn]
+                    if cn in source_cells:
+                        memo[b] = True
+                        continue
+                    if not c["type"].startswith("$") or (is_seq(c["type"]) and not comb_read(c)):
+                        memo[b] = False
+                        continue
+                    ins = relevant(c, b)
+                    pend = [x for x in ins if x not in memo]
+                    if pend and b not in visiting:
+                        visiting.add(b)
+                        stack.extend(pend)
+                        continue
+                    memo[b] = any(memo.get(x, False) for x in ins)
+                return memo[bit]
+
+            return dep
+
+        seqs = {cn for cn, c in cells.items() if is_seq(c["type"])}
+
+        def seq_cone(bit):
+            """Sequential cells in the pin-mode cone of `bit`."""
+            seen, stack, hit = set(), [bit], set()
+            while stack:
+                b = stack.pop()
+                if b in seen or tv_pin(b) is not None or b in in_bits or b not in drivers:
+                    continue
+                seen.add(b)
+                cn = drivers[b][0]
+                if cn in seqs or not cells[cn]["type"].startswith("$"):
+                    hit.add(cn)
+                    continue
+                stack.extend(relevant(cells[cn], b))
+            return hit
+
+        n_quiet = 0
+        for nn in a.pin_quiet:
+            if nn not in netnames:
+                violations.append((nn, "net", "PIN_QUIET", "net not found (renamed?)"))
+                continue
+            hit = set()
+            for b in netnames[nn]["bits"]:
+                if isinstance(b, int):
+                    hit |= seq_cone(b)
+            if hit:
+                violations.append((nn, "net", "PIN_QUIET", f"moves with {len(hit)} sequential cell(s) while "
+                                   f"{a.scan_mode} = 1, e.g. {gate_name(sorted(hit)[0])}"))
+            n_quiet += 1
+
+        n_lockup = 0
+        lockups = {cn for cn in seqs if cells[cn]["type"].startswith("$dlatch") and under_any(cn, a.pin_lockup)}
+        if a.pin_lockup:
+            tv_func = make_tv(lambda b: 0 if b in pin_bits else None)
+            tv_high = make_tv(lambda b: 1 if (b in pin_bits or b in clk_bits) else None)
+            tv_low = make_tv(lambda b: 1 if b in pin_bits else (0 if b in clk_bits else None))
+            for p_ in a.pin_lockup:
+                if not any(under_any(cn, [p_]) for cn in lockups):
+                    violations.append((p_, "prefix", "PIN_LOCKUP", "no latch under this prefix (removed or renamed?)"))
+            for cn in sorted(lockups):
+                c = cells[cn]
+                pol = int(str(c["parameters"].get("EN_POLARITY", "1")), 2)
+                en = c["connections"]["EN"][0]
+                n_lockup += len(c["connections"]["Q"])
+                ph, sh = cone_leaves(en) if isinstance(en, int) else (set(), set())
+                if sh or not ph <= {a.tck, a.scan_clk, a.scan_mode}:
+                    violations.append((cn, c["type"], "PIN_LOCKUP", f"latch enable cone is not the TCK mux and the "
+                                       f"pin: ports {sorted(ph)} seq {sorted(sh)[:3]}"))
+                    continue
+
+                def open_(f):
+                    v = f(en)
+                    return None if v is None else int(v == pol)
+
+                if open_(tv_func) != 1:
+                    violations.append((cn, c["type"], "PIN_LOCKUP", "latch is not transparent in functional mode"))
+                if open_(tv_high) != 0 or open_(tv_low) != 1:
+                    violations.append((cn, c["type"], "PIN_LOCKUP", f"in pin scan mode the latch must be closed while "
+                                       f"{a.scan_clk} is high and open while it is low: high {open_(tv_high)}, "
+                                       f"low {open_(tv_low)}"))
+        if n_lockup < a.expect_lockup_bits:
+            violations.append(("lockup", "latch", "PIN_LOCKUP",
+                               f"expected at least {a.expect_lockup_bits} lock-up latch bits, found {n_lockup}"))
+
+        n_src = n_sinks = 0
+        if a.pin_contained:
+            sources = {cn for cn in seqs if under_any(cn, a.pin_contained)} | (tck_cells if a.tck_prefix else set())
+            for p_ in a.pin_contained:
+                if not any(under_any(cn, [p_]) for cn in sources):
+                    violations.append((p_, "prefix", "PIN_CONTAINED", "prefix matches no sequential cell (renamed?)"))
+            src_mems = {cells[cn]["parameters"]["MEMID"] for cn in sources if cells[cn]["type"].startswith("$memwr")}
+            sources |= {cn for cn, c in cells.items()
+                        if c["type"].startswith("$memrd") and c["parameters"]["MEMID"] in src_mems}
+            n_src = len(sources)
+            dep = make_dep(sources)
+            allowed_ports = set(a.pin_contained_port)
+            sinks = []  # (bit, where)
+            for cn, c in cells.items():
+                t = c["type"]
+                if t == "$meminit" or (t.startswith("$") and not is_seq(t)):
+                    continue
+                data_pins = set()
+                if t.startswith(("$memwr", "$memrd")):
+                    data_pins = {"ADDR", "DATA", "EN", "SRST"}
+                elif t.startswith(("$dff", "$adff", "$sdff", "$aldff")):
+                    data_pins = {"D", "EN", "SRST"}
+                elif cn in lockups:
+                    data_pins = {"D"}
+                if under_any(cn, a.pin_contained_sink):
+                    data_pins = set()
+                for pn, b in cell_inputs(c):
+                    if pn not in data_pins:
+                        sinks.append((b, f"{gate_name(cn)} pin {pn} ({t})"))
+            for pn, p in ports.items():
+                if p["direction"] == "output" and pn not in allowed_ports:
+                    sinks.extend((b, f"output port {pn}") for b in p["bits"] if isinstance(b, int))
+            n_sinks = len(sinks)
+            bad = sorted({where for b, where in sinks if dep(b)})
+            for where in bad:
+                violations.append((where, "sink", "PIN_CONTAINED", f"a scanned TCK-domain or holding flop reaches it "
+                                   f"while {a.scan_mode} = 1"))
+        print(f"pin scan mode: {n_quiet} quiet net(s) checked; {n_src} source cell(s) against {n_sinks} sink bit(s); "
+              f"{n_lockup} lock-up latch bit(s)")
 
     print(
         f"sequential cells: {n_seq}; async reset/set pins checked: {n_async}; scan-mode muxes: {gates}; "

@@ -25,6 +25,7 @@ module tb_dft_ctrl (
     output logic scan_rst_no,
     output logic test_en_o,
     output logic test_clk_o,
+    output logic tck_dft_o,      // TCK-domain clock of the DUT
 
     output logic ref_scan_mode_o,
     output logic ref_scan_en_o,
@@ -67,6 +68,7 @@ module tb_dft_ctrl (
         .scan_rst_no (scan_rst_no),
         .test_en_o   (test_en_o),
         .test_clk_o  (test_clk_o),
+        .tck_dft_o   (tck_dft_o),
         .mbist_ctl_o       (mbist_ctl_o),
         .mbist_wr_o        (mbist_wr_o),
         .mbist_force_o     (mbist_force_o),

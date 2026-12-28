@@ -68,7 +68,10 @@ echo "== [2/3] yosys: elaborate + flatten -> JSON =="
 # cdc_snitch reads one module. The DFT observe taps carry keep_hierarchy for synthesis, so drop it here.
 # It is removed from the text: yosys reads the attribute again when it derives a parameterised module.
 sed -i 's/(\* keep_hierarchy \*) module/module/' "$CDC_CACHE/${CDC_TOP}_flat.v"
-yosys -q -p "read_verilog $CDC_CACHE/${CDC_TOP}_flat.v; script $CDC_CACHE/cdc_snitch_proc.ys; write_json $CDC_CACHE/${CDC_TOP}_yosys.json"
+# The analysis netlist is the functional view: the ports in cdc_config.yml `functional_ties` are held at their
+# functional value, so a path that exists only in a test mode is not in the netlist.
+TIES="$(python3 "$SCRIPT_DIR/cdc_gate.py" --yosys-ties "$CDC_TOP" -c "$CDC_CONFIG")"
+yosys -q -p "read_verilog $CDC_CACHE/${CDC_TOP}_flat.v; $TIES script $CDC_CACHE/cdc_snitch_proc.ys; write_json $CDC_CACHE/${CDC_TOP}_yosys.json"
 
 echo "== [3/4] cdc_snitch: categorize registers =="
 # cdc_snitch exits non-zero whenever its raw BAD count is non-zero, which is
