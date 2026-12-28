@@ -1227,10 +1227,10 @@ ds:ch:mod-data-fabric:known-limits	docs/manual/ds/parts/chapters/fabric.tex	86	K
 ds:ch:mod-data-fabric:master-rules	docs/manual/ds/parts/chapters/fabric.tex	14	Rules for the crossbar and its masters
 ds:ch:mod-data-fabric:scope	docs/manual/ds/parts/chapters/fabric.tex	4	Scope
 ds:ch:mod-dft-blocks	docs/manual/ds/parts/03-module-contracts.tex	1737	DFT blocks
-ds:ch:mod-fpga-wrappers	docs/manual/ds/parts/03-module-contracts.tex	4293	FPGA wrappers
+ds:ch:mod-fpga-wrappers	docs/manual/ds/parts/03-module-contracts.tex	4292	FPGA wrappers
 ds:ch:mod-gpu	docs/manual/ds/parts/03-module-contracts.tex	435	GPU
 ds:ch:mod-memory-and-caches	docs/manual/ds/parts/03-module-contracts.tex	336	Memory and caches
-ds:ch:mod-npu	docs/manual/ds/parts/03-module-contracts.tex	4086	NPU
+ds:ch:mod-npu	docs/manual/ds/parts/03-module-contracts.tex	4085	NPU
 ds:ch:mod-peripherals	docs/manual/ds/parts/03-module-contracts.tex	2613	Peripherals
 ds:ch:mod-pll-subsystem	docs/manual/ds/parts/03-module-contracts.tex	2381	PLL subsystem
 ds:ch:mod-power-management	docs/manual/ds/parts/chapters/power.tex	3	Power management
@@ -1992,8 +1992,8 @@ ds:mod:dft-ctrl	docs/manual/ds/parts/03-module-contracts.tex	1912	\texttt{soc/df
 ds:mod:dft-ctrl-ports	docs/manual/ds/parts/03-module-contracts.tex	1974	\texttt{soc/dft/dft\_ctrl\_ports.sv}
 ds:mod:dft-rst-mux	docs/manual/ds/parts/03-module-contracts.tex	2010	\texttt{soc/dft/dft\_rst\_mux.sv}
 ds:mod:dma-engine	docs/manual/ds/parts/03-module-contracts.tex	2618	\texttt{periph/dma\_engine.sv}
-ds:mod:fpga-sdp-ram-be	docs/manual/ds/parts/03-module-contracts.tex	4306	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
-ds:mod:fpga-sram-1rw	docs/manual/ds/parts/03-module-contracts.tex	4327	\texttt{fpga/fpga\_sram\_1rw.sv}
+ds:mod:fpga-sdp-ram-be	docs/manual/ds/parts/03-module-contracts.tex	4305	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
+ds:mod:fpga-sram-1rw	docs/manual/ds/parts/03-module-contracts.tex	4326	\texttt{fpga/fpga\_sram\_1rw.sv}
 ds:mod:gpio-controller	docs/manual/ds/parts/03-module-contracts.tex	2678	\texttt{periph/gpio\_controller.sv}
 ds:mod:gpu-top	docs/manual/ds/parts/03-module-contracts.tex	440	\texttt{gpu/gpu\_top.sv}
 ds:mod:i2c-bit-engine	docs/manual/ds/parts/03-module-contracts.tex	2787	\texttt{periph/i2c\_bit\_engine.sv}
@@ -2007,11 +2007,11 @@ ds:mod:mbist-status-sync	docs/manual/ds/parts/03-module-contracts.tex	2212	\text
 ds:mod:mbist-xing	docs/manual/ds/parts/03-module-contracts.tex	2241	\texttt{soc/dft/mbist\_xing.sv}
 ds:mod:mem-collar	docs/manual/ds/parts/03-module-contracts.tex	2277	\texttt{soc/dft/mem\_collar.sv}
 ds:mod:mem-collar-rdreg	docs/manual/ds/parts/03-module-contracts.tex	2322	Read-data register (\code{mem\_collar\_rdreg})
-ds:mod:npu-mac-array	docs/manual/ds/parts/03-module-contracts.tex	4091	\texttt{npu/npu\_mac\_array.sv}
-ds:mod:npu-top	docs/manual/ds/parts/03-module-contracts.tex	4137	\texttt{npu/npu\_top.sv}
-ds:mod:npu-top-scan-mode	docs/manual/ds/parts/03-module-contracts.tex	4219	Scan mode (\code{npu\_top})
-ds:mod:npu-weight-mem	docs/manual/ds/parts/03-module-contracts.tex	4224	\texttt{npu/npu\_weight\_mem.sv}
-ds:mod:npu-weight-mem-scan-bypass	docs/manual/ds/parts/03-module-contracts.tex	4298	Scan read bypass (\code{npu\_weight\_mem})
+ds:mod:npu-mac-array	docs/manual/ds/parts/03-module-contracts.tex	4090	\texttt{npu/npu\_mac\_array.sv}
+ds:mod:npu-top	docs/manual/ds/parts/03-module-contracts.tex	4136	\texttt{npu/npu\_top.sv}
+ds:mod:npu-top-scan-mode	docs/manual/ds/parts/03-module-contracts.tex	4218	Scan mode (\code{npu\_top})
+ds:mod:npu-weight-mem	docs/manual/ds/parts/03-module-contracts.tex	4223	\texttt{npu/npu\_weight\_mem.sv}
+ds:mod:npu-weight-mem-scan-bypass	docs/manual/ds/parts/03-module-contracts.tex	4297	Scan read bypass (\code{npu\_weight\_mem})
 ds:mod:pll-apb-regs	docs/manual/ds/parts/03-module-contracts.tex	2386	\texttt{soc/pll/pll\_apb\_regs.sv}
 ds:mod:pll-clkgen	docs/manual/ds/parts/03-module-contracts.tex	2440	\texttt{soc/pll/pll\_clkgen.sv}
 ds:mod:pll-rnm	docs/manual/ds/parts/03-module-contracts.tex	2483	\texttt{soc/pll/pll\_rnm.sv}
@@ -2032,7 +2032,7 @@ ds:mod:rv32i-icache	docs/manual/ds/parts/03-module-contracts.tex	409	\texttt{mem
 ds:mod:rv32i-pipeline-ex1b	docs/manual/ds/parts/03-module-contracts.tex	8	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1b.sv}
 ds:mod:rv32i-pipeline-ex1c	docs/manual/ds/parts/03-module-contracts.tex	35	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1c.sv}
 ds:mod:rv32i-pipeline-ex2	docs/manual/ds/parts/03-module-contracts.tex	78	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex2.sv}
-ds:mod:sha256-core	docs/manual/ds/parts/03-module-contracts.tex	4012	\texttt{periph/sha256\_core.sv}
+ds:mod:sha256-core	docs/manual/ds/parts/03-module-contracts.tex	4011	\texttt{periph/sha256\_core.sv}
 ds:mod:soc-addr-map-pkg	docs/manual/ds/parts/03-module-contracts.tex	668	\texttt{soc/soc\_addr\_map\_pkg.sv}
 ds:mod:soc-bus	docs/manual/ds/parts/03-module-contracts.tex	707	\texttt{soc/soc\_bus.sv}
 ds:mod:soc-mbist	docs/manual/ds/parts/03-module-contracts.tex	2338	\texttt{soc/dft/soc\_mbist.sv}
@@ -2443,10 +2443,10 @@ tm:ch:mod-cdc-primitives:instances	docs/manual/tm/parts/chapters/cdc.tex	37	Inst
 tm:ch:mod-cpu-core	docs/manual/tm/parts/01-module-reference.tex	3	CPU core
 tm:ch:mod-crypto-accelerator	docs/manual/tm/parts/01-module-reference.tex	1606	Crypto accelerator
 tm:ch:mod-dft-blocks	docs/manual/tm/parts/01-module-reference.tex	885	DFT blocks
-tm:ch:mod-fpga-wrappers	docs/manual/tm/parts/01-module-reference.tex	1936	FPGA wrappers
+tm:ch:mod-fpga-wrappers	docs/manual/tm/parts/01-module-reference.tex	1935	FPGA wrappers
 tm:ch:mod-gpu	docs/manual/tm/parts/01-module-reference.tex	439	GPU
 tm:ch:mod-memory-and-caches	docs/manual/tm/parts/01-module-reference.tex	290	Memory and caches
-tm:ch:mod-npu	docs/manual/tm/parts/01-module-reference.tex	1848	NPU
+tm:ch:mod-npu	docs/manual/tm/parts/01-module-reference.tex	1847	NPU
 tm:ch:mod-peripherals	docs/manual/tm/parts/01-module-reference.tex	991	Peripherals
 tm:ch:mod-pll-subsystem	docs/manual/tm/parts/01-module-reference.tex	961	PLL subsystem
 tm:ch:mod-power-management	docs/manual/tm/parts/chapters/power.tex	3	Power management
@@ -2853,16 +2853,16 @@ tm:mod:crypto-accel	docs/manual/tm/parts/01-module-reference.tex	1685	\texttt{pe
 tm:mod:crypto-key-observe	docs/manual/tm/parts/01-module-reference.tex	1762	Key observe compactor and its proof
 tm:mod:dft-clk-switch	docs/manual/tm/parts/01-module-reference.tex	890	\texttt{soc/dft/dft\_clk\_switch.sv}
 tm:mod:dma-engine	docs/manual/tm/parts/01-module-reference.tex	996	\texttt{periph/dma\_engine.sv}
-tm:mod:fpga-sdp-ram-be	docs/manual/tm/parts/01-module-reference.tex	1941	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
-tm:mod:fpga-sram-1rw	docs/manual/tm/parts/01-module-reference.tex	1956	\texttt{fpga/fpga\_sram\_1rw.sv}
+tm:mod:fpga-sdp-ram-be	docs/manual/tm/parts/01-module-reference.tex	1940	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
+tm:mod:fpga-sram-1rw	docs/manual/tm/parts/01-module-reference.tex	1955	\texttt{fpga/fpga\_sram\_1rw.sv}
 tm:mod:gpio-controller	docs/manual/tm/parts/01-module-reference.tex	1069	\texttt{periph/gpio\_controller.sv}
 tm:mod:i2c-bit-engine	docs/manual/tm/parts/01-module-reference.tex	1144	\texttt{periph/i2c\_bit\_engine.sv}
 tm:mod:i2c-controller	docs/manual/tm/parts/01-module-reference.tex	1196	\texttt{periph/i2c\_controller.sv}
 tm:mod:interrupt-controller	docs/manual/tm/parts/01-module-reference.tex	1255	\texttt{periph/interrupt\_controller.sv}
 tm:mod:mbist-ctrl	docs/manual/tm/parts/01-module-reference.tex	939	\texttt{soc/dft/mbist\_ctrl.sv}
-tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1853	\texttt{npu/npu\_mac\_array.sv}
-tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1867	\texttt{npu/npu\_top.sv}
-tm:mod:npu-weight-mem	docs/manual/tm/parts/01-module-reference.tex	1895	\texttt{npu/npu\_weight\_mem.sv}
+tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1852	\texttt{npu/npu\_mac\_array.sv}
+tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1866	\texttt{npu/npu\_top.sv}
+tm:mod:npu-weight-mem	docs/manual/tm/parts/01-module-reference.tex	1894	\texttt{npu/npu\_weight\_mem.sv}
 tm:mod:pll-subsystem	docs/manual/tm/parts/01-module-reference.tex	966	\texttt{soc/pll/pll\_subsystem.sv}
 tm:mod:pmu	docs/manual/tm/parts/chapters/power.tex	64	\texttt{pmu}
 tm:mod:pmu:wake	docs/manual/tm/parts/chapters/power.tex	281	Wake on interrupt
@@ -2880,7 +2880,7 @@ tm:mod:rv32i-pipeline-ex1b	docs/manual/tm/parts/01-module-reference.tex	8	\textt
 tm:mod:rv32i-pipeline-ex1c	docs/manual/tm/parts/01-module-reference.tex	27	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1c.sv}
 tm:mod:rv32i-pipeline-ex2	docs/manual/tm/parts/01-module-reference.tex	60	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex2.sv}
 tm:mod:rv32i-pipeline-if	docs/manual/tm/parts/01-module-reference.tex	75	\texttt{cpu/core/pipeline/rv32i\_pipeline\_if.sv}
-tm:mod:sha256-core	docs/manual/tm/parts/01-module-reference.tex	1790	\texttt{periph/sha256\_core.sv}
+tm:mod:sha256-core	docs/manual/tm/parts/01-module-reference.tex	1789	\texttt{periph/sha256\_core.sv}
 tm:mod:soc-top	docs/manual/tm/parts/01-module-reference.tex	543	\texttt{soc/soc\_top.sv}
 tm:mod:spi-controller	docs/manual/tm/parts/01-module-reference.tex	1350	\texttt{periph/spi\_controller.sv}
 tm:mod:sram-controller	docs/manual/tm/parts/01-module-reference.tex	779	\texttt{soc/sram\_controller.sv}

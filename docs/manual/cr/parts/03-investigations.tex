@@ -3771,6 +3771,9 @@ runs on the scan clock from writing its key at that time. The key data path was 
 mode a KEY write stores the newest DIN word. Three tests that expected the written key in \code{key_q} in
 scan mode now expect that word.
 
+\textbf{Owner decision.} On 2026-12-28 the owner approved this behaviour of a KEY write in scan mode. An
+independent formal review of the proof was requested. This record does not contain its verdict.
+
 \textbf{Measured, proof.} Every variant of \code{prove.py} gave the expected verdict: induction passes for
 both S-box widths, for a free synchroniser sample and for free \code{scan_mode_i} reads; every negative
 control that removes a gate, the wipe of one key byte or the data select gives a counterexample. A tap from
@@ -3786,6 +3789,7 @@ by 32 flops, 119 cells and 1.6\% area, and all 256 flop D nets are the nets that
 \textbf{Found, not caused by this change.} \code{scan_en_i} is not gated with \code{scan_mode_i}. With
 \code{scan_en_i} = 1 in functional mode the scan enable and the scan outputs are open, and the AES state
 flops hold the key XOR the message while the core is idle. This is read from the netlist structure and from
-the RTL; no exploit was simulated. The owner has not decided on a gate.
+the RTL; no exploit was simulated. On 2026-12-28 the owner approved a gate on the scan enable. The gap is fixed by a
+separate change. This change does not contain that gate.
 
 \end{record}

@@ -4002,11 +4002,10 @@ It shall not read their Q nets.
 \end{requirement}
 
 \begin{information}
-These requirements protect the key that is held only in \code{crypto_accel}. They do not protect a copy of
-the key in CPU registers or in SRAM, which scan can read. They also do not close the path that exists when
-\code{scan_en_i} is 1 and \code{scan_mode_i} is 0: the chains then shift in functional mode, and the AES state
-flops hold the key XOR the message. The pin \code{scan_en_i} must be 0 in functional operation. No logic
-enforces that rule. See \cref{cr:dec:crypto-key-observe}.
+These requirements protect only the copy of the key in \code{crypto_accel}. They do not protect a copy of
+the key in CPU registers or in SRAM, which scan can read. They also do not close a second path. If \code{scan_en_i} is 1 and \code{scan_mode_i} is 0, the chains
+shift in functional mode. The AES state registers then contain the key XOR the message. The pin \code{scan_en_i} must be 0 in functional operation. No logic
+of this compactor enforces that rule. See \cref{cr:dec:crypto-key-observe}.
 \end{information}
 
 \section{\texttt{periph/sha256\_core.sv}}\label{ds:mod:sha256-core}
