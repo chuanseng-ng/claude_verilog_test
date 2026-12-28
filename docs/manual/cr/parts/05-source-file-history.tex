@@ -10402,6 +10402,12 @@ the same number, and no record names a test that depends on the host. The floor 
 \code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all shards
 was not measured before CI.
 
+\subsection{PASS\_FLOOR 1209}
+
+The floor follows the three tests of the key observe compactor in the \code{crypto} suite, on top of the
+floor of the scan-enable change: 1209 = 1206 + 3. The \code{crypto} suite has 56 tests (53 before the
+change). The full \code{soc_all_ci} count of the merged tree was not measured there.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

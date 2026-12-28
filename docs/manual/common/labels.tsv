@@ -152,6 +152,7 @@ cr:ch:source-archive-tm	docs/manual/cr/parts/06-source-archive.tex	1984	Archived
 cr:ch:source-archive-um	docs/manual/cr/parts/06-source-archive.tex	2640	Archived User Manual text
 cr:ch:status-history	docs/manual/cr/parts/01-phase-and-status-history.tex	323	Status history
 cr:ch:test-benches	docs/manual/cr/parts/05-source-file-history.tex	4642	Test benches
+cr:dec:crypto-key-observe	docs/manual/cr/parts/03-investigations.tex	3803	Crypto key logic: an observe-only compactor on the key D nets
 cr:defect:apb-cdc-bridge-reset-race	docs/manual/cr/parts/03-investigations.tex	3144	APB bridge: destination reset races and their fix (\code{apb_cdc_bridge})
 cr:defect:asap7-cpu-synlig-ma7	docs/manual/cr/parts/03-investigations.tex	10	\texorpdfstring{ASAP7 CPU macro netlist vs RTL differential (beads \code{ma7} / \code{u99} / \code{dud4})}{ASAP7 CPU macro netlist vs RTL differential (beads / / )}
 cr:defect:asap7-cpu-synlig-ma7:consequences	docs/manual/cr/parts/03-investigations.tex	447	Consequences
@@ -566,11 +567,11 @@ cr:fix:timing-analysis:problem-statement	docs/manual/cr/parts/04-fix-log-and-arc
 cr:fix:timing-analysis:state-machine-flow	docs/manual/cr/parts/04-fix-log-and-archive.tex	3618	State Machine Flow
 cr:fix:timing-analysis:testing-hypothesis-what-if-branch-taken-0	docs/manual/cr/parts/04-fix-log-and-archive.tex	4204	\texorpdfstring{Testing Hypothesis: What if branch\_\allowbreak{}taken = 0?}{Testing Hypothesis: What if branch\_taken = 0?}
 cr:flow:ci-cocotb	docs/manual/cr/parts/05-source-file-history.tex	10022	\texttt{.github/workflows/cocotb.yml}
-cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10405	\texttt{.github/workflows/qa-checks.yml}
-cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10496	\texttt{.github/workflows/random\_tests.yml}
-cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10515	\texttt{.github/workflows/rtl-checks.yml}
-cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10686	\texttt{.github/workflows/soc\_coverage.yml}
-cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10950	\texttt{.github/workflows/synth-undef-gate.yml}
+cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10411	\texttt{.github/workflows/qa-checks.yml}
+cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10502	\texttt{.github/workflows/random\_tests.yml}
+cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10521	\texttt{.github/workflows/rtl-checks.yml}
+cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10692	\texttt{.github/workflows/soc\_coverage.yml}
+cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10956	\texttt{.github/workflows/synth-undef-gate.yml}
 cr:mod:apb-cdc-bridge	docs/manual/cr/parts/05-source-file-history.tex	31	\texttt{soc/apb\_cdc\_bridge.sv}
 cr:mod:apb4-register-bank	docs/manual/cr/parts/05-source-file-history.tex	8	\texttt{soc/apb4\_register\_bank.sv}
 cr:mod:axi-lite-interconnect	docs/manual/cr/parts/05-source-file-history.tex	71	\texttt{soc/axi\_lite\_interconnect.sv}
@@ -1229,10 +1230,10 @@ ds:ch:mod-data-fabric:known-limits	docs/manual/ds/parts/chapters/fabric.tex	86	K
 ds:ch:mod-data-fabric:master-rules	docs/manual/ds/parts/chapters/fabric.tex	14	Rules for the crossbar and its masters
 ds:ch:mod-data-fabric:scope	docs/manual/ds/parts/chapters/fabric.tex	4	Scope
 ds:ch:mod-dft-blocks	docs/manual/ds/parts/03-module-contracts.tex	1737	DFT blocks
-ds:ch:mod-fpga-wrappers	docs/manual/ds/parts/03-module-contracts.tex	4298	FPGA wrappers
+ds:ch:mod-fpga-wrappers	docs/manual/ds/parts/03-module-contracts.tex	4335	FPGA wrappers
 ds:ch:mod-gpu	docs/manual/ds/parts/03-module-contracts.tex	435	GPU
 ds:ch:mod-memory-and-caches	docs/manual/ds/parts/03-module-contracts.tex	336	Memory and caches
-ds:ch:mod-npu	docs/manual/ds/parts/03-module-contracts.tex	4091	NPU
+ds:ch:mod-npu	docs/manual/ds/parts/03-module-contracts.tex	4128	NPU
 ds:ch:mod-peripherals	docs/manual/ds/parts/03-module-contracts.tex	2647	Peripherals
 ds:ch:mod-pll-subsystem	docs/manual/ds/parts/03-module-contracts.tex	2415	PLL subsystem
 ds:ch:mod-power-management	docs/manual/ds/parts/chapters/power.tex	3	Power management
@@ -1911,6 +1912,7 @@ ds:ch:verification-plan:verification-stack	docs/manual/ds/parts/04-verification-
 ds:ch:verification-plan:waveform-viewing	docs/manual/ds/parts/04-verification-plan.tex	1372	Waveform Viewing
 ds:ch:verification-plan:what-was-migrated	docs/manual/ds/parts/04-verification-plan.tex	1462	What Was Migrated
 ds:ch:verification-strategy	docs/manual/ds/parts/04-verification-plan.tex	3	Verification strategy
+ds:dec:crypto-key-observe	docs/manual/ds/parts/03-module-contracts.tex	4017	Key observe compactor
 ds:dec:key-design-decisions	docs/manual/ds/parts/01-architecture.tex	14981	Key Design Decisions (From Specifications)
 ds:dec:locked-phase5	docs/manual/ds/parts/01-architecture.tex	15029	Phase 5 SoC locked architecture decisions
 ds:dec:phase5-mmio-uncached	docs/manual/ds/parts/01-architecture.tex	8228	\texorpdfstring{PHASE5\_\allowbreak{}MMIO\_\allowbreak{}UNCACHED\_\allowbreak{}DECISION.md}{\cref{ds:dec:phase5-mmio-uncached}}
@@ -1995,8 +1997,8 @@ ds:mod:dft-ctrl-ports	docs/manual/ds/parts/03-module-contracts.tex	1994	\texttt{
 ds:mod:dft-lockup	docs/manual/ds/parts/03-module-contracts.tex	2030	\texttt{soc/dft/dft\_lockup.sv}
 ds:mod:dft-rst-mux	docs/manual/ds/parts/03-module-contracts.tex	2044	\texttt{soc/dft/dft\_rst\_mux.sv}
 ds:mod:dma-engine	docs/manual/ds/parts/03-module-contracts.tex	2652	\texttt{periph/dma\_engine.sv}
-ds:mod:fpga-sdp-ram-be	docs/manual/ds/parts/03-module-contracts.tex	4311	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
-ds:mod:fpga-sram-1rw	docs/manual/ds/parts/03-module-contracts.tex	4332	\texttt{fpga/fpga\_sram\_1rw.sv}
+ds:mod:fpga-sdp-ram-be	docs/manual/ds/parts/03-module-contracts.tex	4348	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
+ds:mod:fpga-sram-1rw	docs/manual/ds/parts/03-module-contracts.tex	4369	\texttt{fpga/fpga\_sram\_1rw.sv}
 ds:mod:gpio-controller	docs/manual/ds/parts/03-module-contracts.tex	2712	\texttt{periph/gpio\_controller.sv}
 ds:mod:gpu-top	docs/manual/ds/parts/03-module-contracts.tex	440	\texttt{gpu/gpu\_top.sv}
 ds:mod:i2c-bit-engine	docs/manual/ds/parts/03-module-contracts.tex	2821	\texttt{periph/i2c\_bit\_engine.sv}
@@ -2010,11 +2012,11 @@ ds:mod:mbist-status-sync	docs/manual/ds/parts/03-module-contracts.tex	2246	\text
 ds:mod:mbist-xing	docs/manual/ds/parts/03-module-contracts.tex	2275	\texttt{soc/dft/mbist\_xing.sv}
 ds:mod:mem-collar	docs/manual/ds/parts/03-module-contracts.tex	2311	\texttt{soc/dft/mem\_collar.sv}
 ds:mod:mem-collar-rdreg	docs/manual/ds/parts/03-module-contracts.tex	2356	Read-data register (\code{mem\_collar\_rdreg})
-ds:mod:npu-mac-array	docs/manual/ds/parts/03-module-contracts.tex	4096	\texttt{npu/npu\_mac\_array.sv}
-ds:mod:npu-top	docs/manual/ds/parts/03-module-contracts.tex	4142	\texttt{npu/npu\_top.sv}
-ds:mod:npu-top-scan-mode	docs/manual/ds/parts/03-module-contracts.tex	4224	Scan mode (\code{npu\_top})
-ds:mod:npu-weight-mem	docs/manual/ds/parts/03-module-contracts.tex	4229	\texttt{npu/npu\_weight\_mem.sv}
-ds:mod:npu-weight-mem-scan-bypass	docs/manual/ds/parts/03-module-contracts.tex	4303	Scan read bypass (\code{npu\_weight\_mem})
+ds:mod:npu-mac-array	docs/manual/ds/parts/03-module-contracts.tex	4133	\texttt{npu/npu\_mac\_array.sv}
+ds:mod:npu-top	docs/manual/ds/parts/03-module-contracts.tex	4179	\texttt{npu/npu\_top.sv}
+ds:mod:npu-top-scan-mode	docs/manual/ds/parts/03-module-contracts.tex	4261	Scan mode (\code{npu\_top})
+ds:mod:npu-weight-mem	docs/manual/ds/parts/03-module-contracts.tex	4266	\texttt{npu/npu\_weight\_mem.sv}
+ds:mod:npu-weight-mem-scan-bypass	docs/manual/ds/parts/03-module-contracts.tex	4340	Scan read bypass (\code{npu\_weight\_mem})
 ds:mod:pll-apb-regs	docs/manual/ds/parts/03-module-contracts.tex	2420	\texttt{soc/pll/pll\_apb\_regs.sv}
 ds:mod:pll-clkgen	docs/manual/ds/parts/03-module-contracts.tex	2474	\texttt{soc/pll/pll\_clkgen.sv}
 ds:mod:pll-rnm	docs/manual/ds/parts/03-module-contracts.tex	2517	\texttt{soc/pll/pll\_rnm.sv}
@@ -2035,7 +2037,7 @@ ds:mod:rv32i-icache	docs/manual/ds/parts/03-module-contracts.tex	409	\texttt{mem
 ds:mod:rv32i-pipeline-ex1b	docs/manual/ds/parts/03-module-contracts.tex	8	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1b.sv}
 ds:mod:rv32i-pipeline-ex1c	docs/manual/ds/parts/03-module-contracts.tex	35	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1c.sv}
 ds:mod:rv32i-pipeline-ex2	docs/manual/ds/parts/03-module-contracts.tex	78	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex2.sv}
-ds:mod:sha256-core	docs/manual/ds/parts/03-module-contracts.tex	4017	\texttt{periph/sha256\_core.sv}
+ds:mod:sha256-core	docs/manual/ds/parts/03-module-contracts.tex	4054	\texttt{periph/sha256\_core.sv}
 ds:mod:soc-addr-map-pkg	docs/manual/ds/parts/03-module-contracts.tex	668	\texttt{soc/soc\_addr\_map\_pkg.sv}
 ds:mod:soc-bus	docs/manual/ds/parts/03-module-contracts.tex	707	\texttt{soc/soc\_bus.sv}
 ds:mod:soc-mbist	docs/manual/ds/parts/03-module-contracts.tex	2372	\texttt{soc/dft/soc\_mbist.sv}
@@ -2120,6 +2122,10 @@ ds:req:cdc-156	docs/manual/ds/parts/chapters/cdc.tex	387	DS-CDC-156 No deadlock 
 ds:req:cdc-157	docs/manual/ds/parts/chapters/cdc.tex	392	DS-CDC-157 No combinational path between the faces
 ds:req:cdc-158	docs/manual/ds/parts/chapters/cdc.tex	400	DS-CDC-158 Exact depth
 ds:req:cdc-159	docs/manual/ds/parts/chapters/cdc.tex	405	DS-CDC-159 Valid is not withdrawn
+ds:req:cry-001	docs/manual/ds/parts/03-module-contracts.tex	4023	DS-CRY-001 The compactor is closed outside wiped scan mode
+ds:req:cry-002	docs/manual/ds/parts/03-module-contracts.tex	4028	DS-CRY-002 No key data in the compactor
+ds:req:cry-003	docs/manual/ds/parts/03-module-contracts.tex	4034	DS-CRY-003 Key write data in scan mode
+ds:req:cry-004	docs/manual/ds/parts/03-module-contracts.tex	4040	DS-CRY-004 The observed nets are the flop D nets
 ds:req:dft-001	docs/manual/ds/parts/02-constraints-and-power-intent.tex	812	DS-DFT-001 SRAM read data does not reach logic in scan mode
 ds:req:dft-002	docs/manual/ds/parts/02-constraints-and-power-intent.tex	821	DS-DFT-002 The read bypass does not change functional mode
 ds:req:dft-010	docs/manual/ds/parts/03-module-contracts.tex	3766	DS-DFT-010 Scan shift only in scan mode
@@ -2252,6 +2258,7 @@ tab:ds:mm:address-map:axilite	docs/manual/common/generated/map/memory-map-axilit
 tab:ds:mm:address-map:crossbar	docs/manual/common/generated/map/memory-map-crossbar.tex	4	Crossbar slave windows
 tab:ds:req:boot-map	docs/manual/ds/generated/requirements-boot.tex	4	Requirements of area BOOT and their verification
 tab:ds:req:cdc-map	docs/manual/ds/generated/requirements-cdc.tex	4	Requirements of area CDC and their verification
+tab:ds:req:cry-map	docs/manual/ds/generated/requirements-cry.tex	4	Requirements of area CRY and their verification
 tab:ds:req:dft-map	docs/manual/ds/generated/requirements-dft.tex	4	Requirements of area DFT and their verification
 tab:ds:req:fab-map	docs/manual/ds/generated/requirements-fab.tex	4	Requirements of area FAB and their verification
 tab:ds:req:pmu-map	docs/manual/ds/generated/requirements-pmu.tex	4	Requirements of area PMU and their verification
@@ -2444,10 +2451,10 @@ tm:ch:mod-cdc-primitives:instances	docs/manual/tm/parts/chapters/cdc.tex	37	Inst
 tm:ch:mod-cpu-core	docs/manual/tm/parts/01-module-reference.tex	3	CPU core
 tm:ch:mod-crypto-accelerator	docs/manual/tm/parts/01-module-reference.tex	1606	Crypto accelerator
 tm:ch:mod-dft-blocks	docs/manual/tm/parts/01-module-reference.tex	885	DFT blocks
-tm:ch:mod-fpga-wrappers	docs/manual/tm/parts/01-module-reference.tex	1908	FPGA wrappers
+tm:ch:mod-fpga-wrappers	docs/manual/tm/parts/01-module-reference.tex	1947	FPGA wrappers
 tm:ch:mod-gpu	docs/manual/tm/parts/01-module-reference.tex	439	GPU
 tm:ch:mod-memory-and-caches	docs/manual/tm/parts/01-module-reference.tex	290	Memory and caches
-tm:ch:mod-npu	docs/manual/tm/parts/01-module-reference.tex	1820	NPU
+tm:ch:mod-npu	docs/manual/tm/parts/01-module-reference.tex	1859	NPU
 tm:ch:mod-peripherals	docs/manual/tm/parts/01-module-reference.tex	991	Peripherals
 tm:ch:mod-pll-subsystem	docs/manual/tm/parts/01-module-reference.tex	961	PLL subsystem
 tm:ch:mod-power-management	docs/manual/tm/parts/chapters/power.tex	3	Power management
@@ -2852,18 +2859,19 @@ tm:mod:cdc-reset-sync	docs/manual/tm/parts/chapters/cdc.tex	181	\texttt{cdc\_res
 tm:mod:cdc-sync	docs/manual/tm/parts/chapters/cdc.tex	106	\texttt{cdc\_sync}
 tm:mod:cdc-sync:debug	docs/manual/tm/parts/chapters/cdc.tex	168	Debug, test and DFT
 tm:mod:crypto-accel	docs/manual/tm/parts/01-module-reference.tex	1685	\texttt{periph/crypto\_accel.sv}
+tm:mod:crypto-key-observe	docs/manual/tm/parts/01-module-reference.tex	1762	Key observe compactor and its proof
 tm:mod:dft-clk-switch	docs/manual/tm/parts/01-module-reference.tex	890	\texttt{soc/dft/dft\_clk\_switch.sv}
 tm:mod:dma-engine	docs/manual/tm/parts/01-module-reference.tex	996	\texttt{periph/dma\_engine.sv}
-tm:mod:fpga-sdp-ram-be	docs/manual/tm/parts/01-module-reference.tex	1913	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
-tm:mod:fpga-sram-1rw	docs/manual/tm/parts/01-module-reference.tex	1928	\texttt{fpga/fpga\_sram\_1rw.sv}
+tm:mod:fpga-sdp-ram-be	docs/manual/tm/parts/01-module-reference.tex	1952	\texttt{fpga/fpga\_sdp\_ram\_be.sv}
+tm:mod:fpga-sram-1rw	docs/manual/tm/parts/01-module-reference.tex	1967	\texttt{fpga/fpga\_sram\_1rw.sv}
 tm:mod:gpio-controller	docs/manual/tm/parts/01-module-reference.tex	1069	\texttt{periph/gpio\_controller.sv}
 tm:mod:i2c-bit-engine	docs/manual/tm/parts/01-module-reference.tex	1144	\texttt{periph/i2c\_bit\_engine.sv}
 tm:mod:i2c-controller	docs/manual/tm/parts/01-module-reference.tex	1196	\texttt{periph/i2c\_controller.sv}
 tm:mod:interrupt-controller	docs/manual/tm/parts/01-module-reference.tex	1255	\texttt{periph/interrupt\_controller.sv}
 tm:mod:mbist-ctrl	docs/manual/tm/parts/01-module-reference.tex	939	\texttt{soc/dft/mbist\_ctrl.sv}
-tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1825	\texttt{npu/npu\_mac\_array.sv}
-tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1839	\texttt{npu/npu\_top.sv}
-tm:mod:npu-weight-mem	docs/manual/tm/parts/01-module-reference.tex	1867	\texttt{npu/npu\_weight\_mem.sv}
+tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1864	\texttt{npu/npu\_mac\_array.sv}
+tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1878	\texttt{npu/npu\_top.sv}
+tm:mod:npu-weight-mem	docs/manual/tm/parts/01-module-reference.tex	1906	\texttt{npu/npu\_weight\_mem.sv}
 tm:mod:pll-subsystem	docs/manual/tm/parts/01-module-reference.tex	966	\texttt{soc/pll/pll\_subsystem.sv}
 tm:mod:pmu	docs/manual/tm/parts/chapters/power.tex	64	\texttt{pmu}
 tm:mod:pmu:wake	docs/manual/tm/parts/chapters/power.tex	281	Wake on interrupt
@@ -2881,7 +2889,7 @@ tm:mod:rv32i-pipeline-ex1b	docs/manual/tm/parts/01-module-reference.tex	8	\textt
 tm:mod:rv32i-pipeline-ex1c	docs/manual/tm/parts/01-module-reference.tex	27	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex1c.sv}
 tm:mod:rv32i-pipeline-ex2	docs/manual/tm/parts/01-module-reference.tex	60	\texttt{cpu/core/pipeline/rv32i\_pipeline\_ex2.sv}
 tm:mod:rv32i-pipeline-if	docs/manual/tm/parts/01-module-reference.tex	75	\texttt{cpu/core/pipeline/rv32i\_pipeline\_if.sv}
-tm:mod:sha256-core	docs/manual/tm/parts/01-module-reference.tex	1762	\texttt{periph/sha256\_core.sv}
+tm:mod:sha256-core	docs/manual/tm/parts/01-module-reference.tex	1801	\texttt{periph/sha256\_core.sv}
 tm:mod:soc-top	docs/manual/tm/parts/01-module-reference.tex	543	\texttt{soc/soc\_top.sv}
 tm:mod:spi-controller	docs/manual/tm/parts/01-module-reference.tex	1350	\texttt{periph/spi\_controller.sv}
 tm:mod:sram-controller	docs/manual/tm/parts/01-module-reference.tex	779	\texttt{soc/sram\_controller.sv}

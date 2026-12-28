@@ -492,6 +492,14 @@ def test_soc_qnet_regex_excludes_the_three_scan_entry_flops_and_the_key_register
         assert not rx.search(net), net
 
 
+def test_soc_qnet_regex_keeps_the_key_observe_flops_scanned():
+    """obs_q is a scan cell. A regex widened to the whole crypto block fails this check."""
+    rx = re.compile(_soc_cfg()["CVT_SCAN_EXCLUDE_QNET_REGEX"])
+    nets = [f"u_crypto.obs_q[{i}]" for i in (0, 31)]
+    assert not any(rx.search(net) for net in nets)
+    assert all(re.search(r"u_crypto\.", net) for net in nets)
+
+
 def test_soc_qnet_regex_mutation_old_regex_misses_the_scan_entry_flops():
     """Negative control: the old regex misses the 3 flops, so the test above can fail."""
     old = re.compile(OLD_QNET_REGEX)
