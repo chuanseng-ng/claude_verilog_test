@@ -166,7 +166,8 @@ module soc_top
     logic dft_scan_rst_n;
     logic dft_test_en;
     logic dft_test_clk;
-    // dft_scan_en is dft_scan_en_req ANDed with scan_wipe_done_o of u_crypto.
+    // dft_scan_en is dft_scan_en_req ANDed with scan_wipe_done_o of u_crypto, which is 1 only in scan mode
+    // with the entry wipe applied. scan_en_i alone never shifts.
     // The Stage 2 SE pins must take dft_scan_en, not the raw scan_en_i port.
     logic dft_scan_en_req;
     // (* keep *) stops synthesis from merging crypto_wipe_done. The Stage 2 step finds the net by name.
@@ -1640,7 +1641,7 @@ module soc_top
         .rst_n   (core_rst_n),
         // DFT: forces the key_q / rk_q read nets to 0 in scan mode.
         .scan_mode_i (dft_scan_mode),
-        // Wipe applied -> scan enable may rise (see dft_scan_en above).
+        // Scan mode and wipe applied -> scan enable may rise (see dft_scan_en above).
         .scan_wipe_done_o (crypto_wipe_done),
         .psel    (apb_psel    [APB_CRYPTO]),
         .penable (apb_penable [APB_CRYPTO]),
