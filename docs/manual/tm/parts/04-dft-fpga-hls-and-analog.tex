@@ -7887,6 +7887,23 @@ looks for another macro instance name and it targets the macro inputs. A harden 
 placer keeps the flops near enough to the macro.
 \end{itemize}
 
+\section{MBIST abort and restart}\label{tm:ch:dft-architecture:1825-mbist-abort}
+
+The controller keeps one tag for each read until it compares that read. An abort leaves the tags of the last
+reads in the pipeline. If the next run starts before they leave, the controller compares them against the data
+of the new run. The fail flag is sticky, so the new run then reports a false failure. A longer read latency
+gives a longer pipeline and a longer window.
+
+\begin{itemize}
+\item \textbf{SoC fabric.} Each tag stage loads 0 while \code{run\_i} = 0. There is no minimum time at
+\code{run} = 0.
+\item \textbf{CPU macro.} Its controller keeps its logic, because the macro is hardened. Hold \code{run} = 0
+for at least 5 \code{cpu\_clk} cycles before a restart (\cref{ds:mod:mbist-ctrl-abort}).
+\item \textbf{Tests.} \code{test_abort_and_restart_at_every_cycle} aborts a run at every cycle and restarts it.
+\code{test_local_compare_needs_the_documented_low_time} holds the CPU limit: it needs a false failure for each
+shorter time.
+\end{itemize}
+
 \chapter{Tessent flows}\label{tm:ch:tessent-flows}
 
 This chapter describes the Tessent flows for test insertion and pattern generation.

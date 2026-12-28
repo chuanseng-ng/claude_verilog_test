@@ -8394,6 +8394,20 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   A test on the old RTL failed, because the read data was not registered.
   \code{PASS_FLOOR} 1122 to 1140 (18 added passing tests). No
   harden was run: the timing result and the flop placement are not measured.
+  \textbf{MBIST abort and restart 2026-12-28} (\code{7dhp},
+  \cref{tm:ch:dft-architecture:1825-mbist-abort}): an independent check found
+  that a short \code{run_i} = 0 before a restart gives a false failure. Tags of
+  the aborted run reach the compare of the new run. Its sweep counted false
+  abort points at 1 / 2 / 3 / 4 cycles: old SoC controller 140 / 72 / 0 / 0,
+  with \code{RD_LAT} = 3 278 / 305 / 156 / 0, CPU controller 140 / 72 / 72 / 72;
+  none at 5 cycles or more. The new test failed first, with 328 false failures
+  at \code{RD_LAT} 2 and 1154 at \code{RD_LAT} 3. The SoC controller now empties
+  its read tags while \code{run_i} = 0. The CPU controller does not change. Its
+  netlist is no longer byte-identical: yosys numbers some equal gates in a
+  different order. A comparison of all logic cones finds 5,409 flops, 31,944
+  gates and 20,472 cone ends equal. The same comparison reports two changed
+  cones if the flush also applies to the CPU controller.
+  \code{PASS_FLOOR} 1140 to 1183 (\cref{cr:flow:ci-cocotb}).
   \textbf{SRAM observe flops 2026-11-29} (\code{j41m.21},
   \cref{tm:ch:dft-architecture:1821-sram-obs}): new module
   \code{sram_obs} adds 12 observe flops on the input pins of each of

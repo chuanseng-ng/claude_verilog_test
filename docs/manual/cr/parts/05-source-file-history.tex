@@ -10371,6 +10371,15 @@ the run.  A separate job so it overlaps the regression instead of lengthening it
 
 \end{record}
 
+\subsection{PASS\_FLOOR 1183}
+
+2026-12-28: CI counted 1161 passed tests on \code{main} with a floor of 1122, and 1179 on this branch with a
+floor of 1140 (cocotb and soc\_coverage jobs, same count). The gap of 39 was there before this branch. No
+record gives a reason for it: each pull request added only its own tests to the old value. Both jobs counted
+the same number, and no record names a test that depends on the host. The floor is now the measured count plus the new passing runs:
+1183 = 1179 + 3 (\code{test_abort_and_restart_at_every_cycle}, three builds) + 1
+(\code{test_local_compare_needs_the_documented_low_time}, one build).
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
