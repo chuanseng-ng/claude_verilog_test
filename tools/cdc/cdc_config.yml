@@ -108,6 +108,26 @@ reset_domains:
   # classified CDC or BAD+magic (never an unmarked/bypassed or OKX stage). Their clocking is also
   # enforced by tools/dft/check_scan_clk_rst.py (TAP prefix rule: tck_i or scan_clk_i only).
 
+# --- 2b. Guard on the TCK domain --------------------------------------------
+# `reset_domains` above takes tck_i out of the domain count so that the two static TAP controls do not report every
+# flip-flop of the chip. On its own that also hides an unsynchronised TCK data crossing. `guarded_domains` limits the
+# exclusion to what it was made for:
+#   - a TCK source flip-flop may reach a functional flip-flop only if an entry below names it;
+#   - a functional clock may reach a TCK flip-flop only through a magic_cdc synchroniser;
+#   - a magic_cdc synchroniser stage is not restricted.
+# A crossing that the guard does not permit counts tck_i again and fails the gate. An entry that permits nothing fails
+# it too. `source` and the optional `dest` are regexes against the register names in the report.
+guarded_domains:
+  tck_i:
+    - source: '^u_dft_ctrl\.tap_scan$'
+      reason: >
+        TAP-requested scan mode select (scan_mode / test_en of the TAP). Set while the functional clocks are stopped
+        and not toggled while one runs. Doc: tm:ch:dft-architecture
+    - source: '^u_dft_ctrl\.tap_rst_assert$'
+      reason: >
+        TAP-held scan reset, an asynchronous reset level with the same quasi-static contract.
+        Doc: tm:ch:dft-architecture
+
 # --- 3. Top-level buses that are synchronous to a named domain --------------
 # Collapses a whole bus to one domain so per-bit fan-in stops looking
 # multi-domain. Only list a bus here if it is genuinely synchronous to the

@@ -63,6 +63,16 @@ that exists only in pin scan mode is not a functional crossing. Pin scan mode
 is checked separately by `make -C pnr dft-scan-check`. The tie does not cover
 the TAP-requested scan mode, which flip-flops select.
 
+### Guarded domains
+
+`tck_i` is listed under `reset_domains`, so that the static TAP controls do not
+report every flip-flop. `guarded_domains` limits that exclusion. A TCK
+flip-flop may reach a functional flip-flop only if an entry names it
+(`tap_scan`, `tap_rst_assert`). A functional clock may reach a TCK flip-flop
+only through a `magic_cdc` synchroniser. Any other crossing fails the gate, and
+so does an entry that permits nothing. Limit: `cdc_snitch` does not follow the
+data of a memory read, so a FIFO storage array is not covered.
+
 ### What `cdc_gate.py` does
 
 1. **Canonicalizes** each source domain using [`cdc_config.yml`](cdc_config.yml)

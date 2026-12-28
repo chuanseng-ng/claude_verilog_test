@@ -596,3 +596,112 @@ def test_repo_config_holds_pin_scan_mode_off_and_maps_the_muxed_tck():
     assert cfg["functional_ties"] == {"scan_mode_i": 0}
     assert "scan_mode_i" not in cfg["reset_domains"]
     assert cfg["domain_aliases"]["tck_dft"] == "tck_i"
+
+
+# --------------------------------------------------------------------------
+# guarded domains: a domain that is out of the count only for what is listed
+# --------------------------------------------------------------------------
+
+GUARD_CFG = (
+    BASE_CFG.replace("cpu_rst_n_i]", "cpu_rst_n_i, tck_i]")
+    + """
+guarded_domains:
+  tck_i:
+    - {source: '^u\\.tap_scan$', reason: static}
+"""
+)
+
+
+def tree(source, clk="tck_i"):
+    return f"  tree 42 from 7 clk {clk} name {source}\n"
+
+
+def run_guard(tmp_path, report, cfg_text=GUARD_CFG):
+    cfg = load(tmp_path, cfg_text)
+    _counts, residue, _unparsed = cdc_gate.parse_report(write(tmp_path, "r.txt", report), cfg)
+    return [(r["name"], r["domains"]) for r in residue], cdc_gate.unused_guard_entries(cfg)
+
+
+LISTED = line("BAD", "u.f:R", "clk_i", "1 x clk_i, 1 x tck_i") + tree("u.tap_scan")
+
+
+def test_guard_permits_a_listed_source(tmp_path):
+    assert run_guard(tmp_path, LISTED) == ([], [])
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        # an unlisted TCK flip-flop mixed with functional data
+        line("BAD", "u.n:D", "clk_i", "1 x clk_i, 1 x tck_i") + tree("u.data_q"),
+        # a listed and an unlisted one together
+        line("BAD", "u.n:D", "clk_i", "2 x tck_i") + tree("u.tap_scan") + tree("u.data_q"),
+        # a lone source: the report names no flip-flop
+        line("OKX", "u.n:D", "clk_i", "1 x tck_i"),
+        # TCK as data from the port: no flip-flop to list
+        line("BAD", "u.n:D", "clk_i", "1 x clk_i, 1 x tck_i"),
+    ],
+)
+def test_guard_fails_an_unlisted_crossing_into_a_functional_clock(tmp_path, report):
+    residue, _unused = run_guard(tmp_path, LISTED + report)
+    assert residue == [("u.n:D", "clk_i+tck_i")]
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        line("OKX", "u.r:D", "tck_i", "1 x clk_i"),
+        line("BAD", "u.r:D", "tck_i", "1 x clk_i, 1 x tck_i"),
+    ],
+)
+def test_guard_fails_a_functional_value_read_by_the_guarded_clock(tmp_path, report):
+    residue, _unused = run_guard(tmp_path, LISTED + report)
+    assert residue == [("u.r:D", "clk_i+tck_i")]
+
+
+@pytest.mark.parametrize(
+    "report",
+    [
+        line("CDC", "u.s:D", "tck_i", "1 x clk_i", magic=True),
+        line("CDC", "u.s:D", "clk_i", "1 x tck_i", magic=True),
+        line("BAD", "u.s:D", "tck_i", "1 x clk_i, 1 x tck_i", magic=True),
+    ],
+)
+def test_guard_does_not_restrict_a_magic_cdc_synchroniser(tmp_path, report):
+    assert run_guard(tmp_path, LISTED + report) == ([], [])
+
+
+def test_guard_dest_narrows_an_entry(tmp_path):
+    cfg_text = GUARD_CFG.replace("reason: static}", "reason: static, dest: '^u\\.f:'}")
+    other = line("BAD", "u.n:D", "clk_i", "1 x clk_i, 1 x tck_i") + tree("u.tap_scan")
+    residue, _unused = run_guard(tmp_path, LISTED + other, cfg_text)
+    assert residue == [("u.n:D", "clk_i+tck_i")]
+
+
+def test_guard_maps_a_muxed_clock_of_the_guarded_domain(tmp_path):
+    cfg_text = GUARD_CFG.replace(
+        "  gpu_gated_clk: clk_i", "  gpu_gated_clk: clk_i\n  tck_dft: tck_i"
+    )
+    report = line("BAD", "u.n:D", "clk_i", "1 x clk_i, 1 x tck_dft") + tree("u.data_q", "tck_dft")
+    residue, _unused = run_guard(tmp_path, LISTED + report, cfg_text)
+    assert residue == [("u.n:D", "clk_i+tck_i")]
+
+
+def test_guard_entry_that_permits_nothing_fails_the_gate(tmp_path, capsys):
+    cfg = write(tmp_path, "cfg.yml", GUARD_CFG)
+    rpt = write(tmp_path, "r.txt", line("OK1", "u.a", "clk_i", "1 x clk_i"))
+    assert cdc_gate.main([str(rpt), "-c", str(cfg)]) == 1
+    assert "tck_i: ^u\\.tap_scan$" in capsys.readouterr().out
+
+
+def test_guard_of_a_counted_domain_is_rejected(tmp_path):
+    with pytest.raises(cdc_gate.ConfigError, match="reset_domains"):
+        load(tmp_path, BASE_CFG + "guarded_domains: {tck_i: []}\n")
+
+
+def test_repo_config_guards_tck_for_the_two_static_tap_controls_only():
+    cfg = cdc_gate.load_config(_GATE_PATH.with_name("cdc_config.yml"))
+    assert [e["source"] for e in cfg["guarded_domains"]["tck_i"]] == [
+        r"^u_dft_ctrl\.tap_scan$",
+        r"^u_dft_ctrl\.tap_rst_assert$",
+    ]

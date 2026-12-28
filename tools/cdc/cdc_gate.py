@@ -51,6 +51,8 @@ _LINE_RE = re.compile(
 _DOM_RE = re.compile(r"^\s*\d+\s+x\s+")
 # Bit-selects on a port name: apb_paddr_i[3] -> apb_paddr_i
 _BITSEL_RE = re.compile(r"\[\d+\]$")
+# A trace line of a BAD register that names a source flip-flop and its clock.
+_TREE_RE = re.compile(r"^  tree \d+ from \d+ clk (?P<dom>\S+) name (?P<name>\S+)\s*$")
 
 _VALID_KINDS = ("tool-limitation", "accepted-risk")
 # A port name that can be written into a yosys command without quoting.
@@ -80,6 +82,21 @@ def load_config(path: Path) -> dict:
     cfg.setdefault("waivers", [])
     cfg.setdefault("required_synchronisers", [])
     cfg.setdefault("functional_ties", {})
+    cfg.setdefault("guarded_domains", {})
+
+    for dom, entries in cfg["guarded_domains"].items():
+        # The guard refines a domain that `reset_domains` takes out of the count.
+        if dom not in cfg["reset_domains"]:
+            raise ConfigError(f"guarded domain '{dom}' is not listed under reset_domains")
+        for i, entry in enumerate(entries):
+            for field in ("source", "reason"):
+                if not entry.get(field):
+                    raise ConfigError(f"guarded_domains {dom} #{i} is missing field '{field}'")
+            try:
+                entry["_source_re"] = re.compile(entry["source"])
+                entry["_dest_re"] = re.compile(entry.get("dest", ""))
+            except re.error as exc:
+                raise ConfigError(f"guarded_domains {dom} #{i} has an invalid regex: {exc}")
 
     for name, value in cfg["functional_ties"].items():
         if not _PORT_RE.match(str(name)) or value not in (0, 1):
@@ -178,33 +195,102 @@ def canonical_domains(raw_inputs: str, cfg: dict) -> set[str]:
     return out
 
 
-def parse_report(path: Path, cfg: dict):
-    counts = Counter()
-    residue = []
-    unparsed = []
+def raw_domains(raw_inputs: str, cfg: dict) -> set[str]:
+    """The source domains of a report line with aliases resolved, resets and ports kept."""
+    names = (_DOM_RE.sub("", entry).strip() for entry in raw_inputs.split(","))
+    return {resolve_alias(n, cfg["domain_aliases"]) for n in names if n}
+
+
+def guard_crossing(reg: dict, cfg: dict, hits: set) -> str | None:
+    """The guarded domain that `reg` crosses without permission, or None.
+
+    A guarded domain is out of the domain count (`reset_domains`) only for what its entries name:
+    into a functional clock, only the listed source flip-flops (optionally into listed destinations)
+    or a magic_cdc synchroniser stage; out of a functional clock, only a magic_cdc stage."""
+    clocks = set(cfg["clock_domains"])
+    for dom, entries in cfg["guarded_domains"].items():
+        if reg["magic"]:
+            continue
+        if reg["clk"] == dom:  # a functional domain read by the guarded domain
+            if reg["raw"] & clocks:
+                return dom
+        elif reg["clk"] in clocks and dom in reg["raw"]:  # the guarded domain into a functional one
+            sources = reg["sources"].get(dom)
+            if not sources:  # a lone source: the report names no flip-flop, so none can be listed
+                return dom
+            for source in sources:
+                allowed = [
+                    i for i, e in enumerate(entries)
+                    if e["_source_re"].search(source) and e["_dest_re"].search(reg["name"])
+                ]  # fmt: skip
+                if not allowed:
+                    return dom
+                hits.update((dom, i) for i in allowed)
+    return None
+
+
+def _classified(path: Path, cfg: dict, counts: Counter, unparsed: list):
+    """Yield one dict per classification line, with the source flip-flops of its trace lines."""
+    reg = None
     for lineno, line in enumerate(path.open(), 1):
-        if line.startswith(("  tree", "  ")) or not line.strip():
-            continue  # verbose per-BAD trace lines
+        if line.startswith("  "):
+            tree = _TREE_RE.match(line)
+            if tree and reg is not None:
+                dom = resolve_alias(tree.group("dom"), cfg["domain_aliases"])
+                reg["sources"].setdefault(dom, []).append(tree.group("name"))
+            continue
         m = _LINE_RE.match(line)
         if not m:
             if line.split(" ", 1)[0] in ("OK1", "CDC", "OKX", "BAD"):
                 unparsed.append((lineno, line.rstrip()))
             continue
         counts[m.group("stat")] += 1
-        if m.group("stat") != "BAD":
+        if reg is not None:
+            yield reg
+        reg = {
+            "stat": m.group("stat"),
+            "name": m.group("name"),
+            "magic": bool(m.group("magic")),
+            "clk": resolve_alias(m.group("clk"), cfg["domain_aliases"]),
+            "inputs": m.group("inputs"),
+            "sources": {},
+        }
+    if reg is not None:
+        yield reg
+
+
+def parse_report(path: Path, cfg: dict):
+    counts = Counter()
+    residue = []
+    unparsed = []
+    guard_hits: set = set()
+    for reg in _classified(path, cfg, counts, unparsed):
+        guarded = None
+        if cfg["guarded_domains"] and reg["stat"] != "OK1":
+            reg["raw"] = raw_domains(reg["inputs"], cfg)
+            guarded = guard_crossing(reg, cfg, guard_hits)
+        if reg["stat"] != "BAD" and guarded is None:
             continue
-        doms = canonical_domains(m.group("inputs"), cfg)
+        doms = canonical_domains(reg["inputs"], cfg)
+        if guarded is not None:
+            # Both ends of the crossing count, also when every source is in the guarded domain.
+            doms |= {guarded} | ({reg["clk"]} & set(cfg["clock_domains"]))
         if len(doms) < 2:
             counts["RESOLVED"] += 1
             continue
-        residue.append(
-            {
-                "name": m.group("name"),
-                "clk": resolve_alias(m.group("clk"), cfg["domain_aliases"]),
-                "domains": "+".join(sorted(doms)),
-            }
-        )
+        residue.append({"name": reg["name"], "clk": reg["clk"], "domains": "+".join(sorted(doms))})
+    cfg["_guard_hits"] = guard_hits
     return counts, residue, unparsed
+
+
+def unused_guard_entries(cfg: dict) -> list[str]:
+    """Guard entries that permitted nothing: as stale as a waiver that matches nothing."""
+    return [
+        f"{dom}: {entry['source']}"
+        for dom, entries in cfg["guarded_domains"].items()
+        for i, entry in enumerate(entries)
+        if (dom, i) not in cfg.get("_guard_hits", set())
+    ]
 
 
 def cdc_register_names(path: Path) -> dict[str, str]:
@@ -314,6 +400,7 @@ def main(argv=None) -> int:
 
     hits, unwaived = apply_waivers(residue, cfg)
     stale = [w["id"] for w in cfg["waivers"] if not hits.get(w["id"])]
+    stale += unused_guard_entries(cfg)
     risks = [w for w in cfg["waivers"] if w["kind"] == "accepted-risk" and hits.get(w["id"])]
 
     raw_bad = counts["BAD"]
