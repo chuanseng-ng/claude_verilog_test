@@ -4045,9 +4045,10 @@ It shall not read their Q nets.
 
 \begin{information}
 These requirements protect only the copy of the key in \code{crypto_accel}. They do not protect a copy of
-the key in CPU registers or in SRAM, which scan can read. They also do not close a second path. If \code{scan_en_i} is 1 and \code{scan_mode_i} is 0, the chains
-shift in functional mode. The AES state registers then contain the key XOR the message. The pin \code{scan_en_i} must be 0 in functional operation. No logic
-of this compactor enforces that rule. See \cref{cr:dec:crypto-key-observe}.
+the key in CPU registers or in SRAM, which scan can read. The scan shift in functional mode is a second path to
+such data. The scan-enable gate closes it, not this compactor: \code{scan_wipe_done_o} is 1 only in scan
+mode with the entry wipe applied. These requirements do not cover clock glitching or fault injection. See
+\cref{cr:dec:crypto-key-observe}.
 \end{information}
 
 \section{\texttt{periph/sha256\_core.sv}}\label{ds:mod:sha256-core}
