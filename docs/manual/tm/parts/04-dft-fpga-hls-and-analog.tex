@@ -4013,8 +4013,73 @@ PARALLEL=1 hands
 \code{scan_clk_i}/\code{scan_en_i}/\code{scan_in_i}/\code{scan_out_o} to
 the pins (the TAP still supplies \code{scan_mode}). The TAP
 \textbf{never gates the pin path}: with the TAP idle, or in TLR, the 1a
-pins work exactly as before. If a pin and the TAP are both in scan, the
-TAP wins \code{test_clk}/\code{scan_en} while \code{serial} is set.
+pins work exactly as before. If the TAP is in serial scan and the pin
+\code{scan_mode_i} is 1, the pins own \code{test_clk}/\code{scan_en}
+(\cref{tm:ch:dft-architecture:pin-scan-jtag}). With the pin at 0 the TAP owns
+them while \code{serial} is set.
+
+\subsection{Pin scan of the JTAG-side and held MBIST flops}\label{tm:ch:dft-architecture:pin-scan-jtag}
+
+The TAP flops, the TCK-domain flops of the MBIST crossings and the two MBIST
+holding registers are scannable in pin scan mode. Three things make this safe.
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Test clock and reset.} \code{u_tck_mux} in \code{dft_ctrl} selects
+  \code{scan_clk_i} with the pin. \code{u_trst_sync} and \code{u_tck_rm}
+  select \code{scan_rst_ni} with the pin.
+\item
+  \textbf{Pin masks.} Each control that TAP or holding state could move is
+  masked with the pin (\cref{ds:mod:dft-ctrl-pin-scan}).
+\item
+  \textbf{Lock-up latch.} In pin scan mode the launch side and the capture side
+  of the MBIST crossing get one clock through two trees. The latch in
+  \code{mbist_xing} closes while the test clock is high
+  (\cref{ds:mod:dft-lockup}). The latch gate comes from the root of the TCK
+  tree, so it closes before the FIFO storage can change. The clock tree and the
+  resizer can treat the gate net. Check it after layout.
+\end{enumerate}
+
+\textbf{Proof on the elaborated design.}
+\code{tools/dft/check_scan_clk_rst.py} evaluates the flattened netlist with the
+pin at 1 and every other input unknown. It does not sample random values, so the
+result holds for every content of the scanned flops.
+
+\begin{itemize}
+\tightlist
+\item
+  \code{--tap-clock-mux-port}: every TAP and TCK-domain flop has the pin mux in
+  its clock and in its reset.
+\item
+  \code{--pin-quiet}: the cone of a named control reaches no sequential cell.
+\item
+  \code{--pin-contained}: no scanned TAP, holding or latch state reaches a
+  clock, a latch enable, a latch data pin, an asynchronous set or reset, a
+  memory clock, a hard-macro input or an output port other than \code{tdo_o} and
+  \code{tdo_oe_o}. It can reach flip-flop data pins, which scan observes.
+\item
+  \code{--pin-lockup}: each latch is transparent with the pin at 0, closed with
+  the pin at 1 and the test clock high, and open with the test clock low.
+\end{itemize}
+
+Limits of the proof. It is a zero-delay check of logic. It does not prove timing,
+hold on the scan chains, recovery and removal between the reset of
+\code{u_sw_rst} on raw TCK and the TCK tree, or the value that the tester drives.
+
+\textbf{Exit from pin scan mode.} With \code{trst_ni} = 0 the TAP state clears.
+With \code{trst_ni} = 1, state that was scanned in stays. A scanned-in
+\code{SCAN} instruction then holds the chip in the TAP-requested scan mode, and
+the functional safe-entry sequence of that mode does not run. The tester rule in
+\cref{um:guide:pin-scan-jtag-protocol} prevents this.
+\code{scan_mode_o} stays 1 through such an exit, so the crypto state was already
+wiped (inferred from the combiner, not simulated).
+
+\textbf{Proposed hardening, not implemented.} One unscanned flag that
+\code{scan_mode_i} sets and that only \code{trst_ni} = 0 clears (with the pin at
+0), used to hold the TAP in reset. It needs no pin and does not change JTAG use
+that resets the TAP at power-up. It adds one cell that scan insertion must
+exclude.
 
 \subsection{\texorpdfstring{Clock/\allowbreak{}reset treatment and
 the declared

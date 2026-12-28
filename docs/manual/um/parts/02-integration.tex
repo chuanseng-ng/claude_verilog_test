@@ -391,3 +391,23 @@ program. Write slot B after slot A has started correctly.
 steps for the AES self-test. If the flash holds a program that does not
 work, set \code{gpio_in_i[31:20]} to \code{0x5A3}, reset the chip and use the
 UART loader.
+
+\chapter{Scan test integration}\label{um:ch:scan-test}
+
+\section{Pin scan with the JTAG-side flops on a chain}\label{um:guide:pin-scan-jtag-protocol}
+
+In pin scan mode the TAP flops and the MBIST holding registers are on scan chains. The tester must follow this sequence.
+
+\begin{procedure}
+  \item Hold \code{trst_ni} = 0, \code{tck_i} = 0 and \code{scan_clk_i} = 0.
+  \item Set \code{scan_mode_i} = 1. Change this pin only while \code{tck_i} and \code{scan_clk_i} are 0.
+  \item Give a few \code{scan_clk_i} pulses before the first pattern.
+  \item Run the patterns. Keep \code{trst_ni} = 0 for the whole session.
+  \item Set \code{tck_i} = 0 and \code{scan_clk_i} = 0. Set \code{scan_mode_i} = 0.
+  \item Release \code{trst_ni} only after the pin is 0. Then reset the TAP before you use the JTAG port.
+\end{procedure}
+
+\begin{information}
+\code{trst_ni} does not reset a TAP flop in pin scan mode. \code{scan_rst_ni} does. A release of \code{scan_mode_i} with \code{trst_ni} = 1 keeps the state that the last pattern scanned in (\cref{tm:ch:dft-architecture:pin-scan-jtag}).
+\end{information}
+

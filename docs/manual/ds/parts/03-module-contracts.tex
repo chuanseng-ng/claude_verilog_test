@@ -1963,6 +1963,23 @@ Lint target: verilator -Wall -Wno-IMPORTSTAR 0 errors 0 warnings.
 
 \end{relocated}
 
+\subsection{Pin scan mode}\label{ds:mod:dft-ctrl-pin-scan}
+
+This subsection is newer than the text above. Where they differ, this subsection applies.
+
+Pin scan mode is \code{scan_mode_i} = 1. The TAP-requested scan mode is \code{IR} = \code{SCAN} with the pin at 0.
+
+\begin{itemize}
+  \item In pin scan mode the TCK domain (the TAP and the TCK side of the MBIST crossings) runs on \code{scan_clk_i} and resets from \code{scan_rst_ni}. \code{u_tck_mux} drives that clock to \code{tck_dft_o}. Its select is the pin, not \code{scan_mode_o}.
+  \item In pin scan mode no TAP flop and no MBIST holding flop can move a control. \code{scan_en_o}, \code{scan_rst_no} and \code{mbist_rst_tck_n_o} are the pin values. \code{mbist_force_o}, the enable of \code{u_tck_cg} and the select of \code{u_clk_sw} are 0. The test inputs of the CPU macro (\code{cpu_run_o}, \code{cpu_cfg_o}) are 0.
+  \item In pin scan mode the pins own \code{test_clk_o} and \code{scan_en_o}, also when the TAP holds a serial scan instruction.
+  \item With the pin at 0 the function is as before, including the TAP-requested scan mode.
+  \item \code{u_sw_rst} and \code{u_clk_sw} stay on \code{tck_i} and are not scanned. They are in the clock and reset path.
+  \item The scan enable of the new scan flops is \code{dft_scan_en}, which \code{soc_top} holds at 0 until the crypto wipe is done.
+\end{itemize}
+
+The tester sequence is in \cref{um:guide:pin-scan-jtag-protocol}.
+
 \section{\texttt{soc/dft/dft\_ctrl\_ports.sv}}\label{ds:mod:dft-ctrl-ports}
 
 This section holds contract text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
@@ -1998,6 +2015,20 @@ Lint target: verilator -Wall -Wno-IMPORTSTAR 0 errors 0 warnings.
 \end{textblock}
 
 \end{relocated}
+
+\section{\texttt{soc/dft/dft\_lockup.sv}}\label{ds:mod:dft-lockup}
+
+A lock-up latch for a data path from the TCK domain to a functional clock. \code{q_o} follows \code{d_i} while the latch is open. The latch is closed only while \code{pin_scan_i} and \code{clk_i} are both 1.
+
+\begin{itemize}
+  \item With \code{pin_scan_i} = 0 the latch is always open. The module has no function.
+  \item With \code{pin_scan_i} = 1 the capture side takes, on a rising edge, the value that \code{d_i} had while \code{clk_i} was low.
+  \item \code{clk_i} is the launch clock of the data, after the test-clock mux. \code{pin_scan_i} changes only while \code{clk_i} is low.
+  \item The high time of \code{clk_i} must be longer than the skew of the capture clock tree against \code{clk_i}.
+  \item With \code{USE_SKY130_CLKCELLS} each bit is one \code{sky130_fd_sc_hd__dlxtp_1}. Else it is an \code{always_latch}.
+\end{itemize}
+
+\code{mbist_xing} puts one instance between the FIFO read data and its holding register.
 
 \section{\texttt{soc/dft/dft\_rst\_mux.sv}}\label{ds:mod:dft-rst-mux}
 

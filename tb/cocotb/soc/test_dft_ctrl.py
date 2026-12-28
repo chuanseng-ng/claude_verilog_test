@@ -22,9 +22,6 @@ margin, asserted). Limitation: scan_clk_i parked HIGH blocks the switch and reco
 Also: the pin clock passes edge for edge with the TAP idle, serial <-> parallel 3 times with
 scan_clk_i running, serial -> parallel with the pin clock stopped, and TRST_N in the middle of a
 scan pulse (pulses may merge, never shorten).
-Pin scan mode: with every TAP control active and scan_mode_i = 1 the pins own every control, the TAP
-runs on scan_clk_i and scan_rst_ni, and the two exits from pin scan are characterised (trst_ni = 0
-clears the TAP, trst_ni = 1 keeps a scanned-in TAP scan mode).
 Run: make -C tb/cocotb/soc dft_ctrl
 Doc: tm:suite:soc-test-dft-ctrl
 """

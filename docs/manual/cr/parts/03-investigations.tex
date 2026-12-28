@@ -3678,3 +3678,15 @@ ASAP7 CPU harden, sensing trial, measured, one run, result not adopted. Configur
 Change, owner decision. The seven ports are added to the W edge of \code{pnr/asap7/cpu/pin_order.cfg}, in the form that passed the trial. The ASAP7 macro views are not changed. Bead \bead{j41m.13} stays open for the re-harden.
 
 \end{record}
+
+\section{Pin scan of the JTAG-side and held MBIST flops}\label{cr:status:pin-scan-jtag}
+
+\begin{record}
+
+Date 2026-12-28. Owner-approved change. The TAP flops, the TCK-domain flops of the MBIST crossings and the MBIST holding registers were not scannable, which left their logic outside the scan patterns. They now run on \code{scan_clk_i} in pin scan mode. No pin was added. The CPU macro and the crypto RTL did not change.
+
+Two statements of the design proposal did not hold. It said that the existing \code{dft_ctrl} tests pass unchanged; four of them assumed that the TAP clock is \code{tck_i} with the pin at 1, or that a serial TAP scan wins over the pins, and they were changed. It said that 56 holding flops need a latch; the netlist has 58 latch bits, 29 in each domain.
+
+Measured, one run on one host. Before the change, the four new \code{dft_ctrl} tests and the six new \code{mbist_tap} tests failed. The structural check on the changed SoC netlist, Sky130 arm: 11 quiet nets, 384 source cells against 2118 sink bits, 58 latch bits, no violation; ASAP7 arm: 328 source cells against 4175 sink bits, no violation. Equivalence with the pin at 0, old against new, was proven for \code{dft_ctrl} with \code{jtag_tap} (789 cells, the inputs of the unchanged clock switch compared), \code{mbist_xing} (428 cells) and \code{soc_mbist} (3717 cells). A first attempt that black-boxed the clock switch also proved a broken select, because the black box hid its inputs; the stand-in module replaced it.
+
+\end{record}

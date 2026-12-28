@@ -10,9 +10,6 @@ Three unrelated clocks: TCK, core, CPU; every test runs at several ratios (suffi
 The tester sequence is the documented one (Doc: tm:ch:dft-architecture 16.5): MBIST_CTRL write, idle, poll
 MBIST_STATUS, read the per-memory record by rewriting rd_sel, MBIST_CTRL write with run = 0.
 
-Pin scan mode (scan_mode_i = 1): the CPU macro's run/cfg inputs and the clock-gate force are 0, and the
-lock-up latch keeps the holding registers on the old word while the scan clock is high.
-
 What is proven (each also checked against mbist_golden.py, the independent golden model):
   * no fault: both domains done, no failure, bist_en visible; run = 0 clears it again;
   * a fault in ONE memory of each domain: only that memory's go/no-go bit fails, the record read through the

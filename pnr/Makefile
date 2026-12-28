@@ -805,7 +805,7 @@ sky130-soc-sv2v:
 	@echo "  GPU cells (should be 0): $$(grep -c 'gpu_top\b' $(SKY130_SOC_SV2V_OUT) || echo 0)"
 
 # Pin scan mode: the TAP, the MBIST TCK side and the MBIST holding registers hold scanned data. The pin rules below
-# prove that this data moves no control. Doc: tm:ch:dft-architecture, um:dft:sec-pin-scan-jtag-protocol
+# prove that this data moves no control. Doc: tm:ch:dft-architecture, um:guide:pin-scan-jtag-protocol
 DFT_TAP_CHECK_ARGS := --tap-prefix u_dft_ctrl.u_tap --tap-prefix u_dft_ctrl.u_tck_cg \
 	--tap-prefix u_dft_ctrl.u_clk_sw --tap-prefix u_dft_ctrl.u_sw_rst --tap-prefix u_dft_ctrl.u_tck_rm \
 	--tap-alt-clock scan_clk_i \
