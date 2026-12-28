@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-28T22:40:00+08:00",
+  "updated_at": "2026-12-28T23:00:00+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2394,6 +2394,18 @@
       "retry_strategy": "refine",
       "suggested_next_step": "escalate",
       "reason": "Scoped local run to CTS, no harden: 56 lock-up latch D pins fail hold and their gate net exceeds max slew before post-CTS repair; signoff not attempted. Missing Loop-Back row for a post-CTS finding in a scoped step; confirm at the harden.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T23:00:00+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "timing_optimization",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "Local run to CTS plus hold repair, no harden: slew and cap clean and latch D hold met after the fixes; one ungated-to-gated CPU scan hop still fails hold (-1.44 ns scan view). No Loop-Back row covers a scoped run; check at the harden.",
       "constraint_ref": null
     }
   ],
