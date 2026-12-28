@@ -19,7 +19,8 @@ I1 and I2, and any inputs, the next state has I1 and I2. I1 contains P1 (obs_q e
   P2  no open gate and no shift  ->  the next obs_q is 0
   P3  scan_mode_i = 1 and wipe done  ->  every scannable flop and every output is equal
 Negative controls unroll the same transition from a shared arbitrary state that starts in reset and
-functional mode, and must find a trace with a different obs_q.
+functional mode, and must find a trace with a different obs_q. The nc_induct_* controls run on the
+induction miter itself, so a harness that proves nothing (contradictory assumptions, say) fails.
 
 usage: prove.py [--work DIR] [--only NAME[,NAME...]] [--engine sat|smt] [--jobs N]
   smt (default) = yosys-smtbmc with bitwuzla; sat = yosys built-in MiniSAT (independent second
@@ -73,6 +74,10 @@ CLASSES = ("ctl", "sec", "key", "rk", "sync", "obs")
 SECRET = ("key", "rk", "sec")
 BMC_STEPS = 12
 KEY_CLR = "if (!rst_n || wipe_w) key_d = 128'h0;"
+
+OLD_WIPE_GATE = (
+    "assign obs_en_w = ~((scan_mode_i ^ scan_prev_q) | (scan_s1_q ^ scan_prev_q) | wipe_w);"
+)
 
 # Every reader of scan_mode_i gets its OWN free value per bit (a change of the pin at a clock edge,
 # seen differently by different gates): g_i[127:0] key mask, [255:128] round-key mask, [287:256]
@@ -135,7 +140,8 @@ VARIANTS = {
         "FAIL",
     ),
     "nc_no_wipe_gate": (16, [(CA, GATE, "assign obs_en_w = scan_mode_i;")], (), "FAIL"),
-    "nc_no_scan_gate": (16, [(CA, GATE, "assign obs_en_w = scan_wipe_done_o;")], (), "FAIL"),
+    # The wipe condition alone ("mode and detector flops agree"): it also opens in functional mode.
+    "nc_no_scan_gate": (16, [(CA, GATE, OLD_WIPE_GATE)], (), "FAIL"),
     "nc_no_gate_at_all": (16, [(CA, GATE, "assign obs_en_w = 1'b1;")], (), "FAIL"),
     "nc_q_tap_gated": (16, Q_TAP, (), "PASS"),
     "nc_q_tap_no_wipe_gate": (
@@ -163,7 +169,39 @@ VARIANTS = {
         ("same_bus",),
         "PASS",
     ),
+    # Controls on the induction miter. Each keeps one assertion, which must fail. "vacuity" asserts
+    # false: it fails only if the assumptions of the step can be satisfied.
+    "nc_induct_vacuity": (16, [], ("induct:vacuity",), "FAIL"),
+    "nc_induct_no_gate": (
+        16,
+        [(CA, GATE, "assign obs_en_w = 1'b1;")],
+        ("induct:p1_obs",),
+        "FAIL",
+    ),
+    "nc_induct_bus_data": (
+        16,
+        [(CA, SEL, "assign key_bus_sel_w = 1'b1;")],
+        ("induct:p1_obs",),
+        "FAIL",
+    ),
+    "nc_induct_byte_not_wiped": (
+        16,
+        [
+            (
+                CA,
+                KEY_CLR,
+                "if (!rst_n) key_d = 128'h0; else if (wipe_w) key_d = {120'h0, key_q[7:0]};",
+            )
+        ],
+        ("induct:i2_clean",),
+        "FAIL",
+    ),
 }
+
+
+def induct_target(opts: tuple[str, ...]) -> str | None:
+    """The single assertion of a control on the induction miter, else None."""
+    return next((o.split(":", 1)[1] for o in opts if o.startswith("induct:")), None)
 
 
 def is_secret_data(net: str) -> bool:
@@ -359,6 +397,14 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
                     f"  p3_scan: assert (!({wiped}) || (s0_sec == b0_sec && {outs}));",
                 ]
             body.append("end")
+            target = induct_target(opts)
+            if target:
+                first = body.index("always @* begin")
+                asserts = [ln for ln in body[first:] if ln.startswith(f"  {target}:")]
+                if target == "vacuity":
+                    asserts = ["  vacuity: assert (1'b0);"]
+                assert len(asserts) == 1, f"no single assertion {target}"
+                body[first:] = ["always @* begin", *asserts, "end"]
         else:
             body.append(f"always @* p1_obs{t}: assert ({obs_now});")
             if t == 0:
@@ -405,7 +451,8 @@ def variant(name: str, work: Path, engine: str) -> tuple[str, str, str]:
     w["si"] = w["ctl"] + w["sec"] + w["obs"]
     (out / "cut.json").write_text(json.dumps(js))
     (out / "flops.json").write_text(json.dumps(labels, indent=1))
-    induct = expect == "PASS"
+    target = induct_target(opts)
+    induct = expect == "PASS" or target is not None
     steps = 0 if induct else BMC_STEPS
     (out / "miter.sv").write_text(miter(w, opts, steps))
     build = (
@@ -442,6 +489,8 @@ def variant(name: str, work: Path, engine: str) -> tuple[str, str, str]:
         )
     counts = " ".join(f"{k}={len(v)}" for k, v in labels.items())
     failed = sorted(set(re.findall(r"Assert failed in miter: (\S+)", log)))
+    if target and got == "FAIL" and failed != [target]:
+        got = "ERROR"
     how = "induction" if induct else f"unrolled {steps} steps"
     return (
         name,
