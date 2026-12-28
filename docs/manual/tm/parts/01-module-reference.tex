@@ -1759,6 +1759,45 @@ state that scan must not leave live either.
 
 \end{relocated}
 
+\subsection{Key observe compactor and its proof}\label{tm:mod:crypto-key-observe}
+
+The requirements are in \cref{ds:dec:crypto-key-observe}.
+
+\textbf{Structure.} \code{crypto_obs_tap} (kept hierarchy) sits between the D logic and the flops of
+\code{key_q} and \code{rk_q}. \code{obs_q[j]} takes one bit of each 32-bit word of both registers, at a
+rotation that differs per word. The observe flops are ordinary scan cells on the normal wipe-gated scan
+enable. Their names do not match the scan exclusion expression.
+
+\textbf{Proof.} \code{tools/verif/keyobs_proof/prove.py} converts the RTL with sv2v, flattens it with
+Yosys, cuts every flop and solves one step of an induction on two copies with bitwuzla. The copies start
+in the same arbitrary state. The data of every KEY write can differ. The invariant has two parts. All flops except \code{key_q}, \code{rk_q}, the AES state and DOUT are
+equal. If the edge detector reads all ones, these flops are equal too. The script proves both S-box
+widths. In one more variant, the first synchroniser flop samples any value. In a further variant, every
+gate that reads \code{scan_mode_i} sees its own free value. A negative control unrolls the design from
+reset and must find a counterexample. The controls named \code{nc_induct_*} run on the induction step
+itself and keep one assertion that must fail. One of them asserts false, so contradictory assumptions
+cannot give an empty pass.
+
+\textbf{Assumptions.}
+\begin{itemize}
+\tightlist
+\item The model has one clock edge per step and two-valued logic. The only model of metastability is a free sample in the first synchroniser flop.
+\item The netlist has the logic of the RTL. The proof does not run on a gate netlist.
+\item The attacker changes the flops of this module only through the listed scan flops. The five
+  registers \code{key_q}, \code{rk_q}, \code{scan_s1_q}, \code{scan_s2_q} and \code{scan_prev_q}
+  (259 flops) are not in a chain.
+\end{itemize}
+
+\textbf{What enforces the exclusion.} The Sky130 SoC configuration \code{pnr/sky130/soc/config_rccal.json}
+enforces it. \code{CVT_SCAN_EXCLUDE_QNET_REGEX} keeps the 259 flops out of the chains, and the scan step
+stops if the number of excluded flops differs from \code{CVT_SCAN_EXPECT_QNET_EXCLUDED}. No Makefile and
+no CI job calls \code{tools/dft/check_scan_exclusions.py}. A manual run on a scan netlist needs these
+arguments, because the defaults cover only the key registers:
+
+\begin{textblock}
+--expect 259 --regex 'u_crypto\.(g_aes\.u_aes\.rk_q|key_q|scan_(s1|s2|prev)_q)'
+\end{textblock}
+
 \section{\texttt{periph/sha256\_core.sv}}\label{tm:mod:sha256-core}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

@@ -10380,6 +10380,13 @@ RTL file must regenerate the model, and a failing suite in a SHARED directory mu
 the run.  A separate job so it overlaps the regression instead of lengthening it.
 \end{textblock}
 
+\subsection{PASS\_FLOOR 1206}
+
+1206 = 1204 (the figure above) + 2 (\code{soc_scan_en_gate} has 14 tests and had 12:
+\code{test_functional_mode_is_a_pass_through} became \code{test_functional_mode_ignores_scan_en_tap_idle},
+\code{test_functional_mode_ignores_scan_en_tap_active} and \code{test_scan_mode_toggles_with_scan_en_held}). The
+suite passes in a local run; the sum over all shards was not measured before CI.
+
 \end{record}
 
 \subsection{PASS\_FLOOR 1183}
@@ -10405,6 +10412,12 @@ the same number, and no record names a test that depends on the host. The floor 
 \code{t_pin_scan_lockup_holds_old_word} and \code{t_pin_scan_lockup_opens_while_clock_low}, three builds each). One
 \code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all shards
 was not measured before CI.
+
+\subsection{PASS\_FLOOR 1209}
+
+The floor follows the three tests of the key observe compactor in the \code{crypto} suite, on top of the
+floor of the scan-enable change: 1209 = 1206 + 3. The \code{crypto} suite has 56 tests (53 before the
+change). The full \code{soc_all_ci} count of the merged tree was not measured there.
 
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 

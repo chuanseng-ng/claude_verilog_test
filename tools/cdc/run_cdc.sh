@@ -65,6 +65,9 @@ echo "== [1/3] sv2v: SystemVerilog -> Verilog-2005 =="
 sv2v "${INC_FLAGS[@]}" "--top=$CDC_TOP" "${FILES[@]}" > "$CDC_CACHE/${CDC_TOP}_flat.v"
 
 echo "== [2/3] yosys: elaborate + flatten -> JSON =="
+# cdc_snitch reads one module. The DFT observe taps carry keep_hierarchy for synthesis, so drop it here.
+# It is removed from the text: yosys reads the attribute again when it derives a parameterised module.
+sed -i 's/(\* keep_hierarchy \*) module/module/' "$CDC_CACHE/${CDC_TOP}_flat.v"
 # The analysis netlist is the functional view: the ports in cdc_config.yml `functional_ties` are held at their
 # functional value, so a path that exists only in a test mode is not in the netlist.
 TIES="$(python3 "$SCRIPT_DIR/cdc_gate.py" --yosys-ties "$CDC_TOP" -c "$CDC_CONFIG")"

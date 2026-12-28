@@ -12,7 +12,7 @@
 // Parameters: ADDR_W (APB address width, default 12), EN_AES, EN_SHA (0 drops the core),
 //   SBOX_PARALLEL (16 or 4, used when EN_AES = 1).
 // Clocks and resets: clk is the only clock. rst_n is active low and synchronous. Reset clears the key shadow.
-//   scan_mode_i is quasi-static. scan_wipe_done_o is 0 from a scan_mode_i change until the wipe is applied.
+//   scan_mode_i is quasi-static. scan_wipe_done_o is 1 only in scan mode with the entry wipe applied.
 // Caller rules:
 //   - Write the mode and SHA_CONT first, and START in a later transfer. A write that carries START runs the old mode and SHA_CONT.
 //   - SHA_CONT = 0 starts from the FIPS 180-4 H0. SHA_CONT = 1 continues from DIGEST. Software does padding and the block loop.
@@ -29,11 +29,13 @@
 //   - This block is NOT production cryptography. It has no side-channel or fault-injection hardening and no certification.
 //   - Any bus master can write and use the key and read the results. Treat the block as an unprotected shared oracle.
 //   - Residual state (key, message, DOUT, DIGEST, IV) persists between users.
-//   - The scan wipe takes 3 clk edges after a scan_mode_i change. soc_top gates scan_en with scan_wipe_done_o.
-//     Before the first edge, scan_out shows the Q of each chain's last flop.
+//   - The scan wipe takes 3 clk edges after a scan_mode_i change. soc_top gates scan_en with scan_wipe_done_o,
+//     so scan_en has no effect in functional mode.
 //   - The wipe does not clear CTRL, done or key_write_rejected. During it a START takes the illegal path, an operation
 //     in flight ends with done and no data, and KEY and DIN writes are dropped.
 //   - Treat any debug or scan path that observes flop state as key access.
+//   - obs_q folds the D nets of key_q and rk_q into scan flops and loads 0 outside wiped scan mode. pwdata
+//     reaches key_q only in settled functional mode; in scan mode a KEY write stores the newest DIN word.
 // Full contract: ds:mod:crypto-accel
 // Doc: ds:mod:crypto-accel, tm:mod:crypto-accel
 
@@ -53,7 +55,7 @@ module crypto_accel
     // Tie it to 1'b0 where there is no scan-aware parent. See ds:mod:crypto-accel.
     input  logic scan_mode_i,
 
-    // scan_wipe_done_o is 0 from a scan_mode_i change until the wipe is applied. Leave it open
+    // scan_wipe_done_o is 1 only while scan_mode_i = 1 and the entry wipe is applied. Leave it open
     // where there is no scan-aware parent. soc_top ANDs the scan enable with it.
     // See ds:mod:crypto-accel.
     output logic scan_wipe_done_o,
@@ -337,9 +339,10 @@ module crypto_accel
     logic wipe_w;   // one cycle per scan_mode_i edge (entry and exit); clears all key/data state
     assign wipe_w = scan_s2_q ^ scan_prev_q;
 
-    // scan_wipe_done_o is 0 from a scan_mode_i change until the edge that loads scan_prev_q.
-    // That edge also applies the wipe_w clears. It is a constant 1 after 3 clk edges of a steady scan_mode_i.
-    assign scan_wipe_done_o = ~((scan_mode_i ^ scan_prev_q) | (scan_s1_q ^ scan_prev_q) | wipe_w);
+    // Permission to shift: the edge that loads scan_prev_q with 1 also applies the entry wipe_w clears.
+    // It must stay one AND of the port and the three flops. scan_mode_i = 0 holds it low in functional mode and
+    // on exit. A flop at 0 holds it low when scan_mode_i rises, so no input change can pulse it.
+    assign scan_wipe_done_o = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;
 
     logic op_legal_w;
     assign op_legal_w = (((mode_w == 2'd0) || (mode_w == 2'd1)) && EN_AES && key_valid_w)
@@ -417,13 +420,10 @@ module crypto_accel
 
     always_ff @(posedge clk) begin
         if (!rst_n || wipe_w) begin
-            key_q       <= 128'h0;
             key_seen_q  <= 4'h0;
         end else begin
             for (int unsigned i = 0; i < 4; i++) begin
                 if (key_accept_w[i]) begin
-                    key_q[32*(3-i) +: 32] <= (key_q[32*(3-i) +: 32] & ~strb_mask_w)
-                                           | (pwdata & strb_mask_w);
                     key_seen_q[i]         <= 1'b1;
                 end
             end
@@ -443,12 +443,43 @@ module crypto_accel
     end
 
     // =========================================================================
+    // Key data path. pwdata reaches key_q only when scan_mode_i and the whole edge detector are 0,
+    // which is settled functional mode. Otherwise a KEY write stores the newest DIN word, which is
+    // scanned state. So obs_q never sees data from the bus, whatever the bus carries in scan mode.
+    // A write that this redirects just after a scan exit is cleared by the exit wipe.
+    // =========================================================================
+    logic        key_bus_sel_w;
+    logic [31:0] key_wdata_w;
+    assign key_bus_sel_w = ~(scan_mode_i | scan_s1_q | scan_s2_q | scan_prev_q);
+    assign key_wdata_w   = (pwdata & {32{key_bus_sel_w}}) | (msg_q[31:0] & {32{~key_bus_sel_w}});
+
+    logic [127:0] key_d, key_tap_w;
+    always_comb begin
+        key_d = key_q;
+        for (int unsigned i = 0; i < 4; i++) begin
+            if (key_accept_w[i]) begin
+                key_d[32*(3-i) +: 32] = (key_q[32*(3-i) +: 32] & ~strb_mask_w)
+                                      | (key_wdata_w & strb_mask_w);
+            end
+        end
+        if (!rst_n || wipe_w) key_d = 128'h0;
+    end
+
+    crypto_obs_tap #(.N(128)) u_key_tap (
+        .d_i (key_d),
+        .d_o (key_tap_w)
+    );
+
+    always_ff @(posedge clk) key_q <= key_tap_w;
+
+    // =========================================================================
     // Core connections
     // =========================================================================
     /* verilator lint_off UNUSEDSIGNAL */
     logic         aes_busy_w, sha_busy_w;   // the wrapper FSM keeps its own busy; kept for symmetry
     /* verilator lint_on  UNUSEDSIGNAL */
     logic [127:0] aes_dout_w;
+    logic [127:0] rk_d_w;       // D nets of the AES round key, for the observe compactor
     logic [255:0] sha_h_o_w;
 
     logic [127:0] iv_block_w;
@@ -481,12 +512,14 @@ module crypto_accel
             .block_i    (aes_block_w),
             .busy_o     (aes_busy_w),
             .done_set_o (aes_done_set_w),
-            .dout_o     (aes_dout_w)
+            .dout_o     (aes_dout_w),
+            .rk_d_o     (rk_d_w)
         );
     end else begin : g_no_aes
         assign aes_busy_w     = 1'b0;
         assign aes_done_set_w = 1'b0;
         assign aes_dout_w     = '0;
+        assign rk_d_w         = '0;
     end
 
     if (EN_SHA) begin : g_sha
@@ -505,6 +538,29 @@ module crypto_accel
         assign sha_busy_w     = 1'b0;
         assign sha_done_set_w = 1'b0;
         assign sha_h_o_w      = '0;
+    end
+
+    // =========================================================================
+    // DFT observe-only compactor on the D nets of the unscanned key_q and rk_q flops. obs_q is an
+    // ordinary scan flop and drives nothing. obs_en_w equals scan_mode_i & scan_wipe_done_o, written
+    // as an AND of flop outputs and the pin, so that it cannot glitch high while functional.
+    // Each observe flop takes one bit of every 32-bit word, at a rotation that differs per word: the
+    // key schedule repeats one S-box result in all four words, and equal bit positions would cancel.
+    // =========================================================================
+    logic obs_en_w;
+    assign obs_en_w = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;
+
+    /* verilator lint_off UNUSEDSIGNAL */
+    (* keep *) logic [31:0] obs_q;
+    /* verilator lint_on  UNUSEDSIGNAL */
+
+    for (genvar j = 0; j < 32; j++) begin : g_obs
+        always_ff @(posedge clk) begin
+            obs_q[j] <= obs_en_w & (key_tap_w[      (j + 32 -  4) % 32] ^ key_tap_w[32 + (j + 32 - 13) % 32]
+                                  ^ key_tap_w[64 + (j + 32 - 22) % 32] ^ key_tap_w[96 + (j + 32 - 31) % 32]
+                                  ^ rk_d_w[         (j + 32 -  0) % 32] ^ rk_d_w[32 + (j + 32 -  9) % 32]
+                                  ^ rk_d_w[   64 + (j + 32 - 18) % 32] ^ rk_d_w[96 + (j + 32 - 27) % 32]);
+        end
     end
 
     // =========================================================================
