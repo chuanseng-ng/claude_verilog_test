@@ -3197,17 +3197,10 @@ instead of the cleared value. Labels: \textbf{{[}R{]}} read from source,
 \item
   \code{crypto_accel} has a new output \code{scan_wipe_done_o}
   (\src{rtl/periph/crypto_accel.sv}):
-  \texttt{\textasciitilde{}((scan\_\allowbreak{}mode\_\allowbreak{}i\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q)\ |\ (scan\_\allowbreak{}s1\_\allowbreak{}q\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q)\ |\ wipe\_\allowbreak{}w)}
-  with
-  \texttt{wipe\_\allowbreak{}w\ =\allowbreak{}\ scan\_\allowbreak{}s2\_\allowbreak{}q\ \textasciicircum{}\ scan\_\allowbreak{}prev\_\allowbreak{}q}.
-  It is 0 from the moment \code{scan_mode_i} differs from the settled
-  value (the raw level is in the term, so it falls before any clock
-  edge), stays 0 while the change walks
-  \texttt{s1\ -\allowbreak{}>\ s2\ -\allowbreak{}>\ prev}, and rises
-  just after edge 3, the same edge at which the \code{wipe_w}-qualified
-  clears take effect. In functional mode it is a constant 1. It also
-  drops for 3 \code{core_clk} edges after scan \textbf{exit} (the exit
-  wipe), when \code{scan_en} is 0 anyway.
+  \code{scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q}. It is 1 only
+  in scan mode. It rises just after edge 3 of a scan entry, the same edge
+  at which the \code{wipe_w}-qualified clears take effect. It falls with no
+  clock edge when \code{scan_mode_i} falls. In functional mode it is 0.
 \item
   \code{soc_top} (\src{rtl/soc/soc_top.sv}, next to the
   \code{dft_scan_en} declaration):
@@ -3221,11 +3214,22 @@ instead of the cleared value. Labels: \textbf{{[}R{]}} read from source,
   covers pin mode and TAP-serial mode alike, because it sits after the
   \code{dft_ctrl} combiner.
 \item
-  Functional mode: \code{dft_scan_en} equals \code{dft_scan_en_req} once
-  \code{scan_mode} has been 0 for 3 \code{core_clk} edges (the three
-  edge-detect flops are unreset and track the level through reset).
-  \code{scan_en} is 0 in functional mode, so the net stays 0.
+  Functional mode: \code{dft_scan_en} is 0, whatever \code{scan_en_i} and
+  the TAP do. The CPU macro\textquotesingle s \code{scan_en_i} takes the
+  same net, so it is covered. The inserted \code{scan_out_o} AND gates take
+  \code{crypto_wipe_done}, so the six fabric chain ends also read 0.
 \end{itemize}
+
+\paragraph{Scan enable only in scan mode.}\label{tm:dec:scan-en-scan-mode}
+The earlier gate was 1 in functional mode, so \code{scan_en_i} at 1 shifted the chains on the functional clocks with no wipe. The mode term is at the output of \code{crypto_accel}, not in \code{dft_ctrl} or beside the AND in \code{soc_top}, for two reasons. The one net \code{crypto_wipe_done} gates the shift enable and the \code{scan_out_o} AND gates of the insertion step, so one change closes both. The synchronised term that the hazard analysis needs is the flop \code{scan_prev_q}, which is already off the chains.
+
+Hazard analysis of the AND of \code{scan_mode}, \code{s1}, \code{s2} and \code{prev}:
+\begin{itemize}
+\item Scan entry with \code{scan_en_i} already 1: the three flops are 0 until clock edges arrive, so the output cannot move when \code{scan_mode} rises. It rises once, after edge 3, when the last flop has loaded.
+\item Scan exit: \code{scan_mode} at 0 holds the output at 0 while the flops change in any order. This matters for the \code{cpu_core_clk} chain, whose clock is not related to \code{core_clk} in functional mode.
+\item Scanned contents: the enable has no scanned flop in its cone except the TAP decode flops behind \code{scan_mode}. The three edge-detect flops are not on a chain.
+\end{itemize}
+A form that looks at \code{prev} only through an XOR, as the earlier one did, has no such held-low input, and a mode term added outside it would pulse on entry until the XOR path had settled.
 
 \textbf{CDC / clocking rationale {[}R, A{]}.} No synchroniser was added,
 deliberately.
