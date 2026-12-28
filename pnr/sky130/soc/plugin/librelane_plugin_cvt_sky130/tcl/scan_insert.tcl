@@ -52,6 +52,7 @@ set jtag_class [env_or CVT_SCAN_JTAG_SPLICE_CLASS {}]
 set jtag_port  [env_or CVT_SCAN_JTAG_SEL_PORT {}]
 set mux_cell   [env_or CVT_SCAN_JTAG_MUX_CELL sky130_fd_sc_hd__mux2_2]
 set se_cell    [env_or CVT_SCAN_JTAG_SE_CELL sky130_fd_sc_hd__and2_2]
+set se_fanout  [env_or CVT_SCAN_JTAG_SE_FANOUT 32]
 if {$jtag_rx ne ""} {
     if {$jtag_class eq "" || $jtag_port eq ""} {
         puts "CVT-SCAN-ERROR: CVT_SCAN_JTAG_CLKROOT_RX needs CVT_SCAN_JTAG_SPLICE_CLASS and CVT_SCAN_JTAG_SEL_PORT"
@@ -557,15 +558,24 @@ rpt scan_enable_net $en_net_nm
 rpt scan_enable_new_sinks $n_sce
 
 # JTAG flops shift only when the select port is 1: their SE is the AND of the scan enable and the port.
+# The AND output is constant in the functional timing view, so the resizer never buffers it. Use one AND per
+# CVT_SCAN_JTAG_SE_FANOUT flops to bound its load; flops with near names (same block) share a gate.
 if {$jtag_rx ne ""} {
-    set jse_net [odb::dbNet_create $block u_cvt_jtag_scan_en]
-    set ai [odb::dbInst_create $block $se_master u_cvt_jtag_se]
-    [$ai findITerm A] connect $en_net
-    [$ai findITerm B] connect $sel_net
-    [$ai findITerm X] connect $jse_net
+    set keyed {}
+    foreach f [concat $jtag_fall $jtag_rise] { lappend keyed [list [[pin_net $f Q] getName] $f] }
+    set jse_names {}
     set n_moved 0
-    foreach f [concat $jtag_fall $jtag_rise] {
-        set it [$f findITerm SCE]
+    foreach pair [lsort -index 0 $keyed] {
+        if {$n_moved % $se_fanout == 0} {
+            set g [llength $jse_names]
+            set jse_net [odb::dbNet_create $block u_cvt_jtag_scan_en_$g]
+            set ai [odb::dbInst_create $block $se_master u_cvt_jtag_se_$g]
+            [$ai findITerm A] connect $en_net
+            [$ai findITerm B] connect $sel_net
+            [$ai findITerm X] connect $jse_net
+            lappend jse_names [$jse_net getName]
+        }
+        set it [[lindex $pair 1] findITerm SCE]
         $it disconnect
         $it connect $jse_net
         incr n_moved
@@ -576,10 +586,9 @@ if {$jtag_rx ne ""} {
         if {![is_scan_flop [[$inst getMaster] getName]]} continue
         lassign [jtag_clock $inst $jtag_rx] jt falling
         incr n_jtag_all $jt
-        set want [expr {$jt ? [$jse_net getName] : [$en_net getName]}]
         set have [[pin_net $inst SCE] getName]
-        if {$have ne $want} {
-            puts "CVT-SCAN-ERROR: SE of [$inst getName] is on $have, expected $want"
+        if {$jt ? [lsearch -exact $jse_names $have] < 0 : $have ne [$en_net getName]} {
+            puts "CVT-SCAN-ERROR: SE of [$inst getName] is on $have, JTAG flop: $jt"
             exit 2
         }
     }
@@ -588,7 +597,7 @@ if {$jtag_rx ne ""} {
         exit 2
     }
     rpt jtag_flops $n_moved
-    rpt jtag_scan_enable_net [$jse_net getName]
+    rpt jtag_scan_enable_gates [llength $jse_names]
 }
 
 # ---------------------------------------------------------------- census after

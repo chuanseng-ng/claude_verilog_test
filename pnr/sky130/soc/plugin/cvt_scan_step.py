@@ -110,6 +110,7 @@ SCAN_VARS = [
     ),
     Variable("CVT_SCAN_JTAG_MUX_CELL", str, "2:1 mux master of the two bypass muxes.", default="sky130_fd_sc_hd__mux2_2"),
     Variable("CVT_SCAN_JTAG_SE_CELL", str, "AND2 master of the JTAG scan enable.", default="sky130_fd_sc_hd__and2_2"),
+    Variable("CVT_SCAN_JTAG_SE_FANOUT", int, "JTAG scan flops per enable AND2. The resizer does not buffer its output.", default=32),
     Variable(
         "CVT_SCAN_PORT_ORDER",
         List[str],
@@ -271,6 +272,7 @@ class CVTScanInsert(Step):
             CVT_SCAN_JTAG_SEL_PORT=cfg["CVT_SCAN_JTAG_SEL_PORT"] or "",
             CVT_SCAN_JTAG_MUX_CELL=cfg["CVT_SCAN_JTAG_MUX_CELL"],
             CVT_SCAN_JTAG_SE_CELL=cfg["CVT_SCAN_JTAG_SE_CELL"],
+            CVT_SCAN_JTAG_SE_FANOUT=str(cfg["CVT_SCAN_JTAG_SE_FANOUT"]),
         )
         result = self.run_subprocess([self._binary(), "-no_splash", "-exit", _TCL], env=env, check=False)
         if result["returncode"] != 0 or not os.path.isfile(nl_out) or not os.path.isfile(report):

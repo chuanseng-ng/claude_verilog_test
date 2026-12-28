@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -139,6 +140,7 @@ def _insert(tmp_path: Path, netlist: str, **extra):
         CVT_SCAN_JTAG_CLKROOT_RX=r"u_dft_ctrl\.u_tck_mux\.",
         CVT_SCAN_JTAG_SPLICE_CLASS="^cpu_clk_i$",
         CVT_SCAN_JTAG_SEL_PORT="scan_mode_i",
+        CVT_SCAN_JTAG_SE_FANOUT="2",
     )
     env.update(extra)
     r = subprocess.run(
@@ -220,8 +222,12 @@ def test_splice_report_and_structure(inserted):
     for line in (f"jtag_falling={N_FALL}", f"jtag_rising={N_RISE}", "jtag_splice_chain=1"):
         assert line in rpt
     assert f"excluded_by_clock={N_RAW}" in rpt
-    for name in ("u_cvt_jtag_bypass_head", "u_cvt_jtag_bypass_tail", "u_cvt_jtag_se"):
+    for name in ("u_cvt_jtag_bypass_head", "u_cvt_jtag_bypass_tail", "u_cvt_jtag_se_0"):
         assert len(re.findall(rf"\b{name}\b", netlist)) == 1, name
+    # no enable gate drives more flops than the limit (the test sets the limit to 2)
+    loads = Counter(re.findall(r"\.SCE\((u_cvt_jtag_scan_en_\d+)\s*\)", netlist))
+    assert sum(loads.values()) == N_FALL + N_RISE and max(loads.values()) <= 2, loads
+    assert f"jtag_scan_enable_gates={len(loads)}" in rpt
 
 
 def test_checker_and_shift_simulation_pass(tmp_path, inserted):
