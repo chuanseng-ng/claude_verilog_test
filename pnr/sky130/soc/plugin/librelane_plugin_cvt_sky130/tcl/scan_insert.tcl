@@ -53,6 +53,7 @@ set jtag_port  [env_or CVT_SCAN_JTAG_SEL_PORT {}]
 set mux_cell   [env_or CVT_SCAN_JTAG_MUX_CELL sky130_fd_sc_hd__mux2_2]
 set se_cell    [env_or CVT_SCAN_JTAG_SE_CELL sky130_fd_sc_hd__and2_2]
 set se_fanout  [env_or CVT_SCAN_JTAG_SE_FANOUT 32]
+set lg_fanout  [env_or CVT_SCAN_LATCH_GATE_FANOUT 0]
 if {$jtag_rx ne ""} {
     if {$jtag_class eq "" || $jtag_port eq ""} {
         puts "CVT-SCAN-ERROR: CVT_SCAN_JTAG_CLKROOT_RX needs CVT_SCAN_JTAG_SPLICE_CLASS and CVT_SCAN_JTAG_SEL_PORT"
@@ -598,6 +599,44 @@ if {$jtag_rx ne ""} {
     }
     rpt jtag_flops $n_moved
     rpt jtag_scan_enable_gates [llength $jse_names]
+}
+
+# Lock-up latch gates: one gate cell drives every latch, and no later step buffers a gated clock. Copy the
+# gate cell so that each copy drives at most CVT_SCAN_LATCH_GATE_FANOUT latches. The copies share their inputs,
+# so clock tree synthesis balances them as sinks of the same tree.
+if {$lg_fanout > 0} {
+    set by_net [dict create]
+    foreach inst [$block getInsts] {
+        if {![string match *__dlxtp_* [[$inst getMaster] getName]]} continue
+        dict lappend by_net [[pin_net $inst GATE] getName] [list [$inst getName] $inst]
+    }
+    set n_copies 0
+    dict for {net_nm latches} $by_net {
+        if {[llength $latches] <= $lg_fanout} continue
+        set net [$block findNet $net_nm]
+        set drv "NULL"
+        foreach it [$net getITerms] { if {[$it isOutputSignal]} { set drv $it } }
+        if {$drv eq "NULL"} { puts "CVT-SCAN-ERROR: latch gate net $net_nm has no driver cell"; exit 2 }
+        set cell [$drv getInst]
+        set i 0
+        set copy_net $net
+        foreach pair [lsort -dictionary -index 0 $latches] {
+            if {$i > 0 && $i % $lg_fanout == 0} {
+                set k [incr n_copies]
+                set copy [odb::dbInst_create $block [$cell getMaster] u_cvt_latch_gate_$k]
+                set copy_net [odb::dbNet_create $block u_cvt_latch_gate_net_$k]
+                foreach it [$cell getITerms] {
+                    if {[$it isInputSignal]} { [$copy findITerm [[$it getMTerm] getName]] connect [$it getNet] }
+                }
+                [$copy findITerm [[$drv getMTerm] getName]] connect $copy_net
+            }
+            set g [[lindex $pair 1] findITerm GATE]
+            $g disconnect
+            $g connect $copy_net
+            incr i
+        }
+    }
+    rpt latch_gate_copies $n_copies
 }
 
 # ---------------------------------------------------------------- census after

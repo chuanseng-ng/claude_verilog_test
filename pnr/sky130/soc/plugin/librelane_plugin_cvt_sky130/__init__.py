@@ -47,6 +47,13 @@ TCL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tcl")
 
 CVT_VARS = [
     Variable(
+        "CVT_RSZ_CASE_FREE_PORTS",
+        Optional[str],
+        "'port value' pairs of the SDC case analysis. When set, each repair_design step runs a second pass "
+        "without them, so that constant nets get buffers. Unset: no second pass.",
+        default=None,
+    ),
+    Variable(
         "CVT_RC_CALIBRATION",
         Optional[str],
         "Per-RC-corner multipliers applied to the signal wire RC used by the pre-route parasitic "

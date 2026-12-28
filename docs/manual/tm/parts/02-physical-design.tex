@@ -10139,6 +10139,7 @@ Variable & Function \\
 \code{CVT_SCAN_JTAG_SEL_PORT} & Port that selects the JTAG flops into the chain (\code{scan_mode_i}). \\
 \code{CVT_SCAN_JTAG_MUX_CELL}, \code{_SE_CELL} & Masters of the two bypass muxes and of the scan-enable AND2. \\
 \code{CVT_SCAN_JTAG_SE_FANOUT} & JTAG flops for each scan-enable AND2 (default 32). \\
+\code{CVT_SCAN_LATCH_GATE_FANOUT} & Latches for each copy of the lock-up latch gate cell (default 0, no copies). \\
 \code{CVT_SCAN_EXPECT_CLK_EXCL} & Expected count of flops excluded by their clock (step variable
 \code{CVT_SCAN_EXPECT_CLK_EXCLUDED}). \\
 \end{tabular}
@@ -10182,16 +10183,38 @@ With them in the list, design repair after global placement finished, but it cou
 Hold repair must also stay free to add delay at the latch data pins.
 
 The JTAG scan enable is one \code{AND2} for each \code{CVT_SCAN_JTAG_SE_FANOUT} flops.
-The functional timing view holds its output constant, so the resizer does not buffer it,
-and the signoff timing report does not show its slew. One gate for all JTAG flops gave a slew above the library limit.
-The other constant nets of the scan logic have the same property.
+The functional timing view holds its output constant, so the resizer does not buffer it.
+One gate for all JTAG flops gave a slew above the library limit.
 
-Open items, from a run to clock tree synthesis with placement estimates, without timing repair after that step:
+\paragraph{Constant nets.}
+The sign-off SDC holds \code{scan_mode_i}, \code{scan_en_i} and \code{scan_rst_ni} constant,
+and design repair skips every net behind a constant. In a run to clock tree synthesis,
+\code{scan_mode_i}, its inverter and the JTAG scan enable violated the slew limit for this reason.
+The fourth violating net was the gate net of the lock-up latches, which is a gated clock that no step buffers.
+Two parts of the flow close these nets:
+
 \begin{itemize}
-  \item The latch gate net is one \code{nand2} output that drives all 56 latches. Clock tree synthesis builds no tree on it
-        and design repair does not buffer it. Its slew is above the library limit.
-  \item All 56 latch data pins fail the hold check in the scan view. Post-route timing must confirm that hold repair closes them.
+  \item \code{CVT_RSZ_CASE_FREE_PORTS} gives each \code{repair_design} step a second pass without the case analysis.
+        The first pass is unchanged, and the case analysis is set again before the step writes its views.
+  \item \code{CVT_SCAN_LATCH_GATE_FANOUT} copies the latch gate cell in the scan step.
+        The copies are sinks of the test clock tree, so clock tree synthesis balances them.
 \end{itemize}
+
+After clock tree synthesis no net violated the slew or capacitance limit in the functional view,
+the scan view or a view without case analysis. The 56 latch data pins met hold in the scan view.
+
+\paragraph{Scan view at sign-off.}
+The flow repairs and checks timing in the functional view only.
+A hop between two clock trees that the functional view does not time is therefore neither repaired nor checked.
+Run \src{tools/dft/scan_view_sta.py} on each finished run.
+It reads the final netlist and the routed parasitics of all corners, and it fails on a slew or capacitance violation
+and on a hold violation at a scan data pin or a latch data pin.
+One corner with two views took 142 seconds, so nine corners take about 21 minutes.
+
+\paragraph{Open.}
+One scan hop from the ungated CPU tree to the gated CPU tree fails hold after timing repair.
+The gated tree is about 2.6 ns later, and \code{repair_timing} added one buffer and stopped.
+Post-route repair and the sign-off check must show the state of this hop.
 
 Clock arrival in the scan view at the typical and the slow corner, in ns:
 

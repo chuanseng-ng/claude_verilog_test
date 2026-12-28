@@ -172,6 +172,9 @@
     "// SCAN_JTAG_NOTE": "The TAP, TDR and MBIST-crossing flops run on the TCK test-clock mux (select = pin scan_mode_i). They are scanned with their own SE (dft_scan_en and scan_mode_i) and join chain 5: scan_in -> 52 falling flops -> mux -> CPU-domain chain -> rising flops -> mux. With scan_mode_i = 0 (TAP-requested scan) both muxes bypass them. Unscanned by clock: 4 clock-switch and 2 u_sw_rst flops on the raw clocks. Doc: tm:ch:dft-architecture",
     "CVT_SCAN_PORT_ORDER": ["^core_clk$", "^cpu_(core|gated)_clk$"],
     "CVT_SCAN_EN_NET": "dft_scan_en",
+    "// SCAN_CONSTANT_NET_NOTE": "The SDC case analysis hides the DFT ports from repair_design, and no step buffers a gated clock. CVT_RSZ_CASE_FREE_PORTS repeats the case list of the SDC for a second repair pass. CVT_SCAN_LATCH_GATE_FANOUT copies the lock-up latch gate cell.",
+    "CVT_RSZ_CASE_FREE_PORTS": "scan_mode_i 0 scan_en_i 0 scan_rst_ni 1",
+    "CVT_SCAN_LATCH_GATE_FANOUT": 16,
     "// SCAN_OUT_GATE_NOTE": "j41m.17 decision 5a: every scan_out_o[n] is an AND2 of the chain's last Q and the crypto wipe-done net (crypto_accel scan_wipe_done_o, soc_top crypto_wipe_done), so no chain end shows un-wiped crypto state before the scan-entry wipe. The step fails if the net is missing. SoC only: the CPU macro has no crypto.",
     "CVT_SCAN_OUT_GATE_NET": "crypto_wipe_done",
     "CVT_SCAN_OUT_GATE_CELL": "sky130_fd_sc_hd__and2_2"

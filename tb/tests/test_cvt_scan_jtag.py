@@ -9,6 +9,7 @@ Doc: cr:suite:test-cvt-scan-jtag
 """
 
 import ast
+import json
 import os
 import re
 import subprocess
@@ -352,3 +353,43 @@ def test_splice_off_leaves_no_trace(tmp_path):
     assert r.returncode == 0, r.stdout[-4000:]
     assert "u_cvt_jtag" not in nl.read_text()
     assert "jtag_" not in rpt.read_text()
+
+
+N_LATCH = 5
+
+
+def _latch_netlist() -> str:
+    """The toy netlist plus lock-up latches that share one gate cell."""
+    lines = [
+        "wire lg;",
+        "sky130_fd_sc_hd__nand2_2 lgate (.A(tck_dft), .B(scan_mode_i), .Y(lg));",
+    ]
+    for i in range(N_LATCH):
+        lines += [
+            f"wire lq{i};",
+            f"sky130_fd_sc_hd__dlxtp_1 lat{i} (.D(core0_q), .GATE(lg), .Q(lq{i}));",
+        ]
+    return _toy_netlist().replace("endmodule", "\n".join(lines) + "\nendmodule")
+
+
+@pytest.mark.parametrize(("limit", "copies"), [("2", 2), ("16", 0)])
+def test_latch_gate_copies_bound_the_load(tmp_path, limit, copies):
+    """No gate cell drives more latches than the limit, and every copy has the same inputs."""
+    r, nl_out, rpt = _insert(tmp_path, _latch_netlist(), CVT_SCAN_LATCH_GATE_FANOUT=limit)
+    assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
+    netlist = nl_out.read_text()
+    loads = Counter(_pins(netlist, f"lat{i}")[1]["GATE"] for i in range(N_LATCH))
+    assert max(loads.values()) <= max(int(limit), 2) and len(loads) == copies + 1, loads
+    assert f"latch_gate_copies={copies}" in rpt.read_text()
+    for k in range(1, copies + 1):
+        pins = _pins(netlist, f"u_cvt_latch_gate_{k}")[1]
+        assert (pins["A"], pins["B"]) == ("tck_dft", "scan_mode_i")
+
+
+def test_config_case_list_matches_the_sdc():
+    """The second repair pass restores exactly the case analysis that the SDC sets."""
+    soc = ROOT / "pnr/sky130/soc"
+    config = json.loads((soc / "config_rccal.json").read_text())
+    sdc = (soc / "constraints/sky130_soc.sdc").read_text()
+    m = re.search(r"foreach \{_dft_p _dft_v\} \{([^}]*)\}", sdc)
+    assert m and config["CVT_RSZ_CASE_FREE_PORTS"].split() == m.group(1).split()

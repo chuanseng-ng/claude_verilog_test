@@ -11,6 +11,22 @@
 source $::env(_TCL_ENV_IN)
 source $::env(CVT_PROJ_TCL)/rc_calibration.tcl
 
+# The sign-off SDC holds the DFT ports constant, so repair_design skips every net behind them. A second pass
+# without that case analysis bounds their slew and capacitance. The first pass stays as it was, and the case
+# analysis is set again before the step writes its views.
+if { [info exists ::env(CVT_RSZ_CASE_FREE_PORTS)] && $::env(CVT_RSZ_CASE_FREE_PORTS) ne "" } {
+    rename repair_design ::cvt_orig_repair_design
+    proc repair_design {args} {
+        uplevel 1 [list ::cvt_orig_repair_design {*}$args]
+        set ports {}
+        foreach {port value} $::env(CVT_RSZ_CASE_FREE_PORTS) { lappend ports $port }
+        puts "\[INFO\] cvt: second repair_design pass without case analysis on $ports"
+        unset_case_analysis [get_ports $ports]
+        uplevel 1 [list ::cvt_orig_repair_design {*}$args]
+        foreach {port value} $::env(CVT_RSZ_CASE_FREE_PORTS) { set_case_analysis $value [get_ports $port] }
+    }
+}
+
 if { [info exists ::env(CVT_RC_CALIBRATION)] && $::env(CVT_RC_CALIBRATION) ne "" } {
     rename source ::cvt_orig_source
     proc source {args} {
