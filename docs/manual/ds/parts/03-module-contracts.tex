@@ -3964,6 +3964,43 @@ Message shadow -- DIN is a 4-word aperture onto one shift register (see header)
 
 \end{relocated}
 
+\subsection{Key observe compactor}\label{ds:dec:crypto-key-observe}
+
+The flops \code{key_q} and \code{rk_q} are not scan cells. A compactor makes the logic in front of them
+observable: 32 scan flops \code{obs_q} hold XOR slices of the 256 D nets of these flops. The security
+requirements follow.
+
+\begin{requirement}{DS-CRY-001}{The compactor is closed outside wiped scan mode}
+[verify={test:tb/cocotb/soc/test_crypto.py::test_key_observe_is_zero_outside_wiped_scan_mode; check:tools/verif/keyobs_proof/prove.py}]
+\code{obs_q} shall load 0 unless \code{scan_mode_i} is 1 and every flop of the scan-mode edge detector is 1.
+\end{requirement}
+
+\begin{requirement}{DS-CRY-002}{No key data in the compactor}
+[verify={check:tools/verif/keyobs_proof/prove.py}]
+The value of \code{obs_q} shall not depend on the data of any write to KEY0--KEY3, at any time and in any
+mode, for any sequence of \code{scan_mode_i}, scan shift, reset and bus activity.
+\end{requirement}
+
+\begin{requirement}{DS-CRY-003}{Key write data in scan mode}
+[verify={test:tb/cocotb/soc/test_crypto.py::test_scan_mode_key_write_never_takes_bus_data; check:tools/verif/keyobs_proof/prove.py}]
+\code{pwdata} shall reach \code{key_q} only when \code{scan_mode_i} and every flop of the edge detector
+are 0. In every other state a KEY write shall store the newest DIN word.
+\end{requirement}
+
+\begin{requirement}{DS-CRY-004}{The observed nets are the flop D nets}
+[verify={test:tb/cocotb/soc/test_crypto.py::test_key_observe_is_parity_of_the_key_d_nets; review}]
+The compactor shall read the D nets of \code{key_q} and \code{rk_q} behind a boundary that synthesis keeps.
+It shall not read their Q nets.
+\end{requirement}
+
+\begin{information}
+These requirements protect the key that is held only in \code{crypto_accel}. They do not protect a copy of
+the key in CPU registers or in SRAM, which scan can read. They also do not close the path that exists when
+\code{scan_en_i} is 1 and \code{scan_mode_i} is 0: the chains then shift in functional mode, and the AES state
+flops hold the key XOR the message. The pin \code{scan_en_i} must be 0 in functional operation. No logic
+enforces that rule. See \cref{cr:dec:crypto-key-observe}.
+\end{information}
+
 \section{\texttt{periph/sha256\_core.sv}}\label{ds:mod:sha256-core}
 
 This section holds contract text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

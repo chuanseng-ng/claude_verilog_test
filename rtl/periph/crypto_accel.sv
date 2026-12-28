@@ -34,9 +34,8 @@
 //   - The wipe does not clear CTRL, done or key_write_rejected. During it a START takes the illegal path, an operation
 //     in flight ends with done and no data, and KEY and DIN writes are dropped.
 //   - Treat any debug or scan path that observes flop state as key access.
-//   - obs_q folds the D nets of key_q and rk_q into scanned flops, for test observation. It loads 0 unless
-//     scan_mode_i = 1 and the wipe is applied. pwdata reaches key_q only in settled functional mode; in scan
-//     mode a KEY write stores the newest DIN word. See ds:mod:crypto-accel.
+//   - obs_q folds the D nets of key_q and rk_q into scan flops and loads 0 outside wiped scan mode. pwdata
+//     reaches key_q only in settled functional mode; in scan mode a KEY write stores the newest DIN word.
 // Full contract: ds:mod:crypto-accel
 // Doc: ds:mod:crypto-accel, tm:mod:crypto-accel
 

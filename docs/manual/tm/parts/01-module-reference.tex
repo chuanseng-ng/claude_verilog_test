@@ -1759,6 +1759,34 @@ state that scan must not leave live either.
 
 \end{relocated}
 
+\subsection{Key observe compactor and its proof}\label{tm:mod:crypto-key-observe}
+
+The requirements are in \cref{ds:dec:crypto-key-observe}.
+
+\textbf{Structure.} \code{crypto_obs_tap} (kept hierarchy) sits between the D logic and the flops of
+\code{key_q} and \code{rk_q}. \code{obs_q[j]} takes one bit of each 32-bit word of both registers, at a
+rotation that differs per word. The observe flops are ordinary scan cells on the normal wipe-gated scan
+enable. Their names do not match the scan exclusion expression.
+
+\textbf{Proof.} \code{tools/verif/keyobs_proof/prove.py} converts the RTL with sv2v, flattens it with
+Yosys, cuts every flop and solves one step of an induction on two copies with bitwuzla. The copies start
+in the same arbitrary state. The data of every KEY write can differ. The invariant is: every flop except
+\code{key_q}, \code{rk_q}, the AES state and DOUT is equal; if the edge detector reads all ones, these are
+equal too. The script also proves both S-box widths, a variant in which the first synchroniser flop samples
+any value, and a variant in which every gate that reads \code{scan_mode_i} sees its own free value. Each
+negative control unrolls the design from reset and must find a counterexample.
+
+\textbf{Assumptions.}
+\begin{itemize}
+\tightlist
+\item The model has one clock edge per step and two-valued logic. Metastability of a flop is modelled only
+  as a free sample of the first synchroniser flop.
+\item The netlist has the logic of the RTL. The proof does not run on a gate netlist.
+\item The attacker changes the flops of this module only through the listed scan flops. The five unscanned
+  flops \code{key_q}, \code{rk_q} and the edge detector are not in a chain
+  (\code{tools/dft/check_scan_exclusions.py} checks \code{key_q} and \code{rk_q} on a netlist).
+\end{itemize}
+
 \section{\texttt{periph/sha256\_core.sv}}\label{tm:mod:sha256-core}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

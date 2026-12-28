@@ -3756,3 +3756,36 @@ Placement of the MBIST read registers (\cref{tm:ch:dft-architecture:1824-mbist-r
 The name rule of \code{CVT_OBS_PLACE} does not fit the SoC observe flops either: it expects the macro \code{u_sram_sram}, and the macro is \code{u_sram_macro}. The switch is off for the SoC, and the step stops with an error if it is set. In run B the placer put the observe flops beside their macros without it.
 
 \end{record}
+
+\section{Crypto key logic: an observe-only compactor on the key D nets}\label{cr:dec:crypto-key-observe}
+
+\begin{record}
+
+The stuck-at logic in front of the unscanned \code{key_q} and \code{rk_q} flops was controllable and not
+observable. A compactor of 32 scan flops now observes their D nets (\cref{ds:dec:crypto-key-observe}).
+
+\textbf{A scan-mode KEY write.} Without a change to the write path, a KEY write that is accepted in scan
+mode after the wipe is the D value of \code{key_q}, so parity bits of that word reach \code{obs_q}. The
+formal control \code{nc_bus_data_in_scan_mode} gives this trace. The hardware does not stop a CPU that
+runs on the scan clock from writing its key at that time. The key data path was therefore changed: in scan
+mode a KEY write stores the newest DIN word. Three tests that expected the written key in \code{key_q} in
+scan mode now expect that word.
+
+\textbf{Measured, proof.} Every variant of \code{prove.py} gave the expected verdict: induction passes for
+both S-box widths, for a free synchroniser sample and for free \code{scan_mode_i} reads; every negative
+control that removes a gate, the wipe of one key byte or the data select gives a counterexample. A tap from
+Q with both gates in place does not leak, so that control fails only when the wipe gate is removed too. The
+simulation test of the D values rejects the Q tap.
+
+\textbf{Measured, benefit.} On the SoC netlist of \code{RUN_2026-11-28_02-25-03}, a SAT query per fault
+found a test on the 32 XOR slices for all 4,415 faults that the earlier attribution marked as lost only
+because these D pins were not observed. The query adds the slices to that netlist; it is not a pattern run
+of a netlist that holds the compactor. A generic Yosys mapping of \code{crypto_accel} to Sky130 cells grew
+by 32 flops, 119 cells and 1.6\% area, and all 256 flop D nets are the nets that the compactor reads.
+
+\textbf{Found, not caused by this change.} \code{scan_en_i} is not gated with \code{scan_mode_i}. With
+\code{scan_en_i} = 1 in functional mode the scan enable and the scan outputs are open, and the AES state
+flops hold the key XOR the message while the core is idle. This is read from the netlist structure and from
+the RTL; no exploit was simulated. The owner has not decided on a gate.
+
+\end{record}

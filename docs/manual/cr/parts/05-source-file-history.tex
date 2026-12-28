@@ -10380,6 +10380,12 @@ the same number, and no record names a test that depends on the host. The floor 
 1183 = 1179 + 3 (\code{test_abort_and_restart_at_every_cycle}, three builds) + 1
 (\code{test_local_compare_needs_the_documented_low_time}, one build).
 
+\subsection{PASS\_FLOOR 1186}
+
+The floor follows the three tests of the key observe compactor in the \code{crypto} suite:
+1186 = 1183 + 3. The \code{crypto} suite passed 56 of 56 tests on the host (53 before the change). The full
+\code{soc_all_ci} count was not measured there.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
