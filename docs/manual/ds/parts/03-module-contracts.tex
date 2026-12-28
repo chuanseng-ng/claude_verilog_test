@@ -1081,8 +1081,8 @@ key and state through functional D logic on every scan_mode edge, and the scan m
 that logic, so a shift edge before the wipe lands would load scan_in over the cleared value.
 Withholding scan_en until the wipe is applied closes that for any tester. Every consumer
 (the macro's scan_en_i, the Stage 2 SE pins) keeps taking the net NAMED dft_scan_en.
-Functional mode: scan_wipe_done_o is a constant 1 once scan_mode has been 0 for 3 core_clk
-edges, so dft_scan_en == dft_scan_en_req there. Doc: tm:ch:dft-architecture sec.14.14.
+Functional mode: scan_wipe_done_o is 0, so dft_scan_en is 0 whatever scan_en_i and the TAP do.
+Doc: tm:ch:dft-architecture sec.14.14.
 \end{textblock}
 
 \subsection*{Before: (* keep *) logic crypto\_wipe\_done;}
@@ -3763,6 +3763,16 @@ plaintext-derived flop (s_q, rk_q, rcon_q, round_q, state_q), same effect as !rs
 
 \section{\texttt{periph/crypto\_accel.sv}}\label{ds:mod:crypto-accel}
 
+\begin{requirement}{DS-DFT-010}{Scan shift only in scan mode}
+[verify={test:tb/cocotb/soc/test_soc_scan_en_gate.py::test_functional_mode_ignores_scan_en_tap_idle; test:tb/cocotb/soc/test_soc_scan_en_gate.py::test_functional_mode_ignores_scan_en_tap_active; test:tb/cocotb/soc/test_soc_scan_en_gate.py::test_scan_mode_toggles_with_scan_en_held}]
+\code{dft_scan_en} of \code{soc_top} must be 1 only while the scan mode is 1 and the entry wipe of \code{crypto_accel} is applied. With the scan mode at 0, \code{scan_en_i} must have no effect. The scan mode is the pin \code{scan_mode_i} or the TAP request.
+\end{requirement}
+
+\begin{requirement}{DS-DFT-011}{No pulse on the shift permission}
+[verify={test:tb/cocotb/soc/test_soc_scan_en_gate.py::test_done_and_scan_en_change_once_at_the_right_edge}]
+\code{scan_wipe_done_o} must be one AND of \code{scan_mode_i} and the three edge-detect flops, so that no change of \code{scan_mode_i} can pulse it.
+\end{requirement}
+
 This section holds contract text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
 
 \begin{relocated}{rtl/periph/crypto_accel.sv}
@@ -3843,8 +3853,8 @@ NON-GOALS -- READ BEFORE USING. This is NOT production cryptography.
     change, including a glitch longer than a clock period.
     SCAN WIPE HANDSHAKE (bead j41m.17). The clear is functional D logic and scan insertion puts
     its scan mux AFTER that logic, so a shift edge (scan_en = 1) would override it. The block
-    therefore reports scan_wipe_done_o (0 from the instant scan_mode_i changes until the
-    clearing edge has happened) and soc_top gates the scan enable with it: scan_en cannot reach
+    therefore reports scan_wipe_done_o (1 only in scan mode, from the edge that applies the
+    entry clear) and soc_top gates the scan enable with it: scan_en cannot reach
     any scan flop before the wipe is applied, whatever the tester does. The tester still has to
     supply the 3 clock edges the wipe needs (with scan_en held off by the gate they are capture
     edges) -- Doc: tm:ch:dft-architecture sec.14.14. Residual limit: scan_out shows the Q of each
@@ -3983,13 +3993,11 @@ a pass-through and the block is bit-identical to the pre-DFT design.
 \subsection*{Before: output logic scan\_wipe\_done\_o,}
 
 \begin{textblock}
-DFT scan-entry wipe handshake (bead j41m.17). 1 = no scan_mode_i change is pending in the
-wipe pipeline, i.e. the entry (or exit) wipe has been APPLIED; 0 from the moment scan_mode_i
-differs from its settled value until the clearing edge has happened (see the SCAN WIPE
-HANDSHAKE note in the header). soc_top ANDs the scan enable with it. Combinational in the
-quasi-static scan_mode_i plus the three unreset edge-detect flops. Tie-off / leave open
-where there is no scan-aware parent; with scan_mode_i constant it settles to 1 within 3 clk
-edges and stays there.
+DFT scan-entry wipe handshake (bead j41m.17). 1 = scan_mode_i is 1 and the entry wipe has been
+APPLIED. It is 0 in functional mode, 0 after scan entry until the clearing edge has happened, and
+0 again from the moment scan_mode_i falls (see the SCAN WIPE HANDSHAKE note in the header). soc_top
+ANDs the scan enable with it. It is one AND of the quasi-static scan_mode_i and the three unreset
+edge-detect flops. Tie-off / leave open where there is no scan-aware parent.
 \end{textblock}
 
 \subsection*{Before: logic start\_pulse\_w;}

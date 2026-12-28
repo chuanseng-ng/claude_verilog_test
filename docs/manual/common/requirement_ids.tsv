@@ -166,3 +166,5 @@ DS-BOOT-006	active	docs/manual/ds/parts/chapters/boot.tex
 DS-BOOT-007	active	docs/manual/ds/parts/chapters/boot.tex
 DS-DFT-001	active	docs/manual/ds/parts/02-constraints-and-power-intent.tex
 DS-DFT-002	active	docs/manual/ds/parts/02-constraints-and-power-intent.tex
+DS-DFT-010	active	docs/manual/ds/parts/03-module-contracts.tex
+DS-DFT-011	active	docs/manual/ds/parts/03-module-contracts.tex

@@ -34,7 +34,7 @@ tb/cocotb/soc/test_soc_multiclock.py | doc | 1 | 28
 tb/cocotb/soc/test_soc_npu.py | doc | 1 | 28
 tb/cocotb/soc/test_soc_pmu_iso_ack.py | doc | 1 | 32
 tb/cocotb/soc/test_soc_pmu_multiclock.py | doc | 1 | 27
-tb/cocotb/soc/test_soc_scan_en_gate.py | doc | 1 | 28
+tb/cocotb/soc/test_soc_scan_en_gate.py | doc | 1 | 27
 tb/cocotb/soc/test_soc_wdt.py | doc | 1 | 29
 tb/cocotb/soc/test_trng.py | doc | 1 | 30
 tb/cocotb/soc/test_wdt.py | doc | 1 | 30

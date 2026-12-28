@@ -4,9 +4,8 @@ tb_soc_pll -> soc_top (PLL_IMPL=STUB).
 PROPERTY (Doc: tm:ch:dft-architecture): crypto_accel zeroizes its key and state on every scan_mode
 edge through functional D logic, and a scan mux sits AFTER that logic, so an edge with scan_en = 1
 would load scan_in over the cleared value. soc_top therefore gates the shift enable: dft_scan_en =
-dft_scan_en_req & crypto_wipe_done (= u_crypto.scan_wipe_done_o). It falls combinationally when
-scan_mode changes and rises just after the third clock edge (the edge at which the wipe_w-qualified
-clears take effect).
+dft_scan_en_req & crypto_wipe_done (= u_crypto.scan_wipe_done_o). crypto_wipe_done is 1 only in scan
+mode with the entry wipe applied: it is 0 in functional mode, so scan_en_i alone never shifts.
 "NO KEY-DERIVED BIT REACHES scan_out": there are no scan flops before Stage 2 insertion (scan_out_o
 is tied 0), so the property is modelled, not observed on a pin. A scan flop shifts its Q out at the
 first edge with scan_en = 1, so the value it shifts first is its value when dft_scan_en first rises.
@@ -15,11 +14,11 @@ dft_scan_en = 1) and requires 0. key_q and rk_q are off the chains and masked on
 they are sampled too. The residue is DEPOSITED with fresh random values per run, so a stale register
 cannot give a false pass, except in test_gate_after_real_firmware_run, where CPU firmware runs a
 real AES and SHA-256 operation.
-TIMELINE (edge k = k-th rising edge of the test clock after the scan_mode change): scan_mode rises:
-done 1 -> 0 and dft_scan_en -> 0 at once. Edges 1, 2: capture-type, done 0 and dft_scan_en 0 even if
-the tester holds scan_en_i. Edge 3: clears take effect, done 0 -> 1 right after, dft_scan_en rises
-with it. Edge 4: FIRST EDGE THAT CAN SHIFT (the protocol keeps scan_en low through edge 4 as a
-spare; the hardware guarantee is only "no shift before edge 4").
+TIMELINE (edge k = k-th rising edge of the test clock after scan_mode rises): done and dft_scan_en
+are 0 before the mode change. Edges 1, 2: capture-type, both stay 0 even if the tester holds
+scan_en_i. Edge 3: clears take effect, done 0 -> 1 right after, dft_scan_en rises with it. Edge 4:
+FIRST EDGE THAT CAN SHIFT (the protocol keeps scan_en low through edge 4 as a spare; the hardware
+guarantee is only "no shift before edge 4"). When scan_mode falls both drop with no clock edge.
 Verilator is two-state and zero-delay: "glitch free" here means "no change at any timestep other
 than the legitimate one". The real glitch argument (the monotonic NOR plus the netlist STA) is not
 claimed here.
@@ -35,7 +34,14 @@ import cocotb
 from cocotb.triggers import Edge, Timer
 from cocotb.utils import get_sim_time
 from common.hier import hsub
-from jtag_driver import JtagDriver
+from jtag_driver import (
+    OP_BYPASS,
+    OP_IDCODE,
+    OP_MBIST_STATUS,
+    OP_SCAN_RST,
+    OP_SCAN_SEL,
+    JtagDriver,
+)
 from soc_clocks import drive_dft_inactive
 
 _ROOT = Path(__file__).resolve().parent.parent.parent.parent
@@ -143,6 +149,7 @@ def _snap(dut) -> dict:
 def _check_always(s: dict, where: str) -> None:
     """Invariants that hold at EVERY sample, whatever the tester does."""
     assert s["en"] == (s["req"] & s["done"]), f"{where}: dft_scan_en != req & wipe_done: {s}"
+    assert s["mode"] or not (s["done"] or s["en"]), f"{where}: permitted outside scan mode: {s}"
     assert s["macro_en"] == s["en"], (
         f"{where}: CPU macro scan_en_i={s['macro_en']} follows neither the gated net "
         f"dft_scan_en={s['en']} (req={s['req']})"
@@ -220,9 +227,6 @@ async def _functional_baseline(dut, flush_edges: int = 8) -> None:
     await _fclk(dut, LOCK_CYCLES + 6 + flush_edges)
     soc = dut.u_soc
     assert int(dut.pll_locked_o.value) == 1, "baseline: PLL did not lock"
-    assert int(soc.crypto_wipe_done.value) == 1, (
-        "baseline: done must be 1 in settled functional mode"
-    )
     assert int(soc.dft_scan_mode.value) == 0
 
 
@@ -292,8 +296,8 @@ async def _pin_entry(dut, variant: str, n_edges: int) -> list:
         dut.scan_en_i.value = 1
         await Timer(1, units="ns")
         s = _snap(dut)
-        # Outside the 14.1 contract (scan_en with scan_mode = 0); pass-through is expected.
-        assert s["done"] == 1 and s["en"] == 1, f"functional pass-through of scan_en_i: {s}"
+        # Outside the tester contract (scan_en with scan_mode = 0): the request must not pass.
+        assert s["done"] == 0 and s["en"] == 0 and s["req"] == 1, f"scan_en_i passed: {s}"
         dut.scan_mode_i.value = 1
     else:
         raise AssertionError(variant)
@@ -350,9 +354,9 @@ async def test_gate_withholds_scan_en_until_wipe_applied(dut):
 @cocotb.test()
 async def test_gate_withholds_scan_en_until_wipe_applied_en_first(dut):
     """Same, but scan_en_i is raised BEFORE scan_mode_i (outside the 14.1 contract, the worse
-    ordering for a gate): dft_scan_en is 1 in functional mode (pass-through, no wipe pending), falls
-    when scan_mode rises and stays 0 until edge 3.
-    MUTATION TARGET: gate removed; raw scan_mode term dropped from done (edge-1 window)."""
+    ordering for a gate): dft_scan_en is 0 in functional mode, stays 0 when scan_mode rises and
+    until edge 3.
+    MUTATION TARGET: gate removed; synchronised mode terms dropped from done (edge-1 window)."""
     await _prepare_pin_entry(dut, random.Random(0x17B))
     samples = await _pin_entry(dut, "en_first", 8)
     pre = samples[0][2]
@@ -407,7 +411,7 @@ async def test_no_residue_visible_when_scan_en_first_rises(dut):
 async def test_gate_after_real_firmware_run(dut):
     """Residue left by CPU firmware that really runs AES (polled + interrupt driven) and SHA-256
     over the bus (crypto_fw, the test_soc_crypto image): functional mode keeps dft_scan_en = 0 and
-    done = 1 on every cycle of the run, then an adversarial pin entry is held off exactly as with
+    done = 0 on every cycle of the run, then an adversarial pin entry is held off exactly as with
     deposited residue and every class is 0 when dft_scan_en first rises.
     MUTATION TARGET: gate removed."""
     drive_dft_inactive(dut)
@@ -437,7 +441,7 @@ async def test_gate_after_real_firmware_run(dut):
     reached = False
     for cyc in range(FW_TIMEOUT_CYCLES):
         await _fclk(dut, 1)
-        if int(soc.crypto_wipe_done.value) != 1 or int(soc.dft_scan_en.value) != 0:
+        if int(soc.crypto_wipe_done.value) != 0 or int(soc.dft_scan_en.value) != 0:
             raise AssertionError(
                 f"functional mode, cycle {cyc}: done={int(soc.crypto_wipe_done.value)} "
                 f"dft_scan_en={int(soc.dft_scan_en.value)}"
@@ -628,11 +632,10 @@ async def test_tap_serial_documented_protocol_shifts(dut):
 @cocotb.test()
 async def test_done_and_scan_en_change_once_at_the_right_edge(dut):
     """Pin entry with scan_en_i held: every change of done / dft_scan_en is logged at simulation
-    time resolution. done falls exactly once, at the scan_mode_i change (no clock edge), and rises
-    exactly once, at the third test-clock edge and not before; dft_scan_en rises exactly once, at
-    the same instant, and never falls; neither net moves at any other time (no runt pulse). The
-    same for the exit direction on the functional clock, where dft_scan_en (held request) is
-    withheld and released by the same single edge.
+    time resolution. done and dft_scan_en do not move when scan_mode_i rises, and each rises
+    exactly once, at the third test-clock edge; neither net moves at any other time (no runt
+    pulse). On exit each falls exactly once, at the scan_mode_i change, and never rises again
+    while the tester still holds scan_en_i.
     MUTATION TARGET: done rising one edge early; combinational glitching in the gate."""
     soc = dut.u_soc
     await _prepare_pin_entry(dut, random.Random(0x6C1))
@@ -646,9 +649,8 @@ async def test_done_and_scan_en_change_once_at_the_right_edge(dut):
     assert len(t_mode) == 1
     rises = log.rises["scan_clk"]
     assert len(rises) == 6
-    assert [(e[2], e[3], e[1]) for e in log.of("done")] == [(1, 0, t_mode[0]), (0, 1, rises[2])], (
-        f"done events {log.of('done')}, expected fall at {t_mode[0]} and "
-        f"rise at edge 3 ({rises[2]})"
+    assert [(e[2], e[3], e[1]) for e in log.of("done")] == [(0, 1, rises[2])], (
+        f"done events {log.of('done')}, expected one rise at edge 3 ({rises[2]})"
     )
     assert [(e[2], e[3], e[1]) for e in log.of("en")] == [(0, 1, rises[2])], (
         f"dft_scan_en events {log.of('en')}, expected one rise at edge 3 ({rises[2]})"
@@ -662,17 +664,12 @@ async def test_done_and_scan_en_change_once_at_the_right_edge(dut):
     log.stop()
     new = log.events[n_before:]
     f_rises = [t for t in log.rises["clk"] if t >= t_exit]
-    done_ev = [(e[2], e[3], e[1]) for e in new if e[0] == "done"]
-    en_ev = [(e[2], e[3], e[1]) for e in new if e[0] == "en"]
-    assert len(done_ev) == 2 and done_ev[0][:2] == (1, 0) and done_ev[0][2] < f_rises[0], (
-        f"exit: done must fall once, before the first functional edge: {done_ev}"
-    )
-    assert done_ev[1] == (0, 1, f_rises[2]), (
-        f"exit: done must rise once, at functional edge 3 ({f_rises[2]}): {done_ev}"
-    )
-    assert [(a, b) for a, b, _ in en_ev] == [(1, 0), (0, 1)] and en_ev[1][2] == f_rises[2], (
-        f"exit: dft_scan_en (held request) must drop with scan_mode and return at edge 3: {en_ev}"
-    )
+    assert len(f_rises) == 6
+    for name in ("done", "en"):
+        ev = [(e[2], e[3], e[1]) for e in new if e[0] == name]
+        assert len(ev) == 1 and ev[0][:2] == (1, 0) and ev[0][2] < f_rises[0], (
+            f"exit: {name} must fall once, before the first functional edge: {ev}"
+        )
     dut.scan_en_i.value = 0
 
 
@@ -693,17 +690,15 @@ async def _fedge(dut):
 
 
 @cocotb.test()
-async def test_short_scan_mode_pulse_keeps_done_low_until_pipeline_flushes(dut):
-    """scan_mode_i high for less than three clocks. One test edge, then scan_mode drops: the edge
-    detect pipeline holds a pending change, so done stays low through functional edges a and b
-    (wipe_w high after both, i.e. two clearing edges follow) and rises after edge c. A two-edge
-    pulse likewise. Per-sample done is compared with an independent model: done = scan_mode_i
-    has been constant for the last three edges.
-    MUTATION TARGETS: the s1 term (pending change not yet in s2), the wipe_w term (done high while
-    the clear is still to come), the raw scan_mode_i term."""
+async def test_short_scan_mode_pulse_never_permits_shift(dut):
+    """scan_mode_i high for less than three clocks. One test edge, then scan_mode drops: done and
+    dft_scan_en stay 0 through the pulse and on every functional edge after it, while the edge
+    detect still clears twice (wipe_w). A two-edge pulse likewise.
+    MUTATION TARGETS: a done term that looks at one flop only; the raw scan_mode_i term."""
     soc = dut.u_soc
     for pulse_edges in (1, 2):
         await _prepare_pin_entry(dut, random.Random(0x5B0 + pulse_edges))
+        dut.scan_en_i.value = 1
         dut.scan_mode_i.value = 1
         await Timer(1, units="ns")
         assert int(soc.crypto_wipe_done.value) == 0
@@ -714,24 +709,12 @@ async def test_short_scan_mode_pulse_keeps_done_low_until_pipeline_flushes(dut):
         dut.scan_mode_i.value = 0
         await Timer(1, units="ns")
         s = _snap(dut)
-        assert s["done"] == 0, (
-            f"pulse {pulse_edges}: done must stay low on the drop (pending change): {s}"
-        )
-        assert s["en"] == 0
-        # Functional edges until the pipeline has flushed. Model: constant for 3 edges + now.
-        hist = [1] * pulse_edges  # mode sampled at the edges that saw it high
-        dones, wipes = [], []
+        assert s["done"] == 0 and s["en"] == 0 and s["req"] == 1, f"pulse {pulse_edges}: {s}"
+        wipes = []
         for i in range(1, 6):
             s = await _fedge(dut)
-            hist.append(0)
-            window = hist[-3:]
-            expect_done = int(len(window) == 3 and len(set(window)) == 1)
-            assert s["done"] == expect_done, (
-                f"pulse {pulse_edges}, functional edge {i}: done={s['done']} model={expect_done}"
-            )
-            dones.append(s["done"])
+            assert s["done"] == 0 and s["en"] == 0, f"pulse {pulse_edges}, functional edge {i}: {s}"
             wipes.append(s["wipe_w"])
-        assert dones[:2] == [0, 0] and dones[2] == 1, dones
         if pulse_edges == 1:
             # (s1,s2,prev) = (0,1,0) then (0,0,1): wipe_w high after both of the first two edges.
             assert wipes[:3] == [1, 1, 0], f"wipe_w sequence after a 1-edge pulse: {wipes}"
@@ -742,12 +725,10 @@ async def test_short_scan_mode_pulse_keeps_done_low_until_pipeline_flushes(dut):
 
 @cocotb.test()
 async def test_scan_exit_withholds_scan_en(dut):
-    """Leaving scan mode: done goes low at once and stays low for three functional edges even
-    though the tester still holds scan_en_i, so dft_scan_en is 0 for those edges (the exit wipe
-    cannot be overridden either); scan-loaded residue is gone when dft_scan_en comes back. The
-    held request passes through again once done is 1 (functional pass-through, the tester's own
-    business outside scan mode).
-    MUTATION TARGET: gate removed; exit wipe not covered by done."""
+    """Leaving scan mode: done and dft_scan_en go low at once and stay low even though the tester
+    still holds scan_en_i; the exit wipe clears the scan-loaded residue within three functional
+    edges, and the held request never passes again in functional mode.
+    MUTATION TARGET: gate removed; done permitting a shift in functional mode."""
     soc = dut.u_soc
     await _prepare_pin_entry(dut, random.Random(0xE17))
     samples = await _pin_entry(dut, "together", 6)
@@ -760,13 +741,10 @@ async def test_scan_exit_withholds_scan_en(dut):
     await Timer(1, units="ns")
     s = _snap(dut)
     assert s["done"] == 0 and s["en"] == 0 and s["req"] == 1, f"exit: gate must close at once: {s}"
-    for i in range(1, 3):
+    for i in range(1, 9):
         s = await _fedge(dut)
         assert s["done"] == 0 and s["en"] == 0 and s["macro_en"] == 0, f"exit edge {i}: {s}"
-    s = await _fedge(dut)
-    assert s["done"] == 1 and s["en"] == 1 and not _nonzero(s["classes"]), (
-        f"exit edge 3: wipe applied, request passes through: {s}"
-    )
+        assert i < 3 or not _nonzero(s["classes"]), f"exit edge {i}: wipe not applied: {s}"
     dut.scan_en_i.value = 0
 
 
@@ -818,12 +796,11 @@ async def test_scan_reset_does_not_fake_or_hide_done(dut):
 
 
 @cocotb.test()
-async def test_functional_reset_leaves_done_high_after_three_edges(dut):
-    """Reset in functional mode neither fakes nor hides a pending wipe: after a 1-edge scan pulse
-    the pipeline is mid-flush when the functional reset is asserted; with the reset HELD done still
-    rises after three functional edges (the flops are unreset) and is still 1 after release, and
-    a plain reset pulse in settled functional mode leaves done at 1 throughout.
-    MUTATION TARGET: edge-detect flops reset to 0 (done not held low by the pending change)."""
+async def test_functional_reset_keeps_done_low_and_does_not_stop_the_wipe(dut):
+    """Reset in functional mode: after a 1-edge scan pulse the edge-detect pipeline is mid-flush
+    when the functional reset is asserted. done stays 0 with the reset held and after release,
+    and the pending wipe still runs (the edge-detect flops are unreset).
+    MUTATION TARGET: edge-detect flops reset to 0 (pending wipe lost under reset)."""
     soc = dut.u_soc
     await _prepare_pin_entry(dut, random.Random(0xF00))
     dut.scan_mode_i.value = 1
@@ -835,43 +812,129 @@ async def test_functional_reset_leaves_done_high_after_three_edges(dut):
     await Timer(1, units="ns")
     s = _snap(dut)
     assert s["done"] == 0, f"pending change must hold done low under reset: {s}"
-    got = []
-    for _ in range(5):
-        got.append((await _fedge(dut))["done"])
-    assert got == [0, 0, 1, 1, 1], f"done under a held functional reset: {got}"
+    got = [await _fedge(dut) for _ in range(5)]
+    assert [g["done"] for g in got] == [0] * 5, "done in functional mode under reset"
+    assert [g["wipe_w"] for g in got][:3] == [1, 1, 0], [g["wipe_w"] for g in got]
     dut.rst_n_i.value = 1
     dut.cpu_rst_n_i.value = 1
     for _ in range(4):
-        assert (await _fedge(dut))["done"] == 1
-    # plain reset pulse in settled functional mode
-    dut.rst_n_i.value = 0
-    dut.cpu_rst_n_i.value = 0
-    for _ in range(5):
-        s = await _fedge(dut)
-        assert s["done"] == 1 and s["en"] == s["req"]
-    dut.rst_n_i.value = 1
-    dut.cpu_rst_n_i.value = 1
-    for _ in range(4):
-        assert (await _fedge(dut))["done"] == 1
+        assert (await _fedge(dut))["done"] == 0
     assert soc is not None
 
 
 # ---------------------------------------------------------------------------
-# 6. Functional mode is a pass-through
+# 6. Functional mode never shifts
 # ---------------------------------------------------------------------------
 @cocotb.test()
-async def test_functional_mode_is_a_pass_through(dut):
-    """Functional mode (scan_mode_i = 0, clocks running): wipe_done is a constant 1 and
-    dft_scan_en equals the request on every cycle, for a random scan_en_i pattern too (outside the
-    contract, but the pass-through is what the 14.14 text promises); the macro follows.
-    MUTATION TARGET: done tied 0 / wrong polarity at soc_top."""
+async def test_functional_mode_ignores_scan_en_tap_idle(dut):
+    """Functional mode with a key and residue loaded, clocks running, scan_en_i held 1 and then
+    random: dft_scan_en, the CPU macro's scan_en_i and crypto_wipe_done (the scan_out gate of the
+    inserted chains) never leave 0. TAP first in TRST, then released and idle.
+    MUTATION TARGET: the scan mode or synchronised scan mode term dropped from done."""
+    soc = dut.u_soc
     await _functional_baseline(dut)
+    _seed(soc, random.Random(0x1D1E))
+    log = _Log({"done": soc.crypto_wipe_done, "en": soc.dft_scan_en}, {}).start()
     rng = random.Random(0xFAC)
-    for i in range(200):
-        dut.scan_en_i.value = rng.getrandbits(1)
+    dut.scan_en_i.value = 1
+    drv = None
+    for i in range(120):
+        if i == 40:
+            drv = _tap(dut, "idle")
+            await drv.start()
+            await drv.goto("RTI")
+        if i >= 60:
+            dut.scan_en_i.value = rng.getrandbits(1)
         await Timer(1, units="ns")
         s = await _fedge(dut)
-        assert s["done"] == 1 and s["mode"] == 0, f"functional cycle {i}: {s}"
-        assert s["en"] == s["req"] == int(dut.scan_en_i.value), f"functional cycle {i}: {s}"
-        assert s["macro_en"] == s["en"]
+        where = f"functional cycle {i}"
+        _check_always(s, where)
+        assert s["mode"] == 0 and s["en"] == 0 and s["macro_en"] == 0 and s["done"] == 0, s
+        assert s["req"] == int(dut.scan_en_i.value), f"{where}: not exercising the request: {s}"
+    log.stop()
+    assert not log.events, f"gate nets moved in functional mode: {log.events}"
+    assert int(soc.u_crypto.key_q.value) != 0, "precondition: a key is loaded"
     dut.scan_en_i.value = 0
+    await drv.reset_tms()
+
+
+@cocotb.test()
+async def test_functional_mode_ignores_scan_en_tap_active(dut):
+    """As above while the TAP is busy: every TAP state, IR and DR scans with every instruction
+    that does not request scan mode (SCAN_RST = 1 included), functional clocks interleaved.
+    MUTATION TARGET: a TAP state or instruction that enables the shift without scan mode."""
+    soc = dut.u_soc
+    await _functional_baseline(dut)
+    _seed(soc, random.Random(0xAC71))
+    drv = _tap(dut, "active")
+    await drv.start()
+    log = _Log({"done": soc.crypto_wipe_done, "en": soc.dft_scan_en}, {}).start()
+    dut.scan_en_i.value = 1
+    clk = cocotb.start_soon(_free_clocks(dut))
+    seen = set()
+
+    def probe():
+        # state only: the reference model holds no MBIST status, so TDO is not compared
+        seen.add(drv.ref.state)
+        return {"state": int(soc.u_dft_ctrl.tap_state.value)}
+
+    drv.probe = probe
+    for opcode, width in (
+        (OP_IDCODE, 32),
+        (OP_BYPASS, 8),
+        (OP_SCAN_SEL, 3),
+        (OP_SCAN_RST, 1),
+        (OP_MBIST_STATUS, 16),
+    ):
+        await drv.load_ir(opcode)
+        await drv.shift_dr((1 << width) - 1, width)
+        assert int(soc.dft_scan_mode.value) == 0
+    # Pause and Exit2 states of both columns
+    await drv.walk([1, 0, 1, 0, 1, 0, 1, 1, 0])
+    await drv.walk([1, 1, 0, 1, 0, 1, 0, 1, 1, 0])
+    clk.kill()
+    log.stop()
+    assert len(seen) == 16, f"TAP states not all visited: {sorted(seen)}"
+    assert not log.events, f"gate nets moved in functional mode: {log.events}"
+    assert int(soc.u_crypto.key_q.value) != 0, "precondition: a key is loaded"
+    dut.scan_en_i.value = 0
+    await drv.reset_tms()
+
+
+@cocotb.test()
+async def test_scan_mode_toggles_with_scan_en_held(dut):
+    """scan_en_i held 1 while scan_mode_i rises and falls at random, including pulses with no,
+    one or two clock edges. Model: dft_scan_en = 1 iff scan_mode_i is 1 now and was 1 at each of
+    the last three clock edges. Checked after every mode change and every edge.
+    MUTATION TARGETS: any of the four terms of done dropped."""
+    await _functional_baseline(dut)
+    rng = random.Random(0x7061)
+    dut.scan_en_i.value = 1
+    mode, hist, hits = 0, [0, 0, 0], 0
+    for i in range(600):
+        if rng.random() < 0.3:
+            mode ^= 1
+            dut.scan_mode_i.value = mode
+            await Timer(1, units="ns")
+        else:
+            dut.clk_i.value = 1
+            dut.cpu_clk_i.value = 1
+            dut.scan_clk_i.value = 1
+            await Timer(HALF_NS, units="ns")
+            dut.clk_i.value = 0
+            dut.cpu_clk_i.value = 0
+            dut.scan_clk_i.value = 0
+            await Timer(HALF_NS, units="ns")
+            hist = hist[1:] + [mode]
+        s = _snap(dut)
+        expect = int(bool(mode) and all(hist))
+        assert s["en"] == expect and s["done"] == expect, f"step {i}: model {expect}, {s}"
+        hits += expect
+    assert hits > 10, "the permitted case was not exercised"
+    dut.scan_en_i.value = 0
+    dut.scan_mode_i.value = 0
+
+
+async def _free_clocks(dut) -> None:
+    while True:
+        await _fclk(dut, 1)

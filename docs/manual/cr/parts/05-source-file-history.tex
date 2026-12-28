@@ -10369,6 +10369,13 @@ RTL file must regenerate the model, and a failing suite in a SHARED directory mu
 the run.  A separate job so it overlaps the regression instead of lengthening it.
 \end{textblock}
 
+\subsection{PASS\_FLOOR 1206}
+
+1206 = 1204 (the figure above) + 2 (\code{soc_scan_en_gate} has 14 tests and had 12:
+\code{test_functional_mode_is_a_pass_through} became \code{test_functional_mode_ignores_scan_en_tap_idle},
+\code{test_functional_mode_ignores_scan_en_tap_active} and \code{test_scan_mode_toggles_with_scan_en_held}). The
+suite passes in a local run; the sum over all shards was not measured before CI.
+
 \end{record}
 
 \subsection{PASS\_FLOOR 1183}
