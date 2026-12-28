@@ -94,6 +94,7 @@ module tb_npu (
     ) u_dut (
         .clk    (clk),
         .rst_n  (rst_n),
+        .scan_mode_i (1'b0),
         .psel   (psel),
         .penable(penable),
         .pwrite (pwrite),
@@ -121,6 +122,7 @@ module tb_npu (
     ) u_dut_off (
         .clk    (clk),
         .rst_n  (rst_n),
+        .scan_mode_i (1'b0),
         .psel   (off_psel),
         .penable(off_penable),
         .pwrite (off_pwrite),

@@ -42,6 +42,7 @@ async def _setup(dut):
     # Initialise the ID inputs the BFM leaves untouched.
     dut.s_awid.value = 0
     dut.s_arid.value = 0
+    dut.scan_mode_i.value = 0  # functional mode
     # MBIST collar inputs (SRAM_SKY130 arm): undriven they are X in a 4-state simulator, which poisons the
     # macro's port-1 select; 0 is the functional (collar pass-through) setting, and what Verilator gave.
     for sig in ("mb_en_i", "mb_ce_i", "mb_we_i", "mb_wmask_i", "mb_addr_i", "mb_din_i"):

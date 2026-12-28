@@ -451,6 +451,29 @@ async def test_pin_wins_when_pins_and_tap_both_active(dut):
     assert int(dut.scan_en_i.value) == 0
 
 
+@cocotb.test()
+async def test_tap_wins_over_pins_outside_pin_scan(dut):
+    """scan_mode_i = 0, scan_en_i = 1 and scan_clk_i free running: a serial TAP scan owns scan_en_o and
+    test_clk_o."""
+    drv = await _setup(dut)
+    await drv.enter_scan(sel=0, rst=0)
+    first = len(drv.tick_log)
+    log = EdgeLog({"test_clk": dut.test_clk_o}, dut.tck_i, dut.trst_ni).start()
+    _pins(dut, mode=0, en=1, rst=1, clk=0)
+    clk_task = await _free_clock(dut.scan_clk_i, PIN_CLK_NS)
+    for tms in [0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0]:
+        await drv.tick(tms)
+        assert int(dut.scan_en_o.value) == int(drv.ref.state == "SHDR"), drv.ref.state
+    got = [t for (n, t, _old, new) in log.events if n == "test_clk" and new == 1]
+    assert got == _expected_pulse_times(drv, first), "a pin clock edge leaked, or a TCK edge was lost"
+    log.stop()
+    # Leave the switch on the pin clock, as the next test expects: reset the TAP while scan_clk_i still runs.
+    drv.probe = None
+    await _relaunch_tap(drv)
+    await Timer(40, "ns")
+    await _stop_pin_clock(dut, clk_task)
+
+
 # ===========================================================================
 # Glitch-free test-clock switch (dft_clk_switch), in situ
 # ===========================================================================

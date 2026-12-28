@@ -392,10 +392,41 @@ async def t_pin_scan_lockup_holds_old_word(dut, cfg):
     await set_pin_scan(dut, 0)
 
 
+async def t_pin_scan_lockup_opens_while_clock_low(dut, cfg):
+    """Pin scan mode, one short scan clock pulse for the write: no destination edge falls in the high phase, so the
+    holding registers must take the NEW word once the scan clock is low again. A latch that stays closed in pin
+    scan mode keeps the old word."""
+    t = await setup(dut, cfg)
+    old, new = (ctl_word(run=0, alg=a, bg_sel=b, pause_mant=m, mask_sel=s, rd_sel=r, dom_core=1, dom_cpu=1)
+                for a, b, m, s, r in ((1, 2, 0x11, 3, 4), (2, 5, 0x99, 12, 13)))  # fmt: skip
+    for _ in range(2):  # both FIFO slots hold the old word
+        await t.drv.write_tdr(OP_MBIST_CTRL, old, 29)
+        await ClockCycles(dut.clk_core_i, 8)
+        await ClockCycles(dut.clk_cpu_i, 8)
+    await t.drv.goto("RTI")
+    await set_pin_scan(dut, 1)
+    pin = JtagDriver(dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o,
+                     period_ns=cfg[0], probe=None, name="mbist_pin")  # fmt: skip
+    pin.ref = t.drv.ref  # same TAP flops, now clocked by scan_clk_i
+    await pin.load_ir(OP_MBIST_CTRL)
+    await pin.shift_dr(new, 29, end="UPDR")  # ends with the write strobe up and the clock low
+    dut.scan_clk_i.value = 1  # the write edge
+    await Timer(1, "ns")
+    dut.scan_clk_i.value = 0  # the latch opens again before the destination clocks sample
+    await ClockCycles(dut.clk_core_i, 10)
+    await ClockCycles(dut.clk_cpu_i, 10)
+    got = {d: ctl_q(dut, d) for d in ("core", "cpu")}
+    assert got == {"core": new, "cpu": new}, (
+        f"holding registers {got['core']:#x}/{got['cpu']:#x} with the scan clock low: expected {new:#x}"
+    )
+    await set_pin_scan(dut, 0)
+
+
 for _fn in (
     t_idle_and_readback,
     t_pin_scan_gates_cpu_macro_inputs,
     t_pin_scan_lockup_holds_old_word,
+    t_pin_scan_lockup_opens_while_clock_low,
     t_no_fault_both_domains,
     t_faults_read_through_the_tap,
     t_domain_select,
