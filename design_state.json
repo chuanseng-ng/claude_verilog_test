@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-28T20:15:00+08:00",
+  "updated_at": "2026-12-28T22:40:00+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2382,6 +2382,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "proceed",
       "reason": "JTAG-side scan flow changes: scan insertion, checks and a dry run through PDN generation on the synthesized SoC netlist; no harden, no layout sign-off",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T22:40:00+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "cts",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "Scoped local run to CTS, no harden: 56 lock-up latch D pins fail hold and their gate net exceeds max slew before post-CTS repair; signoff not attempted. Missing Loop-Back row for a post-CTS finding in a scoped step; confirm at the harden.",
       "constraint_ref": null
     }
   ],
