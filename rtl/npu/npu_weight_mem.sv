@@ -12,11 +12,14 @@
 // Parameters: WEIGHT_WORDS (must be 1024; any other value is an elaboration $fatal).
 // Ports: write port wr_en_i, wr_addr_i, wr_data_i (full 32-bit word). Read port rd_en_i, rd_addr_i, rd_data_o.
 //   mb_* is the MBIST collar bus. It is active only in the SRAM_SKY130 arm. mb_dout0_o is 0 in the other arms.
+//   scan_mode_i = 1 replaces the macro read data with the inverse of rd_data_o (sram_dout_bypass), SRAM_SKY130 arm
+//   only. The other arms have no scan and ignore it.
 //   mb_dout0_o is the macro data one clock late (mem_collar_rdreg). It is 0 while mb_en_i is 0.
 // Clocks and resets: clk is the only clock. There is no reset. The array is not resettable.
 //   rd_data_o and the bank select are datapath, qualified by the consumer.
 // Caller rules:
 //   - Do not assert wr_en_i and rd_en_i together. If both are asserted, the write wins. npu_top never does this.
+//   - scan_mode_i is quasi-static. The memory self-test needs scan_mode_i = 0.
 //   - Name the macro instance u_sram_macro in every arm. The banked arms use gen_bank[b].u_sram_macro.
 //     The Sky130 PDN_MACRO_CONNECTIONS regex ".*u_sram_macro.*" matches that name.
 //     Any other name leaves vccd1 and vssd1 unconnected.
@@ -29,6 +32,7 @@ module npu_weight_mem #(
     parameter int unsigned WEIGHT_WORDS = 1024
 ) (
     input  logic        clk,
+    input  logic        scan_mode_i,   // 1 = test mode (quasi-static)
 
     // Write port (one 32-bit word, full-word write)
     input  logic        wr_en_i,
@@ -124,6 +128,8 @@ module npu_weight_mem #(
         .obs_i ({mb_csb0_m, mb_web0_m, mb_wmask0_m, mb_addr0_m, mb_din0_m})
     );
 
+    logic [31:0] macro_dout_w;   // macro port-0 read data, before the scan bypass
+
     sky130_sram_4kbyte_1rw1r_32x1024_8 u_sram_macro (
         .clk0   (clk),
         .csb0   (mb_csb0_m),
@@ -131,11 +137,20 @@ module npu_weight_mem #(
         .wmask0 (mb_wmask0_m),
         .addr0  (mb_addr0_m),
         .din0   (mb_din0_m),
-        .dout0  (mux_dout_w),
+        .dout0  (macro_dout_w),
         .clk1   (clk),
         .csb1   (mb_csb1_m),
         .addr1  (mb_addr1_m),
         .dout1  (dout1_unused_w)
+    );
+
+    // Scan read-data bypass at the macro pin: both consumers below see mux_dout_w. The hold value is the functional
+    // capture register rd_data_o, which has no enable and is not gated by the self-test.
+    sram_dout_bypass u_bypass (
+        .scan_mode_i  (scan_mode_i),
+        .macro_dout_i (macro_dout_w),
+        .hold_i       (rd_data_o),
+        .dout_o       (mux_dout_w)
     );
 
     // MBIST read data is registered here, beside the macro. rd_data_o below stays the functional capture.
@@ -152,7 +167,7 @@ module npu_weight_mem #(
     // No Sky130 macro in the banked / FPGA arms: the MBIST collar does not exist here.
     assign mb_dout0_o = 32'd0;
     logic unused_mb_w;
-    assign unused_mb_w = &{1'b0, mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i};
+    assign unused_mb_w = &{1'b0, scan_mode_i, mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i};
 
     // ── Banked arms: 4 x 256 x 32, bank = addr[9:8], offset = addr[7:0] ───────────────────────
     logic [31:0] bank_dout_w [4];
