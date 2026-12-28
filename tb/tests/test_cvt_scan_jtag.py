@@ -164,7 +164,7 @@ def _inserted(tmp_path_factory):
     return nl.read_text(), rpt.read_text()
 
 
-def _check(tmp_path: Path, netlist: str):
+def _check(tmp_path: Path, netlist: str, n_cpu: int = N_CPU):
     """Run the chain checker with the JTAG rules."""
     nl = tmp_path / "n.v"
     nl.write_text(netlist)
@@ -183,7 +183,7 @@ def _check(tmp_path: Path, netlist: str):
             "--jtag-clock-mux=tck_i,scan_clk_i",
             f"--expect-jtag-flops={N_FALL + N_RISE}",
             f"--expect-unscanned={N_RAW}",
-            f"--expect-length={N_CORE + 1},{N_CPU + N_FALL + N_RISE}",
+            f"--expect-length={N_CORE + 1},{n_cpu + N_FALL + N_RISE}",
             "--explain-clk=tck_i,scan_clk_i",
         ],
         capture_output=True,
@@ -191,7 +191,7 @@ def _check(tmp_path: Path, netlist: str):
     )
 
 
-def _sim(tmp_path: Path, netlist: str):
+def _sim(tmp_path: Path, netlist: str, n_cpu: int = N_CPU):
     """Run the shift simulator in both scan modes."""
     nl = tmp_path / "s.v"
     nl.write_text(netlist)
@@ -206,9 +206,9 @@ def _sim(tmp_path: Path, netlist: str):
             "--clock-port=clk_i",
             "--clock-port=cpu_clk_i",
             "--pin-mode=scan_mode_i=1,scan_en_i=1,scan_rst_ni=1,trst_ni=0,tck_i=0",
-            f"--pin-length=0:{N_CORE + 1},1:{N_CPU + N_FALL + N_RISE}",
+            f"--pin-length=0:{N_CORE + 1},1:{n_cpu + N_FALL + N_RISE}",
             "--tap-mode=scan_mode_i=0,scan_en_i=1,scan_rst_ni=1,trst_ni=1",
-            f"--tap-length=0:{N_CORE + 1},1:{N_CPU}",
+            f"--tap-length=0:{N_CORE + 1},1:{n_cpu}",
             "--force-net=crypto_wipe_done=1",
             f"--expect-tap-held={N_FALL + N_RISE}",
         ],
@@ -393,3 +393,47 @@ def test_config_case_list_matches_the_sdc():
     sdc = (soc / "constraints/sky130_soc.sdc").read_text()
     m = re.search(r"foreach \{_dft_p _dft_v\} \{([^}]*)\}", sdc)
     assert m and config["CVT_RSZ_CASE_FREE_PORTS"].split() == m.group(1).split()
+
+
+def _gated_netlist() -> str:
+    """The toy netlist plus CPU flops on a gated clock net, placed between the ungated ones."""
+    lines = [
+        "wire cpu_gated_clk;",
+        "sky130_fd_sc_hd__buf_16 gcb (.A(cpu_clk_i), .X(cpu_gated_clk));",
+    ]
+    for i in range(3):
+        pins = f".CLK(cpu_gated_clk), .D(d), .RESET_B(rst_n), .Q(gated{i}_q)"
+        lines += [f"wire gated{i}_q;", f"sky130_fd_sc_hd__dfrtp_2 gated{i} ({pins});"]
+    return _toy_netlist().replace("endmodule", "\n".join(lines) + "\nendmodule")
+
+
+def test_late_clock_flops_shift_first(tmp_path):
+    """The flops of the named clock come first in their chain; the tools still pass."""
+    both = "^cpu_(clk_i|gated_clk)$"  # the chain starts on the gated net after the reorder
+    r, nl_out, rpt = _insert(
+        tmp_path,
+        _gated_netlist(),
+        CVT_SCAN_SHIFT_FIRST_CLKNET_RX="^cpu_gated_clk$",
+        CVT_SCAN_JTAG_SPLICE_CLASS=both,
+        CVT_SCAN_PORT_ORDER="{^clk_i$} {" + both + "}",
+    )
+    assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
+    netlist = nl_out.read_text()
+    assert "shift_first.1=3" in rpt.read_text() or "shift_first.0=3" in rpt.read_text()
+    names = [f"cpu{i}" for i in range(N_CPU)] + [f"gated{i}" for i in range(3)]
+    source = {n: _pins(netlist, n)[1]["SCD"] for n in names}
+    output = {_pins(netlist, n)[1]["Q"]: n for n in names}
+    # walk from the CPU flop that is fed by no CPU flop: the head mux
+    order = [next(n for n in names if source[n] not in output)]
+    while len(order) < len(names):
+        q = _pins(netlist, order[-1])[1]["Q"]
+        order.append(next(n for n in names if source[n] == q))
+    assert [n.startswith("gated") for n in order] == [True] * 3 + [False] * N_CPU, order
+    for res in (_check(tmp_path, netlist, N_CPU + 3), _sim(tmp_path, netlist, N_CPU + 3)):
+        assert res.returncode == 0, res.stdout + res.stderr
+
+
+def test_late_clock_regex_that_matches_nothing_stops(tmp_path):
+    """A renamed gated clock must not pass silently."""
+    r, _nl, _rpt = _insert(tmp_path, _toy_netlist(), CVT_SCAN_SHIFT_FIRST_CLKNET_RX="^nope$")
+    assert r.returncode != 0 and "no scan flop matches" in r.stdout + r.stderr
