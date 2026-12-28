@@ -283,7 +283,7 @@ def test_tcl_fails_loudly_when_the_net_is_missing_and_never_falls_back_to_a_buff
 
 
 GATE_STATE = Path(
-    "/nobackup/sky130_soc_runs/j41m17_synth_keep/06-checker-netlistassignstatements/state_out.json"
+    "/nobackup/sky130_soc_runs/jtagpd_synth_keep/06-checker-netlistassignstatements/state_out.json"
 )
 
 
@@ -368,6 +368,11 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
     nl = next(
         line.split(" ", 1)[1] for line in r.stdout.splitlines() if line.startswith("NETLIST ")
     )
+    cfg = _soc_cfg()
+    jtag_args = [
+        *("--seg-sel-port", cfg["CVT_SCAN_JTAG_SEL_PORT"]),
+        *("--seg-en-net", "dft_scan_en"),
+    ]
     ok = subprocess.run(
         [
             sys.executable,
@@ -382,13 +387,20 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
             "--expect-chains",
             "6",
             "--expect-unscanned",
-            # 666 flops on excluded clocks in the saved netlist, plus the configured Q-net set.
-            str(666 + _soc_cfg()["CVT_SCAN_EXPECT_QNET_EXCLUDED"]),
+            str(cfg["CVT_SCAN_EXPECT_CLK_EXCLUDED"] + cfg["CVT_SCAN_EXPECT_QNET_EXCLUDED"]),
+            *(
+                "--explain-clk",
+                "tck_i,scan_clk_i",
+                "--explain-qrx",
+                cfg["CVT_SCAN_EXCLUDE_QNET_REGEX"],
+            ),
+            *jtag_args,
         ],
         capture_output=True,
         text=True,
     )
     assert ok.returncode == 0, ok.stdout
+    assert "JTAG flops" in ok.stdout
     # mutation on the real netlist: swap one AND for a buffer -> must fail
     text = Path(nl).read_text()
     m = re.search(
@@ -413,6 +425,7 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
             "dft_scan_en",
             "--out-gate-net",
             "crypto_wipe_done",
+            *jtag_args,
         ],
         capture_output=True,
         text=True,
