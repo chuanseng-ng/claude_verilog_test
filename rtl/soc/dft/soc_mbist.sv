@@ -10,6 +10,8 @@
 //   The module exports cpu_run_o, cpu_cfg_o and cpu_ctl_rst_n_o and takes cpu_status_i.
 //   With CPU_PRESENT = 0 nothing CPU-side exists. The CPU status block reads 0 and cpu_present reads 0.
 // Parameters: CPU_PRESENT, N_MEM, AW and P1_MASK.
+//   In pin scan mode (pin_scan_i = 1) cpu_run_o and cpu_cfg_o are 0: the holding register then carries scanned data,
+//   and these two are the only nets from it that reach inside the CPU hard macro.
 // Clocks and resets: tck_i with rst_tck_n_i, core_clk_i with core_rst_n_i, cpu_clk_i with cpu_rst_n_i, and trst_ni.
 // Doc: ds:mod:soc-mbist
 
@@ -31,6 +33,7 @@ module soc_mbist #(
     input  logic         trst_ni,
     input  logic         scan_mode_i,
     input  logic         scan_rst_ni,
+    input  logic         pin_scan_i,         // pin scan mode (the chip pin, not scan_mode_i)
 
     // ── Core domain ──────────────────────────────────────────────────────────
     input  logic                 core_clk_i,
@@ -79,6 +82,7 @@ module soc_mbist #(
         .dst_rst_n_i (core_rst_n_i),
         .trst_ni     (trst_ni),
         .scan_mode_i (scan_mode_i),
+        .pin_scan_i  (pin_scan_i),
         .scan_rst_ni (scan_rst_ni),
         .rst_n_o     (core_ctl_rst_n_w),
         .run_o       (core_run_w),
@@ -125,6 +129,9 @@ module soc_mbist #(
     logic [68:0] cpu_status_tck_w;
 
     if (CPU_PRESENT) begin : g_cpu
+        logic        cpu_run_w;
+        logic [25:0] cpu_cfg_w;
+
         mbist_xing #(
             .CTL_W   (29),
             .DOM_BIT (28)
@@ -138,11 +145,16 @@ module soc_mbist #(
             .dst_rst_n_i (cpu_rst_n_i),
             .trst_ni     (trst_ni),
             .scan_mode_i (scan_mode_i),
+            .pin_scan_i  (pin_scan_i),
             .scan_rst_ni (scan_rst_ni),
             .rst_n_o     (cpu_ctl_rst_n_o),
-            .run_o       (cpu_run_o),
-            .cfg_o       (cpu_cfg_o)
+            .run_o       (cpu_run_w),
+            .cfg_o       (cpu_cfg_w)
         );
+
+        // CPU macro boundary: pin scan mode holds the macro's test inputs constant.
+        assign cpu_run_o = cpu_run_w & ~pin_scan_i;
+        assign cpu_cfg_o = cpu_cfg_w & {26{~pin_scan_i}};
 
         mbist_status_sync #(
             .ST_W (69)

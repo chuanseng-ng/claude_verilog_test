@@ -6,6 +6,8 @@
 //   shift_clk_en_o is combinational on purpose. It feeds a clock-gate latch.
 // Clocks and resets: tck_i is the only clock. trst_ni asserts every TAP flop asynchronously.
 //   The release goes through one cdc_reset_sync in the TCK domain. Five TCK edges with TMS=1 also reach Test-Logic-Reset.
+//   In pin scan mode (scan_mode_i = 1) the parent drives tck_i from the pin test clock, and scan_rst_ni replaces
+//   trst_ni as the reset of every TAP flop, so the TAP flops can be on a scan chain.
 //   Rising-edge flops hold the FSM and the shift registers. Falling-edge flops drive every SoC-facing output.
 // Caller rules:
 //   - The chip top builds the TDO tristate from tdo_oe_o. The module has no inout and no tristate.
@@ -20,6 +22,8 @@ module jtag_tap (
     input  logic       tms_i,
     input  logic       tdi_i,
     input  logic       trst_ni,         // async assert, TCK-synchronous release
+    input  logic       scan_mode_i,     // pin scan mode only, never the TAP scan mode
+    input  logic       scan_rst_ni,     // pin scan reset, replaces trst_ni while scan_mode_i = 1
     output logic       tdo_o,           // falling-edge flop, 0 outside Shift-IR/DR
     output logic       tdo_oe_o,        // falling-edge flop, 1 exactly in Shift-IR/DR
 
@@ -81,8 +85,8 @@ module jtag_tap (
     ) u_trst_sync (
         .clk_i       (tck_i),
         .rst_n_i     (trst_ni),
-        .scanmode_i  (1'b0),
-        .scan_rst_ni (1'b1),
+        .scanmode_i  (scan_mode_i),
+        .scan_rst_ni (scan_rst_ni),
         .rst_n_o     (rst_tck_n)
     );
 

@@ -65,7 +65,10 @@ echo "== [1/3] sv2v: SystemVerilog -> Verilog-2005 =="
 sv2v "${INC_FLAGS[@]}" "--top=$CDC_TOP" "${FILES[@]}" > "$CDC_CACHE/${CDC_TOP}_flat.v"
 
 echo "== [2/3] yosys: elaborate + flatten -> JSON =="
-yosys -q -p "read_verilog $CDC_CACHE/${CDC_TOP}_flat.v; script $CDC_CACHE/cdc_snitch_proc.ys; write_json $CDC_CACHE/${CDC_TOP}_yosys.json"
+# The analysis netlist is the functional view: the ports in cdc_config.yml `functional_ties` are held at their
+# functional value, so a path that exists only in a test mode is not in the netlist.
+TIES="$(python3 "$SCRIPT_DIR/cdc_gate.py" --yosys-ties "$CDC_TOP" -c "$CDC_CONFIG")"
+yosys -q -p "read_verilog $CDC_CACHE/${CDC_TOP}_flat.v; $TIES script $CDC_CACHE/cdc_snitch_proc.ys; write_json $CDC_CACHE/${CDC_TOP}_yosys.json"
 
 echo "== [3/4] cdc_snitch: categorize registers =="
 # cdc_snitch exits non-zero whenever its raw BAD count is non-zero, which is

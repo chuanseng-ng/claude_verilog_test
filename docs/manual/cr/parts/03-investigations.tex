@@ -3756,3 +3756,27 @@ Placement of the MBIST read registers (\cref{tm:ch:dft-architecture:1824-mbist-r
 The name rule of \code{CVT_OBS_PLACE} does not fit the SoC observe flops either: it expects the macro \code{u_sram_sram}, and the macro is \code{u_sram_macro}. The switch is off for the SoC, and the step stops with an error if it is set. In run B the placer put the observe flops beside their macros without it.
 
 \end{record}
+
+\section{Pin scan of the JTAG-side and held MBIST flops}\label{cr:status:pin-scan-jtag}
+
+\begin{record}
+
+Date 2026-12-28. Owner-approved change. The TAP flops, the TCK-domain flops of the MBIST crossings and the MBIST holding registers were not scannable, which left their logic outside the scan patterns. They now run on \code{scan_clk_i} in pin scan mode. No pin was added. The CPU macro and the crypto RTL did not change.
+
+Two statements of the design proposal did not hold. It said that the existing \code{dft_ctrl} tests pass unchanged; four of them assumed that the TAP clock is \code{tck_i} with the pin at 1, or that a serial TAP scan wins over the pins, and they were changed. It said that 56 latch bits are needed; the elaborated netlist has 58, 29 in each domain, and a generic synthesis keeps 56 library latches.
+
+Measured, one run on one host. Before the change, the four new \code{dft_ctrl} tests and the six new \code{mbist_tap} tests failed. The structural check on the changed SoC netlist, Sky130 arm: 11 quiet nets, 384 source cells against 2118 sink bits, 58 latch bits, no violation; ASAP7 arm: 328 source cells against 4175 sink bits, no violation. Equivalence with the pin at 0, old against new, was proven for \code{dft_ctrl} with \code{jtag_tap} (789 cells, the inputs of the unchanged clock switch compared), \code{mbist_xing} (428 cells) and \code{soc_mbist} (3717 cells). A first attempt that black-boxed the clock switch also proved a broken select, because the black box hid its inputs; the stand-in module replaced it.
+
+\end{record}
+
+\section{The CDC gate and the muxed TCK clock}\label{cr:status:cdc-gate-tck-guard}
+
+\begin{record}
+
+Date 2026-12-28. The test clock multiplexer of the TCK domain gave the net \code{tck_dft}. The CDC gate counted it as a domain of its own. The CI run failed with 30865 unwaived registers in 9 classes and one stale waiver, \code{cdc-bridge-cross-coupled-reset}.
+
+Three changes to the gate, no new waiver. First, \code{tck_dft} is an alias of \code{tck_i}. This alone made the stale waiver match again and left 56 registers, the 56 bits of the two MBIST holding registers, which combined \code{scan_clk_i} through the gate of the lock-up latch. Second, the netlist of the gate holds \code{scan_mode_i} at 0, so the latch and the test multiplexers fold away. Third, the key \code{guarded_domains} limits the exclusion of \code{tck_i}. Before this change the gate passed an unsynchronised crossing from or to TCK.
+
+Measured on one host, with the CI version of yosys. The merged tree has 0 unwaived registers, and the two waivers match 6 and 65 registers. In a scratch copy, five crossings were injected: three into a \code{clk_i} flop from a flop on \code{tck_i} or \code{tck_dft}, and two from a \code{clk_i} flop into a flop on \code{tck_dft}. The gate reported these five registers and no other. The gate of \code{main} passed the same five crossings, on \code{tck_i}. Limit: \code{cdc_snitch} does not follow the data of a memory read.
+
+\end{record}

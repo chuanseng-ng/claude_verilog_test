@@ -10387,6 +10387,14 @@ the same number, and no record names a test that depends on the host. The floor 
 (\code{test_soc_sram_bypass_behav}, behavioural arm). Both counts are from a local run of
 \code{make soc_sram_bypass}; the CI sum on the branch is not yet measured.
 
+\subsection{PASS\_FLOOR 1204}
+
+1204 = 1190 (the figure above, on \code{main}) + 5 (\code{dft_ctrl}: the four pin-scan tests of the TAP and
+\code{test_tap_wins_over_pins_outside_pin_scan}) + 9 (\code{mbist_tap}: \code{t_pin_scan_gates_cpu_macro_inputs},
+\code{t_pin_scan_lockup_holds_old_word} and \code{t_pin_scan_lockup_opens_while_clock_low}, three builds each). One
+\code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all shards
+was not measured before CI.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

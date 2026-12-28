@@ -48,6 +48,8 @@ module tb_jtag_tap (
         .tms_i          (tms_i),
         .tdi_i          (tdi_i),
         .trst_ni        (trst_ni),
+        .scan_mode_i    (1'b0),
+        .scan_rst_ni    (1'b1),
         .tdo_o          (tdo_o),
         .tdo_oe_o       (tdo_oe_o),
         .state_o        (state_o),
