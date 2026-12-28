@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-29T00:14:15+08:00",
+  "updated_at": "2026-12-29T01:44:40+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2418,6 +2418,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "escalate",
       "reason": "scan view hold closed to post-CTS locally (shift order plus scan hold repair steps); routed result needs the harden, which is not part of this task",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-29T01:44:40+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "timing_optimization",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "escalate",
+      "reason": "pre-harden checks on the merged netlist clean to post-CTS with a post-GRT smoke step; routed sign-off needs the harden, outside this task",
       "constraint_ref": null
     }
   ],

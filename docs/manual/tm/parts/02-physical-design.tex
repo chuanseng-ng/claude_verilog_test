@@ -10156,14 +10156,16 @@ Measured on the synthesized netlist (scan insertion only, no layout):
 \begin{tabular}{lr}
 Item & Count \\
 \hline
-Scan flops & 19965 \\
+Scan flops & 19997 \\
 Unscanned flops (6 by clock, 259 key and scan-entry flops by net name) & 265 \\
-Fabric chains 0 to 4, each & 3655 \\
+Fabric chains 0 to 3, each & 3662 \\
+Fabric chain 4 & 3659 \\
 Chain 5 with pin scan (52 falling + 1028 CPU + 610 rising) & 1690 \\
 Chain 5 with TAP scan & 1028 \\
 \end{tabular}
 
-The fabric chains are 45 flops below the limit of 3700 each. 32 more core-clock flops give an inferred length of 3662.
+The fabric chains are 38 flops or more below the limit of 3700.
+The count includes the 32 observe flops of the crypto key data nets.
 
 Three tools check the netlist. \src{tools/dft/check_scan_chains.py} checks the structure.
 \src{tools/dft/scan_shift_sim.py} shifts random bits through both modes with the cell functions of the Liberty file.
@@ -10228,6 +10230,17 @@ A harden from before the JTAG splice gave these results in the scan view with ro
   \item A setup violation of up to $-0.82$~ns at the slow corners on paths inside the core tree.
 \end{itemize}
 
+\paragraph{Scan enable and the netlist checks.}
+Synthesis builds \code{dft_scan_en} from the three entry detector flops and does not route it through the net
+\code{crypto_wipe_done}. A netlist check must force \code{u_crypto.scan_s1_q}, \code{scan_s2_q} and \code{scan_prev_q}.
+Forcing only \code{crypto_wipe_done} leaves scan enable unknown.
+A negative control for the key leak test must bypass scan enable as well as the output gate.
+
+\paragraph{Observe flops of the key data nets.}
+\code{crypto_obs_tap} keeps its hierarchy through synthesis, and the OpenROAD link flattens it.
+On the scan netlist all 256 key flop data nets feed one of the 32 \code{obs_q} flops, eight nets for each.
+Functional setup at the slow corner was 12.5~ns at the key flops and 10.6~ns at the observe flops.
+
 \paragraph{Shift order of the two CPU trees.}
 The gated CPU tree is later than the ungated tree, and one chain holds flops of both.
 A hop from the ungated to the gated tree has an early launch and a late capture, and its hold depends on repair.
@@ -10244,6 +10257,10 @@ Each one writes the scan view constraints with the script of \code{CVT_SCAN_HOLD
 cuts hold from the primary inputs, and runs hold repair only.
 It writes no constraint file into the state, so the next step reads the functional constraints again.
 Without the variable the two steps pass the state through. The CPU macro flow does not use them.
+A smoke test ran \code{CVT.ScanHoldPostGRT} on the post-global-route database of an earlier harden.
+It repaired 66 endpoints with 242 buffers, legalised, routed again and left no signal net without route guides.
+The next static timing step read the functional constraints and accepted the state.
+
 The scan view holds \code{scan_mode_i} at 1, so it does not see the functional paths that this value blocks.
 A delay cell on a data pin can add delay to such a path. Read the functional setup slack after each harden.
 
@@ -10264,13 +10281,13 @@ JTAG to core & 2 & 2 & 0 \\
 \end{center}
 
 No scan data pin failed hold at any of the three points.
-The scan hold step found 61 violating endpoints and added 154 buffers,
+The scan hold step found 49 violating endpoints and added 136 buffers,
 and the functional setup and hold slack did not change (0.00~ns and 0.10~ns).
 After the step, no net violated the slew or capacitance limit at the typical or the slow corner,
 in the scan view or in the view without case analysis.
 
 The scan enable tree of the JTAG flops is slow: at the slow corner its delay from a core flop to a falling-edge flop
-exceeds half of a 25~ns period by 4.8~ns.
+exceeds half of a 25~ns period by 4.0~ns.
 Keep \code{scan_en_i} stable for a full tester cycle before the next clock edge.
 
 Clock arrival in the scan view at the typical and the slow corner, in ns:
