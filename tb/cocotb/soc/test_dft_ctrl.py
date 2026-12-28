@@ -22,9 +22,14 @@ margin, asserted). Limitation: scan_clk_i parked HIGH blocks the switch and reco
 Also: the pin clock passes edge for edge with the TAP idle, serial <-> parallel 3 times with
 scan_clk_i running, serial -> parallel with the pin clock stopped, and TRST_N in the middle of a
 scan pulse (pulses may merge, never shorten).
+Pin scan mode: with every TAP control active and scan_mode_i = 1 the pins own every control, the TAP
+runs on scan_clk_i and scan_rst_ni, and the two exits from pin scan are characterised (trst_ni = 0
+clears the TAP, trst_ni = 1 keeps a scanned-in TAP scan mode).
 Run: make -C tb/cocotb/soc dft_ctrl
 Doc: tm:suite:soc-test-dft-ctrl
 """
+
+import random
 
 import cocotb
 from cocotb.clock import Clock
@@ -35,6 +40,7 @@ from jtag_driver import (
     IDCODE_VAL,
     OP_BYPASS,
     OP_IDCODE,
+    OP_MBIST_CTRL,
     OP_SCAN,
     OP_SCAN_RST,
     OP_SCAN_SEL,
@@ -51,6 +57,7 @@ from jtag_driver import (
 TCK_NS = 11
 PIN_CLK_NS = 3  # free-running pin scan clock, coprime to TCK
 PIN_HALF = PIN_CLK_NS * 500  # ps; the shortest phase of either switch source is the pin clock's
+MB_FORCE_WORD = 1 | (1 << 28)  # MBIST_CTRL run | dom_cpu: mbist_force = 1
 
 
 def _probe(dut):
@@ -798,6 +805,191 @@ async def test_trst_in_the_middle_of_a_scan_pulse(dut):
     out_after = [x for x in sw.out if x[0] >= t_rst + 60_000]
     assert out_after == pin_after and len(pin_after) > 15, "scan_clk_i must take over after TRST_N"
     assert [t for t, v in sw.sel if not v and t >= t_rst], "the select must fall with the reset"
+
+
+# ---------------------------------------------------------------------------
+# Pin scan mode (scan_mode_i = 1): the TCK domain runs on the pin test clock and reset, and no TAP
+# flop may move a control of the SoC
+# ---------------------------------------------------------------------------
+def _assert_pins_own_controls(dut, why):
+    """In pin scan mode every control is the pin value or a constant, whatever the TAP flops hold."""
+    got = _outs(dut)
+    want = {
+        "scan_mode": 1,
+        "scan_en": int(dut.scan_en_i.value),
+        "scan_rst_n": int(dut.scan_rst_ni.value),
+        "test_en": 1,
+        "test_clk": int(dut.scan_clk_i.value),
+    }
+    assert got == want, f"{why}: outputs {got}, the pins require {want}"
+    assert int(dut.mbist_force_o.value) == 0, f"{why}: mbist_force_o moved"
+    assert int(dut.mbist_rst_tck_n_o.value) == int(dut.scan_rst_ni.value), f"{why}: TCK-domain reset is not scan_rst_ni"
+    assert int(dut.tck_gated_o.value) == 0, f"{why}: the TCK clock gate is open"
+    assert int(dut.en_a_o.value) == 0, f"{why}: the clock switch selects the TAP clock"
+
+
+async def _load_hot_tap(drv):
+    """Drive the TAP into the state in which every SoC-facing control is active at once: MBIST force,
+    SCAN_RST, TAP scan mode, serial and Shift-DR."""
+    await drv.write_tdr(OP_MBIST_CTRL, MB_FORCE_WORD, 29)
+    await drv.enter_scan(sel=0, rst=1)
+    await drv.goto("SHDR")
+
+
+async def _enter_pin_scan(dut):
+    """The tester protocol: change scan_mode_i with tck_i = 0 and scan_clk_i = 0, then give scan_clk_i
+    pulses so that the clock switch settles on the pin clock."""
+    dut.tck_i.value = 0
+    dut.scan_clk_i.value = 0
+    await Timer(2, "ns")
+    dut.scan_mode_i.value = 1
+    await Timer(2, "ns")
+
+
+async def _pulse(sig, n=1, half_ps=1500):
+    for _ in range(n):
+        sig.value = 1
+        await Timer(half_ps, "ps")
+        sig.value = 0
+        await Timer(half_ps, "ps")
+
+
+@cocotb.test()
+async def test_pin_scan_blocks_tap_controls(dut):
+    """Every TAP control active, then scan_mode_i = 1: the pins own every control, for every value of
+    scan_en_i and scan_rst_ni, with tck_i and trst_ni toggling as noise."""
+    drv = await _setup(dut)
+    await _load_hot_tap(drv)
+    # vacuity guard: without the pin the TAP really drives every control
+    o = _outs(dut)
+    assert o["scan_en"] == 1 and o["scan_rst_n"] == 0 and o["scan_mode"] == 1, o
+    assert int(dut.mbist_force_o.value) == 1 and int(dut.tap_serial_o.value) == 1
+    await _enter_pin_scan(dut)
+    dut.tms_i.value = 0  # stay in Shift-DR while the pin clock runs
+    await _pulse(dut.scan_clk_i, 4)
+    for en in (0, 1, 0):
+        dut.scan_en_i.value = en
+        await Timer(1, "ns")
+        for _ in range(3):
+            dut.scan_clk_i.value = 1
+            await Timer(1500, "ps")
+            _assert_pins_own_controls(dut, f"scan_en_i={en}, scan clock high")
+            dut.scan_clk_i.value = 0
+            await Timer(1500, "ps")
+            _assert_pins_own_controls(dut, f"scan_en_i={en}, scan clock low")
+    assert int(dut.tap_state_o.value) == ENC["SHDR"] and int(dut.tap_serial_o.value) == 1, (
+        "vacuity guard: the TAP flops kept the hot state through the checks"
+    )
+    # raw TCK and TRST_N are not used in pin scan mode
+    dut.trst_ni.value = 0
+    await _pulse(dut.tck_i, 5)
+    _assert_pins_own_controls(dut, "tck_i toggling, trst_ni low")
+    assert int(dut.tap_state_o.value) == ENC["SHDR"], "trst_ni / tck_i reached the TAP in pin scan mode"
+    dut.trst_ni.value = 1
+    # scan_rst_ni low is the only reset of the TCK domain (it clears the TAP)
+    dut.scan_rst_ni.value = 0
+    await Timer(1, "ns")
+    _assert_pins_own_controls(dut, "scan_rst_ni low")
+    assert int(dut.tap_state_o.value) == ENC["TLR"], "scan_rst_ni must reset the TAP in pin scan mode"
+
+
+@cocotb.test()
+async def test_pin_scan_tap_runs_on_scan_clk(dut):
+    """In pin scan mode the TAP flops are ordinary logic on scan_clk_i with scan_rst_ni: the reference
+    model follows them with scan_clk_i as its clock. A long random TMS/TDI walk puts random values into
+    the TAP flops while every control stays at the pin value."""
+    drv = await _setup(dut)
+    await drv.goto("RTI")
+    await _enter_pin_scan(dut)
+
+    async def noise():
+        rng = random.Random(0x7C4)
+        while True:
+            await Timer(rng.randrange(700, 9000), "ps")
+            dut.tck_i.value = rng.getrandbits(1)
+            dut.trst_ni.value = rng.getrandbits(1)
+
+    noise_task = cocotb.start_soon(noise())
+    pin = JtagDriver(
+        dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o, period_ns=TCK_NS,
+        probe=lambda: _probe(dut), name="dft_ctrl pin scan",
+    )  # fmt: skip
+    pin.ref = drv.ref  # same flops, same state: only the clock and the reset pin change
+    n_chk = 0
+
+    def check(_drv):
+        nonlocal n_chk
+        _assert_pins_own_controls(dut, f"pin scan tick {_drv.n_ticks}, TAP {_drv.ref.state}")
+        n_chk += 1
+
+    pin.post_tick_hooks.append(check)
+    assert await pin.shift_dr(0, 32) == IDCODE_VAL, "IDCODE must shift out on scan_clk_i"
+    await pin.write_tdr(OP_MBIST_CTRL, MB_FORCE_WORD, 29)
+    await pin.enter_scan(sel=0, rst=1)
+    await pin.goto("SHDR")
+    assert int(dut.tap_serial_o.value) == 1
+    await pin.walk([0, 0, 0])
+    rng = random.Random(0x5CA9)
+    states, seen_serial = set(), 0
+    for i in range(1200):
+        if i % 100 == 0:  # steer the walk to TAP scan mode often enough
+            await pin.enter_scan(sel=0, rst=rng.getrandbits(1))
+            await pin.goto("SHDR")
+        await pin.tick(rng.getrandbits(1) & rng.getrandbits(1), rng.getrandbits(1))
+        states.add(pin.ref.state)
+        seen_serial += pin.ref.out["serial"]
+    noise_task.kill()
+    assert len(states) == 16 and seen_serial > 50 and n_chk > 1200, (len(states), seen_serial, n_chk)
+
+
+@cocotb.test()
+async def test_leaving_pin_scan_with_trst_low_clears_the_tap(dut):
+    """The protocol (trst_ni = 0 until after scan_mode_i returns to 0): TAP state scanned in during pin
+    scan is cleared the moment the pin falls, and the chip is back in functional mode."""
+    drv = await _setup(dut)
+    await drv.goto("RTI")
+    dut.trst_ni.value = 0
+    await _enter_pin_scan(dut)
+    pin = JtagDriver(
+        dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o, period_ns=TCK_NS, probe=None
+    )  # fmt: skip
+    pin.ref.held = False
+    pin.ref.rst_edges_left = 0
+    await _load_hot_tap(pin)
+    assert int(dut.tap_serial_o.value) == 1
+    dut.tck_i.value = 0
+    dut.scan_clk_i.value = 0
+    await Timer(2, "ns")
+    dut.scan_mode_i.value = 0
+    await Timer(2, "ns")
+    assert int(dut.tap_state_o.value) == ENC["TLR"], "trst_ni = 0 must clear the TAP on exit"
+    o = _outs(dut)
+    assert o["scan_mode"] == 0 and o["test_en"] == 0, o
+    assert int(dut.mbist_force_o.value) == 0 and int(dut.tap_serial_o.value) == 0
+
+
+@cocotb.test()
+async def test_leaving_pin_scan_with_trst_high_keeps_the_tap(dut):
+    """CHARACTERISATION of a protocol violation: with trst_ni = 1 at the exit, a TAP scan mode that was
+    scanned in during pin scan stays active. A change of this behaviour needs an owner decision."""
+    drv = await _setup(dut)
+    await drv.goto("RTI")
+    await _enter_pin_scan(dut)
+    pin = JtagDriver(
+        dut.scan_clk_i, dut.tms_i, dut.tdi_i, dut.scan_rst_ni, dut.tdo_o, period_ns=TCK_NS, probe=None
+    )  # fmt: skip
+    pin.ref = drv.ref
+    await _load_hot_tap(pin)
+    dut.scan_clk_i.value = 0
+    await Timer(2, "ns")
+    dut.scan_mode_i.value = 0
+    await Timer(2, "ns")
+    assert int(dut.trst_ni.value) == 1
+    assert int(dut.tap_state_o.value) == ENC["SHDR"]
+    o = _outs(dut)
+    assert o["scan_mode"] == 1 and o["test_en"] == 1 and o["scan_rst_n"] == 0, (
+        f"the scanned-in TAP state is expected to hold the chip in TAP scan mode, got {o}"
+    )
 
 
 # keep the opcode names referenced (documentation of which TDRs the tests touch)

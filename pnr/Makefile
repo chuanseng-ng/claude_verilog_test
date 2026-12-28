@@ -803,21 +803,36 @@ sky130-soc-sv2v:
 	@echo "  DFF count (reg decls): $$(grep -c '^\s*reg\s' $(SKY130_SOC_SV2V_OUT))"
 	@echo "  GPU cells (should be 0): $$(grep -c 'gpu_top\b' $(SKY130_SOC_SV2V_OUT) || echo 0)"
 
+# Pin scan mode: the TAP, the MBIST TCK side and the MBIST holding registers hold scanned data. The pin rules below
+# prove that this data moves no control. Doc: tm:ch:dft-architecture, um:dft:sec-pin-scan-jtag-protocol
 DFT_TAP_CHECK_ARGS := --tap-prefix u_dft_ctrl.u_tap --tap-prefix u_dft_ctrl.u_tck_cg \
 	--tap-prefix u_dft_ctrl.u_clk_sw --tap-prefix u_dft_ctrl.u_sw_rst --tap-alt-clock scan_clk_i \
 	--scan-mode-net u_dft_ctrl.scan_mode_o --expect-tap-flops 20 \
+	--tap-clock-mux-port scan_mode_i --tap-muxed-prefix u_dft_ctrl.u_tap \
 	--tap-allowed-nets u_dft_ctrl.tap_scan --tap-allowed-nets u_dft_ctrl.tap_serial \
 	--tap-allowed-nets u_dft_ctrl.tap_rst_assert --tap-allowed-nets u_dft_ctrl.tap_scan_en \
+	--tap-allowed-nets u_dft_ctrl.tap_mbist_force --tap-allowed-nets u_dft_ctrl.tap_shift_clk_en \
+	--tap-allowed-nets u_dft_ctrl.tck_dft_o \
 	--tap-allowed-nets u_dft_ctrl.test_clk_o --tap-allowed-nets tdo_o --tap-allowed-nets tdo_oe_o \
-	--expect-reset-sync u_dft_ctrl.u_tap.u_trst_sync=u_dft_ctrl.u_tap \
+	--expect-reset-sync u_dft_ctrl.u_tap.u_trst_sync=u_dft_ctrl.u_tap@pinmux \
 	--expect-reset-sync u_dft_ctrl.u_sw_rst=u_dft_ctrl.u_clk_sw \
 	--tap-allowed-nets u_dft_ctrl.mbist_ctl_o --tap-allowed-nets u_dft_ctrl.mbist_wr_o \
-	--tap-allowed-nets u_dft_ctrl.mbist_rst_tck_n_o --tap-allowed-nets u_dft_ctrl.mbist_force_o \
+	--tap-allowed-nets u_dft_ctrl.mbist_rst_tck_n_o \
 	--expect-reset-sync u_mbist.u_xing_core.u_rd_rst=u_mbist.u_xing_core.u_fifo@any \
 	--expect-reset-sync u_mbist.g_cpu.u_xing_cpu.u_rd_rst=u_mbist.g_cpu.u_xing_cpu.u_fifo@any \
 	--tck-prefix u_mbist --expect-tck-flops 290 \
-	--tck-sink u_mbist.u_xing_core.u_fifo.u_wr_ptr_to_rd --tck-sink u_mbist.u_xing_core.u_hold \
-	--tck-sink u_mbist.g_cpu.u_xing_cpu.u_fifo.u_wr_ptr_to_rd --tck-sink u_mbist.g_cpu.u_xing_cpu.u_hold
+	--tck-sink u_mbist.u_xing_core.u_fifo.u_wr_ptr_to_rd --tck-sink u_mbist.u_xing_core.u_lockup \
+	--tck-sink u_mbist.g_cpu.u_xing_cpu.u_fifo.u_wr_ptr_to_rd --tck-sink u_mbist.g_cpu.u_xing_cpu.u_lockup \
+	--pin-lockup u_mbist.u_xing_core.u_lockup --pin-lockup u_mbist.g_cpu.u_xing_cpu.u_lockup --expect-lockup-bits 58 \
+	--pin-quiet u_dft_ctrl.scan_mode_o --pin-quiet u_dft_ctrl.test_en_o --pin-quiet u_dft_ctrl.scan_en_o \
+	--pin-quiet u_dft_ctrl.scan_rst_no --pin-quiet u_dft_ctrl.mbist_force_o --pin-quiet u_dft_ctrl.u_clk_sw.sel_a_i \
+	--pin-quiet u_dft_ctrl.u_tck_cg.en --pin-quiet u_dft_ctrl.mbist_rst_tck_n_o --pin-quiet u_dft_ctrl.tck_dft_o \
+	--pin-quiet u_mbist.cpu_run_o --pin-quiet u_mbist.cpu_cfg_o \
+	--pin-contained u_dft_ctrl.u_tap --pin-contained u_mbist.u_xing_core.u_hold \
+	--pin-contained u_mbist.g_cpu.u_xing_cpu.u_hold --pin-contained u_mbist.u_xing_core.u_lockup \
+	--pin-contained u_mbist.g_cpu.u_xing_cpu.u_lockup \
+	--pin-contained-sink u_dft_ctrl.u_clk_sw --pin-contained-sink u_dft_ctrl.u_sw_rst \
+	--pin-contained-port tdo_o --pin-contained-port tdo_oe_o
 .PHONY: dft-scan-check
 dft-scan-check: sky130-soc-sv2v
 	YOSYS=$(YOSYS) python3 $(PROJECT_ROOT)/tools/dft/check_scan_clk_rst.py \

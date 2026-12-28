@@ -21,6 +21,8 @@ module tb_mbist_tap #(
     input  logic tdi_i,
     input  logic trst_ni,
     input  logic scan_clk_i,   // idle low (a constant would make the clock-switch latch trivial)
+    input  logic scan_mode_i,  // pin scan mode (0 in every functional test)
+    input  logic scan_rst_ni,  // pin scan reset (1 in every functional test)
     output logic tdo_o,
     output logic tdo_oe_o,
 
@@ -32,7 +34,11 @@ module tb_mbist_tap #(
     output logic core_bist_en_o,
     output logic cpu_bist_en_o,
     output logic mbist_force_o,
-    output logic scan_mode_o
+    output logic scan_mode_o,
+
+    // what the CPU hard macro would see
+    output logic        cpu_run_o,
+    output logic [25:0] cpu_cfg_o
 );
 
     // ── TAP + shared controls ────────────────────────────────────────────────
@@ -46,13 +52,15 @@ module tb_mbist_tap #(
     logic         dft_scan_rst_n;
     logic         dft_test_en;
     logic         dft_test_clk;
+    logic         tck_dft;
 
     dft_ctrl u_dft (
-        .scan_mode_i       (1'b0),
+        .scan_mode_i       (scan_mode_i),
         .scan_en_i         (1'b0),
-        .scan_rst_ni       (1'b1),
+        .scan_rst_ni       (scan_rst_ni),
         .scan_clk_i        (scan_clk_i),
         .tck_i             (tck_i),
+        .tck_dft_o         (tck_dft),
         .tms_i             (tms_i),
         .tdi_i             (tdi_i),
         .trst_ni           (trst_ni),
@@ -116,7 +124,8 @@ module tb_mbist_tap #(
         .AW          (AW_CORE),
         .P1_MASK     (2'b01)
     ) u_mbist (
-        .tck_i            (tck_i),
+        .tck_i            (tck_dft),
+        .pin_scan_i       (scan_mode_i),
         .rst_tck_n_i      (mbist_rst_tck_n),
         .mbist_ctl_i      (mbist_ctl),
         .mbist_wr_i       (mbist_wr),
@@ -144,6 +153,8 @@ module tb_mbist_tap #(
     );
 
     assign core_bist_en_o = c_bist_en;
+    assign cpu_run_o      = cpu_run;
+    assign cpu_cfg_o      = cpu_cfg;
 
     genvar gc;
     generate
