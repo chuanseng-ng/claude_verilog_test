@@ -82,6 +82,35 @@ SCAN_VARS = [
         default=-1,
     ),
     Variable(
+        "CVT_SCAN_EXPECT_CLK_EXCLUDED",
+        int,
+        "Expected number of flops excluded by CVT_SCAN_EXCLUDE_CLOCK_NETS (-1: do not check). A mismatch aborts, so a "
+        "broken test-clock mux cannot leave its flops unscanned without notice.",
+        default=-1,
+    ),
+    Variable(
+        "CVT_SCAN_JTAG_CLKROOT_RX",
+        Optional[str],
+        "Instance-name regex of the TCK test-clock mux. The flops clocked through it (JTAG flops) get their own scan "
+        "enable (CVT_SCAN_EN_NET and CVT_SCAN_JTAG_SEL_PORT) and join one fabric chain through two bypass muxes: the "
+        "falling-edge ones in front of it, the rising-edge ones behind it. Unset: no splice. SoC only.",
+        default=None,
+    ),
+    Variable(
+        "CVT_SCAN_JTAG_SPLICE_CLASS",
+        Optional[str],
+        "Regex on the clock net of the chain that takes the JTAG flops. Required with CVT_SCAN_JTAG_CLKROOT_RX.",
+        default=None,
+    ),
+    Variable(
+        "CVT_SCAN_JTAG_SEL_PORT",
+        Optional[str],
+        "Top input port that selects the JTAG flops into the chain. Required with CVT_SCAN_JTAG_CLKROOT_RX.",
+        default=None,
+    ),
+    Variable("CVT_SCAN_JTAG_MUX_CELL", str, "2:1 mux master of the two bypass muxes.", default="sky130_fd_sc_hd__mux2_2"),
+    Variable("CVT_SCAN_JTAG_SE_CELL", str, "AND2 master of the JTAG scan enable.", default="sky130_fd_sc_hd__and2_2"),
+    Variable(
         "CVT_SCAN_PORT_ORDER",
         List[str],
         "Regexes on a chain's first-flop clock net; chains take port indices in this class order.",
@@ -206,6 +235,14 @@ class CVTScanInsert(Step):
         if not clocks:
             raise StepError("CVT_SCAN_CLOCKS is empty: the stitcher needs at least one STA clock")
 
+        jtag_rx = cfg["CVT_SCAN_JTAG_CLKROOT_RX"] or ""
+        if jtag_rx:
+            missing = [v for v in ("CVT_SCAN_JTAG_SPLICE_CLASS", "CVT_SCAN_JTAG_SEL_PORT") if not cfg[v]]
+            if missing:
+                raise StepError(f"CVT_SCAN_JTAG_CLKROOT_RX is set: {', '.join(missing)} must be set too")
+            if cfg["CVT_SCAN_REORDER"]:
+                raise StepError("CVT_SCAN_REORDER is not supported with CVT_SCAN_JTAG_CLKROOT_RX")
+
         env = dict(os.environ)
         env.update(
             CVT_SCAN_TOP=design,
@@ -228,6 +265,12 @@ class CVTScanInsert(Step):
             CVT_SCAN_OUT_GATE_CELL=cfg["CVT_SCAN_OUT_GATE_CELL"],
             CVT_SCAN_REORDER="1" if cfg["CVT_SCAN_REORDER"] else "0",
             CVT_SCAN_OBSERVE_GROUPS=_tcl_list(cfg["CVT_SCAN_OBSERVE_GROUPS"]),
+            CVT_SCAN_EXPECT_CLK_EXCL=str(cfg["CVT_SCAN_EXPECT_CLK_EXCLUDED"]),
+            CVT_SCAN_JTAG_CLKROOT_RX=jtag_rx,
+            CVT_SCAN_JTAG_SPLICE_CLASS=cfg["CVT_SCAN_JTAG_SPLICE_CLASS"] or "",
+            CVT_SCAN_JTAG_SEL_PORT=cfg["CVT_SCAN_JTAG_SEL_PORT"] or "",
+            CVT_SCAN_JTAG_MUX_CELL=cfg["CVT_SCAN_JTAG_MUX_CELL"],
+            CVT_SCAN_JTAG_SE_CELL=cfg["CVT_SCAN_JTAG_SE_CELL"],
         )
         result = self.run_subprocess([self._binary(), "-no_splash", "-exit", _TCL], env=env, check=False)
         if result["returncode"] != 0 or not os.path.isfile(nl_out) or not os.path.isfile(report):
@@ -262,6 +305,8 @@ class CVTScanInsert(Step):
             )
         if cfg["CVT_SCAN_REORDER"] and kv.get("reorder") != "1":
             raise StepError("CVT_SCAN_REORDER is set but the Tcl report does not record a restitched chain")
+        if jtag_rx and not int(kv.get("jtag_flops", 0)):
+            raise StepError("CVT_SCAN_JTAG_CLKROOT_RX is set but the Tcl report records no JTAG flop")
         metrics = {
             "dft__scan_chains": int(kv.get("chains", 0)),
             "dft__scan_flops": int(kv.get("scan_flops", 0)),
@@ -269,6 +314,8 @@ class CVTScanInsert(Step):
             "dft__scan_chain_max_length": max(chain_lengths) if chain_lengths else 0,
             "dft__scan_out_gated": int(kv.get("chains", 0)) if cfg["CVT_SCAN_OUT_GATE_NET"] else 0,
         }
+        if jtag_rx:  # absent without the splice, so the metrics of the CPU macro flow do not change
+            metrics["dft__scan_jtag_flops"] = int(kv["jtag_flops"])
         return {DesignFormat.NETLIST: Path(nl_out)}, metrics
 
 

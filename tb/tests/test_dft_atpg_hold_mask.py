@@ -162,3 +162,28 @@ def test_real_run_1026_negative_control():
     reduced = dhm.derive(flops, drop_rules={"mbist_cpu_cfg"})
     rep = dhm.validate(reduced, EXEMPT)
     assert not rep["ok"] and len(rep["missing"]) == 26
+
+
+def _lockup(crossing: str) -> str:
+    """One lock-up latch of an MBIST crossing."""
+    return (
+        f" sky130_fd_sc_hd__dlxtp_1 \\u_mbist.{crossing}.u_lockup.g_bit[0].u_lat  "
+        "(.D(a), .GATE(g), .Q(b));\n"
+    )
+
+
+def test_lockup_latches_unmask_the_holding_registers(tmp_path: Path) -> None:
+    """With the latches in both crossings only the gray-pointer flops stay masked."""
+    p = tmp_path / "n.v"
+    p.write_text(mini_netlist(_lockup("u_xing_core") + _lockup("g_cpu.u_xing_cpu")))
+    mask = dhm.derive(dhm.read_flops(p))
+    assert sorted(m["rule"] for m in mask) == ["cdc_gray_axi", "cdc_gray_axi", "mbist_ptr_sync"]
+
+
+def test_a_latch_unmasks_only_its_own_crossing(tmp_path: Path) -> None:
+    """Negative control: without the CPU latch the CPU holding registers stay masked."""
+    p = tmp_path / "n.v"
+    p.write_text(mini_netlist(_lockup("u_xing_core")))
+    rules = sorted(m["rule"] for m in dhm.derive(dhm.read_flops(p)))
+    assert "mbist_core_cfg" not in rules
+    assert "mbist_cpu_cfg" in rules and "mbist_ctl_hold" in rules

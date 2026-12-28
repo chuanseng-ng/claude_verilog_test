@@ -3,6 +3,10 @@
 
 usage: derive_hold_mask.py NETLIST [--out mask.json] [--validate exempt_pins.txt] [--drop-rule RULE]
 
+A netlist with lock-up latches in the MBIST crossings (dft_lockup, instances u_mbist.*.u_lockup.*) has no hold exposure
+into the holding registers of those domains: the three rules of the holding registers then select nothing there, and the
+mask is 34 + 4 = 38 flops.  A netlist without the latches keeps the 94.
+
 The mask is the set of 94 scanned capture flops whose D pin fails hold in the scan view (DFT_ARCHITECTURE 14.13):
 34 gray-pointer stage-0 D pins of the 10 async_axi_fifo synchronisers plus 60 MBIST tck->destination rows.  In the
 ATPG cut each masked flop keeps its Q as a shift-controllable pseudo-input but its D is NOT observed (capture masking).
@@ -34,6 +38,18 @@ RULES = (
 )
 _COMPILED = tuple((n, re.compile(p)) for n, p in RULES)
 
+# A lock-up latch of one MBIST crossing; group 1 is the crossing.
+LOCKUP_RE = re.compile(r"^u_mbist\.(g_cpu\.u_xing_cpu|u_xing_core)\.u_lockup\.")
+# Rules whose capture flop is the holding register behind a lock-up latch.
+_HOLD_RULES = ("mbist_ctl_hold", "mbist_core_cfg", "mbist_cpu_cfg")
+
+
+def _crossing(rule: str, qnet: str) -> str:
+    """The MBIST crossing of a holding-register Q net."""
+    if rule == "mbist_cpu_cfg" or ".g_cpu." in qnet:
+        return "g_cpu.u_xing_cpu"
+    return "u_xing_core"
+
 
 def rule_for(qnet: str, drop_rules: Iterable[str] = ()) -> Optional[str]:
     drop = set(drop_rules)
@@ -44,15 +60,21 @@ def rule_for(qnet: str, drop_rules: Iterable[str] = ()) -> Optional[str]:
 
 
 def read_flops(path) -> Dict[str, Cell]:
-    return {i: c for i, c in read_cells(path).items() if FLOP_TYPE_RE.match(c.typ)}
+    """The flops of the netlist, and the lock-up latches that derive() looks for."""
+    return {i: c for i, c in read_cells(path).items() if FLOP_TYPE_RE.match(c.typ) or LOCKUP_RE.match(i)}
 
 
 def derive(flops: Dict[str, Cell], drop_rules: Iterable[str] = ()) -> List[dict]:
     drop = set(drop_rules)
     out = []
+    latched = {m.group(1) for m in map(LOCKUP_RE.match, flops) if m}
     for inst, c in flops.items():
+        if LOCKUP_RE.match(inst):
+            continue
         q = c.pins.get("Q", "")
         r = rule_for(q, drop)
+        if r in _HOLD_RULES and _crossing(r, q) in latched:
+            continue
         if r:
             out.append({"inst": inst, "qnet": q, "dnet": c.pins.get("D", ""), "rule": r, "type": c.typ})
     return sorted(out, key=lambda m: m["inst"])

@@ -17,8 +17,10 @@ What it does (each item is counted in the exclusions manifest, nothing is silent
      pseudo-input (every non-clock input tied constant, so its D cone is not observed) and is counted as `free_init_x`.
      Key flops are always removed with Q tied 0 (their cone is masked by scan_mode, so the value is irrelevant).
      Flops that match --tie1-qrx (the crypto scan-entry flops) are removed with Q tied 1: silicon holds 1 after scan entry.
-  3. --hold-mask: the 94 flops from derive_hold_mask.py keep their Q (still shift-controllable) but their D pin is
-     tied 0, so the capture value is not observed.
+  3. --hold-mask: the flops from derive_hold_mask.py (94, or 38 with the lock-up latches) keep their Q (still
+     shift-controllable) but their D pin is tied 0, so the capture value is not observed.
+  4. each lock-up latch of an MBIST crossing (dft_lockup, dlxtp_1) becomes a buffer D -> X: it is open in the capture
+     cycle of the tester protocol, and the cut has no timing.
 With --keep-unscanned (A/B estimate only) steps 2 is skipped and the unscanned flops stay ordinary full-scan flops.
 """
 
@@ -88,18 +90,24 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
     if hold_mask:
         flops = {norm(m.group(2)): derive_hold_mask.Cell(m.group(1), norm(m.group(2)),
                                                          {p: norm(n) for p, n in RAW_PIN_RE.findall(m.group(3))})
-                 for m in matches if FLOP_TYPE_RE.match(m.group(1))}
+                 for m in matches
+                 if FLOP_TYPE_RE.match(m.group(1)) or derive_hold_mask.LOCKUP_RE.match(norm(m.group(2)))}
         mask = derive_hold_mask.derive(flops)
         mask_insts = {x["inst"] for x in mask}
         mask_rules = Counter(x["rule"] for x in mask)
     else:
         mask_rules = Counter()
     n_removed_phys = 0
+    n_lockup = 0
     for idx, m in enumerate(matches):
         typ, inst, body = m.group(1), norm(m.group(2)), m.group(3)
         if FILLER_RE.match(typ):
             action[idx] = ("delete",)
             n_removed_phys += 1
+            continue
+        if typ.startswith("sky130_fd_sc_hd__dlxtp_") and derive_hold_mask.LOCKUP_RE.match(inst):
+            action[idx] = ("wire",)
+            n_lockup += 1
             continue
         if not FLOP_TYPE_RE.match(typ):
             continue
@@ -151,6 +159,12 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
         if a[0] == "delete":
             continue
         typ, inst, body = m.group(1), m.group(2), m.group(3)
+        if a[0] == "wire":
+            d = re.search(r"\.D\(([^()]*)\)", body)
+            q = re.search(r"\.Q\(([^()]*)\)", body)
+            if d and q:
+                pieces.append(f"\n sky130_fd_sc_hd__buf_1 {inst} (.A({d.group(1)}), .X({q.group(1)}));")
+            continue
         if a[0] == "tie_d":
             pieces.append(f"\n {typ} {inst} ({const_sub(body, 'D', 0)});")
         elif a[0] == "free":
@@ -189,6 +203,7 @@ def prep(netlist: Path, out: Path, key_qrx: Optional[str], clock_roots: List[str
         "hold_masked_flops": len(mask_insts),
         "hold_mask_rules": dict(mask_rules),
         "physical_cells_deleted": n_removed_phys,
+        "lockup_latches_as_buffers": n_lockup,
         "flop_types": dict(types),
         "full_scan_assumed": full_scan,
         "keep_unscanned_mode": keep_unscanned,

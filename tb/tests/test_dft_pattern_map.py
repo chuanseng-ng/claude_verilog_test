@@ -173,3 +173,29 @@ def test_top_ports_reads_names_and_directions():
     assert {"clk_i", "scan_in_i", "d_i"} <= ins and {"scan_out_o", "y_o"} <= outs
     with pytest.raises(SystemExit):
         pm.top_ports(NETLIST, "nope")
+
+
+SPLICE = """\
+module soc_top (scan_mode_i, scan_in_i, scan_out_o);
+ sky130_fd_sc_hd__sdfxtp_1 j0 (.CLK(t), .D(d), .SCD(scan_in_i[0]), .SCE(s), .Q(qj));
+ sky130_fd_sc_hd__buf_1 sb (.A(scan_mode_i), .X(sel));
+ sky130_fd_sc_hd__mux2_2 head (.A0(scan_in_i[0]), .A1(qj), .S(sel), .X(n0));
+ sky130_fd_sc_hd__sdfxtp_1 c0 (.CLK(k), .D(d), .SCD(n0), .SCE(s), .Q(qc));
+endmodule
+"""
+
+
+def test_chain_walk_follows_the_selected_leg_of_a_splice_mux() -> None:
+    """With the select port at 1 the JTAG flop is in front of the chain."""
+    c = {x.inst: x for x in iter_cells(SPLICE)}
+    chains, problems = pm.walk_chains(c, 1, consts={"scan_mode_i": 1})
+    assert chains == [["j0", "c0"]] and problems == []
+
+
+def test_chain_walk_does_not_pass_a_mux_without_a_constant_select() -> None:
+    """Negative control: with the select unknown the mux is an error, and the other leg gives another chain."""
+    c = {x.inst: x for x in iter_cells(SPLICE)}
+    _, problems = pm.walk_chains(c, 1, consts={})
+    assert any("non-buffer cell head" in p for p in problems)
+    _, problems = pm.walk_chains(c, 1, consts={"scan_mode_i": 0})
+    assert any("2 flops on one scan-in port" in p for p in problems)

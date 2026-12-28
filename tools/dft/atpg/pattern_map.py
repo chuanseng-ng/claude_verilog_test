@@ -22,6 +22,9 @@ names a flop Q `u_dut.<inst>.cvtpin_Q`; an async-reset flop shows as `$auto$asyn
 `.names $false <raw> <inst>.cvtpin_RESET_B <inst>.cvtpin_Q` that restores the reset.  A generic cut does not carry instance names
 (abc renames the nets) and is refused.
 
+Splice muxes: the chain walk passes a mux2 whose select comes, through buffers, from a port with a fixed value, and follows
+the selected leg.  With scan_mode_i = 1 that puts the JTAG flops of CVT.ScanInsert into their chain.
+
 Shift convention (positive-edge scan flops, SCD of position p driven by Q of p-1, position 0 fed by scan_in): after L shift edges
 the bit sent first sits at position L-1.  `chain_load_stream` / `chain_unload_stream` below give the per-edge values.
 """
@@ -40,6 +43,7 @@ DUT = "u_dut."
 OUT_PINS = ("X", "Y", "Q", "Q_N", "HI", "LO")
 CLOCK_SINK_RE = re.compile(r"\.(clk\d?|clk_i)$")
 LATCH_TYPE_RE = re.compile(r"sky130_fd_sc_hd__dlx\w*")
+MUX2_RE = re.compile(r"sky130_fd_sc_hd__mux2_\d+$")
 Q_RE = re.compile(r"^u_dut\.(?P<inst>.+)\.cvtpin_Q$")
 BIT_RE = re.compile(r"^(?P<base>.+)\[(?P<bit>\d+)\]$")
 DEFAULT_CLOCKS = ("clk_i", "cpu_clk_i", "scan_clk_i")
@@ -100,8 +104,19 @@ def latch_instance(q: str, qgates: Dict[str, str]) -> Optional[str]:
     return qgates.get(q)
 
 
-def trace_back(net: str, driver: Dict[str, Tuple[str, str]], cells: Dict[str, Cell]) -> Tuple[str, str]:
-    """Follow `net` back through buffers.  ('flop', inst) | ('port', net) | ('other', inst)."""
+def buf_root(net: str, driver: Dict[str, Tuple[str, str]], cells: Dict[str, Cell]) -> str:
+    """Follow `net` back through buffers only."""
+    for _ in range(64):
+        d = driver.get(net)
+        if d is None or not BUF_RE.match(cells[d[0]].typ):
+            return net
+        net = cells[d[0]].pins.get("A", "")
+    return net
+
+
+def trace_back(net: str, driver: Dict[str, Tuple[str, str]], cells: Dict[str, Cell],
+               consts: Optional[Dict[str, int]] = None) -> Tuple[str, str]:
+    """Follow `net` back through buffers and constant-select muxes.  ('flop', inst) | ('port', net) | ('other', inst)."""
     for _ in range(64):
         d = driver.get(net)
         if d is None:
@@ -113,6 +128,11 @@ def trace_back(net: str, driver: Dict[str, Tuple[str, str]], cells: Dict[str, Ce
         if BUF_RE.match(c.typ):
             net = c.pins.get("A", "")
             continue
+        if MUX2_RE.match(c.typ) and consts:
+            select = buf_root(c.pins.get("S", ""), driver, cells)
+            if select in consts:
+                net = c.pins.get(f"A{consts[select]}", "")
+                continue
         return ("other", inst)
     return ("other", "loop")
 
@@ -126,7 +146,8 @@ def build_driver(cells: Dict[str, Cell]) -> Dict[str, Tuple[str, str]]:
     return drv
 
 
-def walk_chains(cells: Dict[str, Cell], n_ports: int, in_fmt: str = "scan_in_i[%d]") -> Tuple[List[List[str]], List[str]]:
+def walk_chains(cells: Dict[str, Cell], n_ports: int, in_fmt: str = "scan_in_i[%d]",
+                consts: Optional[Dict[str, int]] = None) -> Tuple[List[List[str]], List[str]]:
     """Chains as instance lists, position 0 first.  Returns (chains, problems); chain k has an empty list when scan_in k has no load."""
     drv = build_driver(cells)
     nxt: Dict[str, List[str]] = {}
@@ -135,7 +156,7 @@ def walk_chains(cells: Dict[str, Cell], n_ports: int, in_fmt: str = "scan_in_i[%
     for inst, c in cells.items():
         if not SCAN_FLOP_RE.match(c.typ):
             continue
-        kind, who = trace_back(c.pins.get("SCD", ""), drv, cells)
+        kind, who = trace_back(c.pins.get("SCD", ""), drv, cells, consts)
         if kind == "flop":
             nxt.setdefault(who, []).append(inst)
         elif kind == "port":
@@ -272,7 +293,7 @@ def chain_unload_stream(values: List[int], max_len: int) -> List[int]:
 
 def build_map(blif: Blif, cells: Dict[str, Cell], netlist_text: str, *, top: str, consts: Dict[str, int],
               clocks: Iterable[str], n_ports: int, in_fmt: str, out_fmt: str, masked: set) -> dict:
-    chains, problems = walk_chains(cells, n_ports, in_fmt)
+    chains, problems = walk_chains(cells, n_ports, in_fmt, consts)
     pos = {inst: (k, p) for k, ch in enumerate(chains) for p, inst in enumerate(ch)}
     ins, outs = top_ports(netlist_text, top)
     blackboxes = {i: c.typ for i, c in cells.items() if not c.typ.startswith(("sky130_fd_sc_", "sky130_ef_sc_"))}
@@ -343,7 +364,7 @@ def main(argv=None) -> int:
     masked: set = set()
     if a.hold_mask:
         import derive_hold_mask
-        flops = {i: c for i, c in cells.items() if FLOP_TYPE_RE.match(c.typ)}
+        flops = {i: c for i, c in cells.items() if FLOP_TYPE_RE.match(c.typ) or derive_hold_mask.LOCKUP_RE.match(i)}
         masked = {m["inst"] for m in derive_hold_mask.derive(flops)}
     with open(a.blif, encoding="utf-8", errors="replace") as fh:
         blif = parse_blif(fh, track_edges=True)
