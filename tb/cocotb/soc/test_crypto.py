@@ -1994,9 +1994,10 @@ async def test_scan_mode_forces_key_registers_to_zero(dut):
 
     await _scan_to(dut, 1)
     assert _val(dut.u_dut.key_q) == 0, "scan entry wipes the functional key"
+    await d.push(FIPS_B_PT)  # the source of scan-mode KEY write data
     await d.load_key(FIPS_B_KEY)  # a key written in scan mode is the one the mask must hide
     await ClockCycles(dut.clk, 2)
-    assert _val(dut.u_dut.key_q) == key_int, "the mask must not touch the flop itself"
+    assert _val(dut.u_dut.key_q) == _scan_key(FIPS_B_PT), "the mask must not touch the flop itself"
     assert _val(dut.u_dut.key_eff_w) == 0, "scan mode: key_eff must be forced to 0"
     assert _val(core.key_i) == 0, "scan mode: the AES core must see key 0"
     await d.clear_done()
@@ -2089,6 +2090,11 @@ async def _bank_words(d: _Dev) -> dict[str, int]:
     return out
 
 
+def _scan_key(pushed: bytes) -> int:
+    """key_q after all four KEY words are written in scan mode: the newest DIN word, four times."""
+    return int.from_bytes(pushed[-4:] * 4, "big")
+
+
 async def _scan_mode_edge(dut, level: int) -> None:
     """Change scan_mode_i and return in the first settled cycle AFTER the clearing edge. Pins the
     latency: wipe_w must be visible after exactly WIPE_LATENCY edges, and for one cycle only."""
@@ -2174,11 +2180,11 @@ async def test_scan_exit_wipes_scan_loaded_state(dut):
     rig = await _start_clock_and_reset(dut)
     d = rig.main
     await _scan_to(dut, 1)
+    await d.push(bytes(range(64)))  # the source of scan-mode KEY write data
     await d.load_key(FIPS_B_KEY)
     await d.set_iv(bytes(range(16)))
-    await d.push(bytes(range(64)))
     await ClockCycles(dut.clk, 2)
-    assert _val(dut.u_dut.key_q) == int.from_bytes(FIPS_B_KEY, "big")
+    assert _val(dut.u_dut.key_q) == _scan_key(bytes(range(64)))
     assert _val(dut.u_dut.msg_q) != 0
     assert await d.status() & ST_KEYV
     assert await d.get_iv() != bytes(16)
@@ -2201,8 +2207,10 @@ async def test_scan_wipe_is_one_shot_so_scan_stays_testable(dut):
     rig = await _start_clock_and_reset(dut)
     d = rig.main
     await _scan_to(dut, 1)
+    await d.push(FIPS_B_PT)
     await d.load_key(FIPS_B_KEY)
-    key_int = int.from_bytes(FIPS_B_KEY, "big")
+    await ClockCycles(dut.clk, 1)
+    key_int = _scan_key(FIPS_B_PT)
     for _ in range(30):
         await RisingEdge(dut.clk)
         await _settle()
@@ -2412,3 +2420,126 @@ async def test_scan_wipe_done_matches_stable_for_three_edges_model(dut):
             )
             seen_pending |= got == 0 and len(set(model.hist)) > 1
     assert seen_pending, "the random walk never produced a pending change"
+
+
+# -- DFT key observe compactor (Doc: tm:ch:dft-architecture) -----------
+# obs_q holds XOR slices of the D nets of the unscanned key_q and rk_q flops. It must be 0 outside
+# "scan mode and wipe applied", and no KEY write data from the bus may reach key_q in scan mode.
+
+# Rotation of each 32-bit word (word 0 = bits [31:0]) before the XOR into the 32 observe flops.
+OBS_KEY_ROT = (4, 13, 22, 31)
+OBS_RK_ROT = (0, 9, 18, 27)
+
+
+def _fold_obs(value: int, rot: tuple[int, int, int, int]) -> int:
+    """XOR of the four 32-bit words of `value`, word w rotated left by rot[w]."""
+    out = 0
+    for w, r in enumerate(rot):
+        word = (value >> (32 * w)) & M32
+        out ^= ((word << r) | (word >> ((32 - r) % 32))) & M32
+    return out
+
+
+def _obs_expected(dut) -> int:
+    """The value obs_q must load at the next edge when the observe gate is open."""
+    top = dut.u_dut
+    rk_d = hsub(top, "g_aes", "u_aes").rk_d
+    return _fold_obs(_val(top.key_d), OBS_KEY_ROT) ^ _fold_obs(_val(rk_d), OBS_RK_ROT)
+
+
+@cocotb.test()
+async def test_key_observe_is_zero_outside_wiped_scan_mode(dut):
+    """obs_q stays 0 in functional mode with a key loaded and in use, up to and including the wipe
+    edge of a scan entry, and again from the first edge after scan mode drops.
+    MUTATION TARGET: observe gate without the scan-mode term or without the wipe-applied term."""
+    _kill_active_tasks()
+    rig = await _start_clock_and_reset(dut)
+    d = rig.main
+    top = dut.u_dut
+
+    async def watch_zero(edges: int, what: str) -> None:
+        for k in range(edges):
+            await d.next_cycle()
+            assert _val(top.obs_q) == 0, f"{what}: obs_q != 0 at edge {k + 1}"
+
+    await d.load_key(FIPS_B_KEY)
+    await watch_zero(4, "functional, key loaded")
+    await d.push(FIPS_B_PT)
+    await d.start(MODE_ECB)
+    await watch_zero(14, "functional, AES running")
+
+    dut.scan_mode_i.value = 1
+    await watch_zero(WIPE_LATENCY + 1, "scan entry, up to the wipe edge")
+
+    await ClockCycles(dut.clk, SETTLE_AFTER_WIPE)
+    await d.load_key(FIPS_B_KEY)
+    await d.start(MODE_ECB)
+    await ClockCycles(dut.clk, 3)
+    await _settle()
+    assert _val(top.obs_q) != 0, "precondition: the compactor is live in wiped scan mode"
+    dut.scan_mode_i.value = 0
+    await watch_zero(WIPE_LATENCY + 4, "scan exit")
+
+
+@cocotb.test()
+async def test_key_observe_is_parity_of_the_key_d_nets(dut):
+    """In wiped scan mode obs_q is the XOR slices of the key_q and rk_q D values of the previous
+    cycle, not of their Q values: on a KEY write edge it shows the new word at once.
+    MUTATION TARGET: compactor tapped from Q; a slice missing a D net."""
+    _kill_active_tasks()
+    rig = await _start_clock_and_reset(dut)
+    d = rig.main
+    top = dut.u_dut
+    rng = random.Random(0x0B5)
+    await _scan_to(dut, 1)
+
+    seen_rk = seen_d_not_q = False
+    for n in range(12):
+        await d.push(rng.getrandbits(128).to_bytes(16, "big"))
+        d.psel.value = 1
+        d.penable.value = 0
+        d.pwrite.value = 1
+        d.paddr.value = KEY[n % 4]
+        d.pstrb.value = rng.randrange(1, 16)
+        await RisingEdge(dut.clk)
+        d.penable.value = 1
+        await _settle()
+        want = _obs_expected(dut)
+        seen_d_not_q |= _val(top.key_d) != _val(top.key_q)
+        await d.next_cycle()
+        assert _val(top.obs_q) == want, f"write {n}: obs_q 0x{_val(top.obs_q):08x} != 0x{want:08x}"
+        d.psel.value = 0
+        d.penable.value = 0
+        d.pwrite.value = 0
+    d.pstrb.value = 0xF
+
+    await d.start(MODE_ECB)  # the round-key schedule runs on the masked (all-zero) key
+    rk = hsub(top, "g_aes", "u_aes").rk_d
+    for k in range(12):
+        await _settle()
+        want = _obs_expected(dut)
+        seen_rk |= _val(rk) != 0
+        await d.next_cycle()
+        assert _val(top.obs_q) == want, f"round {k}: obs_q 0x{_val(top.obs_q):08x} != 0x{want:08x}"
+    assert seen_rk and seen_d_not_q, "precondition: rk_q D was non-zero and key_q D differed from Q"
+
+
+@cocotb.test()
+async def test_scan_mode_key_write_never_takes_bus_data(dut):
+    """A KEY write in scan mode stores the newest DIN word (scanned state) and never pwdata, so a
+    secret still on the bus cannot reach key_q or obs_q. Functional writes take pwdata again.
+    MUTATION TARGET: key write data taken from pwdata in scan mode."""
+    _kill_active_tasks()
+    rig = await _start_clock_and_reset(dut)
+    d = rig.main
+    top = dut.u_dut
+    await _scan_to(dut, 1)
+    pushed = bytes(range(16))
+    await d.push(pushed)
+    await d.load_key(FIPS_B_KEY)
+    await ClockCycles(dut.clk, 1)
+    assert _val(top.key_q) == _scan_key(pushed), f"key_q = 0x{_val(top.key_q):032x} holds bus data"
+    await _scan_to(dut, 0)
+    await d.load_key(FIPS_B_KEY)
+    await ClockCycles(dut.clk, 1)
+    assert _val(top.key_q) == int.from_bytes(FIPS_B_KEY, "big")

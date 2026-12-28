@@ -45,7 +45,7 @@ SYNC_RST = """    always_ff @(posedge clk) begin
 # (name, what it removes, [(file key, old, new), ...]) -- every old must occur exactly once.
 MUTANTS = [
     ("k1_key_q_kept", "key_q survives the wipe",
-     [("ca", "            key_q       <= 128'h0;", "            key_q       <= wipe_w ? key_q : 128'h0;")]),
+     [("ca", "        if (!rst_n || wipe_w) key_d = 128'h0;", "        if (!rst_n) key_d = 128'h0;")]),
     ("k2_key_valid_kept", "key_seen_q survives: key_valid would stay 1",
      [("ca", "            key_seen_q  <= 4'h0;", "            key_seen_q  <= wipe_w ? key_seen_q : 4'h0;")]),
     ("k3_msg_q_kept", "msg_q survives the wipe",
@@ -65,7 +65,7 @@ MUTANTS = [
     ("a1_aes_s_q_kept", "AES s_q survives",
      [("aes", "            s_q     <= 128'h0;", "            s_q     <= wipe_i ? s_q : 128'h0;")]),
     ("a2_aes_rk_q_kept", "AES rk_q survives",
-     [("aes", "            rk_q    <= 128'h0;", "            rk_q    <= wipe_i ? rk_q : 128'h0;")]),
+     [("aes", "        if (!rst_n || wipe_i)        rk_d = 128'h0;", "        if (!rst_n)                  rk_d = 128'h0;")]),
     ("a3_aes_state_kept", "AES state_q survives (round counter keeps running)",
      [("aes", "            state_q <= A_IDLE;\n            round_q <= 4'd0;", "            state_q <= wipe_i ? state_q : A_IDLE;\n            round_q <= 4'd0;")]),
     ("s1_sha_hin_kept", "SHA hin_q (previous chaining value) survives",
@@ -99,6 +99,15 @@ MUTANTS = [
     ("f4_status_key_valid_stale", "STATUS.key_valid mirror ignores the wipe",
      [("ca", "assign key_valid_d_w = ~wipe_w & (&(key_seen_q | key_accept_w));",
        "assign key_valid_d_w = &(key_seen_q | key_accept_w);")]),
+    ("o1_obs_no_wipe_gate", "observe gate without the wipe-applied term",
+     [("ca", "    assign obs_en_w = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;", "    assign obs_en_w = scan_mode_i;")]),
+    ("o2_obs_no_scan_gate", "observe gate without the scan-mode term",
+     [("ca", "    assign obs_en_w = scan_mode_i & scan_s1_q & scan_s2_q & scan_prev_q;", "    assign obs_en_w = 1'b1;")]),
+    ("o3_obs_key_from_q", "compactor reads key_q instead of its D nets",
+     [("ca", "        .d_o (key_tap_w)\n    );", "        .d_o (key_tap_w)\n    );\n    wire [127:0] key_obs_src_w = key_q;"),
+      ("ca", "key_tap_w[      (j + 32 -  4) % 32] ^ key_tap_w[32 + (j + 32 - 13) % 32]", "key_obs_src_w[  (j + 32 -  4) % 32] ^ key_obs_src_w[32 + (j + 32 - 13) % 32]")]),
+    ("o4_key_wdata_from_bus", "scan-mode KEY write takes pwdata",
+     [("ca", "    assign key_bus_sel_w = ~(scan_mode_i | scan_s1_q | scan_s2_q | scan_prev_q);", "    assign key_bus_sel_w = 1'b1;")]),
 ]
 
 
