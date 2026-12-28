@@ -10380,6 +10380,13 @@ the same number, and no record names a test that depends on the host. The floor 
 1183 = 1179 + 3 (\code{test_abort_and_restart_at_every_cycle}, three builds) + 1
 (\code{test_local_compare_needs_the_documented_low_time}, one build).
 
+\subsection{PASS\_FLOOR 1193}
+
+1193 = 1183 + 4 (\code{dft_ctrl}: the four pin-scan tests of the TAP) + 6 (\code{mbist_tap}:
+\code{t_pin_scan_gates_cpu_macro_inputs} and \code{t_pin_scan_lockup_holds_old_word}, three builds each). One
+\code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all
+shards was not measured before CI.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

@@ -211,7 +211,6 @@ set chains {}
 set k 0
 while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
     set sout [$block findBTerm scan_out_$k]
-    if {$sout eq "NULL"} { puts "CVT-SCAN-ERROR: scan_in_$k without scan_out_$k"; exit 2 }
     set net [$sin getNet]
     set first ""
     foreach it [$net getITerms] {
@@ -237,7 +236,17 @@ while {[set sin [$block findBTerm scan_in_$k]] ne "NULL"} {
         incr len
     }
     set lastq [pin_net $cur Q]
-    if {[$lastq getName] ne [[$sout getNet] getName]} {
+    # A chain whose last flop drives a top-level output port gets no scan_out_<k>: the tool uses that port as the
+    # chain end. The functional port stays as it is, and the chain's last Q net feeds the scan_out gate below.
+    if {$sout eq "NULL"} {
+        set n_out 0
+        foreach bt [$lastq getBTerms] { if {[$bt getIoType] eq "OUTPUT"} { incr n_out } }
+        if {$n_out == 0 || $reorder} {
+            puts "CVT-SCAN-ERROR: scan_in_$k without scan_out_$k (chain ends at [$lastq getName])"
+            exit 2
+        }
+        puts "CVT-SCAN: chain $k ends on the functional output [$lastq getName]; the tool made no scan_out_$k"
+    } elseif {[$lastq getName] ne [[$sout getNet] getName]} {
         puts "CVT-SCAN-ERROR: chain $k ends at [$lastq getName], scan_out_$k is on [[$sout getNet] getName]"
         exit 2
     }
@@ -314,8 +323,12 @@ foreach ch $chains {
     $tgt mergeNet $kin_net
     # scan out: drop the placeholder tie, put a buffer between the chain's last Q net and the port net
     set sout [$block findBTerm scan_out_$k]
-    set qnet [$sout getNet]
-    odb::dbBTerm_destroy $sout
+    if {$sout eq "NULL"} {
+        set qnet [pin_net $last Q]
+    } else {
+        set qnet [$sout getNet]
+        odb::dbBTerm_destroy $sout
+    }
     set onet [$tout getNet]
     foreach it [$onet getITerms] {
         set im [[[$it getInst] getMaster] getName]

@@ -566,11 +566,11 @@ cr:fix:timing-analysis:problem-statement	docs/manual/cr/parts/04-fix-log-and-arc
 cr:fix:timing-analysis:state-machine-flow	docs/manual/cr/parts/04-fix-log-and-archive.tex	3618	State Machine Flow
 cr:fix:timing-analysis:testing-hypothesis-what-if-branch-taken-0	docs/manual/cr/parts/04-fix-log-and-archive.tex	4204	\texorpdfstring{Testing Hypothesis: What if branch\_\allowbreak{}taken = 0?}{Testing Hypothesis: What if branch\_taken = 0?}
 cr:flow:ci-cocotb	docs/manual/cr/parts/05-source-file-history.tex	10022	\texttt{.github/workflows/cocotb.yml}
-cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10383	\texttt{.github/workflows/qa-checks.yml}
-cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10474	\texttt{.github/workflows/random\_tests.yml}
-cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10493	\texttt{.github/workflows/rtl-checks.yml}
-cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10664	\texttt{.github/workflows/soc\_coverage.yml}
-cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10928	\texttt{.github/workflows/synth-undef-gate.yml}
+cr:flow:ci-qa-checks	docs/manual/cr/parts/05-source-file-history.tex	10390	\texttt{.github/workflows/qa-checks.yml}
+cr:flow:ci-random-tests	docs/manual/cr/parts/05-source-file-history.tex	10481	\texttt{.github/workflows/random\_tests.yml}
+cr:flow:ci-rtl-checks	docs/manual/cr/parts/05-source-file-history.tex	10500	\texttt{.github/workflows/rtl-checks.yml}
+cr:flow:ci-soc-coverage	docs/manual/cr/parts/05-source-file-history.tex	10671	\texttt{.github/workflows/soc\_coverage.yml}
+cr:flow:ci-synth-undef-gate	docs/manual/cr/parts/05-source-file-history.tex	10935	\texttt{.github/workflows/synth-undef-gate.yml}
 cr:mod:apb-cdc-bridge	docs/manual/cr/parts/05-source-file-history.tex	31	\texttt{soc/apb\_cdc\_bridge.sv}
 cr:mod:apb4-register-bank	docs/manual/cr/parts/05-source-file-history.tex	8	\texttt{soc/apb4\_register\_bank.sv}
 cr:mod:axi-lite-interconnect	docs/manual/cr/parts/05-source-file-history.tex	71	\texttt{soc/axi\_lite\_interconnect.sv}
@@ -640,6 +640,7 @@ cr:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/cr/parts/05-source-file-hi
 cr:pd:scripts-check-cdc-timing-tcl	docs/manual/cr/parts/05-source-file-history.tex	3279	\texttt{scripts/check\_cdc\_timing.tcl}
 cr:pd:scripts-check-multiclock-sdc-tcl	docs/manual/cr/parts/05-source-file-history.tex	3569	\texttt{scripts/check\_multiclock\_sdc.tcl}
 cr:pd:sky130-soc-cdc-check-sdc	docs/manual/cr/parts/05-source-file-history.tex	3950	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
+cr:pd:sky130-soc-harden-20261227-analysis	docs/manual/cr/parts/03-investigations.tex	3682	Sky130 SoC: analysis of the harden of 2026-12-27 before the next harden
 cr:pd:sky130-soc-macro-placement-cfg	docs/manual/cr/parts/05-source-file-history.tex	4018	\texttt{sky130/soc/macro\_placement.cfg}
 cr:pd:sky130-soc-openram-sram4k-config-sky130-sram-4kbyte-1rw1r-32x1024-8-py	docs/manual/cr/parts/05-source-file-history.tex	4506	\texttt{sky130/soc/openram\_sram4k/config\_sky130\_sram\_4kbyte\_1rw1r\_32x1024\_8.py}
 cr:pd:sky130-soc-pdn-tcl	docs/manual/cr/parts/05-source-file-history.tex	4129	\texttt{sky130/soc/pdn.tcl}
@@ -928,7 +929,7 @@ cr:status:phase4-progress	docs/manual/cr/parts/01-phase-and-status-history.tex	3
 cr:status:phase4-progress:completed-verified	docs/manual/cr/parts/01-phase-and-status-history.tex	337	Completed \& verified
 cr:status:phase4-progress:remaining-milestones	docs/manual/cr/parts/01-phase-and-status-history.tex	394	Remaining milestones
 cr:status:phase5-workflow	docs/manual/cr/parts/01-phase-and-status-history.tex	7577	Current Workflow (Phase 5 --- SoC Integration)
-cr:status:pin-scan-jtag	docs/manual/cr/parts/03-investigations.tex	3682	Pin scan of the JTAG-side and held MBIST flops
+cr:status:pin-scan-jtag	docs/manual/cr/parts/03-investigations.tex	3760	Pin scan of the JTAG-side and held MBIST flops
 cr:status:pyuvm-migration	docs/manual/cr/parts/01-phase-and-status-history.tex	886	pyuvm Migration Status
 cr:status:pyuvm-migration:a1-add-pyuvm-dependency	docs/manual/cr/parts/01-phase-and-status-history.tex	963	A.1: Add pyuvm Dependency
 cr:status:pyuvm-migration:a2-create-directory-structure	docs/manual/cr/parts/01-phase-and-status-history.tex	983	A.2: Create Directory Structure
