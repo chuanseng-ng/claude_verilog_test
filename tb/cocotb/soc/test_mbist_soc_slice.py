@@ -15,6 +15,10 @@ full size: two 1024 x 32 macros, port 1 on the SRAM controller's macro.
     a functional port 1 and 0b01 on the one without;
   * a fault visible ONLY on read port 1 (the SoC SRAM's functional read path) is caught and reported as a
     port-1 mismatch (port record 0b10), which a port-0-only test would miss;
+  * the read data each wrapper sends to the comparator is a rising-edge register beside the macro: it changes
+    only on a rising edge, holds the macro data of the cycle before while bist_en = 1 and is 0 while it is 0;
+  * a fault in exactly one read of one word (first and last address, first and last read of March C-, every
+    compared port of both memories) is recorded with its address, element, slot, port and bit;
   * the sram_obs observe flops of each wrapper hold, one clock late, the pair code of the nets that drive the
     macro input pins (the collar outputs), through functional traffic and an MBIST run, so both collar legs
     are observed.
@@ -176,6 +180,108 @@ async def test_port1_only_fault_is_caught(dut):
         assert rec["elem"] == want_elem and rec["addr"] in (0, 1023) and rec["mask"] == 1 << 9, rec
         await stop(dut, drv)
     arm(dut, "sram", Fault())
+
+
+async def read_reg_monitor(dut, signals, errors, stats):
+    """Each falling edge: the wrapper read data must be the macro data of the previous one if bist_en was 1
+    then, else 0. The macro launches its data on the falling edge, so data that reaches the comparator straight
+    from the macro differs from that at once."""
+    prev = None
+    while True:
+        await FallingEdge(dut.clk)
+        await ReadOnly()
+        now = [(int(q.value), int(d.value)) for q, d in signals]
+        en = int(dut.bist_en_o.value)
+        if prev is not None:
+            prev_en, prev_d = prev
+            for i, (q, d) in enumerate(now):
+                want = prev_d[i] if prev_en else 0
+                if q != want:
+                    errors.append((i, q, want, d, prev_en))
+                if prev_en and d != q:
+                    stats["moved"][i] += 1
+                if not prev_en and d != 0:
+                    stats["blocked"][i] += 1
+        prev = (en, [d for _, d in now])
+
+
+@cocotb.test()
+async def test_mbist_read_data_is_registered(dut):
+    arm(dut, "sram", Fault())
+    arm(dut, "npu", Fault())
+    m, drv = await setup(dut)
+    npu_mac = hsub(dut.u_npu, "g_on", "u_wmem").u_sram_macro
+    signals = (
+        (dut.mb_sram_dout0, dut.u_sram.u_sram_macro.dout0),
+        (dut.mb_sram_dout1, dut.u_sram.u_sram_macro.dout1),
+        (dut.mb_npu_dout0, npu_mac.dout0),
+    )
+    errors, stats = [], {"moved": [0, 0, 0], "blocked": [0, 0, 0]}
+    mon = cocotb.start_soon(read_reg_monitor(dut, signals, errors, stats))
+    # Functional traffic first: port 1 of the SRAM macro toggles while bist_en = 0.
+    await axi_roundtrip(dut, m, 0x40, [0xDEADBEEF, 0x01234567, 0xFFFF0000, 5])
+    # CKBD: the data alternates with the address, so it moves on almost every read.
+    st = await run(drv, alg=3)
+    assert st["core"]["done"] == 1 and st["core"]["fail_any"] == 0, st["core"]
+    await stop(dut, drv)
+    await axi_roundtrip(dut, m, 0x80, [0xA5A5A5A5, 0x5A5A5A5A])
+    mon.kill()
+    assert not errors, (
+        f"comparator read data is not the registered macro data: {len(errors)} mismatches, "
+        f"{sum(e[4] for e in errors)} of them with bist_en = 1, first (path, q, want, macro, en): {errors[:4]}"
+    )
+    # Non-vacuity: every compared path saw data that moved under BIST, and functional data was blocked.
+    assert min(stats["moved"]) > 1000, stats
+    assert stats["blocked"][1] > 0, stats
+
+
+def arm_one_read(dut, which, port, addr, read_no, bit):
+    """Invert bit `bit` of word `addr` on read number `read_no` (0 = first) of port `port` only."""
+    mm = macro(dut, which)
+    mm.fi_kind.value = 0
+    mm.fi_v_addr.value = addr
+    mm.fi_v_bit.value = bit
+    mm.fi_dir.value = 1 << port
+    mm.fi_ret_t.value = read_no
+    mm.fi_nrd0.value = 0
+    mm.fi_nrd1.value = 0
+    mm.fi_kind.value = 12
+
+
+# (memory index, macro, port, bit at address 0, bit at address 1023)
+ONE_READ_PATHS = ((0, "sram", 0, 0, 31), (0, "sram", 1, 31, 0), (1, "npu", 0, 7, 16))
+
+
+@cocotb.test()
+async def test_one_read_fault_at_first_and_last_address_and_read(dut):
+    """March C- reads every word five times, in elements 1..5, read slot 0. Read 0 of word 0 is the first
+    read of the algorithm and read 4 of word 0 is the last one, after which the controller only drains."""
+    arm(dut, "sram", Fault())
+    arm(dut, "npu", Fault())
+    _, drv = await setup(dut)
+    for mem_i, which, port, bit_lo, bit_hi in ONE_READ_PATHS:
+        for addr, bit in ((0, bit_lo), ((1 << AW) - 1, bit_hi)):
+            for read_no in (0, 4):
+                tag = f"{which} port {port} addr {addr} read {read_no} bit {bit}"
+                arm_one_read(dut, which, port, addr, read_no, bit)
+                base = dict(alg=0, mask_sel=mem_i)
+                st = await run(drv, **base)
+                assert st["core"]["fail"] == 1 << mem_i, f"{tag}: {st['core']}"
+                rec = await record(drv, base, mem_i)
+                got = {k: rec[k] for k in ("addr", "elem", "slot", "bg", "port", "mask")}
+                want = dict(addr=addr, elem=read_no + 1, slot=0, bg=0, port=1 << port, mask=1 << bit)
+                assert got == want, f"{tag}: record {got}, want {want}"
+                other = await record(drv, base, 1 - mem_i)
+                assert other["addr"] == 0 and other["elem"] == 0, f"{tag}: clean memory has a record {other}"
+                await stop(dut, drv)
+                arm(dut, which, Fault())
+    # Negative control: there is no read number 5, so the same injection must not fail anything.
+    for mem_i, which, port, bit_lo, _ in ONE_READ_PATHS:
+        arm_one_read(dut, which, port, 0, 5, bit_lo)
+        st = await run(drv, alg=0, mask_sel=mem_i)
+        assert st["core"]["done"] == 1 and st["core"]["fail_any"] == 0, (which, port, st["core"])
+        await stop(dut, drv)
+        arm(dut, which, Fault())
 
 
 # Macro input groups in the order the wrappers concatenate them into sram_obs.obs_i (MSB first), as (net, width).

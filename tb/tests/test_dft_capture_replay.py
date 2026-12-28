@@ -74,3 +74,28 @@ def test_po_mask_clears_only_the_named_port():
     words = rv.po_mask_words({"outputs": OUTPUTS}, {"scan_out_o"})
     assert words == [0b110]
     assert rv.po_mask_words({"outputs": OUTPUTS}, set()) == [0b111]
+
+
+def test_vectors_for_a_plan_with_two_chains(tmp_path):
+    """The CPU macro has two scan chains.  The header must name each chain of the plan."""
+    plan = {
+        "inputs": [
+            {"kind": "clock", "name": "clk_i"},
+            {"kind": "scan_in", "name": "scan_in_i[0]", "chain": 0},
+            {"kind": "scan_in", "name": "scan_in_i[1]", "chain": 1},
+            {"kind": "pin", "name": "scan_rst_ni"},
+        ],
+        "outputs": [{"kind": "pin", "port": "gpio_o", "bit": 0}],
+        "latches": [{"kind": "scan", "chain": 0, "pos": 0}, {"kind": "scan", "chain": 1, "pos": 0}],
+        "chain_len": [1, 1],
+    }
+    (tmp_path / "plan.json").write_text(json.dumps(plan))
+    (tmp_path / "pat.test").write_text("1: 000110\n")
+    (tmp_path / "exp.test").write_text("1: 101\n")
+    out = tmp_path / "vec"
+    args = ["--map", str(tmp_path / "plan.json"), "--patterns", str(tmp_path / "pat.test")]
+    assert rv.main(args + ["--expected", str(tmp_path / "exp.test"), "--out", str(out)]) == 0
+    header = (out / "params_h.h").read_text()
+    assert "#define CH1 1" in header
+    assert "#define CH7 0" in header  # the harness names eight chains; an absent chain has length 0
+    assert json.loads((out / "selection.json").read_text()) == [1]

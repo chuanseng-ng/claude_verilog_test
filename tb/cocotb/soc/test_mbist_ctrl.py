@@ -32,7 +32,7 @@ import random
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, RisingEdge, Timer
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
 from common.hier import hgen
 from mbist_golden import (
     ALG_NAME,
@@ -47,6 +47,8 @@ from mbist_golden import (
 
 CFG = os.environ.get("MBIST_CFG", "small")
 LOCAL = os.environ.get("MBIST_LOCAL", "0") == "1"
+# MBIST_RDREG=1: the SoC-fabric read path, read data through mem_collar_rdreg and RD_LAT = 3.
+RDREG = os.environ.get("MBIST_RDREG", "0") == "1"
 GEOM = {"small": (4, 6, 0b0101), "soc": (2, 10, 0b01), "cpu": (10, 8, 0)}
 N_MEM, AW, P1_MASK = GEOM[CFG]
 N_WORDS = 1 << AW
@@ -180,6 +182,149 @@ async def check_against_golden(dut, alg, faulty, fault, **kw):
 
 
 # ---------------------------------------------------------------------------
+# Abort and restart
+# ---------------------------------------------------------------------------
+# The aborted run uses background 0 and the restart background 1, so that a read tag left over from the
+# aborted run mismatches in the new run.
+ABORTED = dict(alg=0, bg_sel=0)
+RESTART = dict(alg=0, bg_sel=1)
+# Shortest run_i = 0 time before a restart of the LOCAL_CMP = 1 controller. Doc: ds:mod:mbist-ctrl-abort
+LOCAL_MIN_LOW = 5
+
+
+async def falls(dut, n):
+    for _ in range(n):
+        await FallingEdge(dut.clk_i)
+
+
+async def abort_and_restart(dut, abort_at, low, kw):
+    """Start ABORTED, drop run_i abort_at cycles later for `low` rising edges, then start `kw`."""
+    dut.run_i.value = 0
+    await falls(dut, 8)  # longer than any tag pipeline: the start state is clean
+    dut.cfg_i.value = cfg_word(**ABORTED)
+    dut.run_i.value = 1
+    await falls(dut, abort_at)
+    dut.run_i.value = 0
+    await falls(dut, low)
+    dut.cfg_i.value = cfg_word(**kw)
+    dut.run_i.value = 1
+
+
+async def aborted_run_length(dut):
+    dut.cfg_i.value = cfg_word(**ABORTED)
+    dut.run_i.value = 1
+    cyc = 0
+    while not int(dut.status_o.value) & 1:
+        await FallingEdge(dut.clk_i)
+        cyc += 1
+    return cyc
+
+
+@cocotb.test(**only_small)
+async def test_abort_and_restart_at_every_cycle(dut):
+    """Every abort cycle of a run, then a restart. The restarted run must not report a failure that it does not
+    have, and must report a real one with the exact record. run_i is low for 1 to RD_LAT + 1 cycles. The
+    LOCAL_CMP = 1 controller does not flush its tags, so it gets its documented minimum and one more."""
+    await init(dut)
+    rd_lat = 3 if RDREG else 2
+    widths = (LOCAL_MIN_LOW, LOCAL_MIN_LOW + 1) if LOCAL else tuple(range(1, rd_lat + 2))
+    faulty = 2  # has port 1
+    fault = Fault(kind=1, v_addr=0, v_bit=5, val=1)  # SAF1: fails the first read of element 1
+    exp = golden_first_fail(RESTART["alg"], AW, has_p1(faulty), fault, False, RESTART["bg_sel"])
+    assert exp is not None and exp["elem"] == 1 and exp["addr"] == 0
+    base = dict(RESTART, mask_sel=faulty)
+    length = await aborted_run_length(dut)
+    await stop(dut)
+    false_fail, wrong_record = [], []
+    for abort_at in range(1, length + 4):
+        for low in widths:
+            disarm_all(dut)
+            arm(dut, faulty, fault)
+            await abort_and_restart(dut, abort_at, low, base)
+            await falls(dut, 16)  # element 0 still writes: no read of the new run has been compared
+            if decode_status(int(dut.status_o.value))["fail_any"]:
+                false_fail.append((abort_at, low))
+                continue
+            await falls(dut, N_WORDS + 16)  # past the first read of element 1
+            for i in range(N_MEM):
+                st = await status_for(dut, i, base)
+                if i != faulty:
+                    good = not (st["fail"] >> i) & 1 and st["addr"] == 0 and st["elem"] == 0
+                else:
+                    good = (st["fail"] >> i) & 1 and st["mask"] == want_mask(exp["mask"])
+                    good = good and all(st[k] == exp[k] for k in ("addr", "elem", "slot", "bg", "port"))
+                if not good:
+                    wrong_record.append((abort_at, low, i))
+                    break
+            # A sample of the abort points runs the fault-free restart to the end.
+            if abort_at % 41 == 0:
+                disarm_all(dut)
+                await abort_and_restart(dut, abort_at, low, base)
+                while not int(dut.status_o.value) & 1:
+                    await FallingEdge(dut.clk_i)
+                if decode_status(int(dut.status_o.value))["fail_any"]:
+                    false_fail.append((abort_at, low))
+    dut._log.info(f"abort points 1..{length + 3}, run_i low widths {widths}")
+    assert not false_fail and not wrong_record, (
+        f"{len(false_fail)} false failures, {len(wrong_record)} wrong records; "
+        f"first (abort cycle, low cycles): {false_fail[:4]} {wrong_record[:4]}"
+    )
+    await stop(dut)
+
+
+@cocotb.test(skip=not (LOCAL and CFG == "small"))
+async def test_local_compare_needs_the_documented_low_time(dut):
+    """Known limit of LOCAL_CMP = 1: its read tags stay through run_i = 0, so a restart after fewer than
+    LOCAL_MIN_LOW cycles can report a false failure. If this test fails, the limit has changed: update the
+    contract in the books."""
+    await init(dut)
+    for low in range(1, LOCAL_MIN_LOW):
+        for abort_at in range(1, 4 * N_WORDS):
+            await abort_and_restart(dut, abort_at, low, RESTART)
+            await falls(dut, 16)
+            if decode_status(int(dut.status_o.value))["fail_any"]:
+                break
+        else:
+            raise AssertionError(f"no false failure with run_i low for {low} cycle(s)")
+    await stop(dut)
+
+
+# ---------------------------------------------------------------------------
+# Read-latency alignment
+# ---------------------------------------------------------------------------
+@cocotb.test()
+async def test_last_read_is_reported_in_the_cycle_done_rises(dut):
+    """The last read of March C- is read 4 of word 0. Its compare is in the last drain cycle, so a drain that
+    is one cycle short gives done before the fail flag. Every compared port is checked, and the first and the
+    last word of each element boundary (read 0 of the last word ends element 1)."""
+    await init(dut)
+    last = N_WORDS - 1
+    for i in (0, MEM_IDX_FAULTY[-1]):
+        for port in (0, 1) if has_p1(i) else (0,):
+            for addr, read_no in ((0, 4), (0, 0), (last, 0), (last, 4)):
+                disarm_all(dut)
+                await clear_all(dut)
+                m = mem(dut, i)
+                m.fi_v_addr.value = addr
+                m.fi_v_bit.value = 13
+                m.fi_dir.value = 1 << port
+                m.fi_ret_t.value = read_no
+                m.fi_nrd0.value = 0
+                m.fi_nrd1.value = 0
+                m.fi_kind.value = 12
+                base = dict(alg=0, mask_sel=i)
+                _, st = await run_bist(dut, **base)
+                at_done = decode_status(st)
+                tag = f"memory {i} port {port} addr {addr} read {read_no}"
+                assert at_done["fail"] == 1 << i, f"{tag}: at done, {at_done}"
+                s = await status_for(dut, i, base)
+                got = {k: s[k] for k in ("addr", "elem", "slot", "bg", "port", "mask")}
+                want = dict(addr=addr, elem=read_no + 1, slot=0, bg=0, port=1 << port, mask=want_mask(1 << 13))
+                assert got == want, f"{tag}: record {got}, want {want}"
+                await stop(dut)
+
+
+# ---------------------------------------------------------------------------
 # Basic behaviour
 # ---------------------------------------------------------------------------
 @cocotb.test(**only_small)
@@ -242,7 +387,8 @@ async def test_cycle_counts_pin_the_sequencing(dut):
     """Cycle count from run to done is a closed formula (regression guard on the sequencer)."""
     await init(dut)
     n = N_WORDS
-    rd_lat = 4 if LOCAL else 2   # LOCAL_CMP: falling-edge capture + rising-edge retime in the collar, two more drain cycles
+    # LOCAL_CMP: falling-edge capture + rising-edge retime in the collar, two more drain cycles. RDREG: one more.
+    rd_lat = 4 if LOCAL else (3 if RDREG else 2)
 
     def formula(alg, pause_cycles=0):
         lo, hi = ALG_RANGE[alg]

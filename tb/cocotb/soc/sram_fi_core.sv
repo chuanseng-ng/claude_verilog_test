@@ -24,6 +24,9 @@
 //                         since the last write to the word
 //           11 P1STUCK   read port 1 only: data bit fi_v_bit of dout1 stuck at fi_val (the array and port 0 are fine)
 //           10 WMASK      write-mask lane fi_v_bit[1:0] stuck: fi_val = 0 never written, 1 always written
+//           12 ONEREAD    one read only returns bit fi_v_bit of word fi_v_addr inverted: read number fi_ret_t
+//                         (0 = first) of that word on the port(s) set in fi_dir (bit 0 port 0, bit 1 port 1).
+//                         fi_nrd0 / fi_nrd1 count the reads of the word; write 0 to them when the fault is armed.
 // Lint: this is a testbench model; the suite's lint target runs -Wall with the unused clk1 waived below.
 
 /* verilator lint_off BLKSEQ */
@@ -58,6 +61,8 @@ module sram_fi_core #(
     int fi_val;
     int fi_dir;
     int fi_ret_t;
+    int fi_nrd0;    // reads of fi_v_addr on port 0 since the fault was armed (kind 12)
+    int fi_nrd1;    // the same for port 1
     int fi_clear;   // cocotb sets 1: every word is zeroed at the next negedge (deterministic start state)
 
     initial begin
@@ -70,6 +75,8 @@ module sram_fi_core #(
         fi_val    = 0;
         fi_dir    = 0;
         fi_ret_t  = 0;
+        fi_nrd0   = 0;
+        fi_nrd1   = 0;
         fi_clear  = 0;
         dout0     = 32'd0;
         dout1     = 32'd0;
@@ -179,9 +186,21 @@ module sram_fi_core #(
                 // read-port-1 data bit stuck (port 0 and the array are fine)
                 dout1[fi_v_bit] <= fi_val[0];
             end
+            if (fi_kind == 12 && int'(addr1_r) == fi_v_addr) begin
+                if (fi_dir[1] && fi_nrd1 == fi_ret_t) begin
+                    dout1 <= rd(int'(addr1_r)) ^ (32'd1 << fi_v_bit);
+                end
+                fi_nrd1 = fi_nrd1 + 1;
+            end
         end
         if (!csb0_r && web0_r) begin
             dout0 <= rd(int'(addr0_r));
+            if (fi_kind == 12 && int'(addr0_r) == fi_v_addr) begin
+                if (fi_dir[0] && fi_nrd0 == fi_ret_t) begin
+                    dout0 <= rd(int'(addr0_r)) ^ (32'd1 << fi_v_bit);
+                end
+                fi_nrd0 = fi_nrd0 + 1;
+            end
         end
         if (!csb0_r && !web0_r) begin
             if (fi_kind == 6 && int'(addr0_r) == fi_v_addr) begin

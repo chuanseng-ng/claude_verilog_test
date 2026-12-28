@@ -145,17 +145,18 @@ def main(argv=None):
         f.close()
     idx = {x["name"]: i for i, x in enumerate(plan["inputs"])}
     lens = plan["chain_len"]
+    eight = list(lens) + [0] * (8 - len(lens))  # the testbench and the harness name eight chains
     (out / "params.svh").write_text(
         f"localparam NPAT = {len(order)};\nlocalparam L = {L};\nlocalparam N_PI = {nin + nfree};\nlocalparam N_PO = {nout};\n"
         f"localparam PIW = {(nin + nfree + 31) // 32};\nlocalparam POW = {(nout + 31) // 32};\n"
         f"localparam integer IDX_TMS = {idx.get('tms_i', -1)};\nlocalparam integer IDX_TDI = {idx.get('tdi_i', -1)};\n"
         f"localparam NFAULT = {json.loads(Path(a.info).read_text())['n_fault'] if a.info else 0};\n"
-        f"localparam integer CHLEN [0:7] = '{{{', '.join(str(x) for x in lens)}}};\n")
+        f"localparam integer CHLEN [0:7] = '{{{', '.join(str(x) for x in eight)}}};\n")
     ports = {x for x in a.mask_po_port.split(",") if x}
     (out / "pm.hex").write_text("".join(f"{w:08x}\n" for w in po_mask_words(plan, ports)))
     (out / "params_h.h").write_text(
         f"#define IDX_SI {scan_in_index(plan)}\n#define IDX_RST {input_index(plan, 'scan_rst_ni')}\n#define NPAT {len(order)}\n#define L {L}\n#define N_PI {nin + nfree}\n#define N_PO {nout}\n#define PIW {(nin + nfree + 31) // 32}\n"
-        f"#define POW {(nout + 31) // 32}\n#define NFREE {nfree}\n" + "".join(f"#define CH{i} {lens[i]}\n" for i in range(8)))
+        f"#define POW {(nout + 31) // 32}\n#define NFREE {nfree}\n" + "".join(f"#define CH{i} {eight[i]}\n" for i in range(8)))
     (out / "selection.json").write_text(json.dumps(order))
     print(json.dumps({"patterns": len(order), "L": L, "chain_len": lens}))
     return 0
