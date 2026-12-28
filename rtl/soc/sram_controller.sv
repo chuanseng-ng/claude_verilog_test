@@ -9,11 +9,14 @@
 //   SRAM_SKY130: a hard macro. Writes use port 0. Reads use port 1 and a 2-entry output skid buffer.
 //   A burst starts after 3 cycles.
 // Parameters: AW, DW, SW, IW, LENW and MEM_WORDS. SRAM_SKY130 requires MEM_WORDS=1024.
+//   scan_mode_i = 1 (SRAM_SKY130 only) replaces each macro read port with the inverse of a capture register
+//   (sram_dout_bypass): port 0 with mb_dout0_o, port 1 with skid-buffer word 1. The other arms ignore it.
 // Clocks and resets: clk is the clock. rst_n is the reset. AWREADY and ARREADY are gated with rst_n, so both are low in reset.
 // Caller rules:
 //   - A master that must read new data after a write must wait for B before it issues AR.
 //   - A read of a word whose write is still in the pipeline returns the old value. The module has no forwarding.
 //   - The ports mirror the crossbar s1_* port group. All widths come from axi_pkg.
+//   - scan_mode_i is quasi-static. The memory self-test needs scan_mode_i = 0.
 // Doc: ds:mod:sram-controller, tm:mod:sram-controller, cr:mod:sram-controller
 
 // hlrm (FPGA Stage 0): the SRAM_SKY130 FSM arm (single write port + dedicated registered-read port, 2-entry skid
@@ -45,6 +48,7 @@ module sram_controller
 ) (
     input  logic clk,
     input  logic rst_n,
+    input  logic scan_mode_i,   // 1 = test mode (quasi-static)
 
     // ── Write address channel ────────────────────────────────────────────────
     input  logic [IW-1:0]   s_awid,
@@ -664,6 +668,9 @@ module sram_controller
         .obs_i ({mb_csb0_m, mb_web0_m, mb_wmask0_m, mb_addr0_m, mb_din0_m, mb_csb1_m, mb_addr1_m})
     );
 
+    logic [31:0]      macro_dout0_w;   // macro read data, before the scan bypass
+    logic [31:0]      macro_dout1_w;
+
     sky130_sram_4kbyte_1rw1r_32x1024_8 u_sram_macro (
         .clk0   (clk),
         .csb0   (mb_csb0_m),
@@ -671,11 +678,28 @@ module sram_controller
         .wmask0 (mb_wmask0_m),
         .addr0  (mb_addr0_m),
         .din0   (mb_din0_m),
-        .dout0  (mem_dout0_unused),
+        .dout0  (macro_dout0_w),
         .clk1   (clk),
         .csb1   (mb_csb1_m),
         .addr1  (mb_addr1_m),
-        .dout1  (mem_dout1)
+        .dout1  (macro_dout1_w)
+    );
+
+    // Scan read-data bypass at the macro pins: every consumer below sees the bypass output. Each port holds from
+    // a capture register of its own, so the two values are independent. Port 0 has no functional reader, so its
+    // only capture register is the self-test one. Port 1 takes skid-buffer word 1, not the AXI-facing word 0.
+    sram_dout_bypass u_p0_bypass (
+        .scan_mode_i  (scan_mode_i),
+        .macro_dout_i (macro_dout0_w),
+        .hold_i       (mb_dout0_o),
+        .dout_o       (mem_dout0_unused)
+    );
+
+    sram_dout_bypass u_p1_bypass (
+        .scan_mode_i  (scan_mode_i),
+        .macro_dout_i (macro_dout1_w),
+        .hold_i       (buf_data_q[1]),
+        .dout_o       (mem_dout1)
     );
 
     // dout0 (port 0 read data) is never consumed functionally — port 0 is write-only here. It is read by
@@ -727,7 +751,7 @@ module sram_controller
     assign mb_dout0_o = 32'd0;
     assign mb_dout1_o = 32'd0;
     logic _unused_mb;
-    assign _unused_mb = &{1'b0, mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i};
+    assign _unused_mb = &{1'b0, scan_mode_i, mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i};
 `endif
 
     // ── Unused inputs ────────────────────────────────────────────────────────

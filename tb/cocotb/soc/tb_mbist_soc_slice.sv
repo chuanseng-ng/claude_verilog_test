@@ -142,7 +142,7 @@ module tb_mbist_soc_slice (
     sram_controller #(
         .MEM_WORDS (1024)
     ) u_sram (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n), .scan_mode_i(dft_scan_mode),
         .s_awid(s_awid), .s_awaddr(s_awaddr), .s_awlen(s_awlen), .s_awsize(s_awsize), .s_awburst(s_awburst),
         .s_awvalid(s_awvalid), .s_awready(s_awready),
         .s_wdata(s_wdata), .s_wstrb(s_wstrb), .s_wlast(s_wlast), .s_wvalid(s_wvalid), .s_wready(s_wready),
@@ -166,7 +166,7 @@ module tb_mbist_soc_slice (
     npu_top #(
         .ADDR_W (12)
     ) u_npu (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n), .scan_mode_i(dft_scan_mode),
         .psel(1'b0), .penable(1'b0), .pwrite(1'b0), .paddr(12'd0), .pwdata(32'd0), .pstrb(4'd0),
         .prdata(npu_prdata), .pready(npu_pready), .pslverr(npu_pslverr), .irq_o(npu_irq),
         .mb_en_i(mb_en), .mb_ce_i(mb_ce), .mb_we_i(mb_we), .mb_wmask_i(mb_wmask), .mb_addr_i(mb_addr),

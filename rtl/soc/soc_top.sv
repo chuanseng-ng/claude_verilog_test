@@ -1391,6 +1391,7 @@ module soc_top
     ) u_sram (
         .clk          (core_clk),
         .rst_n        (core_rst_n),
+        .scan_mode_i  (dft_scan_mode),
         .s_awid       (bus_mem_awid),
         .s_awaddr     (bus_mem_awaddr),
         .s_awlen      (bus_mem_awlen),
@@ -1663,6 +1664,7 @@ module soc_top
     ) u_npu (
         .clk     (core_clk),
         .rst_n   (core_rst_n),
+        .scan_mode_i (dft_scan_mode),
         .psel    (apb_psel    [APB_NPU]),
         .penable (apb_penable [APB_NPU]),
         .pwrite  (apb_pwrite  [APB_NPU]),
