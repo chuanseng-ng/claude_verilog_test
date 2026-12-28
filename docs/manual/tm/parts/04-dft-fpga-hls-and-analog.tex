@@ -7904,6 +7904,88 @@ for at least 5 \code{cpu\_clk} cycles before a restart (\cref{ds:mod:mbist-ctrl-
 shorter time.
 \end{itemize}
 
+\section{Read-data bypass on the SoC-fabric SRAMs}\label{tm:ch:dft-architecture:1826-fabric-read-bypass}
+
+The two SRAM macros of the fabric have no scan data. Their read ports give unknown values to the scan test.
+The CPU caches already have a bypass for this reason. The same module, \code{sram\_dout\_bypass}
+(\src{rtl/soc/dft/sram_dout_bypass.sv}), now stands at each fabric macro pin in the \code{SRAM\_SKY130} arm.
+With \code{scan\_mode\_i} = 1 it gives the inverse of a capture register. With 0 it gives the macro data.
+
+\begin{tabular}{llll}
+memory & port & consumers of the port & hold register \\
+\midrule
+\code{npu\_weight\_mem} & 0 & \code{rd\_data\_o}, MBIST read register & \code{rd\_data\_o} \\
+\code{sram\_controller} & 0 & MBIST read register & MBIST read register (\code{mb\_dout0\_o}) \\
+\code{sram\_controller} & 1 & skid buffer, MBIST read register & \code{buf\_data\_q[1]} \\
+\end{tabular}
+
+\begin{itemize}
+\item \textbf{Placement in the path.} The bypass is at the macro pin, ahead of \code{mem\_collar\_rdreg}
+and of the functional capture. In a scan capture the MBIST enable has a scanned value. Both values give
+known data at the register input.
+\item \textbf{Hold choice.} Each hold register exists, is a plain flop and has no combinational path from the
+bypass output. The design adds no flop. \code{rd\_data\_o} has no enable. \code{buf\_data\_q[1]} is used
+instead of word 0, because word 0 drives the AXI read data. Port 0 of \code{sram\_controller} has no
+functional reader, so its only capture register is the MBIST one. That register is ANDed with the MBIST
+enable. It holds 0 after a capture with the enable at 0, and the bypass then gives all ones.
+\item \textbf{Loop.} The path from a hold register through the bypass can return to the same register. It
+is a sequential loop through a flop, not a combinational loop.
+\item \textbf{Cost.} No flop. One inverter and one 2-to-1 selection on each of 96 bits.
+\item \textbf{Modes.} \code{scan\_mode\_i} comes from \code{dft\_scan\_mode} in \code{soc\_top}. It is
+quasi-static. The MBIST needs 0. With 1 it reads the bypass data and reports a failure.
+\end{itemize}
+
+\textbf{Faults that stay undetected by scan {[}inferred{]}.}
+
+\begin{itemize}
+\item The wire from the macro read pin to the bypass input is not selected in scan mode. The MBIST reads
+through it.
+\item The port-0 bypass of \code{sram\_controller} drives only the MBIST read register. A scan pattern sees
+it only if the pattern loads the MBIST enable to 1.
+\item A selection that is stuck on the macro side gives unknown data, not a failing value.
+\end{itemize}
+
+\textbf{Timing {[}M{]}: cell depth only.} The macro drives its data on the falling edge, and these flops
+capture on the next rising edge. The half-cycle paths that remain are functional or MBIST paths from the
+macro through the bypass. The table gives the number of cells between the macro pin and the flop. It comes
+from a synthesis of each module with Sky130 standard cells, before placement. No post-route timing was
+measured.
+
+\begin{tabular}{lrr}
+endpoint & before & with bypass \\
+\midrule
+MBIST read register & 1 & 3 \\
+\code{rd\_data\_o} of the NPU weight memory & 0 & 2 \\
+skid buffer word 1 & 0 & 2 \\
+skid buffer word 0 (AXI read data) & 2 & 4 \\
+\end{tabular}
+
+\textbf{Timing exception.} \src{pnr/sky130/soc/constraints/sky130_soc.sdc} removes the setup check from the
+hold registers through the bypass output nets. It does this in the functional view only. The endpoint flops
+capture on the rising edge, so these paths have a full cycle. The exception is therefore not expected to be
+needed for closure {[}inferred{]}. It states that the path is not a functional path, as the CPU constraints
+do. The log line \code{SRAM-BYPASS-EXCEPT} gives the number of nets and launch flops that matched.
+
+\textbf{Proofs.}
+
+\begin{itemize}
+\item \src{tb/cocotb/soc/test_soc_sram_bypass.py} fills the macros with data and checks that no consumer
+changes with the macro content in scan mode, and that the capture value is the inverse of the hold value.
+It also checks functional mode and the MBIST read after a scan test.
+\item \src{tb/cocotb/soc/test_soc_sram_bypass_behav.py} checks that the behavioural arm ignores
+\code{scan\_mode\_i}.
+\item \src{tools/verif/check_sram_dout_bypass.py} on a synthesised netlist finds no flop and no output that
+depends on a read-data net with scan mode 1. It fails on a netlist
+with the bypass removed and on one with one bit not bypassed.
+\item A formal equivalence of each wrapper against its text before the change, with scan mode tied to 0 and
+the macro pins exposed, proves all matched points. With scan mode tied to 1 the read-data points stay
+unproven. This is the negative control.
+\item \src{tools/verif/mutate_sram_bypass.py} holds mutants for a missing bypass, a missing inversion, one
+bit that is not bypassed, a tied-off selection and a wrong hold register.
+\end{itemize}
+
+The effect on fault coverage is not measured. No ATPG was run.
+
 \chapter{Tessent flows}\label{tm:ch:tessent-flows}
 
 This chapter describes the Tessent flows for test insertion and pattern generation.

@@ -100,6 +100,31 @@ foreach _dft_p {scan_mode_i scan_en_i scan_rst_ni scan_clk_i scan_in_i} {
 if {[llength $_dft_in] > 0} { set_false_path -from $_dft_in }
 if {[llength [get_ports -quiet scan_out_o]] > 0} { set_false_path -to [get_ports scan_out_o] }
 
+###############################################################################
+# Scan read-data bypass of the two fabric SRAMs: read capture register -> bypass mux -> capture flop
+# The launch set also holds the TAP scan-mode flop, which drives the mux selection (a static control).
+# False in function: the mux selects the macro when scan mode is off. Setup only, because scan capture uses these
+# paths and hold must stay checked. The path from each macro through its mux stays timed: the macro is not a
+# startpoint of the exception. CVT_SDC_SCAN_VIEW=1 keeps the paths timed.
+# Doc: tm:ch:dft-architecture
+###############################################################################
+if {!([info exists ::env(CVT_SDC_SCAN_VIEW)] && $::env(CVT_SDC_SCAN_VIEW) eq "1")} {
+    set _byp_nets [get_nets -quiet {*u_sram.u_p?_bypass.dout_w* *u_wmem.u_bypass.dout_w*}]
+    set _byp_pins {}
+    set _byp_from {}
+    if {[llength $_byp_nets] > 0} {
+        set _byp_pins [get_pins -of_objects $_byp_nets -filter {direction == output}]
+        foreach _c [get_fanin -to $_byp_pins -flat -startpoints_only -only_cells] {
+            if {![string match sky130_sram_* [get_property $_c ref_name]]} { lappend _byp_from $_c }
+        }
+    }
+    puts "INFO: SRAM-BYPASS-EXCEPT: [llength $_byp_nets] bypass output nets, [llength $_byp_from] launch flops"
+    if {[llength $_byp_pins] > 0 && [llength $_byp_from] > 0} {
+        # -through takes the driver pins: OpenSTA stops with a segmentation fault on -from with -through nets.
+        set_false_path -setup -from $_byp_from -through $_byp_pins
+    }
+}
+
 if {[llength [get_ports -quiet tck_i]] > 0} {
     set _jtag_period 100.0
     create_clock -name tck -period $_jtag_period [get_ports tck_i]
