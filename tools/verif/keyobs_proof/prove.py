@@ -71,6 +71,40 @@ SECRET = ("key", "rk", "sec")
 BMC_STEPS = 12
 KEY_CLR = "if (!rst_n || wipe_w) key_d = 128'h0;"
 
+# Every reader of scan_mode_i gets its OWN free value per bit (a change of the pin at a clock edge,
+# seen differently by different gates): g_i[127:0] key mask, [255:128] round-key mask, [287:256]
+# observe gate, [319:288] write-data select. With "meta" the synchroniser sample is free as well.
+GLITCH = [
+    (
+        CA,
+        "    input  logic scan_mode_i,\n",
+        "    input  logic scan_mode_i,\n    input  logic [319:0] g_i,\n",
+    ),
+    (
+        CA,
+        "assign key_eff_w = key_q & {128{~scan_mode_i}};",
+        "assign key_eff_w = key_q & ~g_i[127:0];",
+    ),
+    (CA, ".scan_mode_i(scan_mode_i),", ".scan_mode_i(g_i[255:128]),"),
+    (AES, "    input  logic         scan_mode_i,", "    input  logic [127:0] scan_mode_i,"),
+    (
+        AES,
+        "assign rk_eff_w  = rk_q & {128{~scan_mode_i}};",
+        "assign rk_eff_w  = rk_q & ~scan_mode_i;",
+    ),
+    (
+        CA,
+        "obs_q[j] <= obs_en_w & (",
+        "obs_q[j] <= (g_i[256 + j] & scan_s1_q & scan_s2_q & scan_prev_q) & (",
+    ),
+    (
+        CA,
+        "(pwdata & {32{key_bus_sel_w}}) | (msg_q[31:0] & {32{~key_bus_sel_w}});",
+        "(pwdata & ~(g_i[319:288] | {32{scan_s1_q | scan_s2_q | scan_prev_q}}))\n"
+        "                         | (msg_q[31:0] & (g_i[319:288] | {32{scan_s1_q | scan_s2_q | scan_prev_q}}));",
+    ),
+]
+
 # name -> (SBOX_PARALLEL, edits, options, expected verdict)
 #   options: meta = the first synchroniser flop samples a free value; same_bus = pwdata may differ only
 #   while scan_mode_i = 0; reset = the trace starts in reset, in functional mode (negative controls).
@@ -78,6 +112,22 @@ VARIANTS = {
     "proof_sbox16": (16, [], (), "PASS"),
     "proof_sbox4": (4, [], (), "PASS"),
     "proof_sync_meta": (16, [], ("meta",), "PASS"),
+    # Also: the shift enable is free (not gated by wipe done), so P3 does not apply.
+    "proof_mode_glitch": (16, GLITCH, ("meta", "glitch"), "PASS"),
+    # Control for the variant above: the write-data select without the edge-detector flops must leak.
+    "nc_mode_glitch_select": (
+        16,
+        GLITCH[:-1]
+        + [
+            (
+                CA,
+                "(pwdata & {32{key_bus_sel_w}}) | (msg_q[31:0] & {32{~key_bus_sel_w}});",
+                "(pwdata & ~g_i[319:288]) | (msg_q[31:0] & g_i[319:288]);",
+            )
+        ],
+        ("glitch",),
+        "FAIL",
+    ),
     "nc_no_wipe_gate": (16, [(CA, GATE, "assign obs_en_w = scan_mode_i;")], (), "FAIL"),
     "nc_no_scan_gate": (16, [(CA, GATE, "assign obs_en_w = scan_wipe_done_o;")], (), "FAIL"),
     "nc_no_gate_at_all": (16, [(CA, GATE, "assign obs_en_w = 1'b1;")], (), "FAIL"),
@@ -254,7 +304,11 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
         keywr = f"(psel{t} && pwrite{t} && paddr{t}[11:2] >= 10'd2 && paddr{t}[11:2] <= 10'd5)"
         differ = f"({keywr} && !scan_mode{t})" if "same_bus" in opts else keywr
         body.append(f"wire [31:0] pwdata_b{t} = {differ} ? {sec} : {pwd};")
-        body.append(f"wire se{t} = {req} & wd_a{t};")
+        if "glitch" in opts:
+            inp(f"g{t}", 320)
+            body.append(f"wire se{t} = {req};")
+        else:
+            body.append(f"wire se{t} = {req} & wd_a{t};")
         for c in "ab":
             conn = [
                 f".clk(1'b0)",
@@ -286,6 +340,8 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
                     src = f"n_{cls}_{c}{t - 1}"
                 body.append(f"wire [{w[cls] - 1}:0] n_{cls}_{c}{t};")
                 conn += [f".s_{cls}({src})", f".n_{cls}(n_{cls}_{c}{t})"]
+            if "glitch" in opts:
+                conn.append(f".g_i(g{t})")
             body.append(f"dut u_{c}{t} ({', '.join(conn)});")
         outs = " && ".join(
             f"{o}_a{t} == {o}_b{t}" for o in ("wd", "prdata", "pready", "pslverr", "irq")
@@ -299,8 +355,18 @@ def miter(w: dict[str, int], opts: tuple[str, ...], steps: int) -> str:
                 f"  i1_public: assert ({eq});",
                 "  p1_obs: assert (n_obs_a0 == n_obs_b0);",
                 f"  i2_clean: assert (!(&n_sync_a0) || ({eqs}));",
-                "  p2_zero: assert ((scan_mode0 && wd_a0) || se0 || n_obs_a0 == 0);",
-                f"  p3_scan: assert (!(scan_mode0 && wd_a0) || (s0_sec == b0_sec && {outs}));",
+                *(
+                    []
+                    if "glitch" in opts
+                    else ["  p2_zero: assert ((scan_mode0 && wd_a0) || se0 || n_obs_a0 == 0);"]
+                ),
+                *(
+                    []
+                    if "glitch" in opts
+                    else [
+                        f"  p3_scan: assert (!(scan_mode0 && wd_a0) || (s0_sec == b0_sec && {outs}));"
+                    ]
+                ),
                 "end",
             ]
         else:
