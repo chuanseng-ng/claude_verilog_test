@@ -10380,6 +10380,13 @@ the same number, and no record names a test that depends on the host. The floor 
 1183 = 1179 + 3 (\code{test_abort_and_restart_at_every_cycle}, three builds) + 1
 (\code{test_local_compare_needs_the_documented_low_time}, one build).
 
+\subsection{PASS\_FLOOR 1190}
+
+2026-12-28: the SoC-fabric SRAM read bypass adds two suites to \code{soc_all_ci}.
+1190 = 1183 + 5 (\code{test_soc_sram_bypass}, Sky130 SRAM model) + 2
+(\code{test_soc_sram_bypass_behav}, behavioural arm). Both counts are from a local run of
+\code{make soc_sram_bypass}; the CI sum on the branch is not yet measured.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

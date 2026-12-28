@@ -8408,6 +8408,15 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   gates and 20,472 cone ends equal. The same comparison reports two changed
   cones if the flush also applies to the CPU controller.
   \code{PASS_FLOOR} 1140 to 1183 (\cref{cr:flow:ci-cocotb}).
+  \textbf{Fabric SRAM read bypass 2026-12-28}
+  (\cref{tm:ch:dft-architecture:1826-fabric-read-bypass}): the read ports of the
+  two fabric SRAMs had no scan bypass, unlike the CPU caches. The module
+  \code{sram_dout_bypass} now stands at the three macro read ports in the
+  \code{SRAM_SKY130} arm, and \code{sram_controller}, \code{npu_weight_mem} and
+  \code{npu_top} have the port \code{scan_mode_i}. No flop was added. The content
+  test and the capture-value test of \code{test_soc_sram_bypass} failed on the
+  old RTL. \code{PASS_FLOOR} 1183 to 1190. No harden and no ATPG were run:
+  post-route timing and the coverage gain are not measured.
   \textbf{SRAM observe flops 2026-11-29} (\code{j41m.21},
   \cref{tm:ch:dft-architecture:1821-sram-obs}): new module
   \code{sram_obs} adds 12 observe flops on the input pins of each of

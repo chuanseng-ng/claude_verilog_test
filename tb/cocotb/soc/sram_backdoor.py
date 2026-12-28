@@ -31,6 +31,9 @@ SRAM_ARRAY_PATHS: tuple[tuple[str, ...], ...] = (
     ("u_soc", "u_sram", "u_fpga_mem", "mem"),  # FPGA arm: fpga_sdp_ram_be inferred block RAM
 )
 
+# The default arm in a top that holds sram_controller directly (no u_soc). Pass it as ``paths``.
+SRAM_ARRAY_PATHS_WRAPPER_TOP: tuple[tuple[str, ...], ...] = (("u_sram", "mem"),)
+
 # Documented-unsupported arm, named in the error so a failure there is self-explaining.
 _UNSERVED_ARMS = (
     "SRAM_SKY130 (macro model at u_soc.u_sram.u_sram_macro.mem): not served -- no SoC-level "
