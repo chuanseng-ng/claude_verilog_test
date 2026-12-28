@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Analysis-only SDC for timing the scan_out_o gate path (bead j41m.17). NOT a sign-off constraint.
 
-usage: make_scan_analysis_sdc.py OUT.sdc [REPO_SDC]
+usage: make_scan_analysis_sdc.py [--scan-mode] OUT.sdc [REPO_SDC]
+
+--scan-mode writes the pin-scan view instead: scan_mode_i = 1, tck_i = 0, trst_ni = 0, a clock on
+scan_clk_i, and no asynchronous clock groups (one tester clock drives all). Read it with
+CVT_SDC_SCAN_VIEW=1.
 
 The repo SDC (pnr/sky130/soc/constraints/sky130_soc.sdc) takes scan_out_o out of timing with
 ``set_false_path -to [get_ports scan_out_o]`` (functional-mode constraint), so the flow STA never times the new
@@ -13,6 +17,30 @@ import sys
 from pathlib import Path
 
 FALSE_PATH = "if {[llength [get_ports -quiet scan_out_o]] > 0} { set_false_path -to [get_ports scan_out_o] }"
+
+
+CASE = "{scan_mode_i 0 scan_en_i 0 scan_rst_ni 1}"
+FROM = "{scan_mode_i scan_en_i scan_rst_ni scan_clk_i scan_in_i}"
+GROUPS = "set_clock_groups -name async_domains -asynchronous {*}$_async_groups"
+
+
+def make_scan_mode(src_text: str) -> str:
+    """Return the pin-scan view of the repo SDC. Each replaced line must occur exactly once."""
+    out = src_text
+    for old, new in (
+        (CASE, "{scan_mode_i 1 scan_rst_ni 1 tck_i 0 trst_ni 0}"),
+        (FROM, "{scan_mode_i scan_en_i scan_rst_ni scan_in_i}"),
+        (GROUPS, "# ANALYSIS-ONLY: clock groups removed, one tester clock"),
+    ):
+        if out.count(old) != 1:
+            raise SystemExit(f"repo SDC: expected exactly one '{old}'; update this script")
+        out = out.replace(old, new)
+    return out + (
+        "\n# ANALYSIS-ONLY: the test clock of pin scan\n"
+        "create_clock -name scan_clk -period $clock_period [get_ports scan_clk_i]\n"
+        "set_clock_uncertainty -setup 0.300 [get_clocks scan_clk]\n"
+        "set_clock_uncertainty -hold  0.150 [get_clocks scan_clk]\n"
+    )
 
 
 def make(src_text: str) -> str:
@@ -27,12 +55,15 @@ def make(src_text: str) -> str:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
+    argv = [a for a in sys.argv[1:] if a != "--scan-mode"]
+    scan_mode = len(argv) != len(sys.argv[1:])
+    if not argv:
         print(__doc__)
         return 2
     default = Path(__file__).resolve().parents[2] / "pnr/sky130/soc/constraints/sky130_soc.sdc"
-    src = Path(sys.argv[2]) if len(sys.argv) > 2 else default
-    Path(sys.argv[1]).write_text(make(src.read_text()))
+    src = Path(argv[1]) if len(argv) > 1 else default
+    builder = make_scan_mode if scan_mode else make
+    Path(argv[0]).write_text(builder(src.read_text()))
     return 0
 
 

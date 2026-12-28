@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-24T21:10:35+08:00",
+  "updated_at": "2026-12-29T01:44:40+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2371,6 +2371,66 @@
       "suggested_next_step": "escalate",
       "reason": "Scoped fix of the cut accounting, no new ATPG: fabric audited stuck-at test coverage 98.51 % (98.37 to 98.64) with the dropped faults, below 99.0 %; 97.63 % if excluded flops are also controllable; CPU macro alone 99.85 % (SRAM-pin observability caveat 96.40 % still open). Owner must decide the counting rule and the recovery (observe or scan the excluded and hold-masked captures).",
       "constraint_ref": "dft.saf_coverage_pct"
+    },
+    {
+      "timestamp": "2026-12-28T20:15:00+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "floorplan",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "JTAG-side scan flow changes: scan insertion, checks and a dry run through PDN generation on the synthesized SoC netlist; no harden, no layout sign-off",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T22:40:00+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "cts",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "Scoped local run to CTS, no harden: 56 lock-up latch D pins fail hold and their gate net exceeds max slew before post-CTS repair; signoff not attempted. Missing Loop-Back row for a post-CTS finding in a scoped step; confirm at the harden.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T23:00:00+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "timing_optimization",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "Local run to CTS plus hold repair, no harden: slew and cap clean and latch D hold met after the fixes; one ungated-to-gated CPU scan hop still fails hold (-1.44 ns scan view). No Loop-Back row covers a scoped run; check at the harden.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-29T00:14:15+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "timing_optimization",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "escalate",
+      "reason": "scan view hold closed to post-CTS locally (shift order plus scan hold repair steps); routed result needs the harden, which is not part of this task",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-29T01:44:40+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "timing_optimization",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "escalate",
+      "reason": "pre-harden checks on the merged netlist clean to post-CTS with a post-GRT smoke step; routed sign-off needs the harden, outside this task",
+      "constraint_ref": null
     }
   ],
   "fix_requests": [

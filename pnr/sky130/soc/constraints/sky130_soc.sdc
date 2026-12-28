@@ -256,8 +256,21 @@ if {[info exists ::env(CVT_SDC_SCAN_VIEW)] && $::env(CVT_SDC_SCAN_VIEW) eq "1"} 
         }
         set _launch {}
         foreach _p $_q { foreach _c [get_cells -of_objects $_p] { lappend _launch $_c } }
+        # A lock-up latch can sit between mem_q and the holding register (transparent when scan mode is off).
+        # The fan-out ends at its D pin, so continue from its output.
+        set _ends [get_fanout -from $_q -endpoints_only -flat]
+        set _latch_q {}
+        foreach _e $_ends {
+            if {[catch {get_property $_e lib_pin_name} _lp] || $_lp ne "D"} { continue }
+            set _c [get_cells -of_objects $_e]
+            if {![string match sky130_fd_sc_hd__dl* [get_property $_c ref_name]]} { continue }
+            foreach _p [get_pins -of_objects $_c -filter {direction == output}] { lappend _latch_q $_p }
+        }
+        if {[llength $_latch_q] > 0} {
+            set _ends [concat $_ends [get_fanout -from $_latch_q -endpoints_only -flat]]
+        }
         set _dpins {}
-        foreach _e [get_fanout -from $_q -endpoints_only -flat] {
+        foreach _e $_ends {
             if {[catch {get_property $_e lib_pin_name} _lp]} { continue }   ;# a port, not a pin
             if {$_lp ne "D"} { continue }
             if {[dict exists $_dst [get_full_name [get_cells -of_objects $_e]]]} { lappend _dpins $_e }

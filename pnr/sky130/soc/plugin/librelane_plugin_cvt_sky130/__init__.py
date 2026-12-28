@@ -26,13 +26,18 @@ makes it match no corner, so un-skipping it alone only produces a warning.
 """
 
 import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Optional, Tuple
 
 import cvt_maxcap_waiver as maxcap
 import cvt_scan_step  # noqa: F401  (registers CVT.ScanInsert and the CVTClassicScan flow; DFT Stage 2, bead j41m.8)
-from librelane.common import Path as ConfigPath  # str subclass LibreLane's Variable type system requires
+from librelane.common import (
+    Path as ConfigPath,
+)  # str subclass LibreLane's Variable type system requires
 from librelane.config import Variable
+from librelane.logging import info
 from librelane.state import DesignFormat, State
 from librelane.steps import MetricsUpdate, Step, ViewsUpdate
 from librelane.steps.step import DeferredStepError
@@ -46,6 +51,13 @@ from librelane.steps.openroad import (
 TCL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tcl")
 
 CVT_VARS = [
+    Variable(
+        "CVT_RSZ_CASE_FREE_PORTS",
+        Optional[str],
+        "'port value' pairs of the SDC case analysis. When set, each repair_design step runs a second pass "
+        "without them, so that constant nets get buffers. Unset: no second pass.",
+        default=None,
+    ),
     Variable(
         "CVT_RC_CALIBRATION",
         Optional[str],
@@ -103,6 +115,59 @@ CVTResizerTimingPostGRT = _calibrated(
     ResizerTimingPostGRT,
     "CVT.ResizerTimingPostGRT",
     "Resizer Timing (Post-Global Routing, RC-calibrated)",
+)
+
+
+SCAN_HOLD_VARS = [
+    Variable(
+        "CVT_SCAN_HOLD_SDC_SCRIPT",
+        Optional[ConfigPath],
+        "Script that writes the scan view constraints from PNR_SDC_FILE. When set, the CVT.ScanHold* steps "
+        "repair hold in the scan view. Unset: they pass the state through.",
+        default=None,
+    ),
+]
+
+
+def _scan_hold(base, step_id: str, step_name: str):
+    """A hold-only repair step that runs ``base`` with the scan view constraints."""
+
+    class _ScanHold(base):  # type: ignore[misc, valid-type]
+        id = step_id
+        name = step_name
+        config_vars = base.config_vars + SCAN_HOLD_VARS
+        # no SDC output: the scan view must not replace the constraints of the state
+        outputs = [fmt for fmt in base.outputs if fmt != DesignFormat.SDC]
+
+        def prepare_env(self, env, state):
+            env = super().prepare_env(env, state)
+            sdc = os.path.join(self.step_dir, "scan_view.sdc")
+            script = str(self.config["CVT_SCAN_HOLD_SDC_SCRIPT"])
+            subprocess.check_call(
+                [sys.executable, "-I", script, "--scan-mode", sdc, env["_SDC_IN"]]
+            )
+            env["_SDC_IN"] = sdc
+            env["CVT_SDC_SCAN_VIEW"] = "1"
+            env["CVT_SCAN_HOLD_PASS"] = "1"
+            return env
+
+        def run(self, state_in, **kwargs):
+            if not self.config["CVT_SCAN_HOLD_SDC_SCRIPT"]:
+                info(f"CVT_SCAN_HOLD_SDC_SCRIPT is not set: {self.id} does nothing")
+                return {}, {}
+            return super().run(state_in, **kwargs)
+
+    _ScanHold.__name__ = step_id.replace(".", "_")
+    _ScanHold.__qualname__ = _ScanHold.__name__
+    _ScanHold.__doc__ = f"{step_name}: hold repair with the scan view constraints."
+    return Step.factory.register()(_ScanHold)
+
+
+CVTScanHoldPostCTS = _scan_hold(
+    CVTResizerTimingPostCTS, "CVT.ScanHoldPostCTS", "Scan View Hold Repair (Post-CTS)"
+)
+CVTScanHoldPostGRT = _scan_hold(
+    CVTResizerTimingPostGRT, "CVT.ScanHoldPostGRT", "Scan View Hold Repair (Post-Global Routing)"
 )
 
 

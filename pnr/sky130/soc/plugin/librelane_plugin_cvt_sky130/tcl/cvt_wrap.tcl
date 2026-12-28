@@ -11,6 +11,40 @@
 source $::env(_TCL_ENV_IN)
 source $::env(CVT_PROJ_TCL)/rc_calibration.tcl
 
+# The sign-off SDC holds the DFT ports constant, so repair_design skips every net behind them. A second pass
+# without that case analysis bounds their slew and capacitance. The first pass stays as it was, and the case
+# analysis is set again before the step writes its views.
+if { [info exists ::env(CVT_RSZ_CASE_FREE_PORTS)] && $::env(CVT_RSZ_CASE_FREE_PORTS) ne "" } {
+    rename repair_design ::cvt_orig_repair_design
+    proc repair_design {args} {
+        uplevel 1 [list ::cvt_orig_repair_design {*}$args]
+        set ports {}
+        foreach {port value} $::env(CVT_RSZ_CASE_FREE_PORTS) { lappend ports $port }
+        puts "\[INFO\] cvt: second repair_design pass without case analysis on $ports"
+        unset_case_analysis [get_ports $ports]
+        uplevel 1 [list ::cvt_orig_repair_design {*}$args]
+        foreach {port value} $::env(CVT_RSZ_CASE_FREE_PORTS) { set_case_analysis $value [get_ports $port] }
+    }
+}
+
+# Scan-view hold pass (CVT.ScanHold*): the step loaded the scan view constraints, so only hold repair may run.
+# Primary inputs are held by the tester through capture, so hold from a port is not a real path.
+if { [info exists ::env(CVT_SCAN_HOLD_PASS)] && $::env(CVT_SCAN_HOLD_PASS) eq "1" } {
+    set ::cvt_port_hold_cut 0
+    rename repair_timing ::cvt_orig_repair_timing
+    proc repair_timing {args} {
+        if { [lsearch -exact $args -setup] >= 0 && [lsearch -exact $args -hold] < 0 } {
+            puts "\[INFO\] cvt: scan view hold pass, setup repair skipped"
+            return
+        }
+        if { !$::cvt_port_hold_cut } {
+            set_false_path -hold -from [all_inputs -no_clocks]
+            set ::cvt_port_hold_cut 1
+        }
+        uplevel 1 [list ::cvt_orig_repair_timing {*}$args]
+    }
+}
+
 if { [info exists ::env(CVT_RC_CALIBRATION)] && $::env(CVT_RC_CALIBRATION) ne "" } {
     rename source ::cvt_orig_source
     proc source {args} {

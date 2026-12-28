@@ -265,3 +265,16 @@ def test_fabric_rung_ties_the_wipe_done_flops_one(tmp_path):
         assert rx.search(q), q
     for q in ("u_crypto.key_q[3]", "u_crypto.scan_s1_q_x", "u_crypto.scan_s3_q"):
         assert not rx.search(q), q
+
+
+def test_lockup_latch_becomes_a_buffer(tmp_path: Path) -> None:
+    """The dlxtp of an MBIST crossing turns into a buffer D -> X; another latch is left alone."""
+    latch = (
+        " sky130_fd_sc_hd__dlxtp_1 \\u_mbist.u_xing_core.u_lockup.g_bit[0].u_lat  "
+        "(.D(rd0), .GATE(g), .Q(lk0));\n"
+        " sky130_fd_sc_hd__dlxtp_1 other_lat (.D(rd1), .GATE(g), .Q(lk1));\n"
+    )
+    man, txt = run(tmp_path, NETLIST.replace("endmodule", latch + "endmodule"))
+    assert man["lockup_latches_as_buffers"] == 1
+    assert re.search(r"buf_1 \\u_mbist\.u_xing_core\.u_lockup\S+ \(\.A\(rd0\), \.X\(lk0\)\);", txt)
+    assert "sky130_fd_sc_hd__dlxtp_1 other_lat" in txt

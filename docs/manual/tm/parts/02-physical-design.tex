@@ -10126,6 +10126,198 @@ defective stitcher, Doc: tm:ch:dft-architecture 1.1/1.3).  Everything is paramet
 
 \end{relocated}
 
+\subsection{JTAG flops in one fabric chain}
+
+The SoC configuration \src{pnr/sky130/soc/config_rccal.json} scans the flops of the JTAG clock (bead \code{j41m}).
+The CPU macro configuration does not set these variables, so its netlist does not change.
+
+\begin{tabular}{ll}
+Variable & Function \\
+\hline
+\code{CVT_SCAN_JTAG_CLKROOT_RX} & A flop whose clock walk reaches this instance is a JTAG flop. \\
+\code{CVT_SCAN_JTAG_SPLICE_CLASS} & Clock class of the chain that takes the JTAG flops (the CPU chain). \\
+\code{CVT_SCAN_JTAG_SEL_PORT} & Port that selects the JTAG flops into the chain (\code{scan_mode_i}). \\
+\code{CVT_SCAN_JTAG_MUX_CELL}, \code{_SE_CELL} & Masters of the two bypass muxes and of the scan-enable AND2. \\
+\code{CVT_SCAN_JTAG_SE_FANOUT} & JTAG flops for each scan-enable AND2 (default 32). \\
+\code{CVT_SCAN_LATCH_GATE_FANOUT} & Latches for each copy of the lock-up latch gate cell (default 0, no copies). \\
+\code{CVT_SCAN_EXPECT_CLK_EXCL} & Expected count of flops excluded by their clock (step variable
+\code{CVT_SCAN_EXPECT_CLK_EXCLUDED}). \\
+\end{tabular}
+
+The script removes the tool chains that hold only JTAG flops and splices their members into the CPU chain.
+With the port at 1, the order is: scan input, falling-edge JTAG flops, mux, CPU chain, rising-edge JTAG flops, mux, wipe gate.
+With the port at 0, both muxes pass the CPU chain only and the JTAG flops get no scan enable.
+Thus a TAP scan sees the same chain as before, and the TAP cannot shift its own state.
+The script stops when the reorder switch is on, when no flop matches, when the chains exceed the free port pairs
+or when the spliced chain is longer than \code{CVT_SCAN_MAX_LENGTH}.
+
+Measured on the synthesized netlist (scan insertion only, no layout):
+
+\begin{tabular}{lr}
+Item & Count \\
+\hline
+Scan flops & 19997 \\
+Unscanned flops (6 by clock, 259 key and scan-entry flops by net name) & 265 \\
+Fabric chains 0 to 3, each & 3662 \\
+Fabric chain 4 & 3659 \\
+Chain 5 with pin scan (52 falling + 1028 CPU + 610 rising) & 1690 \\
+Chain 5 with TAP scan & 1028 \\
+\end{tabular}
+
+The fabric chains are 38 flops or more below the limit of 3700.
+The count includes the 32 observe flops of the crypto key data nets.
+
+Three tools check the netlist. \src{tools/dft/check_scan_chains.py} checks the structure.
+\src{tools/dft/scan_shift_sim.py} shifts random bits through both modes with the cell functions of the Liberty file.
+In pin mode, it starts from a clock switch that selects the test clock (the state of the tester protocol).
+Six edits of the real netlist failed both tools: a JTAG flop on the shared enable, a flop out of the chain,
+a falling-edge flop behind the rising-edge flops, swapped mux legs, an inverted select and an enable without the port term.
+
+The lock-up latches of the self-test crossings sit between the FIFO read data and the holding registers.
+The hold exemption procedure of \src{pnr/sky130/soc/constraints/sky130_soc.sdc} follows the path through these latches.
+Without that step, the constraint file stops the flow at the first static timing step.
+The exemption binds 94 capture pins, as before.
+
+The buffer of the test-clock multiplexer is a fourth \code{buf_16} clock root, so \code{RSZ_DONT_TOUCH_RX} includes it.
+The lock-up latches and the multiplexer itself are not in that list.
+A local run to clock tree synthesis kept the 56 latches, the multiplexer and the four clock roots without them.
+With them in the list, design repair after global placement finished, but it could not buffer \code{scan_clk_i}.
+Hold repair must also stay free to add delay at the latch data pins.
+
+The JTAG scan enable is one \code{AND2} for each \code{CVT_SCAN_JTAG_SE_FANOUT} flops.
+The functional timing view holds its output constant, so the resizer does not buffer it.
+One gate for all JTAG flops gave a slew above the library limit.
+
+\paragraph{Constant nets.}
+The sign-off SDC holds \code{scan_mode_i}, \code{scan_en_i} and \code{scan_rst_ni} constant,
+and design repair skips every net behind a constant. In a run to clock tree synthesis,
+\code{scan_mode_i}, its inverter and the JTAG scan enable violated the slew limit for this reason.
+The fourth violating net was the gate net of the lock-up latches, which is a gated clock that no step buffers.
+Two parts of the flow close these nets:
+
+\begin{itemize}
+  \item \code{CVT_RSZ_CASE_FREE_PORTS} gives each \code{repair_design} step a second pass without the case analysis.
+        The first pass is unchanged, and the case analysis is set again before the step writes its views.
+  \item \code{CVT_SCAN_LATCH_GATE_FANOUT} copies the latch gate cell in the scan step.
+        The copies are sinks of the test clock tree, so clock tree synthesis balances them.
+\end{itemize}
+
+After clock tree synthesis no net violated the slew or capacitance limit in the functional view,
+the scan view or a view without case analysis. The 56 latch data pins met hold in the scan view.
+
+\paragraph{Scan view at sign-off.}
+The flow times the functional view. A hop between two clock trees that the functional view does not time
+is therefore neither checked nor repaired by the stock steps.
+Run \src{tools/dft/scan_view_sta.py} on each finished run, after the download from the harden host:
+
+\begin{lstlisting}[language=bash]
+python3 tools/dft/scan_view_sta.py <run directory> --sta <sta binary> --out <report directory>
+\end{lstlisting}
+
+It reads the final netlist and the routed parasitics of all corners, and it needs nothing else from the host.
+It fails on a slew or capacitance violation and on a hold violation at a scan data pin or a latch data pin.
+It cuts hold from the primary inputs, because the tester holds them through capture.
+It groups the violating paths by the clock tree of the launch flop and of the capture flop.
+One corner with two views took 142 seconds, so nine corners take about 21 minutes.
+
+A harden from before the JTAG splice gave these results in the scan view with routed parasitics:
+
+\begin{itemize}
+  \item No hold violation at a scan data pin.
+  \item A hold violation at 17 data pins, all on paths from a core flop to a flop of the gated CPU tree.
+        The worst slack was from $-2.9$~ns at the fast corner to $-6.8$~ns at the slow corner.
+        These are real capture failures: the tester drives both trees from one clock.
+  \item A setup violation of up to $-0.82$~ns at the slow corners on paths inside the core tree.
+\end{itemize}
+
+\paragraph{Scan enable and the netlist checks.}
+Synthesis builds \code{dft_scan_en} from the three entry detector flops and does not route it through the net
+\code{crypto_wipe_done}. A netlist check must force \code{u_crypto.scan_s1_q}, \code{scan_s2_q} and \code{scan_prev_q}.
+Forcing only \code{crypto_wipe_done} leaves scan enable unknown.
+A negative control for the key leak test must bypass scan enable as well as the output gate.
+
+\paragraph{Observe flops of the key data nets.}
+\code{crypto_obs_tap} keeps its hierarchy through synthesis, and the OpenROAD link flattens it.
+On the scan netlist all 256 key flop data nets feed one of the 32 \code{obs_q} flops, eight nets for each.
+Functional setup at the slow corner was 12.5~ns at the key flops and 10.6~ns at the observe flops.
+
+\paragraph{Shift order of the two CPU trees.}
+The gated CPU tree is later than the ungated tree, and one chain holds flops of both.
+A hop from the ungated to the gated tree has an early launch and a late capture, and its hold depends on repair.
+\code{CVT_SCAN_SHIFT_FIRST_CLKNET_RX} names the late clock net.
+The scan step moves the flops of that net to the head of their chain, so the one hop between the trees
+has a late launch and an early capture. The order inside each group does not change, and no latch is needed.
+The head of the chain is fed by the falling-edge JTAG flops, which give half a clock of hold margin.
+The tail goes from the ungated tree to the JTAG tree, and both arrive at about the same time.
+The step stops when no flop matches the pattern, so a renamed clock net cannot pass without a message.
+
+\paragraph{Scan view hold repair.}
+\code{CVT.ScanHoldPostCTS} and \code{CVT.ScanHoldPostGRT} run after the two timing repair steps.
+Each one writes the scan view constraints with the script of \code{CVT_SCAN_HOLD_SDC_SCRIPT},
+cuts hold from the primary inputs, and runs hold repair only.
+It writes no constraint file into the state, so the next step reads the functional constraints again.
+Without the variable the two steps pass the state through. The CPU macro flow does not use them.
+A smoke test ran \code{CVT.ScanHoldPostGRT} on the post-global-route database of an earlier harden.
+It repaired 66 endpoints with 242 buffers, legalised, routed again and left no signal net without route guides.
+The next static timing step read the functional constraints and accepted the state.
+
+The scan view holds \code{scan_mode_i} at 1, so it does not see the functional paths that this value blocks.
+A delay cell on a data pin can add delay to such a path. Read the functional setup slack after each harden.
+
+A local run from the scan step through both post-CTS repair steps, with placement parasitics and the resizer at
+the typical corner only, gave these results in the scan view with hold cut from the primary inputs:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Data-pin hold violations & after CTS & after timing repair & after scan hold repair \\
+\hline
+CPU ungated to CPU gated & 690 & 0 & 0 \\
+core to CPU gated & 63 & 17 & 0 \\
+CPU ungated to core & 34 & 0 & 0 \\
+JTAG to core & 2 & 2 & 0 \\
+\hline
+\end{tabular}
+\end{center}
+
+No scan data pin failed hold at any of the three points.
+The scan hold step found 49 violating endpoints and added 136 buffers,
+and the functional setup and hold slack did not change (0.00~ns and 0.10~ns).
+After the step, no net violated the slew or capacitance limit at the typical or the slow corner,
+in the scan view or in the view without case analysis.
+
+The scan enable tree of the JTAG flops is slow: at the slow corner its delay from a core flop to a falling-edge flop
+exceeds half of a 25~ns period by 4.0~ns.
+Keep \code{scan_en_i} stable for a full tester cycle before the next clock edge.
+
+Clock arrival in the scan view at the typical and the slow corner, in ns:
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Tree from \code{scan_clk_i} & typical & slow \\
+\hline
+JTAG (\code{tck_dft}) & 0.92 to 1.14 & 1.66 to 2.04 \\
+CPU, not gated & 1.02 to 1.20 & 1.88 to 2.18 \\
+core & 1.72 to 2.02 & 3.13 to 3.65 \\
+CPU, gated & 3.65 to 3.66 & 6.61 to 6.62 \\
+\hline
+\end{tabular}
+\end{center}
+
+The hop from the last falling JTAG flop to the CPU chain had a hold slack of 13.3 and 14.2 ns.
+The hop from the CPU chain back to the first rising JTAG flop had a hold slack of 3.0 and 5.6 ns.
+The chains need no lock-up latch at these two points.
+
+\src{tools/dft/atpg/capture_proof.py} simulates load, one capture and unload on the scan netlist
+and compares the bits with the cuts of the two capture procedures.
+The 52 falling-edge flops are at the head of chain 5, so no flop follows a rising-edge flop.
+The normal procedure marks their captures as lost, and the falling procedure observes them.
+With four random patterns, 78854 normal and 208 falling capture bits matched, and the unload streams matched.
+The check does not compare 38 hold-masked flops, and 646 bits of the normal procedure were unknown in the simulation.
+It fails when the prediction ignores the falling-edge flops or ignores the value that the last shift edge changes.
+Pass all three clock ports to \src{tools/dft/atpg/falling_capture.py}. Its default is \code{clk_i} only.
+
 \subsection{Chain order and observe-flop placement}
 
 The plugin has two switches. Both are off by default. The SoC flow sets neither of them.
