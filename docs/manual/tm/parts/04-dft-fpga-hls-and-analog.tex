@@ -7975,7 +7975,8 @@ It also checks functional mode and the MBIST read after a scan test.
 \item \src{tb/cocotb/soc/test_soc_sram_bypass_behav.py} checks that the behavioural arm ignores
 \code{scan\_mode\_i}.
 \item \src{tools/verif/check_sram_dout_bypass.py} on a synthesised netlist finds no flop and no output that
-depends on a read-data net with scan mode 1.
+depends on a read-data net with scan mode 1. It fails on a netlist
+with the bypass removed and on one with one bit not bypassed.
 \item A formal equivalence of each wrapper against its text before the change, with scan mode tied to 0 and
 the macro pins exposed, proves all matched points. With scan mode tied to 1 the read-data points stay
 unproven. This is the negative control.

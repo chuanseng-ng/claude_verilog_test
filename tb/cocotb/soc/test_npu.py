@@ -1582,7 +1582,8 @@ module tb_npu_single #(
     npu_top #(
         .ADDR_W(ADDR_W), .WEIGHT_WORDS(WEIGHT_WORDS), .GRID(GRID), .EN_NPU(EN_NPU)
     ) u_dut (
-        .clk(clk), .rst_n(rst_n), .scan_mode_i(1'b0), .psel(psel), .penable(penable), .pwrite(pwrite),
+        .clk(clk), .rst_n(rst_n), .scan_mode_i(1'b0),
+        .psel(psel), .penable(penable), .pwrite(pwrite),
         .paddr(paddr), .pwdata(pwdata), .pstrb(pstrb), .prdata(prdata), .pready(pready),
         .pslverr(pslverr), .irq_o(irq_o),
         .mb_en_i(1'b0), .mb_ce_i(1'b0), .mb_we_i(1'b0), .mb_wmask_i(4'hF), .mb_addr_i(10'd0),
