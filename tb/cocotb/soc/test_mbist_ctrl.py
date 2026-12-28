@@ -220,7 +220,7 @@ async def aborted_run_length(dut):
     return cyc
 
 
-@cocotb.test(**only_small, expect_fail=not LOCAL)
+@cocotb.test(**only_small)
 async def test_abort_and_restart_at_every_cycle(dut):
     """Every abort cycle of a run, then a restart. The restarted run must not report a failure that it does not
     have, and must report a real one with the exact record. run_i is low for 1 to RD_LAT + 1 cycles. The
