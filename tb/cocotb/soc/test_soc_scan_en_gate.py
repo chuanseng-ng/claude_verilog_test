@@ -622,8 +622,18 @@ async def test_tap_serial_documented_protocol_shifts(dut):
         assert s["en"] == 1 and s["macro_en"] == 1
     assert cnt.n_tclk == cnt.n_crypto
     cnt.stop()
+    # TAP scan entry: the CPU chains reach scan_out_o[7:6] (forced, the RTL chain end is a constant 0).
+    dut.tb_cpu_so_force.value = 1
+    await Timer(1, units="ns")
+    assert int(dut.scan_out_o.value) >> 6 == 0b11, "TAP scan: the CPU chains do not reach the pins"
     await drv.walk([1, 1, 0])
     await drv.reset_tms()
+    await _functional_baseline(dut)
+    assert int(soc.cpu_scan_out_w.value) == 0b11
+    assert int(dut.scan_out_o.value) >> 6 == 0, (
+        "functional mode after TAP scan: CPU chain state is visible"
+    )
+    dut.tb_cpu_so_force.value = 0
 
 
 # ---------------------------------------------------------------------------

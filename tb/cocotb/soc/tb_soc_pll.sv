@@ -144,6 +144,14 @@ module tb_soc_pll #(
         .cpu_pll_locked_o (cpu_pll_locked_o)
     );
 
+    // The CPU macro's scan_out_o is a constant 0 in RTL (chains exist in the netlist only). A test sets this to
+    // drive ones onto the SoC net behind it and checks what reaches the pins.
+    logic tb_cpu_so_force = 1'b0;
+    always @(tb_cpu_so_force) begin
+        if (tb_cpu_so_force) force u_soc.cpu_scan_out_w = 2'b11;
+        else release u_soc.cpu_scan_out_w;
+    end
+
 endmodule : tb_soc_pll
 
 `default_nettype wire

@@ -221,7 +221,7 @@ module soc_top
     );
 
     // scan_in_i has no consumer. scan_out_o is tied 0 until Stage 2 scan insertion.
-    // The top CPU_SCAN_CHAINS pairs go straight to u_cpu.
+    // The top CPU_SCAN_CHAINS pairs belong to u_cpu.
 `ifndef __pnr__
     initial begin
         if (SCAN_CHAINS <= CPU_SCAN_CHAINS)
@@ -239,7 +239,9 @@ module soc_top
     assign dft_scan_in_unused = scan_in_i[FABRIC_SCAN_CHAINS-1:0];
     /* verilator lint_on  UNUSEDSIGNAL */
     assign scan_out_o[FABRIC_SCAN_CHAINS-1:0] = '0;  // DFT_PLACEHOLDER: replaced by Stage 2 insertion
-    assign scan_out_o[SCAN_CHAINS-1 -: CPU_SCAN_CHAINS] = cpu_scan_out_w;
+    // The CPU chain ends hold CPU state in functional mode. Gate them like the fabric chain ends: 0 outside scan
+    // mode and until the scan-entry wipe is applied.
+    assign scan_out_o[SCAN_CHAINS-1 -: CPU_SCAN_CHAINS] = cpu_scan_out_w & {CPU_SCAN_CHAINS{crypto_wipe_done}};
 
     // u_pll_sub runs on clk_i and rst_n_i. core_clk and core_rst_n come from it.
     logic core_clk;     // PLL output clock — feeds all child clk ports
