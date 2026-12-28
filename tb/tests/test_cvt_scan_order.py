@@ -240,10 +240,10 @@ def _toy_netlist() -> str:
     )
 
 
-def _scan_insert(tmp_path, script: Path, tag: str, **extra):
-    """Run one scan insertion script on the toy netlist."""
+def _run_scan_insert(tmp_path, script: Path, tag: str, netlist: str, **extra):
+    """Run one scan insertion script; return (process, netlist path, report path)."""
     nl_in = tmp_path / "toy.v"
-    nl_in.write_text(_toy_netlist())
+    nl_in.write_text(netlist)
     nl_out, rpt = tmp_path / f"{tag}.v", tmp_path / f"{tag}.rpt"
     env = dict(os.environ)
     for k in [k for k in env if k.startswith("CVT_SCAN_")]:
@@ -270,6 +270,12 @@ def _scan_insert(tmp_path, script: Path, tag: str, **extra):
         text=True,
         timeout=300,
     )
+    return r, nl_out, rpt
+
+
+def _scan_insert(tmp_path, script: Path, tag: str, netlist: str = "", **extra):
+    """Run one scan insertion script on the toy netlist; it must pass."""
+    r, nl_out, rpt = _run_scan_insert(tmp_path, script, tag, netlist or _toy_netlist(), **extra)
     assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
     return nl_out.read_text(), rpt.read_text()
 
@@ -321,6 +327,77 @@ def test_switch_off_is_byte_identical_to_switch_unset(tmp_path):
     )
     assert unset == off
     assert "reorder" not in off[1]
+
+
+# ------------------------------------------------------------ chain end on a functional output
+
+
+def _toy_netlist_q_on_ports() -> str:
+    """The toy netlist with every Q net on a top-level output, so any last flop ends on a port."""
+    text = _toy_netlist()
+    for k, (_i, q, _f) in enumerate(TOY_FLOPS):
+        text = text.replace(f"  wire {q};\n", "").replace(f".Q({q})", f".Q(po[{k}])")
+    n = len(TOY_FLOPS)
+    text = text.replace("scan_out_o);\n", "scan_out_o, po);\n")
+    return text.replace(
+        "  wire clk_n;\n", f"  output [{n - 1}:0] po;\n  wire clk_n;\n"
+    )
+
+
+@needs_openroad
+def test_chain_end_on_a_functional_output_is_accepted(tmp_path):
+    """The tool makes no scan_out_0: the step takes the chain end from the last flop."""
+    r, nl_out, rpt_file = _run_scan_insert(tmp_path, SCAN_TCL, "port", _toy_netlist_q_on_ports())
+    assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-4000:]
+    assert "ends on the functional output po[" in r.stdout
+    netlist = nl_out.read_text()
+    assert "scan_out_0" not in netlist
+    # _chain also checks that scan_out_o[0] is driven from the last Q net
+    order = _chain(netlist)
+    assert sorted(order) == sorted(i for i, *_ in TOY_FLOPS)
+    last_q = re.search(r"last_q=(\S+)", rpt_file.read_text())
+    assert last_q and last_q.group(1).startswith("po[")
+    assert re.search(r"output\s+\[9:0\]\s+po;", netlist), "the functional port must stay"
+
+
+@needs_openroad
+def test_chain_end_on_a_functional_output_is_rejected_with_reorder(tmp_path):
+    """Reorder moves the tool's scan_out port, so it cannot work on a chain that has none."""
+    r, nl_out, _rpt = _run_scan_insert(
+        tmp_path,
+        SCAN_TCL,
+        "port_reorder",
+        _toy_netlist_q_on_ports(),
+        CVT_SCAN_REORDER="1",
+        CVT_SCAN_OBSERVE_GROUPS=TOY_GROUPS,
+    )
+    assert r.returncode == 2, r.stdout[-4000:] + r.stderr[-4000:]
+    assert "CVT-SCAN-ERROR: scan_in_0 without scan_out_0 (chain ends at po[" in r.stdout
+    assert not nl_out.exists()
+
+
+# Fault injection: the tool itself never drops scan_out_<k> from a chain end that has no port.
+DROP_SCAN_OUT = """rename execute_dft_plan cvt_real_execute_dft_plan
+proc execute_dft_plan {args} {
+    cvt_real_execute_dft_plan {*}$args
+    set bt [[ord::get_db_block] findBTerm scan_out_0]
+    puts "TEST: dropping [$bt getName]"
+    odb::dbBTerm_destroy $bt
+}
+source {@SCRIPT@}
+"""
+
+
+@needs_openroad
+def test_chain_end_with_neither_scan_out_nor_output_port_is_rejected(tmp_path):
+    """A lost scan_out_0 on an internal chain end is an error, not a silent skip."""
+    wrapper = tmp_path / "drop_scan_out.tcl"
+    wrapper.write_text(DROP_SCAN_OUT.replace("@SCRIPT@", str(SCAN_TCL)))
+    r, nl_out, _rpt = _run_scan_insert(tmp_path, wrapper, "noport", _toy_netlist())
+    assert "TEST: dropping scan_out_0" in r.stdout, r.stdout[-4000:]
+    assert r.returncode == 2, r.stdout[-4000:] + r.stderr[-4000:]
+    assert "CVT-SCAN-ERROR: scan_in_0 without scan_out_0 (chain ends at " in r.stdout
+    assert not nl_out.exists()
 
 
 # ------------------------------------------------------------ switch B end to end (OpenROAD)
