@@ -164,3 +164,5 @@ DS-BOOT-004	active	docs/manual/ds/parts/chapters/boot.tex
 DS-BOOT-005	active	docs/manual/ds/parts/chapters/boot.tex
 DS-BOOT-006	active	docs/manual/ds/parts/chapters/boot.tex
 DS-BOOT-007	active	docs/manual/ds/parts/chapters/boot.tex
+DS-DFT-001	active	docs/manual/ds/parts/02-constraints-and-power-intent.tex
+DS-DFT-002	active	docs/manual/ds/parts/02-constraints-and-power-intent.tex

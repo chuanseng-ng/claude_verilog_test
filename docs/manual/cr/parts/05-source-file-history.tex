@@ -10387,6 +10387,19 @@ the same number, and no record names a test that depends on the host. The floor 
 \code{dft_ctrl} test was renamed and counts as before. The two suites pass in a local run; the sum over all
 shards was not measured before CI.
 
+\subsection{PASS\_FLOOR 1190}
+
+2026-12-28: the SoC-fabric SRAM read bypass adds two suites to \code{soc_all_ci}.
+1190 = 1183 + 5 (\code{test_soc_sram_bypass}, Sky130 SRAM model) + 2
+(\code{test_soc_sram_bypass_behav}, behavioural arm). Both counts are from a local run of
+\code{make soc_sram_bypass}; the CI sum on the branch is not yet measured.
+
+\subsection{PASS\_FLOOR 1200}
+
+The pin-scan RTL of the JTAG side (PASS\_FLOOR 1193) and the SoC-fabric SRAM read bypass (PASS\_FLOOR 1190)
+met in one branch. Both derivations start at 1183 and their tests are disjoint: 1200 = 1183 + 10 + 7.
+The merged sum is not measured in one run.
+
 \section{\texttt{.github/workflows/qa-checks.yml}}\label{cr:flow:ci-qa-checks}
 
 This section holds history text that was in a comment of the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

@@ -16,7 +16,7 @@
 // Parameters: ADDR_W (APB address width, default 12), WEIGHT_WORDS (must be 1024), GRID (must be 4),
 //   EN_NPU (0 is the SoC tie-off: the APB terminates and irq_o = 0).
 // Ports: mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i and mb_dout0_o are the weight-memory MBIST collar bus.
-//   The block ignores them when EN_NPU = 0.
+//   The block ignores them when EN_NPU = 0. scan_mode_i goes to the weight memory (ds:mod:npu-top).
 // Clocks and resets: clk is the only clock. rst_n is active low and synchronous. The block has no CDC.
 //   The weight SRAM and the datapath flops have no reset. Reset-cleared valid and state bits qualify them.
 // Caller rules:
@@ -41,6 +41,7 @@ module npu_top #(
 ) (
     input  logic clk,
     input  logic rst_n,
+    input  logic scan_mode_i,   // 1 = test mode (quasi-static): weight-memory read-data bypass
 
     // APB4 slave. SETUP: psel=1, penable=0. ACCESS: psel=1, penable=1.
     input  logic              psel,
@@ -90,7 +91,7 @@ module npu_top #(
 
         /* verilator lint_off UNUSEDSIGNAL */
         logic unused_w;
-        assign unused_w = ^{clk, rst_n, psel, penable, pwrite, paddr, pwdata, pstrb,
+        assign unused_w = ^{clk, rst_n, scan_mode_i, psel, penable, pwrite, paddr, pwdata, pstrb,
                             mb_en_i, mb_ce_i, mb_we_i, mb_wmask_i, mb_addr_i, mb_din_i};
         /* verilator lint_on  UNUSEDSIGNAL */
     end else begin : g_on
@@ -345,6 +346,7 @@ module npu_top #(
             .WEIGHT_WORDS (WEIGHT_WORDS)
         ) u_wmem (
             .clk       (clk),
+            .scan_mode_i (scan_mode_i),
             .wr_en_i   (wdata_accept_w),
             .wr_addr_i (waddr_w),
             .wr_data_i (pwdata),

@@ -54,7 +54,7 @@ module mbist_eval_top (
 );
 
     sram_controller #(.MEM_WORDS(1024)) u_sram (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n), .scan_mode_i(1'b0),
         .s_awid(s_awid), .s_awaddr(s_awaddr), .s_awlen(s_awlen), .s_awsize(s_awsize),
         .s_awburst(s_awburst), .s_awvalid(s_awvalid), .s_awready(s_awready),
         .s_wdata(s_wdata), .s_wstrb(s_wstrb), .s_wlast(s_wlast), .s_wvalid(s_wvalid), .s_wready(s_wready),
@@ -68,7 +68,7 @@ module mbist_eval_top (
     );
 
     npu_weight_mem #(.WEIGHT_WORDS(1024)) u_wmem (
-        .clk(clk),
+        .clk(clk), .scan_mode_i(1'b0),
         .wr_en_i(w_wr_en), .wr_addr_i(w_wr_addr), .wr_data_i(w_wr_data),
         .rd_en_i(w_rd_en), .rd_addr_i(w_rd_addr), .rd_data_o(w_rd_data),
         .mb_en_i(1'b0), .mb_ce_i(1'b0), .mb_we_i(1'b0), .mb_wmask_i(4'b0),
