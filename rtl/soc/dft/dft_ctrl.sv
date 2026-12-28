@@ -169,10 +169,10 @@ module dft_ctrl (
     // ── Combiner (section 15.4) ──────────────────────────────────────────────
     // scan_mode_o and test_en_o are OR terms, so the pin already masks tap_scan. The other TAP controls are
     // masked with the pin here.
-    assign scan_mode_o   = pin_scan_mode | tap_scan;
-    assign test_en_o     = pin_test_en   | tap_scan;
-    assign scan_rst_no   = pin_scan_rst_n & ~(tap_rst_assert & ~scan_mode_i);
-    assign scan_en_o     = (tap_serial & ~scan_mode_i) ? tap_scan_en : pin_scan_en;
+    assign scan_mode_o = pin_scan_mode | tap_scan;
+    assign test_en_o   = pin_test_en   | tap_scan;
+    assign scan_rst_no = pin_scan_rst_n & ~(tap_rst_assert & ~scan_mode_i);
+    assign scan_en_o   = (tap_serial & ~scan_mode_i) ? tap_scan_en : pin_scan_en;
     assign mbist_force_o = tap_mbist_force & ~scan_mode_i;
 
 endmodule : dft_ctrl
