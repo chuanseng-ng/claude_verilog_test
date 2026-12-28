@@ -11,6 +11,7 @@
 //   The values of key_i and block_i on the accepted start edge are the ones used. The key need not stay held.
 //   done_set_o is a one-cycle combinational pulse in the final round cycle.
 //   dout_o is the combinational next-state ciphertext. It is valid only in the done_set_o cycle.
+//   rk_d_o is the D value of rk_q, taken at the flop D pins. The parent uses it for DFT observation only.
 //   scan_mode_i = 1 forces the rk_q read net to 0. wipe_i clears the key- and plaintext-derived flops.
 // Clocks and resets: clk is the only clock. rst_n is active low and synchronous.
 //   wipe_i is an additional one-cycle synchronous clear of s_q, rk_q, rcon_q, round_q and state_q.
@@ -41,7 +42,10 @@ module aes128_core
 
     output logic         busy_o,
     output logic         done_set_o,
-    output logic [127:0] dout_o
+    output logic [127:0] dout_o,
+
+    // D nets of rk_q, for the parent's observe-only compactor. No functional use.
+    output logic [127:0] rk_d_o
 );
 
     // Elaboration guard: a generate-scope $fatal (not wrapped in `initial`) fires at ELABORATION
@@ -432,6 +436,28 @@ module aes128_core
     end
 
     // =========================================================================
+    // Round-key register. Its D value passes through crypto_obs_tap, so the net that the parent
+    // observes is the net on the flop D pins.
+    // =========================================================================
+    logic [127:0] rk_d, rk_tap_w;
+
+    always_comb begin
+        rk_d = rk_q;
+        if (!rst_n || wipe_i)        rk_d = 128'h0;
+        else if (state_q == A_IDLE)  rk_d = key_i;
+        else if (rnd_end_w)          rk_d = rk_next_w;
+    end
+
+    crypto_obs_tap #(.N(128)) u_rk_tap (
+        .d_i (rk_d),
+        .d_o (rk_tap_w)
+    );
+
+    always_ff @(posedge clk) rk_q <= rk_tap_w;
+
+    assign rk_d_o = rk_tap_w;
+
+    // =========================================================================
     // FSM / registers
     // =========================================================================
     always_ff @(posedge clk) begin
@@ -440,20 +466,17 @@ module aes128_core
             round_q <= 4'd0;
             rcon_q  <= 8'h01;
             s_q     <= 128'h0;
-            rk_q    <= 128'h0;
         end else if (state_q == A_IDLE) begin
             // Pre-load while idle: the whitening value, key_i, 8'h01 and 4'd1 are loaded on every idle cycle.
             // start_i only advances state_q. The start edge captures the same values as an `if (start_i)` load.
             // The cycle counts do not change: 11 and 41 clk from the start edge.
             s_q     <= block_i ^ key_i;    // initial AddRoundKey (whitening)
-            rk_q    <= key_i;
             rcon_q  <= 8'h01;
             round_q <= 4'd1;
             if (start_i) state_q <= A_ROUND;
         end else begin
             s_q <= s_adv_w;
             if (rnd_end_w) begin
-                rk_q    <= rk_next_w;
                 rcon_q  <= xtime(rcon_q);
                 round_q <= round_q + 4'd1;
                 if (round_q == 4'(LAST_ROUND)) state_q <= A_IDLE;
@@ -466,3 +489,20 @@ module aes128_core
     assign dout_o     = tail_w;
 
 endmodule : aes128_core
+
+// crypto_obs_tap - a feedthrough that synthesis cannot optimize across. It sits between the D logic
+// and the flops of key_q and rk_q. Without it, synthesis can rebuild that D logic after the point the
+// compactor reads, and a fault on a flop D pin then reaches no observe flop.
+/* verilator lint_off DECLFILENAME */
+(* keep_hierarchy *)
+module crypto_obs_tap #(
+    parameter int unsigned N = 128
+) (
+    input  logic [N-1:0] d_i,
+    output logic [N-1:0] d_o
+);
+
+    assign d_o = d_i;
+
+endmodule : crypto_obs_tap
+/* verilator lint_on  DECLFILENAME */
