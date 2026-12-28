@@ -297,7 +297,7 @@ def _rebased(value, run_dir: Path):
     return value
 
 
-def _gate_state(tmp_path, edit_netlist=None) -> Path:
+def _gate_state(tmp_path: Path, edit_netlist=None) -> Path:
     """A copy of GATE_STATE with valid paths; edit_netlist rewrites the netlist text."""
     run_dir = GATE_STATE.parent.parent
     state = json.loads(GATE_STATE.read_text())
@@ -382,7 +382,7 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
             "--expect-chains",
             "6",
             "--expect-unscanned",
-            # The saved netlist has 666 flops on excluded clocks; the rest is the configured Q-net set.
+            # 666 flops on excluded clocks in the saved netlist, plus the configured Q-net set.
             str(666 + _soc_cfg()["CVT_SCAN_EXPECT_QNET_EXCLUDED"]),
         ],
         capture_output=True,

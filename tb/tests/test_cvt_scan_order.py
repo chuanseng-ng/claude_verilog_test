@@ -339,9 +339,7 @@ def _toy_netlist_q_on_ports() -> str:
         text = text.replace(f"  wire {q};\n", "").replace(f".Q({q})", f".Q(po[{k}])")
     n = len(TOY_FLOPS)
     text = text.replace("scan_out_o);\n", "scan_out_o, po);\n")
-    return text.replace(
-        "  wire clk_n;\n", f"  output [{n - 1}:0] po;\n  wire clk_n;\n"
-    )
+    return text.replace("  wire clk_n;\n", f"  output [{n - 1}:0] po;\n  wire clk_n;\n")
 
 
 @needs_openroad
