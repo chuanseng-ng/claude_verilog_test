@@ -10,6 +10,7 @@ from typing import Any
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, Timer
+from sram_backdoor import SRAM_ARRAY_PATHS_WRAPPER_TOP, sram_mem
 from test_soc_sram_bypass import DEPTH, OUTPUTS, WINDOW, Trace, differing, random_inputs, reset
 
 CYCLES = 1200
@@ -18,8 +19,9 @@ PAYLOAD_VALID = {"s_rdata": "s_rvalid", "s_rid": "s_rvalid", "s_bid": "s_bvalid"
 
 def clear(dut: Any) -> None:
     """Zero the memory words that the stimulus can reach, so that two runs start equal."""
+    sram = sram_mem(dut, SRAM_ARRAY_PATHS_WRAPPER_TOP)
     for a in range(DEPTH):
-        dut.u_sram.mem[a].value = 0
+        sram[a].value = 0
     for a in range(WINDOW):
         dut.u_wmem.gen_bank[0].u_sram_macro.mem[a].value = 0
 
