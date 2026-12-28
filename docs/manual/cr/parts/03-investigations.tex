@@ -3678,3 +3678,81 @@ ASAP7 CPU harden, sensing trial, measured, one run, result not adopted. Configur
 Change, owner decision. The seven ports are added to the W edge of \code{pnr/asap7/cpu/pin_order.cfg}, in the form that passed the trial. The ASAP7 macro views are not changed. Bead \bead{j41m.13} stays open for the re-harden.
 
 \end{record}
+
+\section{Sky130 SoC: analysis of the harden of 2026-12-27 before the next harden}\label{cr:pd:sky130-soc-harden-20261227-analysis}
+
+\begin{record}
+
+Date 2026-12-28. Analysis of \code{RUN_2026-12-27_08-00-46} (run B) against \code{RUN_2026-11-28_02-25-03} (run A). No harden ran, and no waiver was added. No configuration value changed in this analysis. The two runs differ in netlist (330,225 and 335,480 standard cells), in the constraint file, in placement and in the setup margin, so no difference between them has one proven cause. M marks a value that was read from a report, a log, a parasitic file or the database of a run. I marks an inference.
+
+\end{record}
+
+\begin{record}
+
+Two changes are on branch \code{pd/soc-harden-bootrom} and were made before this analysis. (1) \code{GRT_RESIZER_SETUP_SLACK_MARGIN} 0.5 in \src{pnr/sky130/soc/config_rccal.json}. The reason is the gap between the estimated and the extracted routing: the resizer of run A ended at a slack of 0.000~ns and the extracted slack was $-0.376$~ns. (2) \src{pnr/sky130/soc/plugin/librelane_plugin_cvt_sky130/tcl/scan_insert.tcl} accepts a chain whose last flop drives a top-level output port. The scan tool makes no \code{scan_out} port for such a chain, and the step stopped. A chain end with no port, and the combination with \code{CVT_SCAN_REORDER}, stay errors.
+
+\end{record}
+
+\begin{record}
+
+Max capacitance, one violation without a waiver {[}M{]}. Net \code{_011990_}: driver \code{_143641_} (\code{a21oi_4}, limit 0.1383~pF at \code{max_ss}), one load (the D pin of the \code{bus_axil_dma_bvalid} flop) and 12 antenna diodes. The routed length is 724~\textmu m for a half-perimeter of 368~\textmu m. The extracted wire capacitance is 0.137~pF and the total is 0.151~pF. The 12 diodes give 0.012~pF, so the net fails by 0.001~pF without them. The diodes were inserted in the first iteration of the antenna repair, after the post-routing design repair. No later step repairs capacitance. I: the estimate that the design repair saw was less than its threshold of 0.097~pF (limit less the margin of 30~\%). The database of that step was not kept, so this is not measured.
+
+\end{record}
+
+\begin{record}
+
+No configuration change for this violation. A larger \code{GRT_DESIGN_REPAIR_MAX_CAP_PCT} works on the same estimate, so it helps only by chance. The value 40 was measured on 2026-10-25 (\code{RUN_2026-10-25_15-59-23}): the violations without a waiver went from 8 to 23 and a setup violator appeared.
+
+\end{record}
+
+\begin{record}
+
+Max slew at \code{max_ss}, run B: 123 pins on 20 nets {[}M{]}; run A: 28 pins. With the capacitance lines these are the counts of 125 and 29.
+
+\begin{itemize}
+\item Reset net \code{net6336} (driver \code{clkbuf_16}, 40 loads, 126 antenna diodes, 1,770~\textmu m): 80 pins, 64 of them diode pins, worst 1.539~ns for a limit of 1.5~ns. It is the only group that is large. The net got diodes in all 20 iterations of the antenna repair.
+\item Net \code{_011990_}: 14 pins, 12 of them diode pins.
+\item PLL multiplexer output (the waived clock net, 11 diodes): 12 pins.
+\item 17 address inputs of the two SoC SRAM macros: \code{buf_12} drivers, 1,000 to 1,400~\textmu m, one pin on each net, limit 0.5~ns, worst 0.83~ns. Run A had 16 pins on SRAM address and write-mask inputs.
+\end{itemize}
+
+At \code{nom_tt} run A has no violation and run B has two, both on SRAM address pins (0.60 and 0.58~ns). The flow gives only a warning for slew. The SRAM limit of 0.5~ns is a value that this project wrote into the library, and the library has one typical corner with input slews up to 0.04~ns (\src{pnr/sky130/soc/macro/}). The timing of these arcs is extrapolated with or without a violation.
+
+\end{record}
+
+\begin{record}
+
+Setup margin of the post-routing timing repair {[}M{]}, worst slack in ns.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Run A (margin 0.025) & Run B (margin 0.5) \\
+\midrule
+Before the repair (estimate) & $-0.700$ & $-1.718$ \\
+After the repair (estimate) & 0.000 & $-0.793$ \\
+Extracted, \code{max_ss} & $-0.376$ & $-1.005$ \\
+Instances resized & 4 & 85 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The effect of the margin cannot be separated from the netlist and the placement. In run B the worst path did not reach zero, so the margin did not set its result. The estimate was better than the extraction by 0.38~ns in run A and by 0.21~ns in run B. The margin stays: it is larger than this gap, and no harm of it is proven. No run shows a benefit of it either.
+
+\end{record}
+
+\begin{record}
+
+Antenna nets, 236 in run A and 331 in run B {[}M{]}. Violating pins by layer, run A to run B: met1 113 to 168, met2 60 to 53, met3 111 to 159, met4 9 to 26, met5 0 to 4. Of the violating nets of run B, 237 have no diode. In both runs the count of the repair loop stops to fall after about six of the 20 iterations (run B: 4,082, 1,278, 381, 137, 55, 32, then 20 to 27). The loop ends with 26 (A) and 21 (B) violations. The check after the detailed placement and the new global route of the same step finds 213 and 215. The post-routing timing repair and the detailed routing follow, and the final counts are 236 and 331.
+
+I: more iterations of this loop do not help, because the routes that it repairs are replaced. Iterations 9 to 20 added 690 diodes in run B and did not lower the count. They load a few nets heavily (\code{net6336} above). Fewer iterations were not tried. Most nets with many diodes pass the final antenna check (115 of 116 nets with 20 or more diodes in run B), so fewer diodes can also cause new violations. \code{GRT_ANTENNA_ITERS} stays at 20. A repair after detailed routing is not part of this LibreLane version; it needs a new step.
+
+\end{record}
+
+\begin{record}
+
+Placement of the MBIST read registers (\cref{tm:ch:dft-architecture:1824-mbist-rdreg}), estimate from the layout of run B, which has no such registers. The path from the macro edge to the capture flop has 11.57~ns at \code{max_ss} {[}M: required time less the arrival at \code{dout0}{]}. The worst path of run B crossed 2.2~mm from the NPU weight SRAM to the comparator with 6.34~ns of buffers, that is 2.6~ns/mm. I: a register that the placer puts at the comparator needs about 7~ns. The far corner of the comparator region is 3.4~mm from the pin and needs about 9.7~ns. The path fails only beyond about 4.2~mm. The observe-flop placement step is therefore not extended to these registers. Limits of the estimate: one buffer chain gives the delay per length, the SRAM library has one typical corner, and a gate that a later change puts on this path takes part of the margin.
+
+The name rule of \code{CVT_OBS_PLACE} does not fit the SoC observe flops either: it expects the macro \code{u_sram_sram}, and the macro is \code{u_sram_macro}. The switch is off for the SoC, and the step stops with an error if it is set. In run B the placer put the observe flops beside their macros without it.
+
+\end{record}

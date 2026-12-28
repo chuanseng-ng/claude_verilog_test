@@ -640,6 +640,7 @@ cr:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/cr/parts/05-source-file-hi
 cr:pd:scripts-check-cdc-timing-tcl	docs/manual/cr/parts/05-source-file-history.tex	3279	\texttt{scripts/check\_cdc\_timing.tcl}
 cr:pd:scripts-check-multiclock-sdc-tcl	docs/manual/cr/parts/05-source-file-history.tex	3569	\texttt{scripts/check\_multiclock\_sdc.tcl}
 cr:pd:sky130-soc-cdc-check-sdc	docs/manual/cr/parts/05-source-file-history.tex	3950	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
+cr:pd:sky130-soc-harden-20261227-analysis	docs/manual/cr/parts/03-investigations.tex	3682	Sky130 SoC: analysis of the harden of 2026-12-27 before the next harden
 cr:pd:sky130-soc-macro-placement-cfg	docs/manual/cr/parts/05-source-file-history.tex	4018	\texttt{sky130/soc/macro\_placement.cfg}
 cr:pd:sky130-soc-openram-sram4k-config-sky130-sram-4kbyte-1rw1r-32x1024-8-py	docs/manual/cr/parts/05-source-file-history.tex	4506	\texttt{sky130/soc/openram\_sram4k/config\_sky130\_sram\_4kbyte\_1rw1r\_32x1024\_8.py}
 cr:pd:sky130-soc-pdn-tcl	docs/manual/cr/parts/05-source-file-history.tex	4129	\texttt{sky130/soc/pdn.tcl}

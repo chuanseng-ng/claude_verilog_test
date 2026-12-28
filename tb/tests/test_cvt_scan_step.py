@@ -14,6 +14,8 @@ Doc: cr:suite:test-cvt-scan-step
 """
 
 import ast
+import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -128,9 +130,6 @@ def test_flow_inserts_the_step_after_the_assign_checker():
 
 
 # ------------------------------------------------------------ end to end (real LibreLane, 30 s)
-SOC_STATE = Path(
-    "/nobackup/sky130_soc_runs/RUN_2026-10-25_08-28-45/06-checker-netlistassignstatements/state_out.json"
-)
 OPENROAD = Path("/nix/store/hgqrwa4687mf7n0y2x6lcgx1kj42sfga-openroad-26Q2/bin/openroad")
 LIBRELANE = Path.home() / "Downloads" / "Github" / "librelane"
 
@@ -249,8 +248,6 @@ def test_checker_without_the_option_still_checks_the_plain_buffer_form(tmp_path)
 
 def test_soc_config_selects_the_gate_and_cpu_config_does_not():
     """Soc config selects the gate and cpu config does not."""
-    import json
-
     soc = json.loads(SOC_CFG.read_text())
     assert soc["CVT_SCAN_OUT_GATE_NET"] == "crypto_wipe_done"
     assert soc["CVT_SCAN_OUT_GATE_CELL"].startswith("sky130_fd_sc_hd__and2_")
@@ -290,18 +287,52 @@ GATE_STATE = Path(
 )
 
 
-@pytest.mark.skipif(
-    not (SOC_STATE.is_file() and OPENROAD.is_file() and LIBRELANE.is_dir()),
-    reason="needs LibreLane checkout, OpenROAD 26Q2 and the 08-28-45 synthesis state",
+def _rebased(value, run_dir: Path):
+    """Point every saved view path at run_dir; the worktree that wrote the state may be gone."""
+    if isinstance(value, dict):
+        return {k: _rebased(v, run_dir) for k, v in value.items()}
+    marker = f"/{run_dir.name}/"
+    if isinstance(value, str) and marker in value:
+        return str(run_dir / value.split(marker, 1)[1])
+    return value
+
+
+def _gate_state(tmp_path: Path, edit_netlist=None) -> Path:
+    """A copy of GATE_STATE with valid paths; edit_netlist rewrites the netlist text."""
+    run_dir = GATE_STATE.parent.parent
+    state = json.loads(GATE_STATE.read_text())
+    state = {k: (v if k == "metrics" else _rebased(v, run_dir)) for k, v in state.items()}
+    if not Path(state["nl"]).is_file():
+        pytest.skip(f"the netlist of the saved state is gone: {state['nl']}")
+    if edit_netlist:
+        netlist = tmp_path / "soc_top.nl.v"
+        netlist.write_text(edit_netlist(Path(state["nl"]).read_text()))
+        state["nl"] = str(netlist)
+    path = tmp_path / "state_out.json"
+    path.write_text(json.dumps(state))
+    return path
+
+
+needs_gate_state = pytest.mark.skipif(
+    not (GATE_STATE.is_file() and OPENROAD.is_file() and LIBRELANE.is_dir()),
+    reason="needs LibreLane, OpenROAD 26Q2 and a synthesis state that keeps crypto_wipe_done",
 )
-def test_step_fails_loudly_when_the_net_was_optimised_away():
-    """The 08-28-45 netlist predates crypto_wipe_done: the gated config must fail, not fall back to a buffer."""  # noqa: E501
+
+
+@needs_gate_state
+def test_step_fails_loudly_when_the_net_was_optimised_away(tmp_path):
+    """A netlist without crypto_wipe_done: the gated config must fail, not fall back to a buffer."""
+
+    def lose_the_net(text):
+        assert "crypto_wipe_done" in text
+        return text.replace("crypto_wipe_done", "crypto_wipe_gone")
+
     r = subprocess.run(
         [
             "bash",
             str(ROOT / "tools" / "dft" / "run_scan_step_isolated.sh"),
             str(SOC_CFG),
-            str(SOC_STATE),
+            str(_gate_state(tmp_path, lose_the_net)),
             "pytest_scan_gate_missing",
             "/nobackup/sky130_soc_runs",
         ],
@@ -311,24 +342,21 @@ def test_step_fails_loudly_when_the_net_was_optimised_away():
     )
     assert r.returncode == 1, r.stdout + r.stderr
     log = (
-        Path(__import__("os").environ.get("TMPDIR", "/tmp"))
+        Path(os.environ.get("TMPDIR", "/tmp"))
         / "run_scan_step_isolated.pytest_scan_gate_missing.log"
     )
     assert "CVT-SCAN-ERROR: scan_out gate net 'crypto_wipe_done' not found" in log.read_text()
 
 
-@pytest.mark.skipif(
-    not (GATE_STATE.is_file() and OPENROAD.is_file() and LIBRELANE.is_dir()),
-    reason="needs a synthesis state whose netlist keeps crypto_wipe_done",
-)
-def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it():
+@needs_gate_state
+def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it(tmp_path):
     """Step builds the gate end to end and the checker accepts it."""
     r = subprocess.run(
         [
             "bash",
             str(ROOT / "tools" / "dft" / "run_scan_step_isolated.sh"),
             str(SOC_CFG),
-            str(GATE_STATE),
+            str(_gate_state(tmp_path)),
             "pytest_scan_gate_ok",
             "/nobackup/sky130_soc_runs",
         ],
@@ -354,7 +382,8 @@ def test_step_builds_the_gate_end_to_end_and_the_checker_accepts_it():
             "--expect-chains",
             "6",
             "--expect-unscanned",
-            "922",
+            # 666 flops on excluded clocks in the saved netlist, plus the configured Q-net set.
+            str(666 + _soc_cfg()["CVT_SCAN_EXPECT_QNET_EXCLUDED"]),
         ],
         capture_output=True,
         text=True,
@@ -451,8 +480,6 @@ KEY_REG_FLOPS = 256  # key_q + rk_q, before the 3 edge-detect flops were added
 
 def _soc_cfg():
     """The SoC config as a dict."""
-    import json
-
     return json.loads(SOC_CFG.read_text())
 
 
