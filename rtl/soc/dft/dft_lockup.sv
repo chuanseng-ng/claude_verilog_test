@@ -29,11 +29,14 @@ module dft_lockup #(
         sky130_fd_sc_hd__dlxtp_1 u_lat (.GATE(gate_w), .D(d_i[i]), .Q(q_o[i]));
     end
 `else
+    // A parent that ties pin_scan_i to 0 makes the latch a wire, which is correct there.
+    /* verilator lint_off NOLATCH */
     always_latch begin
         if (gate_w) begin
             q_o = d_i;
         end
     end
+    /* verilator lint_on NOLATCH */
 `endif
 
 endmodule : dft_lockup
