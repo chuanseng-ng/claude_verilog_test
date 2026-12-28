@@ -466,8 +466,12 @@ async def test_tap_wins_over_pins_outside_pin_scan(dut):
         assert int(dut.scan_en_o.value) == int(drv.ref.state == "SHDR"), drv.ref.state
     got = [t for (n, t, _old, new) in log.events if n == "test_clk" and new == 1]
     assert got == _expected_pulse_times(drv, first), "a pin clock edge leaked, or a TCK edge was lost"
-    await _stop_pin_clock(dut, clk_task)
     log.stop()
+    # Leave the switch on the pin clock, as the next test expects: reset the TAP while scan_clk_i still runs.
+    drv.probe = None
+    await _relaunch_tap(drv)
+    await Timer(40, "ns")
+    await _stop_pin_clock(dut, clk_task)
 
 
 # ===========================================================================
