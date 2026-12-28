@@ -2,20 +2,21 @@
 """Shift simulation of the scan chains of a flat Sky130 netlist, in pin scan and TAP scan mode.
 
 usage: scan_shift_sim.py NETLIST --lib LIBERTY --clock-port P [--clock-port P]
-           --pin-mode port=v,... --pin-length k:n,...
+           --pin-mode port=v,... --pin-length k:n,... [--pin-force-net net=v]
            [--tap-mode port=v,... --tap-length k:n,...] [--tap-force-net net=v]
            [--tap-clock-net net] [--force-net net=v] [--blocked-net net]
            [--expect-tap-held N] [--seed S]
 
 The cell functions come from the Liberty file. All values are three-valued (0, 1, unknown). Every
-flop output is unknown unless a --force-net or --tap-force-net names its net, so a scan control that
-depends on a flop fails.
+flop output is unknown unless a --force-net, --pin-force-net or --tap-force-net names its net, so a
+scan control that depends on a flop fails. --pin-force-net states what the protocol sets before the
+first shift (the clock switch settled on the test clock).
 
 Each mode sets the listed ports. It then checks, for every scan flop (sky130_fd_sc_hd__sdf*):
   - the clock follows the test clock (--clock-port, or --tap-clock-net in TAP mode), which gives the
     flop its edge;
-  - RESET_B and SET_B are 1;
-  - SCE is 1 (the flop shifts) or, in TAP mode only, 0 (it holds: exactly --expect-tap-held flops).
+  - SCE is 1 (the flop shifts) or, in TAP mode only, 0 (it holds: exactly --expect-tap-held flops);
+  - for a flop that shifts, RESET_B and SET_B are 1.
 It traces SCD and scan_out_o[k] back through the gates to the flop or the port that they follow.
 Then it shifts random bits into scan_in_i[k] with the clock edges of the flops. scan_out_o[k]
 must give
@@ -353,11 +354,11 @@ def analyse_mode(
             bad_sce.append(name)
             continue
         sce[name] = enable
+        if not enable:
+            continue  # it takes functional data: its clock and reset are not scan controls
         for pin in ("RESET_B", "SET_B"):
             if pin in pins and not (low.value(pins[pin]) == 1 and high.value(pins[pin]) == 1):
                 bad_reset.append(f"{name}.{pin}")
-        if not enable:
-            continue
         pin = "CLK" if "CLK" in pins else "CLK_N"
         wave = (low.value(pins[pin]), high.value(pins[pin]))
         if wave not in ((0, 1), (1, 0)):
@@ -485,6 +486,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tap-mode", action="append")
     ap.add_argument("--tap-length")
     ap.add_argument("--tap-force-net", action="append", default=[])
+    ap.add_argument("--pin-force-net", action="append", default=[])
     ap.add_argument("--tap-clock-net", action="append", default=[])
     ap.add_argument("--force-net", action="append", default=[])
     ap.add_argument("--blocked-net")
@@ -496,7 +498,8 @@ def main(argv: list[str] | None = None) -> int:
     forced = _assign(a.force_net)
     clocks = [norm(c) for c in a.clock_port]
     problems: list[str] = []
-    modes = [("pin mode", _assign(a.pin_mode), forced, clocks, _lengths(a.pin_length))]
+    pin_forced = {**forced, **_assign(a.pin_force_net)}
+    modes = [("pin mode", _assign(a.pin_mode), pin_forced, clocks, _lengths(a.pin_length))]
     if a.tap_mode:
         tap_clocks = [norm(c) for c in a.tap_clock_net] or clocks
         modes.append(
