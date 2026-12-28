@@ -79,7 +79,7 @@ module mbist_ctrl #(
 
     // ── Reset ────────────────────────────────────────────────────────────────
     // ASYNC_RST = 0: with the async clause tied inactive, synthesis removes it (constant arst) and every flop
-    // is a plain D flop. That is safe because run_i = 0 flushes ALL state within RD_LAT + 2 clocks: st_d is
+    // is a plain D flop. That is safe because 5 clocks of run_i = 0 flush ALL state (LOCAL_CMP = 1): st_d is
     // IDLE (so st_q, bist_en_q, issue and b_ce_q fall), cfg_err_q, every fail / record flop and mask_q are
     // cleared by !run_i, the read-tag pipeline shifts out the cleared issue, and the data/address registers
     // are only observable while bist_en_q = 1. The instantiator holds run_i low through reset.
