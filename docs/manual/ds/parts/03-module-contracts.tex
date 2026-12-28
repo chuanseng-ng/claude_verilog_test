@@ -1964,7 +1964,8 @@ levels that deliberately cross into the functional domains unsynchronised
 (section 15.5 crossing 2). This is not a waiver: tck_i is listed under
 reset_domains in tools/cdc/cdc_config.yml, and its muxed copy tck_dft is an
 alias of it. guarded_domains in the same file limits that exclusion: only the
-tap_scan and tap_rst_assert flip-flops may reach a functional flip-flop, and
+tap_scan and tap_rst_assert flip-flops may reach a functional flip-flop (the
+synchroniser stage scan_s1_q of crypto_accel is one of the destinations), and
 tools/dft/check_scan_clk_rst.py --tap-allowed-nets keeps the TCK-launched nets
 that may reach non-TAP logic enumerated and checked.
 

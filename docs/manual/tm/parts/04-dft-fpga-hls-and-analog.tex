@@ -4185,7 +4185,8 @@ crossings}{Clock/reset treatment and the declared crossings}}\label{tm:ch:dft-ar
   and gets the same treatment. The netlist that the gate reads holds the
   pin \code{scan_mode_i} at 0 (\code{functional_ties}). The exclusion is
   limited by \code{guarded_domains}: only \code{tap_scan} and
-  \code{tap_rst_assert} may reach a functional flip-flop, and a
+  \code{tap_rst_assert} may reach a functional flip-flop (with the
+  synchroniser stage \code{scan_s1_q} of \code{crypto_accel}), and a
   functional clock may reach a TCK flip-flop only through a
   \code{magic_cdc} synchroniser. It is \textbf{not} a \code{waivers:} entry (the
   file\textquotesingle s only two waivers are
