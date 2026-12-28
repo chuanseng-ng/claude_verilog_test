@@ -19,12 +19,12 @@
     "// SYNTH_PARAMETERS_NOTE": "The SoC flow black-boxes this macro, so the RESET_PC at u_cpu in soc_top has no effect on it. The value is set here: the macro must reset to the boot ROM base. tools/verif/check_macro_params.py compares the two.",
     "SYNTH_PARAMETERS": ["RESET_PC=32'h00001000"],
 
-    "// SCAN_NOTE": "DFT Stage 2 (bead j41m.8): flow CVTClassicScan = Classic + CVT.ScanInsert (pnr/sky130/soc/plugin/cvt_scan_step.py) right after the synthesis checkers. OpenROAD 26Q2 dft (CVT_SCAN_OPENROAD, set by pnr/Makefile) scan-replaces every flop and stitches 2 chains (max 2720 cells) onto the pre-existing scan_in_i[1:0]/scan_out_o[1:0]; every SCE is joined to scan_en_i. 26Q2 insert_dft does not reuse existing ports, so its own ports are merged into ours (DFT_ARCHITECTURE.md 14.12).",
+    "// SCAN_NOTE": "DFT Stage 2 (bead j41m.8): flow CVTClassicScan = Classic + CVT.ScanInsert (pnr/sky130/soc/plugin/cvt_scan_step.py) right after the synthesis checkers. OpenROAD 26Q2 dft (CVT_SCAN_OPENROAD, set by pnr/Makefile) scan-replaces every flop and stitches 2 chains (max 2900 cells) onto the pre-existing scan_in_i[1:0]/scan_out_o[1:0]; every SCE is joined to scan_en_i. 26Q2 insert_dft does not reuse existing ports, so its own ports are merged into ours (DFT_ARCHITECTURE.md 14.12).",
     "CVT_SCAN_CLOCKS": ["clk_i:clk_i:13.333"],
-    "CVT_SCAN_MAX_LENGTH": 2720,
+    "CVT_SCAN_MAX_LENGTH": 2900,
     "CVT_SCAN_EN_NET": "scan_en_i",
 
-    "// SCAN_ORDER_NOTE": "CVT_SCAN_REORDER puts the falling-edge MBIST compare flops at the scan-in end of each chain and keeps the sram_obs flops of one SRAM after its read capture register. CVT_OBS_PLACE=true fixes the sram_obs flops beside their SRAM before global placement; it is off because a trial routed better without it.",
+    "// SCAN_ORDER_NOTE": "The macro has no falling-edge flop since the MBIST read data is registered. CVT_SCAN_REORDER keeps the sram_obs flops of one SRAM after its read capture register. CVT_OBS_PLACE=true fixes the sram_obs flops beside their SRAM before global placement; it is off because a trial routed better without it.",
     "CVT_SCAN_REORDER": true,
     "CVT_SCAN_OBSERVE_GROUPS": [
         "^(.*)\\.gen_data_sram\\[(\\d+)\\]\\.u_data_obs\\.obs_q\\[ ^(.*)\\.data_dout_r\\[(\\d+)\\]",

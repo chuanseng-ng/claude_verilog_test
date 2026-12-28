@@ -9,7 +9,7 @@
 //   alg: 0 MARCH_CM, 1 RETENTION, 2 MARCH_CM_RET, 3 CKBD, 4 LANE, 5 FULL. A reserved alg code finishes at once with cfg_err.
 //   bg_sel: 0 to 5 are valid. A reserved bg_sel code sets cfg_err.
 // Parameters: N_MEM, AW, RD_LAT, P1_MASK, ASYNC_RST and LOCAL_CMP. RD_LAT is 2 by default. It is the Sky130 macro contract.
-//   A register in the read-data path to this module adds 1 to RD_LAT (the soc_mbist instance uses 3).
+//   A register in the read-data path adds 1 to RD_LAT (the soc_mbist instance uses 3, and so does the CPU instance).
 //   P1_MASK has one bit per memory. A 1 means the memory has a functional read port 1, which is read and compared too.
 //   LOCAL_CMP=1: the collars compare. The controller broadcasts x_rd_o, x_xm_o and x_bg_o and takes cmp_fail0_i and cmp_fail1_i.
 //   The XOR mask of the failing word (status_o[68:37]) then reads 0.
@@ -17,8 +17,7 @@
 // Caller rules:
 //   - Drive run_i and cfg_i from the holding register of mbist_xing. The module does not see pulses.
 //   - alg, bg_sweep, bg_sel, pause_* and mask_sel are latched at start. rd_sel is live.
-//   - Restart after an abort: with LOCAL_CMP = 0 one clock of run_i = 0 is enough. With LOCAL_CMP = 1 keep
-//     run_i = 0 for at least 5 clocks, or the new run can report a false failure.
+//   - Restart after an abort: one clock of run_i = 0 is enough.
 // Doc: ds:mod:mbist-ctrl, ds:mod:mbist-ctrl-abort, tm:mod:mbist-ctrl
 
 module mbist_ctrl #(
@@ -73,16 +72,16 @@ module mbist_ctrl #(
     if (AW < 1 || AW > 10) begin : g_aw_check
         $fatal(1, "mbist_ctrl: AW (%0d) must be 1..10", AW);
     end
-    if (RD_LAT < 1) begin : g_lat_check
-        $fatal(1, "mbist_ctrl: RD_LAT (%0d) must be >= 1", RD_LAT);
+    if (RD_LAT < (LOCAL_CMP ? 2 : 1)) begin : g_lat_check
+        $fatal(1, "mbist_ctrl: RD_LAT (%0d) must be >= 1, or >= 2 with LOCAL_CMP", RD_LAT);
     end
 
     // ── Reset ────────────────────────────────────────────────────────────────
     // ASYNC_RST = 0: with the async clause tied inactive, synthesis removes it (constant arst) and every flop
-    // is a plain D flop. That is safe because 5 clocks of run_i = 0 flush ALL state (LOCAL_CMP = 1): st_d is
-    // IDLE (so st_q, bist_en_q, issue and b_ce_q fall), cfg_err_q, every fail / record flop and mask_q are
-    // cleared by !run_i, the read-tag pipeline shifts out the cleared issue, and the data/address registers
-    // are only observable while bist_en_q = 1. The instantiator holds run_i low through reset.
+    // is a plain D flop. That is safe because run_i = 0 flushes ALL state: st_d is IDLE (so st_q, bist_en_q,
+    // issue and b_ce_q fall), cfg_err_q, every fail / record flop, mask_q and every read tag are cleared by
+    // !run_i, and the data/address registers are only observable while bist_en_q = 1. The instantiator holds
+    // run_i low through reset.
     logic rst_a_n;
     assign rst_a_n = ASYNC_RST ? rst_n_i : 1'b1;
 
@@ -226,9 +225,7 @@ module mbist_ctrl #(
     logic [AW-1:0] addr_q;
     logic [2:0]   slot_q;
     logic [21:0]  pcnt_q;
-    // LOCAL_CMP reloads RD_LAT + 1 (see the drain below), one more than the controller-side compare.
-    localparam int unsigned DCNT_MAX = LOCAL_CMP ? (RD_LAT + 1) : RD_LAT;
-    logic [$clog2(DCNT_MAX+1)-1:0] dcnt_q;
+    logic [$clog2(RD_LAT+1)-1:0] dcnt_q;
     logic         cfg_err_q;
 
     logic [11:0]  uw;
@@ -319,8 +316,8 @@ module mbist_ctrl #(
     logic [AW-1:0] b_addr_q;
     logic [31:0]   b_din_q;
 
-    // LOCAL_CMP = 1 adds two tag stages: the collar's mismatch strobe arrives two clocks after the data sample.
-    localparam int unsigned TG_DEPTH = RD_LAT + (LOCAL_CMP ? 2 : 0);
+    // LOCAL_CMP = 1 adds one tag stage: the collar's mismatch strobe is registered after the compare cycle.
+    localparam int unsigned TG_DEPTH = RD_LAT + (LOCAL_CMP ? 1 : 0);
 
     logic          tg_rd_q   [TG_DEPTH];
     logic [AW-1:0] tg_addr_q [TG_DEPTH];
@@ -329,11 +326,6 @@ module mbist_ctrl #(
 
     logic          issue;
     assign issue = (st_q == S_SWEEP);
-
-    // 0 empties the read tags, so that no read of an aborted run is compared in the next one. LOCAL_CMP = 1
-    // does not do this: its caller keeps run_i = 0 until the tags have left.
-    logic          tg_keep;
-    assign tg_keep = LOCAL_CMP || run_i;
 
     // ── Next-state logic ─────────────────────────────────────────────────────
     logic cfg_bad;
@@ -413,7 +405,7 @@ module mbist_ctrl #(
                             slot_q <= 3'd0;
                             addr_q <= u_down ? (addr_q - 1'b1) : (addr_q + 1'b1);
                             if (addr_end) begin
-                                dcnt_q <= ($bits(dcnt_q))'(LOCAL_CMP ? (RD_LAT + 1) : (RD_LAT - 1));
+                                dcnt_q <= ($bits(dcnt_q))'(TG_DEPTH - 1);
                             end
                         end else begin
                             slot_q <= slot_q + 3'd1;
@@ -467,7 +459,7 @@ module mbist_ctrl #(
                         tg_xm_q[0]   <= 4'd0;
                         tg_slot_q[0] <= 3'd0;
                     end else begin
-                        tg_rd_q[0]   <= issue && op_rd && tg_keep;
+                        tg_rd_q[0]   <= issue && op_rd && run_i;   // no read of an aborted run
                         tg_addr_q[0] <= addr_q;
                         tg_xm_q[0]   <= xm_now;
                         tg_slot_q[0] <= slot_q;
@@ -481,7 +473,7 @@ module mbist_ctrl #(
                         tg_xm_q[gl]   <= 4'd0;
                         tg_slot_q[gl] <= 3'd0;
                     end else begin
-                        tg_rd_q[gl]   <= tg_rd_q[gl-1] && tg_keep;
+                        tg_rd_q[gl]   <= tg_rd_q[gl-1] && run_i;
                         tg_addr_q[gl] <= tg_addr_q[gl-1];
                         tg_xm_q[gl]   <= tg_xm_q[gl-1];
                         tg_slot_q[gl] <= tg_slot_q[gl-1];
@@ -507,37 +499,18 @@ module mbist_ctrl #(
     logic [31:0]   cmp_exp;   // read only by the controller-side compare (not built with LOCAL_CMP = 1)
     /* verilator lint_on  UNUSEDSIGNAL */
 
-    // Local compare: the collars see (falling-edge copy of) the tag of the data-sample stage (RD_LAT-1); the
-    // strobe comes back two clocks later, when the same read has advanced to the last tag stage (TG_DEPTH-1),
-    // which is where the record is taken. LOCAL_CMP = 0 compares here, in the sample stage, and the two coincide.
+    // Compare stage RD_LAT-1 is the cycle that holds the read data. The local compare broadcasts its tag to the
+    // collars; their strobe is registered, so it returns when the same read is in the last tag stage
+    // (TG_DEPTH-1), where the record is taken. LOCAL_CMP = 0 compares here and the two stages coincide.
     assign cmp_rd   = tg_rd_q[RD_LAT-1];
     assign cmp_addr = tg_addr_q[TG_DEPTH-1];
     assign cmp_xm   = tg_xm_q[RD_LAT-1];
     assign cmp_slot = tg_slot_q[TG_DEPTH-1];
     assign cmp_exp  = bg_pat(bg_idx_q) ^ expand4(cmp_xm);
 
-    if (LOCAL_CMP) begin : g_xtag
-        // Launched on the falling edge, the edge on which the macro launches the read data this tag describes:
-        // the collar's falling-edge capture then has a full cycle for both XOR operands. No reset pin; the
-        // copies follow the (flushed) sample-stage tag.
-        logic       x_rd_n_q;
-        logic [3:0] x_xm_n_q;
-        logic [2:0] x_bg_n_q;
-
-        always_ff @(negedge clk_i) begin
-            x_rd_n_q <= cmp_rd;
-            x_xm_n_q <= cmp_xm;
-            x_bg_n_q <= bg_idx_q;
-        end
-
-        assign x_rd_o = x_rd_n_q;
-        assign x_xm_o = x_xm_n_q;
-        assign x_bg_o = x_bg_n_q;
-    end else begin : g_xtag_off
-        assign x_rd_o = cmp_rd;
-        assign x_xm_o = cmp_xm;
-        assign x_bg_o = bg_idx_q;
-    end
+    assign x_rd_o = cmp_rd;
+    assign x_xm_o = cmp_xm;
+    assign x_bg_o = bg_idx_q;
 
     logic [N_MEM-1:0] fail_q;
     logic [N_MEM-1:0] ev_w;
@@ -557,10 +530,10 @@ module mbist_ctrl #(
     generate
         for (gm = 0; gm < N_MEM; gm++) begin : g_cmp
             if (LOCAL_CMP) begin : g_local
-                // The collar already gated the strobe with the read tag.
+                // Gated by the tag of the record stage too: a strobe of an aborted run finds that tag empty.
                 assign m0_w[gm]  = cmp_fail0_i[gm];
                 assign m1_w[gm]  = P1_MASK[gm] && cmp_fail1_i[gm];
-                assign ev_w[gm]  = m0_w[gm] || m1_w[gm];
+                assign ev_w[gm]  = tg_rd_q[TG_DEPTH-1] && (m0_w[gm] || m1_w[gm]);
                 assign err_w[gm] = 32'd0;
             end else begin : g_here
                 logic [31:0] d0_w;

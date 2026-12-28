@@ -376,8 +376,8 @@ module rv32i_dcache (
     endgenerate
 
     // MBIST mismatch-strobe export: the registered local-compare result of the tag and the four data collars.
-    // The collars tap the macro dout0 nets (one XOR2 per bit, no register or mux on the read path). Sky130 arm
-    // only; 0 elsewhere (see the port comment).
+    // The collars tap the macro dout0 nets (one AND2 per bit into mem_collar_rdreg, nothing on the read path).
+    // Sky130 arm only; 0 elsewhere (see the port comment).
 `ifdef SRAM_SKY130
     assign mbist_fail_o = {data_cmp_fail[3], data_cmp_fail[2], data_cmp_fail[1], data_cmp_fail[0], tag_cmp_fail};
 `else

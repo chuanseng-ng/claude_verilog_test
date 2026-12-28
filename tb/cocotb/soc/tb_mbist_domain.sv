@@ -48,7 +48,7 @@ module tb_mbist_domain #(
     mbist_ctrl #(
         .N_MEM   (N_MEM),
         .AW      (AW),
-        .RD_LAT  (RDREG ? 3 : 2),
+        .RD_LAT  ((RDREG || LOCAL_CMP) ? 3 : 2),
         .P1_MASK (P1_MASK),
         .LOCAL_CMP (LOCAL_CMP)
     ) u_ctrl (

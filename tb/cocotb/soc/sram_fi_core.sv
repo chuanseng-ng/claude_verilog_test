@@ -31,6 +31,7 @@
 
 /* verilator lint_off BLKSEQ */
 /* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off MULTIDRIVEN */   // dout is written on both clock edges
 module sram_fi_core #(
     parameter int unsigned AW = 10
 ) (
@@ -157,7 +158,10 @@ module sram_fi_core #(
     logic          csb1_r;
     logic [AW-1:0] addr1_r;
 
+    // As the PDK model: read data is not held past the next rising edge. It is inverted there, not set to X,
+    // so that a late sampler compares wrong instead of passing on an unknown.
     always @(posedge clk0) begin
+        if (!csb0_r && web0_r) dout0 <= ~dout0;
         csb0_r   <= csb0;
         web0_r   <= web0;
         wmask0_r <= wmask0;
@@ -165,7 +169,9 @@ module sram_fi_core #(
         din0_r   <= din0;
     end
 
+    // Same for port 1.
     always @(posedge clk1) begin
+        if (!csb1_r) dout1 <= ~dout1;
         csb1_r  <= csb1;
         addr1_r <= addr1;
     end
@@ -219,3 +225,4 @@ module sram_fi_core #(
 endmodule : sram_fi_core
 /* verilator lint_on UNUSEDSIGNAL */
 /* verilator lint_on BLKSEQ */
+/* verilator lint_on MULTIDRIVEN */

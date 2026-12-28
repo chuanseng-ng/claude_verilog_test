@@ -188,10 +188,6 @@ async def check_against_golden(dut, alg, faulty, fault, **kw):
 # aborted run mismatches in the new run.
 ABORTED = dict(alg=0, bg_sel=0)
 RESTART = dict(alg=0, bg_sel=1)
-# Shortest run_i = 0 time before a restart of the LOCAL_CMP = 1 controller. Doc: ds:mod:mbist-ctrl-abort
-LOCAL_MIN_LOW = 5
-
-
 async def falls(dut, n):
     for _ in range(n):
         await FallingEdge(dut.clk_i)
@@ -223,11 +219,9 @@ async def aborted_run_length(dut):
 @cocotb.test(**only_small)
 async def test_abort_and_restart_at_every_cycle(dut):
     """Every abort cycle of a run, then a restart. The restarted run must not report a failure that it does not
-    have, and must report a real one with the exact record. run_i is low for 1 to RD_LAT + 1 cycles. The
-    LOCAL_CMP = 1 controller does not flush its tags, so it gets its documented minimum and one more."""
+    have, and must report a real one with the exact record. run_i is low for 1 to 6 cycles."""
     await init(dut)
-    rd_lat = 3 if RDREG else 2
-    widths = (LOCAL_MIN_LOW, LOCAL_MIN_LOW + 1) if LOCAL else tuple(range(1, rd_lat + 2))
+    widths = tuple(range(1, 7))   # past the longest tag pipeline
     faulty = 2  # has port 1
     fault = Fault(kind=1, v_addr=0, v_bit=5, val=1)  # SAF1: fails the first read of element 1
     exp = golden_first_fail(RESTART["alg"], AW, has_p1(faulty), fault, False, RESTART["bg_sel"])
@@ -269,23 +263,6 @@ async def test_abort_and_restart_at_every_cycle(dut):
         f"{len(false_fail)} false failures, {len(wrong_record)} wrong records; "
         f"first (abort cycle, low cycles): {false_fail[:4]} {wrong_record[:4]}"
     )
-    await stop(dut)
-
-
-@cocotb.test(skip=not (LOCAL and CFG == "small"))
-async def test_local_compare_needs_the_documented_low_time(dut):
-    """Known limit of LOCAL_CMP = 1: its read tags stay through run_i = 0, so a restart after fewer than
-    LOCAL_MIN_LOW cycles can report a false failure. If this test fails, the limit has changed: update the
-    contract in the books."""
-    await init(dut)
-    for low in range(1, LOCAL_MIN_LOW):
-        for abort_at in range(1, 4 * N_WORDS):
-            await abort_and_restart(dut, abort_at, low, RESTART)
-            await falls(dut, 16)
-            if decode_status(int(dut.status_o.value))["fail_any"]:
-                break
-        else:
-            raise AssertionError(f"no false failure with run_i low for {low} cycle(s)")
     await stop(dut)
 
 
@@ -353,7 +330,7 @@ async def test_idle_collar_is_pass_through(dut):
             dut.f_addr0_i.value = a << (AW * i)
             await ClockCycles(dut.clk_i, 1)
             dut.f_csb0_i.value = (1 << N_MEM) - 1
-            await ClockCycles(dut.clk_i, 1)
+            await FallingEdge(dut.clk_i)   # the macro holds read data only until the next rising edge
             await settle(dut)
             assert (int(dut.f_dout0_o.value) >> (32 * i)) & 0xFFFFFFFF == data[i][a]
             if has_p1(i):
@@ -361,7 +338,7 @@ async def test_idle_collar_is_pass_through(dut):
                 dut.f_addr1_i.value = a << (AW * i)
                 await ClockCycles(dut.clk_i, 1)
                 dut.f_csb1_i.value = (1 << N_MEM) - 1
-                await ClockCycles(dut.clk_i, 1)
+                await FallingEdge(dut.clk_i)   # the macro holds read data only until the next rising edge
                 await settle(dut)
                 assert (int(dut.f_dout1_o.value) >> (32 * i)) & 0xFFFFFFFF == data[i][a]
 
@@ -459,7 +436,7 @@ async def test_reserved_config_finishes_with_cfg_err_and_touches_nothing(dut):
     dut.f_addr0_i.value = 3
     await ClockCycles(dut.clk_i, 1)
     dut.f_csb0_i.value = (1 << N_MEM) - 1
-    await ClockCycles(dut.clk_i, 2)
+    await FallingEdge(dut.clk_i)
     await settle(dut)
     assert int(dut.f_dout0_o.value) & 0xFFFFFFFF == 0xA5A5_5A5A
 

@@ -379,6 +379,34 @@ async def test_macro_reset_alone_aborts_the_controller(dut):
     assert int(dut.bist_en_o.value) == 0
 
 
+@cocotb.test()
+async def test_restart_after_a_short_macro_reset_reports_no_fail(dut):
+    """The macro reset is folded into run, so a reset of 1 to 4 clocks is an abort and an immediate restart. No
+    read of the aborted run may be compared in the new one: the fault-free run that follows must pass."""
+    drv = await setup(dut)
+    failed = []
+    for low in (1, 2, 3, 4):
+        for offset in (600, 601, 602, 603):   # inside March element 1, every phase of its read-write pair
+            await drv.write_tdr(OP_MBIST_CTRL, ctl_word(run=1, dom_core=0, dom_cpu=1, alg=0), 29)
+            while not int(dut.bist_en_o.value):
+                await RisingEdge(dut.clk_i)
+            await ClockCycles(dut.clk_i, offset)
+            await FallingEdge(dut.clk_i)
+            dut.pmu_rst_n_i.value = 0
+            for _ in range(low):
+                await FallingEdge(dut.clk_i)
+            dut.pmu_rst_n_i.value = 1
+            for _ in range(600):
+                st = (await read_status(drv))["cpu"]
+                if st["done"]:
+                    break
+            assert st["done"] == 1, (low, offset, st)
+            if st["fail_any"] or st["fail"]:
+                failed.append((low, offset, st["fail"]))
+            await stop(dut, drv)
+    assert not failed, f"false fail after a restart (low cycles, offset, fail bits): {failed}"
+
+
 # ── sram_obs observe flops ──────────────────────────────────────────────────
 OBS_N = 46   # {csb0, web0, wmask0[3:0], addr0[7:0], din0[31:0]}, MSB first
 OBS_K = 11

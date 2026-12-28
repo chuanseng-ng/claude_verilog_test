@@ -171,7 +171,7 @@ module rv32i_cpu_top #(
   mbist_ctrl #(
     .N_MEM     (10),
     .AW        (8),
-    .RD_LAT    (2),
+    .RD_LAT    (MB_LOCAL_CMP ? 3 : 2),   // 3: the macro contract of 2 plus mem_collar_rdreg in the collar
     .P1_MASK   ('0),
     .ASYNC_RST (1'b0),
     .LOCAL_CMP (MB_LOCAL_CMP)

@@ -73,7 +73,7 @@ def state(dut: Any) -> list[tuple[str, int]]:
         rec += [(f"{n}.data_dout_r{i}", int(c.data_dout_r[i].value)) for i in range(WORDS)]
         for k, col in enumerate(collars(c)):
             rec += [
-                (f"{n}.fail_n{k}", int(col.g_cmp.fail0_n_q.value)),
+                (f"{n}.rd{k}", int(col.g_cmp.u_mbist_rd0.rd_q.value)),
                 (f"{n}.fail{k}", int(col.g_cmp.fail0_q.value)),
             ]
         rec += [(f"{n}.obs{k}", int(o.obs_q.value)) for k, o in enumerate(observers(c))]
