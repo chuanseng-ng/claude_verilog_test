@@ -502,7 +502,8 @@ module crypto_obs_tap #(
     output logic [N-1:0] d_o
 );
 
-    assign d_o = d_i;
+    // A process, not a continuous assignment: the simulator then has a line coverage point here.
+    always_comb d_o = d_i;
 
 endmodule : crypto_obs_tap
 /* verilator lint_on  DECLFILENAME */
