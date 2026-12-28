@@ -678,6 +678,25 @@ def test_guard_dest_narrows_an_entry(tmp_path):
     assert residue == [("u.n:D", "clk_i+tck_i")]
 
 
+def test_guard_permits_a_lone_source_only_into_the_named_register(tmp_path):
+    cfg_text = (
+        GUARD_CFG + "    - {source: '^\\(lone\\)$', dest: '^u\\.sync:D$', reason: synchroniser}\n"
+    )
+    report = (
+        LISTED
+        + line("OKX", "u.sync:D", "clk_i", "1 x tck_i")
+        + line("OKX", "u.n:D", "clk_i", "1 x tck_i")
+    )
+    residue, unused = run_guard(tmp_path, report, cfg_text)
+    assert residue == [("u.n:D", "clk_i+tck_i")]
+    assert unused == []
+
+
+def test_guard_lone_source_entry_needs_a_destination(tmp_path):
+    with pytest.raises(cdc_gate.ConfigError, match="without a 'dest'"):
+        load(tmp_path, GUARD_CFG + "    - {source: '.*', reason: too wide}\n")
+
+
 def test_guard_maps_a_muxed_clock_of_the_guarded_domain(tmp_path):
     cfg_text = GUARD_CFG.replace(
         "  gpu_gated_clk: clk_i", "  gpu_gated_clk: clk_i\n  tck_dft: tck_i"
@@ -701,7 +720,8 @@ def test_guard_of_a_counted_domain_is_rejected(tmp_path):
 
 def test_repo_config_guards_tck_for_the_two_static_tap_controls_only():
     cfg = cdc_gate.load_config(_GATE_PATH.with_name("cdc_config.yml"))
-    assert [e["source"] for e in cfg["guarded_domains"]["tck_i"]] == [
-        r"^u_dft_ctrl\.tap_scan$",
-        r"^u_dft_ctrl\.tap_rst_assert$",
+    assert [(e["source"], e.get("dest")) for e in cfg["guarded_domains"]["tck_i"]] == [
+        (r"^(u_dft_ctrl\.tap_scan|dft_scan_mode)$", None),
+        (r"^u_dft_ctrl\.tap_rst_assert$", None),
+        (r"^\(lone\)$", r"^u_crypto\.scan_s1_q:D$"),
     ]

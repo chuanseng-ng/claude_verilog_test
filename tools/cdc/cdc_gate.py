@@ -55,6 +55,8 @@ _BITSEL_RE = re.compile(r"\[\d+\]$")
 _TREE_RE = re.compile(r"^  tree \d+ from \d+ clk (?P<dom>\S+) name (?P<name>\S+)\s*$")
 
 _VALID_KINDS = ("tool-limitation", "accepted-risk")
+# The source name of a crossing for which the report names no flip-flop (class OKX).
+_LONE = "(lone)"
 # A port name that can be written into a yosys command without quoting.
 _PORT_RE = re.compile(r"^[A-Za-z_]\w*$")
 
@@ -97,6 +99,9 @@ def load_config(path: Path) -> dict:
                 entry["_dest_re"] = re.compile(entry.get("dest", ""))
             except re.error as exc:
                 raise ConfigError(f"guarded_domains {dom} #{i} has an invalid regex: {exc}")
+            # An unnamed source can only be permitted into a named register.
+            if entry["_source_re"].search(_LONE) and not entry.get("dest"):
+                raise ConfigError(f"guarded_domains {dom} #{i} permits a lone source without a 'dest'")
 
     for name, value in cfg["functional_ties"].items():
         if not _PORT_RE.match(str(name)) or value not in (0, 1):
@@ -216,9 +221,9 @@ def guard_crossing(reg: dict, cfg: dict, hits: set) -> str | None:
                 return dom
         elif reg["clk"] in clocks and dom in reg["raw"]:  # the guarded domain into a functional one
             sources = reg["sources"].get(dom)
-            if not sources:  # a lone source: the report names no flip-flop, so none can be listed
+            if not sources and reg["stat"] != "OKX":  # the domain's clock or a port used as data
                 return dom
-            for source in sources:
+            for source in sources or [_LONE]:
                 allowed = [
                     i for i, e in enumerate(entries)
                     if e["_source_re"].search(source) and e["_dest_re"].search(reg["name"])

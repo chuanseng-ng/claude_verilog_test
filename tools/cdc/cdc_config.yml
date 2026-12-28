@@ -119,7 +119,8 @@ reset_domains:
 # it too. `source` and the optional `dest` are regexes against the register names in the report.
 guarded_domains:
   tck_i:
-    - source: '^u_dft_ctrl\.tap_scan$'
+    # The netlist names this flip-flop by the SoC net dft_scan_mode: with scan_mode_i tied, the two are one net.
+    - source: '^(u_dft_ctrl\.tap_scan|dft_scan_mode)$'
       reason: >
         TAP-requested scan mode select (scan_mode / test_en of the TAP). Set while the functional clocks are stopped
         and not toggled while one runs. Doc: tm:ch:dft-architecture
@@ -127,6 +128,12 @@ guarded_domains:
       reason: >
         TAP-held scan reset, an asynchronous reset level with the same quasi-static contract.
         Doc: tm:ch:dft-architecture
+    # The report names no flip-flop for a single-source register, so this entry is narrowed by its destination.
+    - source: '^\(lone\)$'
+      dest: '^u_crypto\.scan_s1_q:D$'
+      reason: >
+        First stage of the two-flop synchroniser of the scan-mode level in crypto_accel.sv, which starts the key wipe.
+        It is a hand-written chain without magic_cdc, and its level comes from the TAP's SCAN flip-flop.
 
 # --- 3. Top-level buses that are synchronous to a named domain --------------
 # Collapses a whole bus to one domain so per-bit fan-in stops looking
