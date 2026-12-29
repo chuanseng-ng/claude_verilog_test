@@ -13939,6 +13939,22 @@ dud4 netlists: sv2v main 4868 flops + all three nets (PASS); Synlig main
 ASAP7 netlists do not keep these net names.
 \end{relocated}
 
+\textbf{Band from 2026-12-29.} The band is 5651 to 5801 flops, centre 5717. The margins are those of the
+band before it (5343 to 5493, centre 5409): 66 below and 84 above. A comparison of the flop names of the two
+yosys netlists of the sv2v source gives the change from 5409 to 5717:
+\begin{itemize}
+\item added: 320 flops of \code{mem_collar_rdreg}, 32 in each collar of the ten cache SRAMs
+(\code{g_cmp.rd0_w} in \code{u_tag_collar} and \code{gen_data_sram[*].u_data_collar} of each cache);
+\item added: 6 tag flops of \code{u_mbist_ctrl} (\code{tg_rd_q} 2, \code{tg_xm_q} 4);
+\item removed: 10 falling-edge flops \code{fail0_n_q}, one in each collar;
+\item removed: 8 falling-edge copies of the tag in the controller (\code{mb_x_rd_w}, \code{mb_x_xm_w},
+\code{mb_x_bg_w}).
+\end{itemize}
+The netlist has no falling-edge flop. A netlist without the read-data registers has 5397 flops and is below the
+band. The committed Sky130 macro netlist has 5409 flops. The tool knows that netlist by the sha256 of its text and
+judges it against the centre 5409. Another netlist does not get that centre. When new macro views are committed,
+a test fails until the pinned value is removed.
+
 \chapter{Proprietary simulators}\label{tm:ch:proprietary-simulators}
 
 This chapter describes how to run the proprietary simulators.

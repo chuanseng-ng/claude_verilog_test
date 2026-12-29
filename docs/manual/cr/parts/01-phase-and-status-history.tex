@@ -8422,7 +8422,8 @@ wording that stood here and in \code{docs/ROADMAP.md:398} (\cref{cr:status:roadm
   controller passes for three parameter sets. A yosys elaboration gives 5,717
   flops in the CPU macro against 5,409, and no falling-edge flop against 18.
   \code{CVT_SCAN_MAX_LENGTH} of the macro goes from 2720 to 2900. The two CPU
-  chain outputs are now gated in \code{soc_top}. \code{PASS_FLOOR} 1209 to 1210.
+  chain outputs are now gated in \code{soc_top}. The flop census band of the CPU netlist moves from
+  5343..5493 to 5651..5801; the committed netlist keeps its own centre. \code{PASS_FLOOR} 1209 to 1210.
   No harden was run.
   \textbf{Fabric SRAM read bypass 2026-12-28}
   (\cref{tm:ch:dft-architecture:1826-fabric-read-bypass}): the read ports of the

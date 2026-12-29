@@ -5938,6 +5938,11 @@ Suites on this RTL: \code{mbist_cpu_macro} 8/8, \code{mbist_ctrl} 5
 configs, \code{mbist_tap} 24/24, \code{mbist_soc_slice} 3/3, both
 \code{mbist_fi_equiv} 1/1.
 
+\textbf{Update 2026-12-29: registered read data}: each collar registers \code{dout} on the rising edge that
+ends the read cycle (\cref{ds:mod:mem-collar}). The macro has no falling-edge flop, so no lock-up cell and no
+second capture procedure is necessary for it. The flop count is in
+\cref{tm:flow:synth-undef-gate:netlist-census-tripwire-toolsverifcheck-cpu-netlist-censuspy}.
+
 \subsection{Parallel evaluation of Siemens Tessent MemoryBIST
 (pointer)}\label{tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer}\origsec{16.13}
 
