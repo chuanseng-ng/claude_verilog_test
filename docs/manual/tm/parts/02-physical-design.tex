@@ -8356,6 +8356,16 @@ MBIST AND2 and the \code{rd_q} flops of each SRAM below its pins before global p
 global placement runs. \code{CVT.ReleaseReadCapture} then makes them movable, so that detailed placement and the
 resizer can size and legalize them.
 
+\textbf{Scan ports.} \code{scan_en_i} and \code{scan_in_i} are timed like other inputs. The earlier false paths
+left the macro Liberty without setup and hold arcs on these pins, so the SoC flow could not see or repair them. The
+chip-level SDC of the CPU macro sets no case analysis, so the normal resizer already times the shift paths from flop
+to flop. The scan view hold steps of the SoC flow are therefore not used in this macro.
+
+\textbf{Input hold.} Every routed hold failure of the earlier harden was a path from an input port. The clock
+insertion delay is not known before routing. The PnR constraints \src{pnr/sky130/cpu/constraints/sky130_cpu_pnr.sdc}
+read the sign-off SDC with a lower input minimum delay, so that the resizer adds the extra delay. The sign-off SDC is
+not changed by this. Hold is checked at every corner, and the checker error is deferred to the end of the flow.
+
 \section{\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}}\label{tm:pd:sky130-cpu-sdc}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

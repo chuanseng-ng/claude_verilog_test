@@ -14,6 +14,8 @@
 # 50 % duty. The maximum interface delays are fractions of the period; the minimum delays do not depend on it.
 # The SRAM macros launch read data on the falling edge, so read data to a capture flop has half a period.
 set cvt_period  25.0
+# The PnR constraints (sky130_cpu_pnr.sdc) set this before they read this file. Sign-off leaves it at zero.
+if {![info exists cvt_hold_guard]} { set cvt_hold_guard 0.0 }
 set cvt_io_max  [expr {$cvt_period * 0.15}]
 set cvt_apb_max [expr {$cvt_period * 0.2625}]
 create_clock -name clk_i -period $cvt_period [get_ports clk_i]
@@ -35,27 +37,27 @@ set_clock_latency -source 1.0 [get_clocks clk_i]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_awready_i]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_wready_i]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_arready_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_awready_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_wready_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_arready_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_awready_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_wready_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_arready_i]
 
 # Write response channel
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_bresp_i]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_bvalid_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_bresp_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_bvalid_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_bresp_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_bvalid_i]
 
 # Read data channel
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports {axi_rdata_i[*]}]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports {axi_rresp_i[*]}]
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_rvalid_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports {axi_rdata_i[*]}]
-set_input_delay -clock clk_i -min 0.5 [get_ports {axi_rresp_i[*]}]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_rvalid_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports {axi_rdata_i[*]}]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports {axi_rresp_i[*]}]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_rvalid_i]
 
 # AXI4 burst: rlast (read last beat indicator — input)
 set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_rlast_i]
-set_input_delay -clock clk_i -min 0.5 [get_ports axi_rlast_i]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports axi_rlast_i]
 
 
 #---------------------------------------------
@@ -66,11 +68,11 @@ set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_psel_i]
 set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_penable_i]
 set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_pwrite_i]
 set_input_delay -clock clk_i -max $cvt_apb_max [get_ports {apb_pwdata_i[*]}]
-set_input_delay -clock clk_i -min 1.0 [get_ports {apb_paddr_i[*]}]
-set_input_delay -clock clk_i -min 1.0 [get_ports apb_psel_i]
-set_input_delay -clock clk_i -min 1.0 [get_ports apb_penable_i]
-set_input_delay -clock clk_i -min 1.0 [get_ports apb_pwrite_i]
-set_input_delay -clock clk_i -min 1.0 [get_ports {apb_pwdata_i[*]}]
+set_input_delay -clock clk_i -min [expr {1.0 - $cvt_hold_guard}] [get_ports {apb_paddr_i[*]}]
+set_input_delay -clock clk_i -min [expr {1.0 - $cvt_hold_guard}] [get_ports apb_psel_i]
+set_input_delay -clock clk_i -min [expr {1.0 - $cvt_hold_guard}] [get_ports apb_penable_i]
+set_input_delay -clock clk_i -min [expr {1.0 - $cvt_hold_guard}] [get_ports apb_pwrite_i]
+set_input_delay -clock clk_i -min [expr {1.0 - $cvt_hold_guard}] [get_ports {apb_pwdata_i[*]}]
 
 
 #---------------------------------------------
@@ -158,8 +160,10 @@ set_false_path -from [get_ports ext_irq_i]
 set_false_path -from [get_ports timer_irq_i]
 
 set_false_path -from [get_ports scan_mode_i]
-set_false_path -from [get_ports scan_en_i]
-set_false_path -from [get_ports {scan_in_i[*]}]
+# Scan enable and scan inputs are timed like other inputs, so the macro Liberty carries their setup and hold arcs
+# and the flow repairs hold on them.
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports {scan_en_i scan_in_i[*]}]
+set_input_delay -clock clk_i -min [expr {0.5 - $cvt_hold_guard}] [get_ports {scan_en_i scan_in_i[*]}]
 set_false_path -to   [get_ports {scan_out_o[*]}]
 
 # Verification observability outputs

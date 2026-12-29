@@ -90,7 +90,7 @@
     "SYNTH_SIZING":        true,
     "MAX_FANOUT_CONSTRAINT": 8,
 
-    "PNR_SDC_FILE":      "dir::constraints/sky130_cpu.sdc",
+    "PNR_SDC_FILE":      "dir::constraints/sky130_cpu_pnr.sdc",
     "SIGNOFF_SDC_FILE":  "dir::constraints/sky130_cpu.sdc",
     "FALLBACK_SDC_FILE": "dir::constraints/sky130_cpu.sdc",
 
@@ -101,7 +101,8 @@
     "PL_RESIZER_HOLD_SLACK_MARGIN":  0.30,
     "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.25,
 
-    "HOLD_VIOLATION_CORNERS": ["nom_tt_025C_1v80"],
+    "// HOLD_CHECK_NOTE": "Hold is checked at every corner. The checker error is deferred: the flow runs to the end. Setup is checked at tt only; the slow-corner read time is a reported limit.",
+    "HOLD_VIOLATION_CORNERS": ["*"],
 
     "RUN_ANTENNA_REPAIR":            true,
     "RUN_HEURISTIC_DIODE_INSERTION": true,
