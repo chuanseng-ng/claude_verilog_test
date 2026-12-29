@@ -63,7 +63,8 @@ foreach {n real} {q_cap {u.data_dout_r[3]} q_rd {u.u_mbist_rd0.rd_q[3]} q_other 
 """  # noqa: E501
 
 
-def _walk(depth: int) -> list:
+def _walk(depth: int) -> list[str]:
+    assert TCLSH is not None
     source = TCL.read_text()
     proc = source[source.index("proc cvt_walk") : source.index("proc cvt_place_capture")]
     script = (

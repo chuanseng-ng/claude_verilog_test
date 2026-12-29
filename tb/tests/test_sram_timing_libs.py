@@ -14,6 +14,7 @@ REPO = Path(__file__).resolve().parents[2]
 _SPEC = importlib.util.spec_from_file_location(
     "gen_sram_timing_libs", REPO / "pnr/scripts/gen_sram_timing_libs.py"
 )
+assert _SPEC is not None and _SPEC.loader is not None
 gen = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(gen)
 
