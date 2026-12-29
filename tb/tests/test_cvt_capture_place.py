@@ -17,7 +17,8 @@ PLUGIN = REPO / "pnr/sky130/soc/plugin"
 TCL = PLUGIN / "librelane_plugin_cvt_sky130/tcl/capture_place.tcl"
 TCLSH = shutil.which("tclsh")
 
-# Stand-ins: each object is a command. A net lists its pins; a pin knows its instance, term name and direction.
+# Stand-ins: each object is a command. A net lists its pins; a pin knows its instance, term name and
+# direction.
 FAKE_DB = r"""
 proc obj {name table} { proc $name {method args} [format {return [dict get {%s} $method]} $table] }
 proc cvt_plain_name {o} { $o getName }
@@ -36,9 +37,10 @@ proc inst {name mname pins} {
         return [dict get {%s} $method]} $name [list getName $name getMaster m_$mname getITerms $all]]
     proc c_$name {method args} $body
 }
-"""
+"""  # noqa: E501
 
-# dout -> bypass gate -> reset gate -> data_dout_r; dout -> MBIST AND2 -> rd_q; dout -> gate -> an unrelated flop;
+# dout -> bypass gate -> reset gate -> data_dout_r; dout -> MBIST AND2 -> rd_q; dout -> gate -> an
+# unrelated flop;
 # dout -> diode. The scan data pin SCD of a capture flop must not count.
 NETLIST = r"""
 inst bypass sky130_fd_sc_hd__o21a_1 {A in dout  X out b}
@@ -58,7 +60,7 @@ net o {i_ff_D}
 foreach {n real} {q_cap {u.data_dout_r[3]} q_rd {u.u_mbist_rd0.rd_q[3]} q_other {u.state_q} q_scan {u.data_dout_r[4]}} {
     obj n_$n [list getName $real getITerms {}]
 }
-"""
+"""  # noqa: E501
 
 
 def _walk(depth: int) -> list:
