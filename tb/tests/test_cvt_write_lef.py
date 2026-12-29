@@ -22,7 +22,8 @@ proc read_macro_lef {} { puts LEF_READ }
 """
 
 
-def _run(tmp_path: Path, lef_tcl: str) -> subprocess.CompletedProcess:
+def _run(tmp_path: Path, lef_tcl: str) -> subprocess.CompletedProcess[str]:
+    assert TCLSH is not None
     common = tmp_path / "magic/common"
     common.mkdir(parents=True)
     (common / "read.tcl").write_text(READ_TCL)
@@ -31,7 +32,7 @@ def _run(tmp_path: Path, lef_tcl: str) -> subprocess.CompletedProcess:
         f"set ::env(SCRIPTS_DIR) {{{tmp_path}}}\nset ::env(MAGIC_LEF_WRITE_USE_GDS) 0\n"
         f"source {{{TCL}}}\n"
     )
-    return subprocess.run([TCLSH], input=script, capture_output=True, text=True)
+    return subprocess.run([TCLSH], input=script, capture_output=True, text=True, check=False)
 
 
 @pytest.mark.skipif(TCLSH is None, reason="needs tclsh")
