@@ -11,7 +11,12 @@
 #   Sky130 limits this pipeline topology to a documented frequency ceiling. See tm:pd:sky130-cpu-sdc.
 # Doc: tm:pd:sky130-cpu-sdc
 # Primary clock.
-create_clock -name clk_i -period 13.333 [get_ports clk_i]
+# 50 % duty. The maximum interface delays are fractions of the period; the minimum delays do not depend on it.
+# The SRAM macros launch read data on the falling edge, so read data to a capture flop has half a period.
+set cvt_period  25.0
+set cvt_io_max  [expr {$cvt_period * 0.15}]
+set cvt_apb_max [expr {$cvt_period * 0.2625}]
+create_clock -name clk_i -period $cvt_period [get_ports clk_i]
 
 # Clock uncertainty: setup and hold.
 set_clock_uncertainty        0.5 [get_clocks clk_i]
@@ -24,43 +29,43 @@ set_clock_latency -source 1.0 [get_clocks clk_i]
 #---------------------------------------------
 # Input Constraints — AXI4 channels
 #---------------------------------------------
-# A generous max input delay at the target frequency.
+# Max input delay: 15 % of the period (cvt_io_max).
 
 # AXI4-Lite / AXI4 ready signals
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_awready_i]
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_wready_i]
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_arready_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_awready_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_wready_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_arready_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_awready_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_wready_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_arready_i]
 
 # Write response channel
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_bresp_i]
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_bvalid_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_bresp_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_bvalid_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_bresp_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_bvalid_i]
 
 # Read data channel
-set_input_delay -clock clk_i -max 2.0 [get_ports {axi_rdata_i[*]}]
-set_input_delay -clock clk_i -max 2.0 [get_ports {axi_rresp_i[*]}]
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_rvalid_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports {axi_rdata_i[*]}]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports {axi_rresp_i[*]}]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_rvalid_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports {axi_rdata_i[*]}]
 set_input_delay -clock clk_i -min 0.5 [get_ports {axi_rresp_i[*]}]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_rvalid_i]
 
 # AXI4 burst: rlast (read last beat indicator — input)
-set_input_delay -clock clk_i -max 2.0 [get_ports axi_rlast_i]
+set_input_delay -clock clk_i -max $cvt_io_max [get_ports axi_rlast_i]
 set_input_delay -clock clk_i -min 0.5 [get_ports axi_rlast_i]
 
 
 #---------------------------------------------
 # Input Constraints — APB3 Debug Interface
 #---------------------------------------------
-set_input_delay -clock clk_i -max 3.5 [get_ports {apb_paddr_i[*]}]
-set_input_delay -clock clk_i -max 3.5 [get_ports apb_psel_i]
-set_input_delay -clock clk_i -max 3.5 [get_ports apb_penable_i]
-set_input_delay -clock clk_i -max 3.5 [get_ports apb_pwrite_i]
-set_input_delay -clock clk_i -max 3.5 [get_ports {apb_pwdata_i[*]}]
+set_input_delay -clock clk_i -max $cvt_apb_max [get_ports {apb_paddr_i[*]}]
+set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_psel_i]
+set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_penable_i]
+set_input_delay -clock clk_i -max $cvt_apb_max [get_ports apb_pwrite_i]
+set_input_delay -clock clk_i -max $cvt_apb_max [get_ports {apb_pwdata_i[*]}]
 set_input_delay -clock clk_i -min 1.0 [get_ports {apb_paddr_i[*]}]
 set_input_delay -clock clk_i -min 1.0 [get_ports apb_psel_i]
 set_input_delay -clock clk_i -min 1.0 [get_ports apb_penable_i]
@@ -73,60 +78,60 @@ set_input_delay -clock clk_i -min 1.0 [get_ports {apb_pwdata_i[*]}]
 #---------------------------------------------
 
 # Write address channel
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_awaddr_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_awvalid_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_awaddr_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_awvalid_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_awaddr_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_awvalid_o]
 
 # AXI4 burst: write address channel
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_awlen_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_awsize_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_awburst_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_awlen_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_awsize_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_awburst_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_awlen_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_awsize_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_awburst_o[*]}]
 
 # Write data channel
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_wdata_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_wstrb_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_wvalid_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_wdata_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_wstrb_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_wvalid_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_wdata_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_wstrb_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_wvalid_o]
 
 # AXI4 burst: wlast (write last beat indicator — output)
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_wlast_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_wlast_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_wlast_o]
 
 # Write response ready
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_bready_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_bready_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_bready_o]
 
 # Read address channel
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_araddr_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_arvalid_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_araddr_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_arvalid_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_araddr_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_arvalid_o]
 
 # AXI4 burst: read address channel
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_arlen_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_arsize_o[*]}]
-set_output_delay -clock clk_i -max 2.0 [get_ports {axi_arburst_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_arlen_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_arsize_o[*]}]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports {axi_arburst_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_arlen_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_arsize_o[*]}]
 set_output_delay -clock clk_i -min 0.5 [get_ports {axi_arburst_o[*]}]
 
 # Read data ready
-set_output_delay -clock clk_i -max 2.0 [get_ports axi_rready_o]
+set_output_delay -clock clk_i -max $cvt_io_max [get_ports axi_rready_o]
 set_output_delay -clock clk_i -min 0.5 [get_ports axi_rready_o]
 
 
 #---------------------------------------------
 # Output Constraints — APB3 Debug Interface
 #---------------------------------------------
-set_output_delay -clock clk_i -max 3.5 [get_ports {apb_prdata_o[*]}]
-set_output_delay -clock clk_i -max 3.5 [get_ports apb_pready_o]
-set_output_delay -clock clk_i -max 3.5 [get_ports apb_pslverr_o]
+set_output_delay -clock clk_i -max $cvt_apb_max [get_ports {apb_prdata_o[*]}]
+set_output_delay -clock clk_i -max $cvt_apb_max [get_ports apb_pready_o]
+set_output_delay -clock clk_i -max $cvt_apb_max [get_ports apb_pslverr_o]
 set_output_delay -clock clk_i -min 1.0 [get_ports {apb_prdata_o[*]}]
 set_output_delay -clock clk_i -min 1.0 [get_ports apb_pready_o]
 set_output_delay -clock clk_i -min 1.0 [get_ports apb_pslverr_o]
