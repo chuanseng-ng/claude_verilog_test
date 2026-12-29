@@ -9640,7 +9640,7 @@ parameters work there. This occurred with \code{RESET_PC} of the CPU macro: \cod
 The value for the Sky130 CPU macro is in \code{SYNTH_PARAMETERS} of \src{pnr/sky130/cpu/config.json}. LibreLane
 applies it with \code{chparam}. The RTL default stays 0, because the block tests use it.
 
-The check compares, for each parameter of each hard macro, the value in \code{soc_top} with:
+The check compares, for each parameter of each hard macro, the value at each instance in \code{rtl/} with:
 \begin{itemize}
 \item each macro flow config \code{pnr/*/cpu/config*.json} and \code{pnr/*/gpu/config*.json};
 \item the PC after reset of the committed Sky130 CPU netlist. \src{tools/verif/sky130_netlist_reset.py}
@@ -9652,8 +9652,25 @@ holds the sha256 of the file. A line that no longer matches makes the check fail
 macro views must remove the line in the same change. The lines at present are the committed Sky130 netlist and
 the two ASAP7 CPU configs, which have no override.
 
-Limits: the check does not read the ASAP7 netlists, and it does not check \code{VERILOG_DEFINES}. The netlist
-simulation gives every flop one update for each clock and does not model timing.
+\textbf{The check fails closed.} If it finds an item that it cannot interpret, it stops with exit code 2.
+These items are errors:
+\begin{itemize}
+\item a positional parameter at an instance;
+\item a value that is not an integer literal, for example a \code{localparam} name or an expression;
+\item a sized literal that does not fit its width;
+\item a \code{defparam} in \code{rtl/};
+\item a use of a macro module name that is not its declaration or an instance, for example in a
+\code{`define};
+\item a macro flow config with a design name that the check does not cover.
+\end{itemize}
+
+The check applies the \code{pdk::} and \code{scl::} blocks of a config as LibreLane does. It takes the PDK and the
+library from the top-level \code{PDK} and \code{STD_CELL_LIBRARY} keys. A later key replaces an earlier one.
+
+Limits: the check does not read the ASAP7 netlists, and it does not check \code{VERILOG_DEFINES}. It does not see
+an override on the LibreLane command line. It does not expand the preprocessor, so it cannot find a module name
+that a macro builds from parts. It does not search files outside \code{rtl/}. The netlist simulation gives every
+flop one update for each clock and does not model timing.
 
 \section{\texttt{scripts/check\_cdc\_timing.tcl}}\label{tm:pd:scripts-check-cdc-timing-tcl}
 
