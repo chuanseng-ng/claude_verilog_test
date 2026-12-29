@@ -39,6 +39,7 @@ module tb_asap7_cpu_check;
   always #5 clk_i = ~clk_i;
 
   reg [31:0] rom [0:ROM_WORDS-1];
+  reg [31:0] rom_base;
   string romfile;
   string tracefile;
   integer haltcyc;
@@ -54,6 +55,7 @@ module tb_asap7_cpu_check;
       $finish;
     end
     $readmemh(romfile, rom);
+    if (!$value$plusargs("rom_base=%h", rom_base)) rom_base = 32'h0;
     if (!$value$plusargs("haltcyc=%d", haltcyc)) haltcyc = 3000;
     if (!$value$plusargs("maxcyc=%d", maxcyc)) maxcyc = haltcyc + 2000;
     trace_fd = 0;
@@ -115,7 +117,12 @@ module tb_asap7_cpu_check;
   wire        debug_pc_src_o;
   wire        debug_take_branch_jump_o;
 
-  rv32i_cpu_top dut (
+  // RTL arm only: the gate netlist has no parameter.
+  rv32i_cpu_top
+`ifdef CPU_RESET_PC
+    #(.RESET_PC(`CPU_RESET_PC))
+`endif
+  dut (
     .apb_penable_i(apb_penable_i), .apb_pready_o(apb_pready_o), .apb_psel_i(apb_psel_i),
     .apb_pslverr_o(apb_pslverr_o), .apb_pwrite_i(apb_pwrite_i),
     .axi_arready_i(axi_arready_i), .axi_arvalid_o(axi_arvalid_o),
@@ -205,7 +212,9 @@ module tb_asap7_cpu_check;
   assign axi_arready_i = !ar_busy;
   assign axi_rresp_i = 2'b00;
   assign axi_rlast_i = (beat_cnt == arlen_lat);
-  assign axi_rdata_i = rom[(araddr_lat[31:2] + {24'd0, beat_cnt}) % ROM_WORDS];
+  // The ROM is at the reset address. A fetch outside it reads JAL x0,0.
+  wire [31:0] rom_word = ((araddr_lat - rom_base) >> 2) + {24'd0, beat_cnt};
+  assign axi_rdata_i = (rom_word < ROM_WORDS) ? rom[rom_word] : 32'h0000006f;
 
   always @(posedge clk_i) begin
     if (!rst_n_i) begin

@@ -9672,6 +9672,37 @@ an override on the LibreLane command line. It does not expand the preprocessor, 
 that a macro builds from parts. It does not search files outside \code{rtl/}. The netlist simulation gives every
 flop one update for each clock and does not model timing.
 
+\section{\texttt{tools/verif/cpu\_reset\_pc.py}}\label{tm:mod:cpu-reset-pc}
+
+A proof of a CPU netlist against the RTL must build the RTL with the reset PC that the netlist has.
+The RTL default is 0. The flow of the Sky130 CPU macro sets \code{0x1000}.
+\src{tools/verif/cpu_reset_pc.py} takes the value from \code{SYNTH_PARAMETERS} of the flow config.
+It reads the config with the parser of \src{tools/verif/check_macro_params.py} (\cref{tm:mod:macro-param-check}).
+
+For the Sky130 proof it also simulates the netlist from reset and reads the PC.
+The two values must be equal. A value from the netlist alone is not enough, because a netlist with a wrong
+reset address would then pass. The one exception is the netlist that
+\src{tools/verif/macro_param_expected_mismatch.txt} pins by sha256, or its uncompressed copy.
+The proof then builds the RTL arm with the value of that netlist and prints \code{EXPECTED MISMATCH}.
+
+\src{tools/verif/gls/sky130/run_netlist_proof.sh} makes this check first. If the check fails, the script builds no
+arm. The exit code is 1 for a different reset address and 2 for a value that it cannot read.
+\src{tools/verif/gls/sky130/build_arm.sh} records the value, and \src{tools/verif/gls/sky130/run_arm.sh} then
+gives the testbench the same value as \code{+rom_base}. The ROM starts at that address and the programs run
+from it. A fetch outside the ROM reads \code{JAL x0,0}.
+
+\src{tools/verif/synth_gate/ci_smoke.sh} sets the same value on its generic-gate netlist and on the RTL arm.
+
+Limits:
+\begin{itemize}
+\item \src{tools/verif/gls/asap7/build_arm.sh} takes the value from \src{pnr/asap7/cpu/config.json}. No tool
+reads the reset PC of an ASAP7 netlist.
+\item The logical equivalence scripts in \code{pnr/commercial/signoff/lec/} elaborate the RTL with the default.
+This agrees with the netlists that the commercial synthesis scripts make, which set no parameter.
+It does not agree with a netlist of the Sky130 macro flow.
+\item The yosys benches of \src{tools/verif/gls/tb_cpu_macro_check.v} read a netlist and build no RTL arm.
+\end{itemize}
+
 \section{\texttt{scripts/check\_cdc\_timing.tcl}}\label{tm:pd:scripts-check-cdc-timing-tcl}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

@@ -15,7 +15,10 @@
 # Physical-only cells (DECAP*, FILLER*, TAPCELL; zero ports) of a post-P&R netlist must be
 # stripped first: strip_physical.sh.
 #
-# Environment: RTL_ROOT (tree with rtl/), CELLLIB, VERILATOR_BIN/VERILATOR_ROOT, TB.
+# Environment: RTL_ROOT (tree with rtl/), CELLLIB, VERILATOR_BIN/VERILATOR_ROOT, TB, RESET_PC.
+# RESET_PC (8 hex digits), if unset, comes from pnr/asap7/cpu/config.json. The reset PC of an ASAP7
+# netlist is NOT measured: a netlist with another reset address shows as a divergence only.
+# Doc: tm:mod:cpu-reset-pc
 set -euo pipefail
 ARM="$1"
 OUT="$2"
@@ -32,6 +35,10 @@ TOP="$(basename "$TB" | sed 's/\.sv$//')"
 MODELS=("$GLS/asap7_sram_1rw_256x32_model.v" "$GLS/asap7_seq_cell_models.v")
 
 mkdir -p "$OUT"
+rm -f "$OUT/reset_pc"
+if [ -z "${RESET_PC:-}" ]; then
+  RESET_PC="$(python3 "$REPO/tools/verif/cpu_reset_pc.py" --config pnr/asap7/cpu/config.json)"
+fi
 PROBE=()
 [ -n "${PROBE_FILE:-}" ] && PROBE=("-DPROBE_FILE=\"$PROBE_FILE\"")
 COMMON=(--binary --timing -Wno-fatal -Wno-lint -Wno-style -Wno-TIMESCALEMOD --build-jobs 2
@@ -60,7 +67,7 @@ case "$ARM" in
       "$R/cpu/core/rv32i_core.sv" "$R/cpu/rv32i_cpu_top.sv"
       "${MODELS[@]}" "$TB"
     )
-    "$VBIN" "${COMMON[@]}" +define+SRAM_ASAP7 +define+USE_ICG_CELL \
+    "$VBIN" "${COMMON[@]}" +define+SRAM_ASAP7 +define+USE_ICG_CELL "+define+CPU_RESET_PC=32'h$RESET_PC" \
       -I"$R/cpu/core" -I"$R/mem" -I"$R/soc" \
       --Mdir "$OUT/obj" "${SRC[@]}" 2>&1 | tee "$OUT/build.log" | tail -5
     ;;
@@ -71,4 +78,5 @@ case "$ARM" in
     ;;
   *) echo "usage: $0 rtl|gate <outdir> [netlist]" >&2; exit 2 ;;
 esac
+echo "$RESET_PC" > "$OUT/reset_pc"
 ls -la "$OUT/obj/Vtb"
