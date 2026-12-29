@@ -8341,9 +8341,18 @@ falling clock edge to the data, so a path to a rising-edge capture flop has half
 The script adds it to the PDK hold value: 0.35~ns typical and fast, 0.61~ns slow. Setup stays at the PDK value,
 which is then pessimistic.
 
-\textbf{Missing data.} The 4~KB macro of the SoC was not simulated, so it has no corrected view. Port~1 was not
-simulated at the fast corner; its fast values are those of port~0 and are a lower bound. The fast output transition
-and the fast hold delay are the typical values. The CPU macro does not use port~1.
+\textbf{4~KB macro (assumption).} The SoC uses the 4~KB macro for the fabric SRAM and the NPU weight memory. It
+was not simulated. Its netlist has the same 45-stage delay chain as the 1~KB macro, which sets the sense time, but
+twice the rows and twice the columns, so the word line, decoder and control buffers drive more load. Its tt and ss
+read delays are the 1~KB values plus 25~\%, rounded up. That bounds a doubling of each part of the 1~KB delay
+outside the delay chain (about 1.25~ns of 5~ns at tt, port~0). The ff values are the 1~KB ff values without the
+margin, because ff is the hold side. The internal clock delay in the input hold is also 25~\% larger. A timing model
+cannot show that the read is correct: the bit line is twice as long and the sense time is the same. Simulation of the
+extracted 4~KB macro is still necessary before tape-out.
+
+\textbf{Missing data.} Port~1 was not simulated at the fast corner; its fast values are those of port~0 and are a
+lower bound. The fast output transition and the fast hold delay are the typical values. The CPU macro does not use
+port~1. The SoC does.
 
 \textbf{Slow corner.} A slow-corner read plus the logic behind it does not fit in half of 25~ns on every path.
 This is a reported limit, not a sign-off pass.

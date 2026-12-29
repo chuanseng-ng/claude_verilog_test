@@ -64,10 +64,11 @@ if {$NETLIST eq ""} {
 }
 if {![file exists $NETLIST]} { cdc_fatal_setup "netlist not found: $NETLIST" }
 
-# ---- liberty: std cell, CPU macro (this corner), SRAM macro (TT only, as in config)
+# ---- liberty: std cell, CPU macro (this corner), SRAM macro (tt, ss or ff view, as in config)
 set STD_LIB "$PDK_ROOT/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__${PVT}.lib"
 set CPU_LIB [file join $REPO_PNR sky130 cpu macro rv32i_cpu_top__${CORNER}.lib]
-set SRAM_LIB [file join $REPO_PNR sky130 soc macro sky130_sram_4kbyte_1rw1r_32x1024_8_TT_1p8V_25C.lib]
+set SRAM_LIB [file join $REPO_PNR sky130 sram_timing \
+    sky130_sram_4kbyte_1rw1r_32x1024_8_[lindex [split $PVT _] 0].lib]
 foreach _l [list $STD_LIB $CPU_LIB $SRAM_LIB] {
     if {![file exists $_l]} { cdc_fatal_setup "liberty not found: $_l" }
 }

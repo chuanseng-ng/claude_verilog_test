@@ -26,14 +26,17 @@ set SCRIPT_DIR [file dirname [file normalize [info script]]]
 set PNR [env_or STA_PNR [file normalize [file join $SCRIPT_DIR ..]]]
 if {![regexp {^(nom|min|max)_(tt_025C_1v80|ss_100C_1v60|ff_n40C_1v95)$} $CORNER -> RC PVT]} { puts "ERROR: bad corner $CORNER"; exit 2 }
 
+# tt, ss or ff: the SRAM view family of the corner.
+set SRAM_CORNER [lindex [split $PVT _] 0]
+
 if {$DESIGN eq "soc_top"} {
     set SDC [env_or STA_SDC [file join $PNR sky130 soc constraints sky130_soc.sdc]]
     set MLIBS [env_or STA_MACRO_LIBS [list \
         [file join $PNR sky130 cpu macro rv32i_cpu_top__${CORNER}.lib] \
-        [file join $PNR sky130 soc macro sky130_sram_4kbyte_1rw1r_32x1024_8_TT_1p8V_25C.lib]]]
+        [file join $PNR sky130 sram_timing sky130_sram_4kbyte_1rw1r_32x1024_8_${SRAM_CORNER}.lib]]]
 } else {
     set SDC [env_or STA_SDC [file join $PNR sky130 cpu constraints sky130_cpu.sdc]]
-    set MLIBS [env_or STA_MACRO_LIBS [list [file join $PNR sky130 cpu pdk_lib_patched sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib]]]
+    set MLIBS [env_or STA_MACRO_LIBS [list [file join $PNR sky130 sram_timing sky130_sram_1kbyte_1rw1r_32x256_8_${SRAM_CORNER}.lib]]]
 }
 
 read_liberty [file join $PDK_ROOT sky130A libs.ref sky130_fd_sc_hd lib sky130_fd_sc_hd__${PVT}.lib]

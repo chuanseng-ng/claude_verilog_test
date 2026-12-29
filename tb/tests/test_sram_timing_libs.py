@@ -4,6 +4,7 @@ Doc: tm:pd:sky130-sram-timing-views
 """
 
 import importlib.util
+import json
 import os
 import re
 from pathlib import Path
@@ -70,3 +71,43 @@ def test_committed_views_match_the_pdk_source():
     if not (Path(root) / gen.PDK_LIB).is_file():
         pytest.skip("sky130 PDK not installed")
     assert gen.main(["--check", "--pdk-lib", str(Path(root) / gen.PDK_LIB)]) == 0
+
+
+@pytest.mark.parametrize("corner", list(gen.CORNERS))
+@pytest.mark.parametrize("port", [0, 1])
+def test_four_kbyte_values_are_the_one_kbyte_values_with_the_stated_margin(corner, port):
+    """The 4 KB macro is not simulated: ff is the 1 KB value, tt and ss add 25 %."""
+    small = gen.read_table(gen.TABLE, gen.MACRO, corner)[port]
+    large = gen.read_table(gen.TABLE, gen.MACRO_4K, corner)[port]
+    factor = 1.0 if corner == "ff" else 1.25
+    for (load_s, delay_s, slew_s), (load_l, delay_l, slew_l) in zip(small, large, strict=True):
+        assert (load_l, slew_l) == (load_s, slew_s)
+        assert delay_s * factor - 1e-9 <= delay_l <= delay_s * factor + 0.05
+
+
+@pytest.mark.parametrize("corner", list(gen.CORNERS))
+@pytest.mark.parametrize("port", [0, 1])
+def test_four_kbyte_committed_view_holds_the_table_values(corner, port):
+    text = gen.view_path(corner, gen.MACRO_4K).read_text()
+    data = gen.read_table(gen.TABLE, gen.MACRO_4K, corner)[port]
+    assert _values(text, f"dout{port}", "cell_rise") == [d[1] for d in data]
+    assert f"library (sky130_sram_4kbyte_1rw1r_32x1024_8_{corner}_lib)" in text
+
+
+@pytest.mark.parametrize("name", ["config.json", "config_rccal.json"])
+def test_soc_configs_select_the_corner_views(name):
+    cfg = json.loads((REPO / "pnr/sky130/soc" / name).read_text())
+    libs = cfg["MACROS"]["sky130_sram_4kbyte_1rw1r_32x1024_8"]["lib"]
+    assert sorted(libs) == ["*_ff_n40C_1v95", "*_ss_100C_1v60", "*_tt_025C_1v80"]
+    for key, paths in libs.items():
+        corner = key.split("_")[1]
+        assert paths == [f"dir::../sram_timing/{gen.view_path(corner, gen.MACRO_4K).name}"]
+
+
+@pytest.mark.parametrize(
+    "script, views", [("sta_load_sky130_soc.tcl", 2), ("check_cdc_timing_sky130.tcl", 1)]
+)
+def test_soc_sta_scripts_select_the_corner_views(script, views):
+    text = (REPO / "pnr/scripts" / script).read_text()
+    assert "TT_1p8V_25C.lib" not in text
+    assert text.count("sram_timing") == views

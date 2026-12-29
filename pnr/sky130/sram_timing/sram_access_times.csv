@@ -1,7 +1,8 @@
 # Read access times of the sky130 OpenRAM macros, clk0/clk1 falling edge (50 %) to dout (50 %), and dout transition.
 # load_pf are the three output loads of the dout tables. Read by pnr/scripts/gen_sram_timing_libs.py.
 # source: sim = SPICE of the extracted macro netlist; scaled = derived from a sim row, not simulated.
-# The 4 KB macro has no row: it was not simulated.
+# The 4 KB macro was not simulated. Its rows are assumed: tt and ss are the 1 KB delay plus 25 %,
+# rounded up to 0.05 ns; ff is the 1 KB ff delay, a lower bound. source: assumed.
 macro,corner,port,load_pf,delay_ns,slew_ns,source
 sky130_sram_1kbyte_1rw1r_32x256_8,tt,0,0.005,4.84,0.2,sim tt 1.80 V 25 C
 sky130_sram_1kbyte_1rw1r_32x256_8,tt,0,0.05,5.00,0.7,sim tt 1.80 V 25 C
@@ -21,3 +22,21 @@ sky130_sram_1kbyte_1rw1r_32x256_8,ff,0,0.85,4.86,6.8,scaled tt row by 3.0/5.0; s
 sky130_sram_1kbyte_1rw1r_32x256_8,ff,1,0.005,2.90,0.2,not simulated: port 0 ff used as a lower bound
 sky130_sram_1kbyte_1rw1r_32x256_8,ff,1,0.05,3.00,0.7,not simulated: port 0 ff used as a lower bound
 sky130_sram_1kbyte_1rw1r_32x256_8,ff,1,0.85,4.86,6.8,not simulated: port 0 ff used as a lower bound
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,0,0.005,6.05,0.2,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,0,0.05,6.25,0.7,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,0,0.85,10.15,6.8,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,1,0.005,8.25,0.2,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,1,0.05,8.50,0.7,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,tt,1,0.85,12.50,6.8,assumed: 1 KB tt sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,0,0.005,12.00,0.5,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,0,0.05,12.20,1.5,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,0,0.85,19.00,9.0,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,1,0.005,16.60,0.5,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,1,0.05,16.75,1.5,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ss,1,0.85,23.65,9.0,assumed: 1 KB ss sim x 1.25
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,0,0.005,2.90,0.2,assumed: 1 KB ff delay, not scaled (lower bound)
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,0,0.05,3.00,0.7,assumed: 1 KB ff delay, not scaled (lower bound)
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,0,0.85,4.86,6.8,assumed: 1 KB ff delay, not scaled (lower bound)
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,1,0.005,2.90,0.2,assumed: 1 KB ff delay, not scaled (lower bound)
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,1,0.05,3.00,0.7,assumed: 1 KB ff delay, not scaled (lower bound)
+sky130_sram_4kbyte_1rw1r_32x1024_8,ff,1,0.85,4.86,6.8,assumed: 1 KB ff delay, not scaled (lower bound)
