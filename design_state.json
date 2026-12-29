@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-29T17:34:16+08:00",
+  "updated_at": "2026-12-29T22:13:29+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2454,6 +2454,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "escalate",
       "reason": "CPU macro re-harden prepared (25 ns, corrected SRAM views, capture placement); local trial to post-CTS only, Colab kit dry-run; the owner launches the harden. No sign-off criterion was run.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-29T22:13:29+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "escalate",
+      "confidence": "high",
+      "failure_class": "drc_lvs",
+      "retry_strategy": "regenerate",
+      "suggested_next_step": "escalate",
+      "reason": "CPU macro 25 ns re-harden completed: KLayout DRC 0, LVS match, XOR 0, hold clean, netlist proof pass; open: 3600 Magic nwell.4 (not waived), 112 antenna nets, setup -0.67 ns at max_ss, max slew/cap. Owner decides on these and on replacing the macro views.",
       "constraint_ref": null
     }
   ],
