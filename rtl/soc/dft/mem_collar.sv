@@ -8,7 +8,8 @@
 //   HAS_P1 = 1: the BIST read element reads port 0 and port 1 at the same address.
 //   HAS_P1 = 0: the port-1 outputs are constant tie-offs. Use it when the functional design ties port 1 off.
 //   LOCAL_CMP = 1: the collar compares the read data. It takes x_rd_i, x_xm_i and x_bg_i and gives cmp_fail0_o and cmp_fail1_o.
-//   The cmp_fail*_o strobes arrive two clocks after the sample cycle.
+//   It registers the read data with mem_collar_rdreg at the edge that ends the read cycle. x_*_i belong to the next cycle.
+//   The cmp_fail*_o strobes are registered at the end of that cycle.
 //   LOCAL_CMP = 0: tie the compare inputs and ignore the compare outputs.
 // Clocks and resets: clk_i is the clock.
 // Doc: ds:mod:mem-collar
@@ -90,27 +91,36 @@ module mem_collar #(
 
     if (LOCAL_CMP) begin : g_cmp
         logic [31:0] exp_w;
-        logic        ev0_w;
-        logic        ev1_w;
-        logic        fail0_n_q;   // falling-edge capture, full cycle after the macro launched dout
-        logic        fail1_n_q;
-        logic        fail0_q;     // rising-edge retime, drives the route to the controller
+        logic [31:0] rd0_w;       // read data, one clock after the read cycle
+        logic [31:0] rd1_w;
+        logic        fail0_q;     // registered, drives the route to the controller
         logic        fail1_q;
 
-        assign exp_w = bg_pat(x_bg_i) ^ {{8{x_xm_i[3]}}, {8{x_xm_i[2]}}, {8{x_xm_i[1]}}, {8{x_xm_i[0]}}};
-        assign ev0_w = x_rd_i && (|(dout0_i ^ exp_w));
-        assign ev1_w = HAS_P1 && x_rd_i && (|(dout1_i ^ exp_w));
-
-        // No reset pin (same contract as the reset-free mbist_ctrl): x_rd_i falls within RD_LAT clocks of
-        // run = 0, so both strobe stages are flushed to 0 within two more clocks.
-        always_ff @(negedge clk_i) begin
-            fail0_n_q <= ev0_w;
-            fail1_n_q <= ev1_w;
+        // The macro does not hold dout past the rising edge that ends the read cycle: register it there.
+        mem_collar_rdreg u_mbist_rd0 (
+            .clk_i     (clk_i),
+            .bist_en_i (bist_en_i),
+            .dout_i    (dout0_i),
+            .dout_q_o  (rd0_w)
+        );
+        if (HAS_P1) begin : g_rd1
+            mem_collar_rdreg u_mbist_rd1 (
+                .clk_i     (clk_i),
+                .bist_en_i (bist_en_i),
+                .dout_i    (dout1_i),
+                .dout_q_o  (rd1_w)
+            );
+        end else begin : g_nord1
+            assign rd1_w = dout1_i;   // not compared: fail1_q is constant 0
         end
 
+        assign exp_w = bg_pat(x_bg_i) ^ {{8{x_xm_i[3]}}, {8{x_xm_i[2]}}, {8{x_xm_i[1]}}, {8{x_xm_i[0]}}};
+
+        // No reset pin (same contract as the reset-free mbist_ctrl): x_rd_i is 0 from the first edge with
+        // run = 0, so both strobes are 0 one clock later.
         always_ff @(posedge clk_i) begin
-            fail0_q <= fail0_n_q;
-            fail1_q <= fail1_n_q;
+            fail0_q <= x_rd_i && (|(rd0_w ^ exp_w));
+            fail1_q <= HAS_P1 && x_rd_i && (|(rd1_w ^ exp_w));
         end
 
         assign cmp_fail0_o = fail0_q;
@@ -126,9 +136,9 @@ module mem_collar #(
 
 endmodule : mem_collar
 
-// mem_collar_rdreg - register of one macro read port, beside the macro, on the way to the MBIST comparator.
-// dout_q_o is dout_i of the cycle before while bist_en_i was 1, else 0; mbist_ctrl counts it in RD_LAT. It ends
-// the half-cycle path of the falling-edge macro output. No reset: every read mbist_ctrl tags was captured with
+// mem_collar_rdreg - register of one macro read port, beside the macro, on the way to the MBIST comparator
+// (central in mbist_ctrl, or local in mem_collar). dout_q_o is dout_i of the cycle before while bist_en_i was 1,
+// else 0; mbist_ctrl counts it in RD_LAT. It ends the half-cycle path of the falling-edge macro output. No reset: every read mbist_ctrl tags was captured with
 // bist_en_i = 1. The AND keeps the data still outside BIST, and the unknown macro output out of a scan capture.
 // One instance per compared port, only in the arm with the macro, named u_mbist_rd<port> (placement match).
 // Doc: ds:mod:mem-collar

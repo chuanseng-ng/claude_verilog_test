@@ -6,9 +6,12 @@ Doc: cr:suite:test-check-cpu-netlist-census
 # pylint: disable=missing-function-docstring
 from __future__ import annotations
 
+import gzip
 import importlib.util
 import sys
 from pathlib import Path
+
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 _SPEC = importlib.util.spec_from_file_location(
@@ -38,7 +41,7 @@ def _run(tmp_path, text, *extra):
 
 
 def test_good_netlist_passes(tmp_path):
-    assert _run(tmp_path, _netlist(True, 5409)) == 0
+    assert _run(tmp_path, _netlist(True, 5717)) == 0
 
 
 def test_missing_fwd_b_nets_fire(tmp_path):
@@ -61,4 +64,37 @@ def test_pre_mbist_flop_count_is_now_out_of_band(tmp_path):
 
 def test_netlist_without_the_sram_observe_flops_fires(tmp_path):
     # 110 short of the default centre: the cache sram_obs flops were deleted or blackboxed.
-    assert _run(tmp_path, _netlist(True, 5299)) == 1
+    assert _run(tmp_path, _netlist(True, 5607)) == 1
+
+
+@pytest.mark.parametrize("flops, code", [(5650, 1), (5651, 0), (5801, 0), (5802, 1)])
+def test_band_edges(tmp_path, flops, code):
+    assert _run(tmp_path, _netlist(True, flops)) == code
+
+
+def test_count_of_the_old_macro_is_now_out_of_band(tmp_path):
+    assert _run(tmp_path, _netlist(True, 5409)) == 1
+
+
+def test_netlist_without_the_mbist_read_data_registers_fires(tmp_path):
+    # Ten collars with 32 read-data flops each.
+    assert _run(tmp_path, _netlist(True, 5717 - 10 * 32)) == 1
+
+
+def _committed() -> bytes:
+    with gzip.open(REPO_ROOT / "pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz", "rb") as fh:
+        return fh.read()
+
+
+def test_committed_macro_netlist_is_judged_by_its_own_band(tmp_path, capsys):
+    """Fails when new macro views are committed: then remove the pinned netlist from the tool."""
+    p = tmp_path / "committed.v"
+    p.write_bytes(_committed())
+    assert census.main([str(p)]) == 0
+    assert "committed macro netlist" in capsys.readouterr().out
+
+
+def test_another_netlist_does_not_get_the_old_band(tmp_path):
+    p = tmp_path / "changed.v"
+    p.write_bytes(_committed() + b"\n")
+    assert census.main([str(p)]) == 1

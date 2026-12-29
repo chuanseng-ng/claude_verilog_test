@@ -788,3 +788,34 @@ async def test_scan_entry_and_exit_wipe_crypto_through_soc_top(dut):
     await ClockCycles(dut.clk_i, 6)
     left = _nonzero(_crypto_residue(soc))
     assert not left, f"residue after scan exit: {left}"
+
+
+@cocotb.test()
+async def test_cpu_chain_outputs_are_blocked_outside_wiped_scan_mode(dut):
+    """scan_out_o[7:6] carry the CPU macro chains. They must be 0 in functional mode and before the
+    scan-entry wipe is applied, like the other chains, and must still pass the chain in wiped scan mode.
+    """
+    await _idle(dut)
+    soc = dut.u_soc
+
+    async def pins() -> int:
+        await Timer(2, units="ns")
+        assert int(soc.cpu_scan_out_w.value) == 0b11, "the forced chain output is not in effect"
+        return int(dut.scan_out_o.value) >> 6
+
+    dut.tb_cpu_so_force.value = 1
+    try:
+        assert await pins() == 0, "functional mode: CPU chain state is visible on scan_out_o[7:6]"
+        dut.scan_mode_i.value = 1
+        dut.scan_en_i.value = 1
+        assert await pins() == 0, "scan mode before the wipe: CPU chain state is visible"
+        await _toggle(dut.scan_clk_i, 4)  # three wipe edges and the spare
+        assert await pins() == 0b11, "wiped scan mode: the CPU chains no longer reach the pins"
+        dut.scan_en_i.value = 0
+        assert await pins() == 0b11, "capture cycles keep the chain ends visible"
+        dut.scan_mode_i.value = 0
+        assert await pins() == 0, "after scan exit: CPU chain state is visible"
+    finally:
+        dut.scan_en_i.value = 0
+        dut.scan_mode_i.value = 0
+        dut.tb_cpu_so_force.value = 0

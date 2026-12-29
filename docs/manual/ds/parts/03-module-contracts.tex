@@ -999,7 +999,8 @@ Number of parallel scan chain pairs at the SoC boundary (DFT, j41m.2).
 (~0.9 k flops outside the CPU macro), [7:6] the two CPU-macro chains. The macro has
 has two scan pairs since j41m.4 (Doc: tm:ch:dft-architecture 14.10): the top CPU_SCAN_CHAINS
 indices [SCAN_CHAINS-1:SCAN_CHAINS-2] are wired straight through to u_cpu's
-scan_in_i/scan_out_o; the macro ties its own scan_out_o 0 until Stage 2 stitches it.
+scan_in_i/scan_out_o; the macro ties its own scan_out_o 0 until Stage 2 stitches it. soc_top ANDs the two
+CPU chain outputs with crypto_wipe_done, so they are 0 outside scan mode and before the scan-entry wipe.
 \end{textblock}
 
 \subsection*{Before: parameter bit MBIST\_CPU = 1'b1}
@@ -2202,7 +2203,8 @@ Algorithms (alg): 0 MARCH_CM, 1 RETENTION, 2 MARCH_CM_RET, 3 CKBD, 4 LANE, 5 FUL
 done at once with cfg_err. Backgrounds (bg_sel): 0..5, 6/7 reserved -> cfg_err.
 
 Read latency (RD_LAT, default 2) is the Sky130 macro contract: the op registers load at edge Pk, the
-macro captures at P(k+1), executes at the following negedge, and the data is sampled at P(k+2).
+macro captures at P(k+1), executes at the following negedge, and the data is sampled at P(k+2). The data is
+not held after P(k+2). Both instances register it at that edge (mem_collar_rdreg) and use RD_LAT = 3.
 
 No runtime-indexed array reads: the microcode is a constant-label case function, every per-memory
 select is a one-hot AND-OR over a constant-bound loop, the op slot select is a ternary tree.
@@ -2210,12 +2212,11 @@ select is a one-hot AND-OR over a constant-bound loop, the op slot select is a t
 Local compare (LOCAL_CMP = 1, bead claude_verilog_test-c54a, section 16.7): the comparators live in the
 mem_collars (next to the macros). This module then broadcasts the expected-data tag (x_rd_o, x_xm_o, x_bg_o;
 flop outputs) and receives one registered mismatch strobe per memory and read port (cmp_fail0_i / cmp_fail1_i)
-instead of dout0_i / dout1_i. The Sky130 macro launches its read data on the falling edge, so the collar
-captures the compare on the next falling edge (a full cycle after the launch) and retimes it to the rising
-edge: the strobe is two clocks later than the combinational compare. The tag broadcast is launched on the same
-falling edge (x_*_o are falling-edge copies of the sample-stage tag), so the drain is two cycles longer and the
-read tags have two more stages (addr, slot): the first-fail record (addr, elem, slot, bg, port) and the sticky
-fail flags are identical to LOCAL_CMP = 0. The one thing not available is the XOR mask of
+instead of dout0_i / dout1_i. The collar registers the read data at the edge that ends the read cycle,
+compares it in the next cycle and registers the strobe. The tag broadcast is the tag of the compare stage
+(RD_LAT-1). The read tags have one more stage than with LOCAL_CMP = 0 (addr, slot), so the drain is one cycle
+longer: the first-fail record (addr, elem, slot, bg, port) and the sticky fail flags are identical to
+LOCAL_CMP = 0. No flop of this path uses the falling edge. The one thing not available is the XOR mask of
 the failing word (status_o[68:37]): the data never reaches this module, the field reads 0.
 
 Lint target: verilator -Wall -Wno-IMPORTSTAR 0 errors 0 warnings.
@@ -2226,22 +2227,16 @@ Lint target: verilator -Wall -Wno-IMPORTSTAR 0 errors 0 warnings.
 \subsection{Abort and restart}\label{ds:mod:mbist-ctrl-abort}
 
 \code{run\_i} = 0 aborts a run and clears the status. A read can be on its way to the compare at that time.
-The two builds of the controller handle the read tag of such a read in different ways.
-
-\begin{itemize}
-\item \textbf{\code{LOCAL\_CMP} = 0 (SoC fabric).} \code{run\_i} = 0 also empties the read tags. There is no
-minimum time: one \code{clk\_i} cycle is enough. A restarted run compares only its own reads.
-\item \textbf{\code{LOCAL\_CMP} = 1 (CPU hard macro).} The read tags are not emptied. They shift out in the next
-cycles. Hold \code{run} = 0 for at least 5 \code{cpu\_clk} cycles before a restart. With a shorter time the
-restarted run can report a failure that the memory does not have.
-\end{itemize}
+\code{run\_i} = 0 also empties the read tags, in both builds. With \code{LOCAL\_CMP} = 1 the controller also
+gates each collar strobe with the tag of the record stage. There is no minimum time: one \code{clk\_i} cycle
+is enough. A restarted run compares only its own reads.
 
 In the CPU macro, \code{run} is \code{mbist\_run\_i} AND \code{rst\_n\_i}. A low pulse on \code{rst\_n\_i} during
-a run has the same limit.
+a run is therefore an abort and a restart.
 
-For the CPU macro, the tester writes \code{run} = 0 and later \code{run} = 1. It must give at least 5
-\code{cpu\_clk} cycles between these two writes. \code{cpu\_clk} must run during these cycles. The TAP path
-can make a shorter pulse when TCK is much faster than \code{cpu\_clk}, or when \code{cpu\_clk} is stopped.
+\textbf{The CPU macro views that predate this rule.} Those views keep the old controller. With them the tester
+must hold \code{run} = 0 for at least 5 \code{cpu\_clk} cycles before a restart. Their MBIST also reads the
+data one high phase late (\cref{ds:mod:mem-collar}).
 
 \section{\texttt{soc/dft/mbist\_status\_sync.sv}}\label{ds:mod:mbist-status-sync}
 
@@ -2336,15 +2331,13 @@ memory; it broadcasts a compact expected-data tag instead (x_rd_i, x_xm_i, x_bg_
 collars) and gets back ONE registered mismatch strobe per read port (cmp_fail0_o / cmp_fail1_o). The expected
 word is rebuilt locally, exactly as mbist_ctrl builds it: bg_pat(x_bg_i) ^ expand4(x_xm_i).
 
-Timing (the Sky130 macro launches dout0/dout1 on the FALLING edge, the cache samples them half a cycle later):
-  * dout -> XOR2 per bit -> reduce -> flop on the FALLING edge of clk_i. The flop captures one FULL cycle
-    after the macro launched the data, not the half cycle the cache's own capture gets. The load on dout is
-    still one XOR2 input per bit, no flop on dout.
-  * The expected-data tag is launched by the controller on the same falling edge (it holds the tag of the
-    read whose data the macro launched on that edge), so both operands of the XOR have the same full cycle.
-  * falling-edge flop -> rising-edge flop (no logic, adjacent, half a cycle) -> the route to the controller,
-    which is a full-cycle flop-to-flop path. cmp_fail*_o is therefore two clocks after the sample cycle;
-    mbist_ctrl (LOCAL_CMP = 1) accounts for that.
+Timing (the Sky130 macro launches dout0/dout1 on the FALLING edge and does not hold them after the next
+rising edge; a read 1 is lost there when the next cycle reads or writes):
+  * dout -> AND (bist_en_i) -> mem_collar_rdreg, on the rising edge that ends the read cycle. The functional
+    path samples on the same edge. The load on dout is one gate input per bit, and no gate is added in series.
+  * register -> XOR2 per bit with the expected word -> reduce -> flop, one full rising-edge cycle. The tag
+    comes from controller flops of the same cycle.
+  * cmp_fail*_o drives the route to the controller from that flop.
 With LOCAL_CMP = 0 (SoC fabric instances) the compare ports are unused: tie the inputs, ignore the outputs.
 
 Specification: Doc: tm:ch:dft-architecture:164-controller-and-collar-interfaces.
@@ -2356,7 +2349,8 @@ Lint target: verilator -Wall -Wno-IMPORTSTAR 0 errors 0 warnings.
 \subsection{Read-data register (\code{mem\_collar\_rdreg})}\label{ds:mod:mem-collar-rdreg}
 
 The source file also holds \code{mem\_collar\_rdreg}. A memory wrapper uses it when the MBIST controller
-compares the read data centrally (\code{LOCAL\_CMP} = 0). The collar in a hard macro does not use it.
+compares the read data centrally (\code{LOCAL\_CMP} = 0). A collar with \code{LOCAL\_CMP} = 1 instantiates it
+itself, one for each compared read port.
 
 \begin{itemize}
 \item \code{dout\_q\_o} holds the value that \code{dout\_i} had one cycle before, if \code{bist\_en\_i} was 1

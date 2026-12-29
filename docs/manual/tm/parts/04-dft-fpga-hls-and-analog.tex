@@ -2648,7 +2648,8 @@ TAP-serial ? TAP : pin). \textbf{Not} the raw \code{scan_en_i} port \\
 \texttt{scan\_\allowbreak{}in\_\allowbreak{}i[SCAN\_\allowbreak{}CHAINS-\allowbreak{}1\ -\allowbreak{}:\allowbreak{}\ 2]},
 i.e. indices 7:6 \\
 \code{scan_out_o} & out & 2 & tied 0 & top \code{scan_out_o[7:6]};
-fabric bits \code{[5:0]} stay the old placeholder tie \\
+fabric bits \code{[5:0]} stay the old placeholder tie. \code{soc_top} ANDs
+\code{[7:6]} with \code{crypto_wipe_done} \\
 \end{longtable}
 }
 
@@ -5937,6 +5938,11 @@ Suites on this RTL: \code{mbist_cpu_macro} 8/8, \code{mbist_ctrl} 5
 configs, \code{mbist_tap} 24/24, \code{mbist_soc_slice} 3/3, both
 \code{mbist_fi_equiv} 1/1.
 
+\textbf{Update 2026-12-29: registered read data}: each collar registers \code{dout} on the rising edge that
+ends the read cycle (\cref{ds:mod:mem-collar}). The macro has no falling-edge flop, so no lock-up cell and no
+second capture procedure is necessary for it. The flop count is in
+\cref{tm:flow:synth-undef-gate:netlist-census-tripwire-toolsverifcheck-cpu-netlist-censuspy}.
+
 \subsection{Parallel evaluation of Siemens Tessent MemoryBIST
 (pointer)}\label{tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer}\origsec{16.13}
 
@@ -7974,11 +7980,10 @@ gives a longer pipeline and a longer window.
 \begin{itemize}
 \item \textbf{SoC fabric.} Each tag stage loads 0 while \code{run\_i} = 0. There is no minimum time at
 \code{run} = 0.
-\item \textbf{CPU macro.} Its controller keeps its logic, because the macro is hardened. Hold \code{run} = 0
-for at least 5 \code{cpu\_clk} cycles before a restart (\cref{ds:mod:mbist-ctrl-abort}).
+\item \textbf{CPU macro.} Its controller empties its tags in the same way and gates each collar strobe
+(\cref{ds:mod:mbist-ctrl-abort}). The committed macro views are older and keep the minimum time.
 \item \textbf{Tests.} \code{test_abort_and_restart_at_every_cycle} aborts a run at every cycle and restarts it.
-\code{test_local_compare_needs_the_documented_low_time} holds the CPU limit: it needs a false failure for each
-shorter time.
+The test runs \code{run_i} low for 1 to 6 cycles, with both compare builds.
 \end{itemize}
 
 \section{Read-data bypass on the SoC-fabric SRAMs}\label{tm:ch:dft-architecture:1826-fabric-read-bypass}

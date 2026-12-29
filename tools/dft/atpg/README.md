@@ -103,6 +103,8 @@ A fault is detected if one of them detects it. The second procedure:
 
 A falling-edge flop at chain position p holds the loaded bit of position p+1 at this capture. The falling-edge flops
 must be at the chain heads; the tool stops with an error if they are not. Only they are observed.
+A CPU macro built from the present RTL has no falling-edge flop. The second procedure applies to older macro views only,
+and the tool stops with an error on a netlist without such a flop.
 Limits: the tester must hold the clock high; the simulation has zero delay; a long clock-high phase of the SRAM
 macros is not checked.
 

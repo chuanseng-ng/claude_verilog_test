@@ -107,6 +107,12 @@ jobs:
       - name: Strict elaboration gate (pyslang)
         run: python tools/verif/check_elab_strict.py
 
+      # BLOCKING: a black-boxed hard macro ignores the parameters at its instance. Compare them with each macro
+      # flow config and with the reset PC of the committed Sky130 CPU netlist. Stdlib only.
+      # tb/tests/test_check_macro_params.py repeats it under pytest. See Doc: tm:mod:macro-param-check.
+      - name: Hard macro parameter gate
+        run: python3 tools/verif/check_macro_params.py
+
       # BLOCKING: text that scripts and tests match literally (comment text, line numbers) must still be
       # in the source. Stdlib only. The waiver-anchor check runs in its own step above, so skip it here.
       - name: Pinned-text gate (literal anchors still match their sources)

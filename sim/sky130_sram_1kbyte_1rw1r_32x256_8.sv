@@ -30,6 +30,7 @@
 // This file is SIMULATION ONLY. Do not use for synthesis.
 
 /* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off MULTIDRIVEN */   // dout is written on both clock edges
 module sky130_sram_1kbyte_1rw1r_32x256_8 (
     // Port 0: RW
     input         clk0,
@@ -65,7 +66,10 @@ module sky130_sram_1kbyte_1rw1r_32x256_8 (
     reg [7:0]  addr0_r;
     reg [31:0] din0_r;
 
+    // As the PDK model: read data is not held past the next rising edge. It is inverted there, not set to X,
+    // so that a late sampler compares wrong instead of passing on an unknown.
     always @(posedge clk0) begin
+        if (!csb0_r && web0_r) dout0 <= ~dout0;
         csb0_r   <= csb0;
         web0_r   <= web0;
         wmask0_r <= wmask0;
@@ -97,7 +101,9 @@ module sky130_sram_1kbyte_1rw1r_32x256_8 (
     reg        csb1_r;
     reg [7:0]  addr1_r;
 
+    // Same for port 1.
     always @(posedge clk1) begin
+        if (!csb1_r) dout1 <= ~dout1;
         csb1_r  <= csb1;
         addr1_r <= addr1;
     end
@@ -109,3 +115,4 @@ module sky130_sram_1kbyte_1rw1r_32x256_8 (
 
 endmodule
 /* verilator lint_on UNUSEDSIGNAL */
+/* verilator lint_on MULTIDRIVEN */
