@@ -67,7 +67,7 @@ The registers of each block: `Doc: ds:mm:memory-map`.
 | :---- | :---- | :--- | :----- |
 | 0 Specifications and reference models | ✅ Done | 2026-01-18 | CPU, GPU and memory models in Python |
 | 1 Single-cycle RV32I CPU | ✅ Done | 2026-02-13 | Archived in `micro_p/` |
-| 2 Pipelined CPU with interrupts | ✅ Done | 2026-03-08 | 75 MHz on Sky130 at the typical corner |
+| 2 Pipelined CPU with interrupts | ✅ Done | 2026-03-08 | 40 MHz target on Sky130, not signed off (the earlier 75 MHz used a wrong SRAM delay, corrected 2026-12-29) |
 | 3 L1 caches | ✅ Done | 2026-05-21 | I-cache and D-cache, 4 KB each |
 | 4 GPU-lite engine | ✅ Done | 2026-05-27 | All GPU tests pass |
 | 5 SoC integration | ✅ Done | 2026-06-24 | Firmware boots on the full SoC in simulation |

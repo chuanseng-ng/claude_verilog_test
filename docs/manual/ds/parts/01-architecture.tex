@@ -5379,6 +5379,10 @@ due to PDK limitations). Phase 3 adds SRAM access paths which are not
 faster than the Phase 2 critical paths. 75 MHz is the realistic and
 achievable target for this PDK.
 
+\textbf{Correction (2026-12-29).} The 75~MHz figure was timed with an SRAM read delay from an analytical model that
+is many times too short, and does not hold. The Sky130 CPU macro target is now 25~ns (40~MHz), and slow-corner read
+timing is a reported limit. See \cref{tm:pd:sky130-sram-timing-views}.
+
 \subsubsection{OQ-6: Blocking vs Non-Blocking Cache}\label{ds:ch:phase3-architecture:oq-6-blocking-vs-non-blocking-cache}
 
 \textbf{Decision (2026-03-08)}: \ok{} \textbf{Blocking (stall pipeline

@@ -1191,19 +1191,19 @@ ds:ch:design-expectation:gpu	docs/manual/ds/parts/01-architecture.tex	68	GPU
 ds:ch:design-expectation:soc	docs/manual/ds/parts/01-architecture.tex	104	SoC
 ds:ch:dft-requirements	docs/manual/ds/parts/02-constraints-and-power-intent.tex	808	DFT requirements
 ds:ch:functional-coverage	docs/manual/ds/parts/04-verification-plan.tex	1631	Functional coverage
-ds:ch:gpu-lite-simt-engine	docs/manual/ds/parts/01-architecture.tex	5472	GPU-lite SIMT engine
-ds:ch:gpu-model	docs/manual/ds/parts/01-architecture.tex	6403	GPU Execution Model
-ds:ch:gpu-model:ai-vs-human-scope	docs/manual/ds/parts/01-architecture.tex	6513	AI vs Human scope
-ds:ch:gpu-model:design-goals	docs/manual/ds/parts/01-architecture.tex	6407	Design goals
-ds:ch:gpu-model:divergence-handling	docs/manual/ds/parts/01-architecture.tex	6477	Divergence handling
-ds:ch:gpu-model:execution-model-simple-but-real	docs/manual/ds/parts/01-architecture.tex	6435	Execution model (Simple but real)
-ds:ch:gpu-model:gpu-verification-python	docs/manual/ds/parts/01-architecture.tex	6531	GPU verification (Python)
-ds:ch:gpu-model:memory-model	docs/manual/ds/parts/01-architecture.tex	6501	Memory model
-ds:ch:gpu-model:pipeline-gpu-core	docs/manual/ds/parts/01-architecture.tex	6461	Pipeline (GPU core)
-ds:ch:interface-definitions	docs/manual/ds/parts/01-architecture.tex	13706	Interface definitions
-ds:ch:locked-architecture-decisions	docs/manual/ds/parts/01-architecture.tex	14976	Locked architecture decisions
-ds:ch:memory-map	docs/manual/ds/parts/01-architecture.tex	11957	Memory map
-ds:ch:mixed-signal-pll	docs/manual/ds/parts/01-architecture.tex	11390	Mixed-signal PLL
+ds:ch:gpu-lite-simt-engine	docs/manual/ds/parts/01-architecture.tex	5476	GPU-lite SIMT engine
+ds:ch:gpu-model	docs/manual/ds/parts/01-architecture.tex	6407	GPU Execution Model
+ds:ch:gpu-model:ai-vs-human-scope	docs/manual/ds/parts/01-architecture.tex	6517	AI vs Human scope
+ds:ch:gpu-model:design-goals	docs/manual/ds/parts/01-architecture.tex	6411	Design goals
+ds:ch:gpu-model:divergence-handling	docs/manual/ds/parts/01-architecture.tex	6481	Divergence handling
+ds:ch:gpu-model:execution-model-simple-but-real	docs/manual/ds/parts/01-architecture.tex	6439	Execution model (Simple but real)
+ds:ch:gpu-model:gpu-verification-python	docs/manual/ds/parts/01-architecture.tex	6535	GPU verification (Python)
+ds:ch:gpu-model:memory-model	docs/manual/ds/parts/01-architecture.tex	6505	Memory model
+ds:ch:gpu-model:pipeline-gpu-core	docs/manual/ds/parts/01-architecture.tex	6465	Pipeline (GPU core)
+ds:ch:interface-definitions	docs/manual/ds/parts/01-architecture.tex	13710	Interface definitions
+ds:ch:locked-architecture-decisions	docs/manual/ds/parts/01-architecture.tex	14980	Locked architecture decisions
+ds:ch:memory-map	docs/manual/ds/parts/01-architecture.tex	11961	Memory map
+ds:ch:mixed-signal-pll	docs/manual/ds/parts/01-architecture.tex	11394	Mixed-signal PLL
 ds:ch:mod-boot	docs/manual/ds/parts/chapters/boot.tex	2	Boot ROM and start of the chip
 ds:ch:mod-boot:board	docs/manual/ds/parts/chapters/boot.tex	63	Rules for the board
 ds:ch:mod-boot:definitions	docs/manual/ds/parts/chapters/boot.tex	7	Definitions
@@ -1255,7 +1255,7 @@ ds:ch:mod-power-management:scope	docs/manual/ds/parts/chapters/power.tex	5	Scope
 ds:ch:mod-power-management:soc	docs/manual/ds/parts/chapters/power.tex	247	SoC power integration
 ds:ch:mod-power-management:software	docs/manual/ds/parts/chapters/power.tex	420	Software rules
 ds:ch:mod-soc-fabric	docs/manual/ds/parts/03-module-contracts.tex	556	SoC fabric
-ds:ch:phase-6-ip-expansion	docs/manual/ds/parts/01-architecture.tex	9164	Phase 6 IP expansion
+ds:ch:phase-6-ip-expansion	docs/manual/ds/parts/01-architecture.tex	9168	Phase 6 IP expansion
 ds:ch:phase0-architecture	docs/manual/ds/parts/01-architecture.tex	139	Phase 0 Architecture Specification
 ds:ch:phase0-architecture:ai-may-assist-with	docs/manual/ds/parts/01-architecture.tex	549	AI MAY assist with
 ds:ch:phase0-architecture:ai-shall-not-decide	docs/manual/ds/parts/01-architecture.tex	565	AI SHALL NOT decide
@@ -1435,8 +1435,8 @@ ds:ch:phase3-architecture:11-implementation-roadmap	docs/manual/ds/parts/01-arch
 ds:ch:phase3-architecture:11-what-changes-from-phase-2	docs/manual/ds/parts/01-architecture.tex	3876	What Changes from Phase 2
 ds:ch:phase3-architecture:12-open-questions-human-approval-required	docs/manual/ds/parts/01-architecture.tex	5329	Open Questions --- Human Approval Required
 ds:ch:phase3-architecture:12-what-does-not-change-from-phase-2	docs/manual/ds/parts/01-architecture.tex	3918	What Does NOT Change from Phase 2
-ds:ch:phase3-architecture:13-appendix-fencei-instruction-encoding	docs/manual/ds/parts/01-architecture.tex	5395	Appendix: FENCE.I Instruction Encoding
-ds:ch:phase3-architecture:14-references	docs/manual/ds/parts/01-architecture.tex	5429	References
+ds:ch:phase3-architecture:13-appendix-fencei-instruction-encoding	docs/manual/ds/parts/01-architecture.tex	5399	Appendix: FENCE.I Instruction Encoding
+ds:ch:phase3-architecture:14-references	docs/manual/ds/parts/01-architecture.tex	5433	References
 ds:ch:phase3-architecture:2-cache-architecture	docs/manual/ds/parts/01-architecture.tex	3948	Cache Architecture
 ds:ch:phase3-architecture:21-cache-parameters	docs/manual/ds/parts/01-architecture.tex	3950	Cache Parameters
 ds:ch:phase3-architecture:22-address-breakdown	docs/manual/ds/parts/01-architecture.tex	3992	Address Breakdown
@@ -1482,7 +1482,7 @@ ds:ch:phase3-architecture:oq-2-cache-line-size	docs/manual/ds/parts/01-architect
 ds:ch:phase3-architecture:oq-3-write-policy	docs/manual/ds/parts/01-architecture.tex	5352	OQ-3: Write Policy
 ds:ch:phase3-architecture:oq-4-axi-burst-support	docs/manual/ds/parts/01-architecture.tex	5362	OQ-4: AXI Burst Support
 ds:ch:phase3-architecture:oq-5-target-frequency	docs/manual/ds/parts/01-architecture.tex	5373	OQ-5: Target Frequency
-ds:ch:phase3-architecture:oq-6-blocking-vs-non-blocking-cache	docs/manual/ds/parts/01-architecture.tex	5382	OQ-6: Blocking vs Non-Blocking Cache
+ds:ch:phase3-architecture:oq-6-blocking-vs-non-blocking-cache	docs/manual/ds/parts/01-architecture.tex	5386	OQ-6: Blocking vs Non-Blocking Cache
 ds:ch:phase3-architecture:sub-task-1-write-rv32i-cache-pkgsv	docs/manual/ds/parts/01-architecture.tex	5175	\texorpdfstring{Sub-task 1: Write rv32i\_\allowbreak{}cache\_\allowbreak{}pkg.sv}{Sub-task 1: Write rv32i\_cache\_pkg.sv}
 ds:ch:phase3-architecture:sub-task-10-update-rv32i-hazard-unitsv-depends-none	docs/manual/ds/parts/01-architecture.tex	5269	\texorpdfstring{Sub-task 10: Update rv32i\_\allowbreak{}hazard\_\allowbreak{}unit.sv {[}depends: none{]}}{Sub-task 10: Update rv32i\_hazard\_unit.sv {[}depends: none{]}}
 ds:ch:phase3-architecture:sub-task-11-update-rv32i-coresv-depends-3-4-5-8-9-10	docs/manual/ds/parts/01-architecture.tex	5279	\texorpdfstring{Sub-task 11: Update rv32i\_\allowbreak{}core.sv {[}depends: 3, 4, 5, 8, 9, 10{]}}{Sub-task 11: Update rv32i\_core.sv {[}depends: 3, 4, 5, 8, 9, 10{]}}
@@ -1499,180 +1499,180 @@ ds:ch:phase3-architecture:sub-task-6-update-rv32i-decodesv-fencei-depends-none	d
 ds:ch:phase3-architecture:sub-task-7-update-rv32i-pipeline-pkgsv-depends-6	docs/manual/ds/parts/01-architecture.tex	5241	\texorpdfstring{Sub-task 7: Update rv32i\_\allowbreak{}pipeline\_\allowbreak{}pkg.sv {[}depends: 6{]}}{Sub-task 7: Update rv32i\_pipeline\_pkg.sv {[}depends: 6{]}}
 ds:ch:phase3-architecture:sub-task-8-update-rv32i-pipeline-ifsv-depends-3	docs/manual/ds/parts/01-architecture.tex	5249	\texorpdfstring{Sub-task 8: Update rv32i\_\allowbreak{}pipeline\_\allowbreak{}if.sv {[}depends: 3{]}}{Sub-task 8: Update rv32i\_pipeline\_if.sv {[}depends: 3{]}}
 ds:ch:phase3-architecture:sub-task-9-update-rv32i-pipeline-memsv-depends-4-6-7	docs/manual/ds/parts/01-architecture.tex	5259	\texorpdfstring{Sub-task 9: Update rv32i\_\allowbreak{}pipeline\_\allowbreak{}mem.sv {[}depends: 4, 6, 7{]}}{Sub-task 9: Update rv32i\_pipeline\_mem.sv {[}depends: 4, 6, 7{]}}
-ds:ch:phase3-closure-phase4-plan	docs/manual/ds/parts/01-architecture.tex	6555	Phase 3 Closure + Phase 4 (GPU-Lite SIMT) Implementation Plan
-ds:ch:phase3-closure-phase4-plan:1-context	docs/manual/ds/parts/01-architecture.tex	6568	Context
-ds:ch:phase3-closure-phase4-plan:10-risks-and-mitigations	docs/manual/ds/parts/01-architecture.tex	7430	Risks and mitigations
-ds:ch:phase3-closure-phase4-plan:11-out-of-scope-explicitly-deferred-to-phase-5	docs/manual/ds/parts/01-architecture.tex	7481	Out of scope (explicitly deferred to Phase 5)
-ds:ch:phase3-closure-phase4-plan:12-how-future-sessions-should-use-this-plan	docs/manual/ds/parts/01-architecture.tex	7504	How future sessions should use this plan
-ds:ch:phase3-closure-phase4-plan:2-current-state-verified-during-planning-2026-05-20	docs/manual/ds/parts/01-architecture.tex	6645	Current State (verified during planning, 2026-05-20)
-ds:ch:phase3-closure-phase4-plan:3-plan-step-0-persist-this-plan-as-the-golden-spec	docs/manual/ds/parts/01-architecture.tex	6749	Plan --- Step 0: Persist this plan as the golden spec
-ds:ch:phase3-closure-phase4-plan:4-plan-phase-3-closure-must-complete-before-any-phase-4-rtl	docs/manual/ds/parts/01-architecture.tex	6783	Plan --- Phase 3 Closure (must complete before any Phase 4 RTL)
-ds:ch:phase3-closure-phase4-plan:41-re-run-phase-2-regression-with-caches-enabled	docs/manual/ds/parts/01-architecture.tex	6785	Re-run Phase 2 regression with caches enabled
-ds:ch:phase3-closure-phase4-plan:42-50000-instruction-random-regression-with-caches	docs/manual/ds/parts/01-architecture.tex	6808	50,000-instruction random regression with caches
-ds:ch:phase3-closure-phase4-plan:43-phase-3-sign-off-documentation	docs/manual/ds/parts/01-architecture.tex	6829	Phase 3 sign-off documentation
-ds:ch:phase3-closure-phase4-plan:44-phase-3-exit-gate	docs/manual/ds/parts/01-architecture.tex	6852	Phase 3 exit gate
-ds:ch:phase3-closure-phase4-plan:5-plan-phase-4-rtl-implementation	docs/manual/ds/parts/01-architecture.tex	6860	Plan --- Phase 4 RTL Implementation
-ds:ch:phase3-closure-phase4-plan:51-branch-scaffolding	docs/manual/ds/parts/01-architecture.tex	6862	Branch + scaffolding
-ds:ch:phase3-closure-phase4-plan:52-rtl-module-list-full-claudemd-scope-9-modules	docs/manual/ds/parts/01-architecture.tex	6878	RTL module list (full CLAUDE.md scope, 9 modules)
-ds:ch:phase3-closure-phase4-plan:53-isa-implementation-order	docs/manual/ds/parts/01-architecture.tex	6932	ISA implementation order
-ds:ch:phase3-closure-phase4-plan:54-control-interface-axi4-lite-slave-register-map	docs/manual/ds/parts/01-architecture.tex	6961	Control interface (AXI4-Lite slave) --- register map
-ds:ch:phase3-closure-phase4-plan:55-memory-interface-axi4-master	docs/manual/ds/parts/01-architecture.tex	7016	Memory interface (AXI4 master)
-ds:ch:phase3-closure-phase4-plan:56-coalescing-heuristic-phase-4-simple-form	docs/manual/ds/parts/01-architecture.tex	7031	Coalescing heuristic (Phase 4 simple form)
-ds:ch:phase3-closure-phase4-plan:57-shared-memory	docs/manual/ds/parts/01-architecture.tex	7047	Shared memory
-ds:ch:phase3-closure-phase4-plan:58-divergence-stack	docs/manual/ds/parts/01-architecture.tex	7063	Divergence stack
-ds:ch:phase3-closure-phase4-plan:59-coding-standards	docs/manual/ds/parts/01-architecture.tex	7074	Coding standards
-ds:ch:phase3-closure-phase4-plan:6-plan-phase-4-verification	docs/manual/ds/parts/01-architecture.tex	7092	Plan --- Phase 4 Verification
-ds:ch:phase3-closure-phase4-plan:61-reference-model-already-done	docs/manual/ds/parts/01-architecture.tex	7094	Reference model --- already done
-ds:ch:phase3-closure-phase4-plan:62-cocotb-unit-tests-tbcocotbgpu	docs/manual/ds/parts/01-architecture.tex	7102	\texorpdfstring{Cocotb unit tests (\src{tb/cocotb/gpu/})}{Cocotb unit tests ()}
-ds:ch:phase3-closure-phase4-plan:63-kernel-level-tests-tbcocotbgpukernels	docs/manual/ds/parts/01-architecture.tex	7133	\texorpdfstring{Kernel-level tests (\src{tb/cocotb/gpu/kernels/})}{Kernel-level tests ()}
-ds:ch:phase3-closure-phase4-plan:64-soc-precursor-integration-test	docs/manual/ds/parts/01-architecture.tex	7160	SoC-precursor integration test
-ds:ch:phase3-closure-phase4-plan:65-random-kernel-regression	docs/manual/ds/parts/01-architecture.tex	7169	Random kernel regression
-ds:ch:phase3-closure-phase4-plan:66-phase-3-regression-must-still-pass	docs/manual/ds/parts/01-architecture.tex	7183	Phase 3 regression must still pass
-ds:ch:phase3-closure-phase4-plan:7-plan-phase-4-asap7-gpu-block-pd-sign-off	docs/manual/ds/parts/01-architecture.tex	7191	Plan --- Phase 4 ASAP7 GPU-block PD Sign-off
-ds:ch:phase3-closure-phase4-plan:71-clone-phase-23-pd-config	docs/manual/ds/parts/01-architecture.tex	7193	Clone Phase 2+3 PD config
-ds:ch:phase3-closure-phase4-plan:72-sdc-starting-point	docs/manual/ds/parts/01-architecture.tex	7206	SDC starting point
-ds:ch:phase3-closure-phase4-plan:73-target-frequency	docs/manual/ds/parts/01-architecture.tex	7223	Target frequency
-ds:ch:phase3-closure-phase4-plan:74-sign-off-gates	docs/manual/ds/parts/01-architecture.tex	7231	Sign-off gates
-ds:ch:phase3-closure-phase4-plan:75-memory-bookkeeping	docs/manual/ds/parts/01-architecture.tex	7249	Memory bookkeeping
-ds:ch:phase3-closure-phase4-plan:8-critical-files	docs/manual/ds/parts/01-architecture.tex	7264	Critical Files
-ds:ch:phase3-closure-phase4-plan:9-verification-end-to-end	docs/manual/ds/parts/01-architecture.tex	7392	Verification end-to-end
-ds:ch:phase3-closure-phase4-plan:phase-3-rtl-all-present	docs/manual/ds/parts/01-architecture.tex	6647	Phase 3 RTL --- all present
-ds:ch:phase3-closure-phase4-plan:phase-3-verification-artefacts-present-but-not-formally-re-gated	docs/manual/ds/parts/01-architecture.tex	6670	Phase 3 verification artefacts --- present but not formally re-gated
-ds:ch:phase3-closure-phase4-plan:phase-3-verification-gates-open	docs/manual/ds/parts/01-architecture.tex	6685	Phase 3 verification gates --- open
-ds:ch:phase3-closure-phase4-plan:phase-4-spec-frozen-reference-model-done-rtl-absent	docs/manual/ds/parts/01-architecture.tex	6704	Phase 4 --- spec frozen, reference model done, RTL absent
-ds:ch:phase3-closure-phase4-plan:to-create	docs/manual/ds/parts/01-architecture.tex	7266	To create
-ds:ch:phase3-closure-phase4-plan:to-modify	docs/manual/ds/parts/01-architecture.tex	7318	To modify
-ds:ch:phase3-closure-phase4-plan:to-reuse-do-not-modify	docs/manual/ds/parts/01-architecture.tex	7358	To reuse (do not modify)
-ds:ch:phase3-closure-phase4-plan:tooling-patterns-to-reuse	docs/manual/ds/parts/01-architecture.tex	6723	Tooling patterns to reuse
-ds:ch:phase4-5-architecture	docs/manual/ds/parts/01-architecture.tex	15072	Phase 4: GPU-Lite SIMT Engine (frozen)
-ds:ch:phase4-5-architecture:phase-5-soc-integration-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	15101	\texorpdfstring{Phase 5: SoC Integration (\ok{} COMPLETE 2026-06-24)}{Phase 5: SoC Integration ( COMPLETE 2026-06-24)}
-ds:ch:phase4-gpu-architecture	docs/manual/ds/parts/01-architecture.tex	5482	Phase 4 GPU Architecture Specification
-ds:ch:phase4-gpu-architecture:address-generation	docs/manual/ds/parts/01-architecture.tex	5928	Address generation
-ds:ch:phase4-gpu-architecture:ai-may-assist-with	docs/manual/ds/parts/01-architecture.tex	6144	AI MAY assist with
-ds:ch:phase4-gpu-architecture:ai-must-not-decide	docs/manual/ds/parts/01-architecture.tex	6162	AI MUST NOT decide
-ds:ch:phase4-gpu-architecture:aihuman-responsibility-boundaries	docs/manual/ds/parts/01-architecture.tex	6142	AI/Human Responsibility Boundaries
-ds:ch:phase4-gpu-architecture:arithmetic-and-logic-instructions	docs/manual/ds/parts/01-architecture.tex	5713	Arithmetic and Logic Instructions
-ds:ch:phase4-gpu-architecture:coalescing	docs/manual/ds/parts/01-architecture.tex	5936	Coalescing
-ds:ch:phase4-gpu-architecture:control-flow-instructions	docs/manual/ds/parts/01-architecture.tex	5774	Control Flow Instructions
-ds:ch:phase4-gpu-architecture:control-interface-apb3	docs/manual/ds/parts/01-architecture.tex	6094	Control Interface (APB3)
-ds:ch:phase4-gpu-architecture:divergence-handling	docs/manual/ds/parts/01-architecture.tex	5865	Divergence Handling
-ds:ch:phase4-gpu-architecture:divergence-model	docs/manual/ds/parts/01-architecture.tex	5867	Divergence model
-ds:ch:phase4-gpu-architecture:divergence-stack-simplified	docs/manual/ds/parts/01-architecture.tex	5894	Divergence stack (simplified)
-ds:ch:phase4-gpu-architecture:example-kernel-vector-addition	docs/manual/ds/parts/01-architecture.tex	6320	Example Kernel (Vector Addition)
-ds:ch:phase4-gpu-architecture:execution-model	docs/manual/ds/parts/01-architecture.tex	5560	Execution Model
-ds:ch:phase4-gpu-architecture:exit-criteria	docs/manual/ds/parts/01-architecture.tex	6255	Exit criteria
-ds:ch:phase4-gpu-architecture:explicit-non-goals-phase-4-exclusions	docs/manual/ds/parts/01-architecture.tex	5528	Explicit non-goals (Phase 4 exclusions)
-ds:ch:phase4-gpu-architecture:file-organization	docs/manual/ds/parts/01-architecture.tex	6293	File Organization
-ds:ch:phase4-gpu-architecture:gpu-instruction-set-architecture-isa	docs/manual/ds/parts/01-architecture.tex	5686	GPU Instruction Set Architecture (ISA)
-ds:ch:phase4-gpu-architecture:human-must-review	docs/manual/ds/parts/01-architecture.tex	6178	Human MUST review
-ds:ch:phase4-gpu-architecture:instruction-format	docs/manual/ds/parts/01-architecture.tex	5688	Instruction format
-ds:ch:phase4-gpu-architecture:integration-with-cpu-phase-4	docs/manual/ds/parts/01-architecture.tex	6343	Integration with CPU (Phase 4)
-ds:ch:phase4-gpu-architecture:kernel-launch-mechanism	docs/manual/ds/parts/01-architecture.tex	5981	Kernel Launch Mechanism
-ds:ch:phase4-gpu-architecture:kernel-termination	docs/manual/ds/parts/01-architecture.tex	6067	Kernel termination
-ds:ch:phase4-gpu-architecture:known-limitations-phase-4	docs/manual/ds/parts/01-architecture.tex	6271	Known Limitations (Phase 4)
-ds:ch:phase4-gpu-architecture:launch-sequence-from-cpu	docs/manual/ds/parts/01-architecture.tex	5983	Launch sequence (from CPU)
-ds:ch:phase4-gpu-architecture:launch-validation-and-partial-last-warp-bead-6hy6-decided-2026-10-11	docs/manual/ds/parts/01-architecture.tex	6038	\texorpdfstring{Launch validation and partial last warp (bead \code{6hy6}, decided 2026-10-11)}{Launch validation and partial last warp (bead , decided 2026-10-11)}
-ds:ch:phase4-gpu-architecture:memory-access-model	docs/manual/ds/parts/01-architecture.tex	5926	Memory Access Model
-ds:ch:phase4-gpu-architecture:memory-instructions	docs/manual/ds/parts/01-architecture.tex	5744	Memory Instructions
-ds:ch:phase4-gpu-architecture:memory-interface-axi4-lite	docs/manual/ds/parts/01-architecture.tex	6116	Memory Interface (AXI4-Lite)
-ds:ch:phase4-gpu-architecture:memory-ordering	docs/manual/ds/parts/01-architecture.tex	5964	Memory ordering
-ds:ch:phase4-gpu-architecture:overview	docs/manual/ds/parts/01-architecture.tex	5493	Overview
-ds:ch:phase4-gpu-architecture:per-lane-registers	docs/manual/ds/parts/01-architecture.tex	5827	Per-lane registers
-ds:ch:phase4-gpu-architecture:pipeline-organization	docs/manual/ds/parts/01-architecture.tex	5629	Pipeline organization
-ds:ch:phase4-gpu-architecture:predicate-mask	docs/manual/ds/parts/01-architecture.tex	5881	Predicate mask
-ds:ch:phase4-gpu-architecture:references	docs/manual/ds/parts/01-architecture.tex	6379	References
-ds:ch:phase4-gpu-architecture:register-file-organization	docs/manual/ds/parts/01-architecture.tex	5825	Register File Organization
-ds:ch:phase4-gpu-architecture:required-tests	docs/manual/ds/parts/01-architecture.tex	6208	Required tests
-ds:ch:phase4-gpu-architecture:rtl-module-hierarchy	docs/manual/ds/parts/01-architecture.tex	6077	RTL Module Hierarchy
-ds:ch:phase4-gpu-architecture:scope	docs/manual/ds/parts/01-architecture.tex	5504	Scope
-ds:ch:phase4-gpu-architecture:scope-and-non-goals	docs/manual/ds/parts/01-architecture.tex	5502	Scope and non-goals
-ds:ch:phase4-gpu-architecture:simt-execution	docs/manual/ds/parts/01-architecture.tex	5602	SIMT execution
-ds:ch:phase4-gpu-architecture:special-instructions	docs/manual/ds/parts/01-architecture.tex	5795	Special Instructions
-ds:ch:phase4-gpu-architecture:special-registers-read-only-computed-per-lane	docs/manual/ds/parts/01-architecture.tex	5842	Special registers (read-only, computed per lane)
-ds:ch:phase4-gpu-architecture:testbench-architecture	docs/manual/ds/parts/01-architecture.tex	6196	Testbench architecture
-ds:ch:phase4-gpu-architecture:thread-hierarchy	docs/manual/ds/parts/01-architecture.tex	5562	Thread hierarchy
-ds:ch:phase4-gpu-architecture:verification-requirements-phase-4	docs/manual/ds/parts/01-architecture.tex	6194	Verification Requirements (Phase 4)
-ds:ch:phase5-soc-integration-plan	docs/manual/ds/parts/01-architecture.tex	7536	Phase 5 SoC Integration --- Roadmap \& Implementation Plan
-ds:ch:phase5-soc-integration-plan:1-scope-locked-decisions	docs/manual/ds/parts/01-architecture.tex	7579	Scope \& locked decisions
-ds:ch:phase5-soc-integration-plan:2-current-state-verified-2026-05-30	docs/manual/ds/parts/01-architecture.tex	7626	Current state (verified 2026-05-30)
-ds:ch:phase5-soc-integration-plan:3-milestones	docs/manual/ds/parts/01-architecture.tex	7712	Milestones
-ds:ch:phase5-soc-integration-plan:4-dependency-graph	docs/manual/ds/parts/01-architecture.tex	8116	Dependency graph
-ds:ch:phase5-soc-integration-plan:5-risk-matrix	docs/manual/ds/parts/01-architecture.tex	8128	Risk matrix
-ds:ch:phase5-soc-integration-plan:6-beads-issues-create-at-implementation-start	docs/manual/ds/parts/01-architecture.tex	8168	Beads issues (create at implementation start)
-ds:ch:phase5-soc-integration-plan:7-phase-5-exit-criteria-verification-planmd-doc-crstatusroadmap	docs/manual/ds/parts/01-architecture.tex	8199	\texorpdfstring{Phase 5 exit criteria (VERIFICATION\_\allowbreak{}PLAN.md + Doc: cr:status:roadmap)}{Phase 5 exit criteria (\cref{ds:ch:verification-plan} + Doc: cr:status:roadmap)}
-ds:ch:phase5-soc-integration-plan:8-out-of-scope-phase-6	docs/manual/ds/parts/01-architecture.tex	8219	Out of scope (Phase 6+)
-ds:ch:phase5-soc-integration-plan:exists-white-check-mark	docs/manual/ds/parts/01-architecture.tex	7628	\texorpdfstring{Exists \ok{}}{Exists }
-ds:ch:phase5-soc-integration-plan:how-to-use-this-document	docs/manual/ds/parts/01-architecture.tex	7557	How to use this document
-ds:ch:phase5-soc-integration-plan:m1-foundations-axi-package-memory-map-freeze-no-deps	docs/manual/ds/parts/01-architecture.tex	7718	\texorpdfstring{M1 --- Foundations: AXI package + memory-map freeze \emph{(no deps)}}{M1 --- Foundations: AXI package + memory-map freeze (no deps)}
-ds:ch:phase5-soc-integration-plan:m10-l2-cache-decision-gate-deps-m9-benchmarks	docs/manual/ds/parts/01-architecture.tex	8038	\texorpdfstring{M10 --- L2 cache decision gate \emph{(deps: M9 benchmarks)}}{M10 --- L2 cache decision gate (deps: M9 benchmarks)}
-ds:ch:phase5-soc-integration-plan:m11-physical-design-asap7-hierarchical-deps-m8m9-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	8049	\texorpdfstring{M11 --- Physical design (ASAP7, hierarchical) \emph{(deps: M8/M9)} \ok{} COMPLETE (2026-06-24)}{M11 --- Physical design (ASAP7, hierarchical) (deps: M8/M9) COMPLETE (2026-06-24)}
-ds:ch:phase5-soc-integration-plan:m12-sign-off-docs-deps-m11-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	8097	\texorpdfstring{M12 --- Sign-off + docs \emph{(deps: M11)} \ok{} COMPLETE (2026-06-24)}{M12 --- Sign-off + docs (deps: M11) COMPLETE (2026-06-24)}
-ds:ch:phase5-soc-integration-plan:m2-axi4-burst-upgrade-of-cache-refill-fsms-deps-m1-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7751	\texorpdfstring{M2 --- AXI4 burst upgrade of cache refill FSMs \emph{(deps: M1)} \ok{} COMPLETE}{M2 --- AXI4 burst upgrade of cache refill FSMs (deps: M1) COMPLETE}
-ds:ch:phase5-soc-integration-plan:m3-axi4-crossbar-axi-lite-control-interconnect-deps-m1	docs/manual/ds/parts/01-architecture.tex	7778	\texorpdfstring{M3 --- AXI4 crossbar + AXI-Lite control interconnect \emph{(deps: M1)}}{M3 --- AXI4 crossbar + AXI-Lite control interconnect (deps: M1)}
-ds:ch:phase5-soc-integration-plan:m4-peripherals-deps-m3-sub-items-parallelizable-white-check-mark-complete-2026-06-01	docs/manual/ds/parts/01-architecture.tex	7839	\texorpdfstring{M4 --- Peripherals \emph{(deps: M3; sub-items parallelizable)} \ok{} COMPLETE (2026-06-01)}{M4 --- Peripherals (deps: M3; sub-items parallelizable) COMPLETE (2026-06-01)}
-ds:ch:phase5-soc-integration-plan:m5-dma-engine-deps-m3-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7879	\texorpdfstring{M5 --- DMA engine \emph{(deps: M3)} \ok{} COMPLETE}{M5 --- DMA engine (deps: M3) COMPLETE}
-ds:ch:phase5-soc-integration-plan:m6-behavioral-sram-controller-deps-m1-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7895	\texorpdfstring{M6 --- Behavioral SRAM controller \emph{(deps: M1)} \ok{} COMPLETE}{M6 --- Behavioral SRAM controller (deps: M1) COMPLETE}
-ds:ch:phase5-soc-integration-plan:m7-performance-counters-deps-cpugpu-integrated-in-m8-but-spec-early-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7910	\texorpdfstring{M7 --- Performance counters \emph{(deps: CPU+GPU integrated in M8, but spec early)} \ok{} COMPLETE}{M7 --- Performance counters (deps: CPU+GPU integrated in M8, but spec early) COMPLETE}
-ds:ch:phase5-soc-integration-plan:m8-soc-top-integration-deps-m2m7-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7926	\texorpdfstring{M8 --- SoC top integration \emph{(deps: M2--M7)} \ok{} COMPLETE}{M8 --- SoC top integration (deps: M2--M7) COMPLETE}
-ds:ch:phase5-soc-integration-plan:m9-soc-verification-deps-m8-white-check-mark-complete-2026-06-19-foundation-slice-white-check-mark-done-2026-06-03	docs/manual/ds/parts/01-architecture.tex	7945	\texorpdfstring{M9 --- SoC verification \emph{(deps: M8)} \ok{} COMPLETE (2026-06-19) --- foundation slice \ok{} DONE (2026-06-03)}{M9 --- SoC verification (deps: M8) COMPLETE (2026-06-19) --- foundation slice DONE (2026-06-03)}
-ds:ch:phase5-soc-integration-plan:missing-x-phase-5-must-create	docs/manual/ds/parts/01-architecture.tex	7667	\texorpdfstring{Missing \bad{} (Phase 5 must create)}{Missing (Phase 5 must create)}
-ds:ch:phase5-soc-integration-plan:reusable-infrastructure	docs/manual/ds/parts/01-architecture.tex	7691	Reusable infrastructure
-ds:ch:phase6-ip-expansion-plan	docs/manual/ds/parts/01-architecture.tex	9174	Phase 6 --- IP Expansion Plan (golden spec)
-ds:ch:phase6-ip-expansion-plan:0x2000-5000-is-not-reusable	docs/manual/ds/parts/01-architecture.tex	9424	\texorpdfstring{\code{0x2000_5000} is not reusable}{ is not reusable}
-ds:ch:phase6-ip-expansion-plan:1-numbering-reconciled	docs/manual/ds/parts/01-architecture.tex	9194	Numbering --- reconciled
-ds:ch:phase6-ip-expansion-plan:10-mechanical-checklist-adding-an-apb4-peripheral	docs/manual/ds/parts/01-architecture.tex	11187	Mechanical checklist --- adding an APB4 peripheral
-ds:ch:phase6-ip-expansion-plan:11-non-goals-for-phase-6	docs/manual/ds/parts/01-architecture.tex	11299	Non-goals for Phase 6
-ds:ch:phase6-ip-expansion-plan:12-related-documents	docs/manual/ds/parts/01-architecture.tex	11352	Related documents
-ds:ch:phase6-ip-expansion-plan:2-bus-decision-apb4-for-everything-including-crypto-and-the-npu	docs/manual/ds/parts/01-architecture.tex	9236	Bus decision --- APB4 for everything, including crypto and the NPU
-ds:ch:phase6-ip-expansion-plan:3-the-apb4-register-bank-static-wmask-pattern-read-before-designing-any-register-map	docs/manual/ds/parts/01-architecture.tex	9280	\texorpdfstring{The \code{apb4_register_bank} static-WMASK pattern (read before designing any register map)}{The static-WMASK pattern (read before designing any register map)}
-ds:ch:phase6-ip-expansion-plan:4-address-map-pre-allocated-in-full	docs/manual/ds/parts/01-architecture.tex	9327	Address map --- pre-allocated in full
-ds:ch:phase6-ip-expansion-plan:5-interrupt-allocation-pre-allocated-in-full	docs/manual/ds/parts/01-architecture.tex	9433	Interrupt allocation --- pre-allocated in full
-ds:ch:phase6-ip-expansion-plan:6-implementation-order	docs/manual/ds/parts/01-architecture.tex	9493	Implementation order
-ds:ch:phase6-ip-expansion-plan:6a-2-pwm-rtlperiphpwm-controllersv	docs/manual/ds/parts/01-architecture.tex	9565	\texorpdfstring{6a-2 --- PWM (\src{rtl/periph/pwm_controller.sv})}{6a-2 --- PWM ()}
-ds:ch:phase6-ip-expansion-plan:6a-3-wdt-rtlperiphwatchdog-timersv	docs/manual/ds/parts/01-architecture.tex	9633	\texorpdfstring{6a-3 --- WDT (\src{rtl/periph/watchdog_timer.sv})}{6a-3 --- WDT ()}
-ds:ch:phase6-ip-expansion-plan:6a-4-trng-rtlperiphtrngsv	docs/manual/ds/parts/01-architecture.tex	9738	\texorpdfstring{6a-4 --- TRNG (\src{rtl/periph/trng.sv})}{6a-4 --- TRNG ()}
-ds:ch:phase6-ip-expansion-plan:6a-5-i2c-rtlperiphi2c-controllersv	docs/manual/ds/parts/01-architecture.tex	9824	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
-ds:ch:phase6-ip-expansion-plan:6b-crypto-rtlperiphcrypto-accelsv-aes128-coresv-sha256-coresv	docs/manual/ds/parts/01-architecture.tex	9941	\texorpdfstring{6b --- CRYPTO (\src{rtl/periph/crypto_accel.sv} + \code{aes128_core.sv} + \code{sha256_core.sv})}{6b --- CRYPTO ( + + )}
-ds:ch:phase6-ip-expansion-plan:6c-npu-rtlnpunpu-topsv-npu-mac-arraysv-npu-weight-memsv	docs/manual/ds/parts/01-architecture.tex	10153	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
-ds:ch:phase6-ip-expansion-plan:7-per-item-specification	docs/manual/ds/parts/01-architecture.tex	9554	Per-item specification
-ds:ch:phase6-ip-expansion-plan:8-physical-design-two-gates-not-one	docs/manual/ds/parts/01-architecture.tex	10543	Physical design --- two gates, not one
-ds:ch:phase6-ip-expansion-plan:9-per-item-workflow-and-acceptance-criteria	docs/manual/ds/parts/01-architecture.tex	11078	Per-item workflow and acceptance criteria
-ds:ch:phase6-ip-expansion-plan:acceptance-criteria-6c-npu	docs/manual/ds/parts/01-architecture.tex	10481	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
-ds:ch:phase6-ip-expansion-plan:asap7-is-out-of-scope-for-all-of-phase-6	docs/manual/ds/parts/01-architecture.tex	11058	ASAP7 is out of scope for all of Phase 6
-ds:ch:phase6-ip-expansion-plan:bark-and-bite	docs/manual/ds/parts/01-architecture.tex	9647	\texorpdfstring{6a-3 --- WDT (\src{rtl/periph/watchdog_timer.sv})}{6a-3 --- WDT ()}
-ds:ch:phase6-ip-expansion-plan:behaviours-fixed-during-implementation-step-3	docs/manual/ds/parts/01-architecture.tex	10447	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
-ds:ch:phase6-ip-expansion-plan:bulk-data-paths-are-an-explicit-non-goal	docs/manual/ds/parts/01-architecture.tex	9251	Bulk-data paths are an explicit non-goal
-ds:ch:phase6-ip-expansion-plan:expected-test-counts-and-pass-floor-trajectory	docs/manual/ds/parts/01-architecture.tex	11155	\texorpdfstring{Expected test counts and \code{PASS_FLOOR} trajectory}{Expected test counts and trajectory}
-ds:ch:phase6-ip-expansion-plan:gate-a-per-item-synthesis-probe-not-physical-design	docs/manual/ds/parts/01-architecture.tex	10552	Gate A --- per-item synthesis probe (not physical design)
-ds:ch:phase6-ip-expansion-plan:gate-a-results-crypto-2026-10-03-bead-f7vs10	docs/manual/ds/parts/01-architecture.tex	10566	Gate A --- per-item synthesis probe (not physical design)
-ds:ch:phase6-ip-expansion-plan:gate-a-results-npu-2026-10-04-bead-f7vs11-discharges-f7vs13s-npu-obligation	docs/manual/ds/parts/01-architecture.tex	10698	Gate A --- per-item synthesis probe (not physical design)
-ds:ch:phase6-ip-expansion-plan:gate-b-one-batched-sky130-harden-after-all-six-land	docs/manual/ds/parts/01-architecture.tex	10797	Gate B --- one batched Sky130 harden after all six land
-ds:ch:phase6-ip-expansion-plan:gate-b-results-first-run-2026-10-04-bead-f7vs15-warning-not-a-sign-off	docs/manual/ds/parts/01-architecture.tex	10822	Gate B --- one batched Sky130 harden after all six land
-ds:ch:phase6-ip-expansion-plan:gate-b-results-run-2-2026-10-05-bead-f7vs15-white-check-mark-timing-closed-at-all-9-corners	docs/manual/ds/parts/01-architecture.tex	10951	Gate B --- one batched Sky130 harden after all six land
-ds:ch:phase6-ip-expansion-plan:l2-testability	docs/manual/ds/parts/01-architecture.tex	9875	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
-ds:ch:phase6-ip-expansion-plan:open-drain-with-no-tristate-in-the-tree	docs/manual/ds/parts/01-architecture.tex	9845	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
-ds:ch:phase6-ip-expansion-plan:operational-hazards	docs/manual/ds/parts/01-architecture.tex	11278	Operational hazards
-ds:ch:phase6-ip-expansion-plan:register-map-npu-base-0x2001-0000-n-regs-16-addr-w-12	docs/manual/ds/parts/01-architecture.tex	10212	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
-ds:ch:phase6-ip-expansion-plan:the-window-crosses-out-of-0x2000-xxxx-verified-inert	docs/manual/ds/parts/01-architecture.tex	9413	\texorpdfstring{The window crosses out of \code{0x2000_xxxx} --- verified inert}{The window crosses out of --- verified inert}
-ds:ch:phase6-ip-expansion-plan:warning-correction-the-crypto-denominator-above-was-stdcell-plus-macro-area-found-2026-10-04-bead-f7vs11	docs/manual/ds/parts/01-architecture.tex	10642	Gate A --- per-item synthesis probe (not physical design)
-ds:ch:phase6-ip-expansion-plan:weight-sram-instantiation-3-way-all-macro	docs/manual/ds/parts/01-architecture.tex	10358	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
-ds:ch:phase7-pll-plan	docs/manual/ds/parts/01-architecture.tex	11397	Phase 7 Mixed-Signal PLL Clock Generator --- Roadmap \& Implementation Plan
-ds:ch:phase7-pll-plan:1-scope-locked-decisions	docs/manual/ds/parts/01-architecture.tex	11444	Scope \& locked decisions
-ds:ch:phase7-pll-plan:10-out-of-scope-future	docs/manual/ds/parts/01-architecture.tex	11940	Out of scope / future
-ds:ch:phase7-pll-plan:2-dual-pdk-rationale-predictive-asap7-vs-real-sky130	docs/manual/ds/parts/01-architecture.tex	11497	Dual-PDK rationale (predictive ASAP7 vs real Sky130)
-ds:ch:phase7-pll-plan:3-pll-specification-asap7-variant-indicative	docs/manual/ds/parts/01-architecture.tex	11531	PLL specification --- ASAP7 variant (indicative)
-ds:ch:phase7-pll-plan:4-pll-specification-sky130-variant-real-sign-off	docs/manual/ds/parts/01-architecture.tex	11569	PLL specification --- Sky130 variant (real sign-off)
-ds:ch:phase7-pll-plan:5-analog-flow-stages-agents-per-stage-sign-off	docs/manual/ds/parts/01-architecture.tex	11613	Analog flow --- stages, agents, per-stage sign-off
-ds:ch:phase7-pll-plan:6-soc-integration-m-c	docs/manual/ds/parts/01-architecture.tex	11684	SoC integration (M-c)
-ds:ch:phase7-pll-plan:61-rtl-rtlsocpll	docs/manual/ds/parts/01-architecture.tex	11687	\texorpdfstring{RTL (\src{rtl/soc/pll/})}{RTL ()}
-ds:ch:phase7-pll-plan:62-clock-seam-soc-topsv	docs/manual/ds/parts/01-architecture.tex	11717	\texorpdfstring{Clock seam (\code{soc_top.sv})}{Clock seam ()}
-ds:ch:phase7-pll-plan:63-axi-lite-control-ring-map	docs/manual/ds/parts/01-architecture.tex	11733	AXI-Lite control-ring map
-ds:ch:phase7-pll-plan:64-rtl-bugs-found-fixed-by-the-verificationrtl-agents	docs/manual/ds/parts/01-architecture.tex	11748	\texorpdfstring{RTL bugs found + fixed (by the verification/\allowbreak{}RTL agents)}{RTL bugs found + fixed (by the verification/RTL agents)}
-ds:ch:phase7-pll-plan:65-cosim-results	docs/manual/ds/parts/01-architecture.tex	11769	Cosim results
-ds:ch:phase7-pll-plan:7-milestones	docs/manual/ds/parts/01-architecture.tex	11800	Milestones
-ds:ch:phase7-pll-plan:8-analog-agent-validation-this-phase-doubled-as-a-suite-test	docs/manual/ds/parts/01-architecture.tex	11849	Analog-agent validation (this phase doubled as a suite test)
-ds:ch:phase7-pll-plan:9-honest-sign-off-ledger-real-vs-indicative-vs-remaining	docs/manual/ds/parts/01-architecture.tex	11894	Honest sign-off ledger (real vs indicative vs remaining)
-ds:ch:phase7-pll-plan:how-to-use-this-document	docs/manual/ds/parts/01-architecture.tex	11418	How to use this document
+ds:ch:phase3-closure-phase4-plan	docs/manual/ds/parts/01-architecture.tex	6559	Phase 3 Closure + Phase 4 (GPU-Lite SIMT) Implementation Plan
+ds:ch:phase3-closure-phase4-plan:1-context	docs/manual/ds/parts/01-architecture.tex	6572	Context
+ds:ch:phase3-closure-phase4-plan:10-risks-and-mitigations	docs/manual/ds/parts/01-architecture.tex	7434	Risks and mitigations
+ds:ch:phase3-closure-phase4-plan:11-out-of-scope-explicitly-deferred-to-phase-5	docs/manual/ds/parts/01-architecture.tex	7485	Out of scope (explicitly deferred to Phase 5)
+ds:ch:phase3-closure-phase4-plan:12-how-future-sessions-should-use-this-plan	docs/manual/ds/parts/01-architecture.tex	7508	How future sessions should use this plan
+ds:ch:phase3-closure-phase4-plan:2-current-state-verified-during-planning-2026-05-20	docs/manual/ds/parts/01-architecture.tex	6649	Current State (verified during planning, 2026-05-20)
+ds:ch:phase3-closure-phase4-plan:3-plan-step-0-persist-this-plan-as-the-golden-spec	docs/manual/ds/parts/01-architecture.tex	6753	Plan --- Step 0: Persist this plan as the golden spec
+ds:ch:phase3-closure-phase4-plan:4-plan-phase-3-closure-must-complete-before-any-phase-4-rtl	docs/manual/ds/parts/01-architecture.tex	6787	Plan --- Phase 3 Closure (must complete before any Phase 4 RTL)
+ds:ch:phase3-closure-phase4-plan:41-re-run-phase-2-regression-with-caches-enabled	docs/manual/ds/parts/01-architecture.tex	6789	Re-run Phase 2 regression with caches enabled
+ds:ch:phase3-closure-phase4-plan:42-50000-instruction-random-regression-with-caches	docs/manual/ds/parts/01-architecture.tex	6812	50,000-instruction random regression with caches
+ds:ch:phase3-closure-phase4-plan:43-phase-3-sign-off-documentation	docs/manual/ds/parts/01-architecture.tex	6833	Phase 3 sign-off documentation
+ds:ch:phase3-closure-phase4-plan:44-phase-3-exit-gate	docs/manual/ds/parts/01-architecture.tex	6856	Phase 3 exit gate
+ds:ch:phase3-closure-phase4-plan:5-plan-phase-4-rtl-implementation	docs/manual/ds/parts/01-architecture.tex	6864	Plan --- Phase 4 RTL Implementation
+ds:ch:phase3-closure-phase4-plan:51-branch-scaffolding	docs/manual/ds/parts/01-architecture.tex	6866	Branch + scaffolding
+ds:ch:phase3-closure-phase4-plan:52-rtl-module-list-full-claudemd-scope-9-modules	docs/manual/ds/parts/01-architecture.tex	6882	RTL module list (full CLAUDE.md scope, 9 modules)
+ds:ch:phase3-closure-phase4-plan:53-isa-implementation-order	docs/manual/ds/parts/01-architecture.tex	6936	ISA implementation order
+ds:ch:phase3-closure-phase4-plan:54-control-interface-axi4-lite-slave-register-map	docs/manual/ds/parts/01-architecture.tex	6965	Control interface (AXI4-Lite slave) --- register map
+ds:ch:phase3-closure-phase4-plan:55-memory-interface-axi4-master	docs/manual/ds/parts/01-architecture.tex	7020	Memory interface (AXI4 master)
+ds:ch:phase3-closure-phase4-plan:56-coalescing-heuristic-phase-4-simple-form	docs/manual/ds/parts/01-architecture.tex	7035	Coalescing heuristic (Phase 4 simple form)
+ds:ch:phase3-closure-phase4-plan:57-shared-memory	docs/manual/ds/parts/01-architecture.tex	7051	Shared memory
+ds:ch:phase3-closure-phase4-plan:58-divergence-stack	docs/manual/ds/parts/01-architecture.tex	7067	Divergence stack
+ds:ch:phase3-closure-phase4-plan:59-coding-standards	docs/manual/ds/parts/01-architecture.tex	7078	Coding standards
+ds:ch:phase3-closure-phase4-plan:6-plan-phase-4-verification	docs/manual/ds/parts/01-architecture.tex	7096	Plan --- Phase 4 Verification
+ds:ch:phase3-closure-phase4-plan:61-reference-model-already-done	docs/manual/ds/parts/01-architecture.tex	7098	Reference model --- already done
+ds:ch:phase3-closure-phase4-plan:62-cocotb-unit-tests-tbcocotbgpu	docs/manual/ds/parts/01-architecture.tex	7106	\texorpdfstring{Cocotb unit tests (\src{tb/cocotb/gpu/})}{Cocotb unit tests ()}
+ds:ch:phase3-closure-phase4-plan:63-kernel-level-tests-tbcocotbgpukernels	docs/manual/ds/parts/01-architecture.tex	7137	\texorpdfstring{Kernel-level tests (\src{tb/cocotb/gpu/kernels/})}{Kernel-level tests ()}
+ds:ch:phase3-closure-phase4-plan:64-soc-precursor-integration-test	docs/manual/ds/parts/01-architecture.tex	7164	SoC-precursor integration test
+ds:ch:phase3-closure-phase4-plan:65-random-kernel-regression	docs/manual/ds/parts/01-architecture.tex	7173	Random kernel regression
+ds:ch:phase3-closure-phase4-plan:66-phase-3-regression-must-still-pass	docs/manual/ds/parts/01-architecture.tex	7187	Phase 3 regression must still pass
+ds:ch:phase3-closure-phase4-plan:7-plan-phase-4-asap7-gpu-block-pd-sign-off	docs/manual/ds/parts/01-architecture.tex	7195	Plan --- Phase 4 ASAP7 GPU-block PD Sign-off
+ds:ch:phase3-closure-phase4-plan:71-clone-phase-23-pd-config	docs/manual/ds/parts/01-architecture.tex	7197	Clone Phase 2+3 PD config
+ds:ch:phase3-closure-phase4-plan:72-sdc-starting-point	docs/manual/ds/parts/01-architecture.tex	7210	SDC starting point
+ds:ch:phase3-closure-phase4-plan:73-target-frequency	docs/manual/ds/parts/01-architecture.tex	7227	Target frequency
+ds:ch:phase3-closure-phase4-plan:74-sign-off-gates	docs/manual/ds/parts/01-architecture.tex	7235	Sign-off gates
+ds:ch:phase3-closure-phase4-plan:75-memory-bookkeeping	docs/manual/ds/parts/01-architecture.tex	7253	Memory bookkeeping
+ds:ch:phase3-closure-phase4-plan:8-critical-files	docs/manual/ds/parts/01-architecture.tex	7268	Critical Files
+ds:ch:phase3-closure-phase4-plan:9-verification-end-to-end	docs/manual/ds/parts/01-architecture.tex	7396	Verification end-to-end
+ds:ch:phase3-closure-phase4-plan:phase-3-rtl-all-present	docs/manual/ds/parts/01-architecture.tex	6651	Phase 3 RTL --- all present
+ds:ch:phase3-closure-phase4-plan:phase-3-verification-artefacts-present-but-not-formally-re-gated	docs/manual/ds/parts/01-architecture.tex	6674	Phase 3 verification artefacts --- present but not formally re-gated
+ds:ch:phase3-closure-phase4-plan:phase-3-verification-gates-open	docs/manual/ds/parts/01-architecture.tex	6689	Phase 3 verification gates --- open
+ds:ch:phase3-closure-phase4-plan:phase-4-spec-frozen-reference-model-done-rtl-absent	docs/manual/ds/parts/01-architecture.tex	6708	Phase 4 --- spec frozen, reference model done, RTL absent
+ds:ch:phase3-closure-phase4-plan:to-create	docs/manual/ds/parts/01-architecture.tex	7270	To create
+ds:ch:phase3-closure-phase4-plan:to-modify	docs/manual/ds/parts/01-architecture.tex	7322	To modify
+ds:ch:phase3-closure-phase4-plan:to-reuse-do-not-modify	docs/manual/ds/parts/01-architecture.tex	7362	To reuse (do not modify)
+ds:ch:phase3-closure-phase4-plan:tooling-patterns-to-reuse	docs/manual/ds/parts/01-architecture.tex	6727	Tooling patterns to reuse
+ds:ch:phase4-5-architecture	docs/manual/ds/parts/01-architecture.tex	15076	Phase 4: GPU-Lite SIMT Engine (frozen)
+ds:ch:phase4-5-architecture:phase-5-soc-integration-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	15105	\texorpdfstring{Phase 5: SoC Integration (\ok{} COMPLETE 2026-06-24)}{Phase 5: SoC Integration ( COMPLETE 2026-06-24)}
+ds:ch:phase4-gpu-architecture	docs/manual/ds/parts/01-architecture.tex	5486	Phase 4 GPU Architecture Specification
+ds:ch:phase4-gpu-architecture:address-generation	docs/manual/ds/parts/01-architecture.tex	5932	Address generation
+ds:ch:phase4-gpu-architecture:ai-may-assist-with	docs/manual/ds/parts/01-architecture.tex	6148	AI MAY assist with
+ds:ch:phase4-gpu-architecture:ai-must-not-decide	docs/manual/ds/parts/01-architecture.tex	6166	AI MUST NOT decide
+ds:ch:phase4-gpu-architecture:aihuman-responsibility-boundaries	docs/manual/ds/parts/01-architecture.tex	6146	AI/Human Responsibility Boundaries
+ds:ch:phase4-gpu-architecture:arithmetic-and-logic-instructions	docs/manual/ds/parts/01-architecture.tex	5717	Arithmetic and Logic Instructions
+ds:ch:phase4-gpu-architecture:coalescing	docs/manual/ds/parts/01-architecture.tex	5940	Coalescing
+ds:ch:phase4-gpu-architecture:control-flow-instructions	docs/manual/ds/parts/01-architecture.tex	5778	Control Flow Instructions
+ds:ch:phase4-gpu-architecture:control-interface-apb3	docs/manual/ds/parts/01-architecture.tex	6098	Control Interface (APB3)
+ds:ch:phase4-gpu-architecture:divergence-handling	docs/manual/ds/parts/01-architecture.tex	5869	Divergence Handling
+ds:ch:phase4-gpu-architecture:divergence-model	docs/manual/ds/parts/01-architecture.tex	5871	Divergence model
+ds:ch:phase4-gpu-architecture:divergence-stack-simplified	docs/manual/ds/parts/01-architecture.tex	5898	Divergence stack (simplified)
+ds:ch:phase4-gpu-architecture:example-kernel-vector-addition	docs/manual/ds/parts/01-architecture.tex	6324	Example Kernel (Vector Addition)
+ds:ch:phase4-gpu-architecture:execution-model	docs/manual/ds/parts/01-architecture.tex	5564	Execution Model
+ds:ch:phase4-gpu-architecture:exit-criteria	docs/manual/ds/parts/01-architecture.tex	6259	Exit criteria
+ds:ch:phase4-gpu-architecture:explicit-non-goals-phase-4-exclusions	docs/manual/ds/parts/01-architecture.tex	5532	Explicit non-goals (Phase 4 exclusions)
+ds:ch:phase4-gpu-architecture:file-organization	docs/manual/ds/parts/01-architecture.tex	6297	File Organization
+ds:ch:phase4-gpu-architecture:gpu-instruction-set-architecture-isa	docs/manual/ds/parts/01-architecture.tex	5690	GPU Instruction Set Architecture (ISA)
+ds:ch:phase4-gpu-architecture:human-must-review	docs/manual/ds/parts/01-architecture.tex	6182	Human MUST review
+ds:ch:phase4-gpu-architecture:instruction-format	docs/manual/ds/parts/01-architecture.tex	5692	Instruction format
+ds:ch:phase4-gpu-architecture:integration-with-cpu-phase-4	docs/manual/ds/parts/01-architecture.tex	6347	Integration with CPU (Phase 4)
+ds:ch:phase4-gpu-architecture:kernel-launch-mechanism	docs/manual/ds/parts/01-architecture.tex	5985	Kernel Launch Mechanism
+ds:ch:phase4-gpu-architecture:kernel-termination	docs/manual/ds/parts/01-architecture.tex	6071	Kernel termination
+ds:ch:phase4-gpu-architecture:known-limitations-phase-4	docs/manual/ds/parts/01-architecture.tex	6275	Known Limitations (Phase 4)
+ds:ch:phase4-gpu-architecture:launch-sequence-from-cpu	docs/manual/ds/parts/01-architecture.tex	5987	Launch sequence (from CPU)
+ds:ch:phase4-gpu-architecture:launch-validation-and-partial-last-warp-bead-6hy6-decided-2026-10-11	docs/manual/ds/parts/01-architecture.tex	6042	\texorpdfstring{Launch validation and partial last warp (bead \code{6hy6}, decided 2026-10-11)}{Launch validation and partial last warp (bead , decided 2026-10-11)}
+ds:ch:phase4-gpu-architecture:memory-access-model	docs/manual/ds/parts/01-architecture.tex	5930	Memory Access Model
+ds:ch:phase4-gpu-architecture:memory-instructions	docs/manual/ds/parts/01-architecture.tex	5748	Memory Instructions
+ds:ch:phase4-gpu-architecture:memory-interface-axi4-lite	docs/manual/ds/parts/01-architecture.tex	6120	Memory Interface (AXI4-Lite)
+ds:ch:phase4-gpu-architecture:memory-ordering	docs/manual/ds/parts/01-architecture.tex	5968	Memory ordering
+ds:ch:phase4-gpu-architecture:overview	docs/manual/ds/parts/01-architecture.tex	5497	Overview
+ds:ch:phase4-gpu-architecture:per-lane-registers	docs/manual/ds/parts/01-architecture.tex	5831	Per-lane registers
+ds:ch:phase4-gpu-architecture:pipeline-organization	docs/manual/ds/parts/01-architecture.tex	5633	Pipeline organization
+ds:ch:phase4-gpu-architecture:predicate-mask	docs/manual/ds/parts/01-architecture.tex	5885	Predicate mask
+ds:ch:phase4-gpu-architecture:references	docs/manual/ds/parts/01-architecture.tex	6383	References
+ds:ch:phase4-gpu-architecture:register-file-organization	docs/manual/ds/parts/01-architecture.tex	5829	Register File Organization
+ds:ch:phase4-gpu-architecture:required-tests	docs/manual/ds/parts/01-architecture.tex	6212	Required tests
+ds:ch:phase4-gpu-architecture:rtl-module-hierarchy	docs/manual/ds/parts/01-architecture.tex	6081	RTL Module Hierarchy
+ds:ch:phase4-gpu-architecture:scope	docs/manual/ds/parts/01-architecture.tex	5508	Scope
+ds:ch:phase4-gpu-architecture:scope-and-non-goals	docs/manual/ds/parts/01-architecture.tex	5506	Scope and non-goals
+ds:ch:phase4-gpu-architecture:simt-execution	docs/manual/ds/parts/01-architecture.tex	5606	SIMT execution
+ds:ch:phase4-gpu-architecture:special-instructions	docs/manual/ds/parts/01-architecture.tex	5799	Special Instructions
+ds:ch:phase4-gpu-architecture:special-registers-read-only-computed-per-lane	docs/manual/ds/parts/01-architecture.tex	5846	Special registers (read-only, computed per lane)
+ds:ch:phase4-gpu-architecture:testbench-architecture	docs/manual/ds/parts/01-architecture.tex	6200	Testbench architecture
+ds:ch:phase4-gpu-architecture:thread-hierarchy	docs/manual/ds/parts/01-architecture.tex	5566	Thread hierarchy
+ds:ch:phase4-gpu-architecture:verification-requirements-phase-4	docs/manual/ds/parts/01-architecture.tex	6198	Verification Requirements (Phase 4)
+ds:ch:phase5-soc-integration-plan	docs/manual/ds/parts/01-architecture.tex	7540	Phase 5 SoC Integration --- Roadmap \& Implementation Plan
+ds:ch:phase5-soc-integration-plan:1-scope-locked-decisions	docs/manual/ds/parts/01-architecture.tex	7583	Scope \& locked decisions
+ds:ch:phase5-soc-integration-plan:2-current-state-verified-2026-05-30	docs/manual/ds/parts/01-architecture.tex	7630	Current state (verified 2026-05-30)
+ds:ch:phase5-soc-integration-plan:3-milestones	docs/manual/ds/parts/01-architecture.tex	7716	Milestones
+ds:ch:phase5-soc-integration-plan:4-dependency-graph	docs/manual/ds/parts/01-architecture.tex	8120	Dependency graph
+ds:ch:phase5-soc-integration-plan:5-risk-matrix	docs/manual/ds/parts/01-architecture.tex	8132	Risk matrix
+ds:ch:phase5-soc-integration-plan:6-beads-issues-create-at-implementation-start	docs/manual/ds/parts/01-architecture.tex	8172	Beads issues (create at implementation start)
+ds:ch:phase5-soc-integration-plan:7-phase-5-exit-criteria-verification-planmd-doc-crstatusroadmap	docs/manual/ds/parts/01-architecture.tex	8203	\texorpdfstring{Phase 5 exit criteria (VERIFICATION\_\allowbreak{}PLAN.md + Doc: cr:status:roadmap)}{Phase 5 exit criteria (\cref{ds:ch:verification-plan} + Doc: cr:status:roadmap)}
+ds:ch:phase5-soc-integration-plan:8-out-of-scope-phase-6	docs/manual/ds/parts/01-architecture.tex	8223	Out of scope (Phase 6+)
+ds:ch:phase5-soc-integration-plan:exists-white-check-mark	docs/manual/ds/parts/01-architecture.tex	7632	\texorpdfstring{Exists \ok{}}{Exists }
+ds:ch:phase5-soc-integration-plan:how-to-use-this-document	docs/manual/ds/parts/01-architecture.tex	7561	How to use this document
+ds:ch:phase5-soc-integration-plan:m1-foundations-axi-package-memory-map-freeze-no-deps	docs/manual/ds/parts/01-architecture.tex	7722	\texorpdfstring{M1 --- Foundations: AXI package + memory-map freeze \emph{(no deps)}}{M1 --- Foundations: AXI package + memory-map freeze (no deps)}
+ds:ch:phase5-soc-integration-plan:m10-l2-cache-decision-gate-deps-m9-benchmarks	docs/manual/ds/parts/01-architecture.tex	8042	\texorpdfstring{M10 --- L2 cache decision gate \emph{(deps: M9 benchmarks)}}{M10 --- L2 cache decision gate (deps: M9 benchmarks)}
+ds:ch:phase5-soc-integration-plan:m11-physical-design-asap7-hierarchical-deps-m8m9-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	8053	\texorpdfstring{M11 --- Physical design (ASAP7, hierarchical) \emph{(deps: M8/M9)} \ok{} COMPLETE (2026-06-24)}{M11 --- Physical design (ASAP7, hierarchical) (deps: M8/M9) COMPLETE (2026-06-24)}
+ds:ch:phase5-soc-integration-plan:m12-sign-off-docs-deps-m11-white-check-mark-complete-2026-06-24	docs/manual/ds/parts/01-architecture.tex	8101	\texorpdfstring{M12 --- Sign-off + docs \emph{(deps: M11)} \ok{} COMPLETE (2026-06-24)}{M12 --- Sign-off + docs (deps: M11) COMPLETE (2026-06-24)}
+ds:ch:phase5-soc-integration-plan:m2-axi4-burst-upgrade-of-cache-refill-fsms-deps-m1-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7755	\texorpdfstring{M2 --- AXI4 burst upgrade of cache refill FSMs \emph{(deps: M1)} \ok{} COMPLETE}{M2 --- AXI4 burst upgrade of cache refill FSMs (deps: M1) COMPLETE}
+ds:ch:phase5-soc-integration-plan:m3-axi4-crossbar-axi-lite-control-interconnect-deps-m1	docs/manual/ds/parts/01-architecture.tex	7782	\texorpdfstring{M3 --- AXI4 crossbar + AXI-Lite control interconnect \emph{(deps: M1)}}{M3 --- AXI4 crossbar + AXI-Lite control interconnect (deps: M1)}
+ds:ch:phase5-soc-integration-plan:m4-peripherals-deps-m3-sub-items-parallelizable-white-check-mark-complete-2026-06-01	docs/manual/ds/parts/01-architecture.tex	7843	\texorpdfstring{M4 --- Peripherals \emph{(deps: M3; sub-items parallelizable)} \ok{} COMPLETE (2026-06-01)}{M4 --- Peripherals (deps: M3; sub-items parallelizable) COMPLETE (2026-06-01)}
+ds:ch:phase5-soc-integration-plan:m5-dma-engine-deps-m3-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7883	\texorpdfstring{M5 --- DMA engine \emph{(deps: M3)} \ok{} COMPLETE}{M5 --- DMA engine (deps: M3) COMPLETE}
+ds:ch:phase5-soc-integration-plan:m6-behavioral-sram-controller-deps-m1-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7899	\texorpdfstring{M6 --- Behavioral SRAM controller \emph{(deps: M1)} \ok{} COMPLETE}{M6 --- Behavioral SRAM controller (deps: M1) COMPLETE}
+ds:ch:phase5-soc-integration-plan:m7-performance-counters-deps-cpugpu-integrated-in-m8-but-spec-early-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7914	\texorpdfstring{M7 --- Performance counters \emph{(deps: CPU+GPU integrated in M8, but spec early)} \ok{} COMPLETE}{M7 --- Performance counters (deps: CPU+GPU integrated in M8, but spec early) COMPLETE}
+ds:ch:phase5-soc-integration-plan:m8-soc-top-integration-deps-m2m7-white-check-mark-complete	docs/manual/ds/parts/01-architecture.tex	7930	\texorpdfstring{M8 --- SoC top integration \emph{(deps: M2--M7)} \ok{} COMPLETE}{M8 --- SoC top integration (deps: M2--M7) COMPLETE}
+ds:ch:phase5-soc-integration-plan:m9-soc-verification-deps-m8-white-check-mark-complete-2026-06-19-foundation-slice-white-check-mark-done-2026-06-03	docs/manual/ds/parts/01-architecture.tex	7949	\texorpdfstring{M9 --- SoC verification \emph{(deps: M8)} \ok{} COMPLETE (2026-06-19) --- foundation slice \ok{} DONE (2026-06-03)}{M9 --- SoC verification (deps: M8) COMPLETE (2026-06-19) --- foundation slice DONE (2026-06-03)}
+ds:ch:phase5-soc-integration-plan:missing-x-phase-5-must-create	docs/manual/ds/parts/01-architecture.tex	7671	\texorpdfstring{Missing \bad{} (Phase 5 must create)}{Missing (Phase 5 must create)}
+ds:ch:phase5-soc-integration-plan:reusable-infrastructure	docs/manual/ds/parts/01-architecture.tex	7695	Reusable infrastructure
+ds:ch:phase6-ip-expansion-plan	docs/manual/ds/parts/01-architecture.tex	9178	Phase 6 --- IP Expansion Plan (golden spec)
+ds:ch:phase6-ip-expansion-plan:0x2000-5000-is-not-reusable	docs/manual/ds/parts/01-architecture.tex	9428	\texorpdfstring{\code{0x2000_5000} is not reusable}{ is not reusable}
+ds:ch:phase6-ip-expansion-plan:1-numbering-reconciled	docs/manual/ds/parts/01-architecture.tex	9198	Numbering --- reconciled
+ds:ch:phase6-ip-expansion-plan:10-mechanical-checklist-adding-an-apb4-peripheral	docs/manual/ds/parts/01-architecture.tex	11191	Mechanical checklist --- adding an APB4 peripheral
+ds:ch:phase6-ip-expansion-plan:11-non-goals-for-phase-6	docs/manual/ds/parts/01-architecture.tex	11303	Non-goals for Phase 6
+ds:ch:phase6-ip-expansion-plan:12-related-documents	docs/manual/ds/parts/01-architecture.tex	11356	Related documents
+ds:ch:phase6-ip-expansion-plan:2-bus-decision-apb4-for-everything-including-crypto-and-the-npu	docs/manual/ds/parts/01-architecture.tex	9240	Bus decision --- APB4 for everything, including crypto and the NPU
+ds:ch:phase6-ip-expansion-plan:3-the-apb4-register-bank-static-wmask-pattern-read-before-designing-any-register-map	docs/manual/ds/parts/01-architecture.tex	9284	\texorpdfstring{The \code{apb4_register_bank} static-WMASK pattern (read before designing any register map)}{The static-WMASK pattern (read before designing any register map)}
+ds:ch:phase6-ip-expansion-plan:4-address-map-pre-allocated-in-full	docs/manual/ds/parts/01-architecture.tex	9331	Address map --- pre-allocated in full
+ds:ch:phase6-ip-expansion-plan:5-interrupt-allocation-pre-allocated-in-full	docs/manual/ds/parts/01-architecture.tex	9437	Interrupt allocation --- pre-allocated in full
+ds:ch:phase6-ip-expansion-plan:6-implementation-order	docs/manual/ds/parts/01-architecture.tex	9497	Implementation order
+ds:ch:phase6-ip-expansion-plan:6a-2-pwm-rtlperiphpwm-controllersv	docs/manual/ds/parts/01-architecture.tex	9569	\texorpdfstring{6a-2 --- PWM (\src{rtl/periph/pwm_controller.sv})}{6a-2 --- PWM ()}
+ds:ch:phase6-ip-expansion-plan:6a-3-wdt-rtlperiphwatchdog-timersv	docs/manual/ds/parts/01-architecture.tex	9637	\texorpdfstring{6a-3 --- WDT (\src{rtl/periph/watchdog_timer.sv})}{6a-3 --- WDT ()}
+ds:ch:phase6-ip-expansion-plan:6a-4-trng-rtlperiphtrngsv	docs/manual/ds/parts/01-architecture.tex	9742	\texorpdfstring{6a-4 --- TRNG (\src{rtl/periph/trng.sv})}{6a-4 --- TRNG ()}
+ds:ch:phase6-ip-expansion-plan:6a-5-i2c-rtlperiphi2c-controllersv	docs/manual/ds/parts/01-architecture.tex	9828	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
+ds:ch:phase6-ip-expansion-plan:6b-crypto-rtlperiphcrypto-accelsv-aes128-coresv-sha256-coresv	docs/manual/ds/parts/01-architecture.tex	9945	\texorpdfstring{6b --- CRYPTO (\src{rtl/periph/crypto_accel.sv} + \code{aes128_core.sv} + \code{sha256_core.sv})}{6b --- CRYPTO ( + + )}
+ds:ch:phase6-ip-expansion-plan:6c-npu-rtlnpunpu-topsv-npu-mac-arraysv-npu-weight-memsv	docs/manual/ds/parts/01-architecture.tex	10157	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
+ds:ch:phase6-ip-expansion-plan:7-per-item-specification	docs/manual/ds/parts/01-architecture.tex	9558	Per-item specification
+ds:ch:phase6-ip-expansion-plan:8-physical-design-two-gates-not-one	docs/manual/ds/parts/01-architecture.tex	10547	Physical design --- two gates, not one
+ds:ch:phase6-ip-expansion-plan:9-per-item-workflow-and-acceptance-criteria	docs/manual/ds/parts/01-architecture.tex	11082	Per-item workflow and acceptance criteria
+ds:ch:phase6-ip-expansion-plan:acceptance-criteria-6c-npu	docs/manual/ds/parts/01-architecture.tex	10485	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
+ds:ch:phase6-ip-expansion-plan:asap7-is-out-of-scope-for-all-of-phase-6	docs/manual/ds/parts/01-architecture.tex	11062	ASAP7 is out of scope for all of Phase 6
+ds:ch:phase6-ip-expansion-plan:bark-and-bite	docs/manual/ds/parts/01-architecture.tex	9651	\texorpdfstring{6a-3 --- WDT (\src{rtl/periph/watchdog_timer.sv})}{6a-3 --- WDT ()}
+ds:ch:phase6-ip-expansion-plan:behaviours-fixed-during-implementation-step-3	docs/manual/ds/parts/01-architecture.tex	10451	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
+ds:ch:phase6-ip-expansion-plan:bulk-data-paths-are-an-explicit-non-goal	docs/manual/ds/parts/01-architecture.tex	9255	Bulk-data paths are an explicit non-goal
+ds:ch:phase6-ip-expansion-plan:expected-test-counts-and-pass-floor-trajectory	docs/manual/ds/parts/01-architecture.tex	11159	\texorpdfstring{Expected test counts and \code{PASS_FLOOR} trajectory}{Expected test counts and trajectory}
+ds:ch:phase6-ip-expansion-plan:gate-a-per-item-synthesis-probe-not-physical-design	docs/manual/ds/parts/01-architecture.tex	10556	Gate A --- per-item synthesis probe (not physical design)
+ds:ch:phase6-ip-expansion-plan:gate-a-results-crypto-2026-10-03-bead-f7vs10	docs/manual/ds/parts/01-architecture.tex	10570	Gate A --- per-item synthesis probe (not physical design)
+ds:ch:phase6-ip-expansion-plan:gate-a-results-npu-2026-10-04-bead-f7vs11-discharges-f7vs13s-npu-obligation	docs/manual/ds/parts/01-architecture.tex	10702	Gate A --- per-item synthesis probe (not physical design)
+ds:ch:phase6-ip-expansion-plan:gate-b-one-batched-sky130-harden-after-all-six-land	docs/manual/ds/parts/01-architecture.tex	10801	Gate B --- one batched Sky130 harden after all six land
+ds:ch:phase6-ip-expansion-plan:gate-b-results-first-run-2026-10-04-bead-f7vs15-warning-not-a-sign-off	docs/manual/ds/parts/01-architecture.tex	10826	Gate B --- one batched Sky130 harden after all six land
+ds:ch:phase6-ip-expansion-plan:gate-b-results-run-2-2026-10-05-bead-f7vs15-white-check-mark-timing-closed-at-all-9-corners	docs/manual/ds/parts/01-architecture.tex	10955	Gate B --- one batched Sky130 harden after all six land
+ds:ch:phase6-ip-expansion-plan:l2-testability	docs/manual/ds/parts/01-architecture.tex	9879	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
+ds:ch:phase6-ip-expansion-plan:open-drain-with-no-tristate-in-the-tree	docs/manual/ds/parts/01-architecture.tex	9849	\texorpdfstring{6a-5 --- I2C (\src{rtl/periph/i2c_controller.sv})}{6a-5 --- I2C ()}
+ds:ch:phase6-ip-expansion-plan:operational-hazards	docs/manual/ds/parts/01-architecture.tex	11282	Operational hazards
+ds:ch:phase6-ip-expansion-plan:register-map-npu-base-0x2001-0000-n-regs-16-addr-w-12	docs/manual/ds/parts/01-architecture.tex	10216	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
+ds:ch:phase6-ip-expansion-plan:the-window-crosses-out-of-0x2000-xxxx-verified-inert	docs/manual/ds/parts/01-architecture.tex	9417	\texorpdfstring{The window crosses out of \code{0x2000_xxxx} --- verified inert}{The window crosses out of --- verified inert}
+ds:ch:phase6-ip-expansion-plan:warning-correction-the-crypto-denominator-above-was-stdcell-plus-macro-area-found-2026-10-04-bead-f7vs11	docs/manual/ds/parts/01-architecture.tex	10646	Gate A --- per-item synthesis probe (not physical design)
+ds:ch:phase6-ip-expansion-plan:weight-sram-instantiation-3-way-all-macro	docs/manual/ds/parts/01-architecture.tex	10362	\texorpdfstring{6c --- NPU (\src{rtl/npu/npu_top.sv}, \code{npu_mac_array.sv}, \code{npu_weight_mem.sv})}{6c --- NPU (, , )}
+ds:ch:phase7-pll-plan	docs/manual/ds/parts/01-architecture.tex	11401	Phase 7 Mixed-Signal PLL Clock Generator --- Roadmap \& Implementation Plan
+ds:ch:phase7-pll-plan:1-scope-locked-decisions	docs/manual/ds/parts/01-architecture.tex	11448	Scope \& locked decisions
+ds:ch:phase7-pll-plan:10-out-of-scope-future	docs/manual/ds/parts/01-architecture.tex	11944	Out of scope / future
+ds:ch:phase7-pll-plan:2-dual-pdk-rationale-predictive-asap7-vs-real-sky130	docs/manual/ds/parts/01-architecture.tex	11501	Dual-PDK rationale (predictive ASAP7 vs real Sky130)
+ds:ch:phase7-pll-plan:3-pll-specification-asap7-variant-indicative	docs/manual/ds/parts/01-architecture.tex	11535	PLL specification --- ASAP7 variant (indicative)
+ds:ch:phase7-pll-plan:4-pll-specification-sky130-variant-real-sign-off	docs/manual/ds/parts/01-architecture.tex	11573	PLL specification --- Sky130 variant (real sign-off)
+ds:ch:phase7-pll-plan:5-analog-flow-stages-agents-per-stage-sign-off	docs/manual/ds/parts/01-architecture.tex	11617	Analog flow --- stages, agents, per-stage sign-off
+ds:ch:phase7-pll-plan:6-soc-integration-m-c	docs/manual/ds/parts/01-architecture.tex	11688	SoC integration (M-c)
+ds:ch:phase7-pll-plan:61-rtl-rtlsocpll	docs/manual/ds/parts/01-architecture.tex	11691	\texorpdfstring{RTL (\src{rtl/soc/pll/})}{RTL ()}
+ds:ch:phase7-pll-plan:62-clock-seam-soc-topsv	docs/manual/ds/parts/01-architecture.tex	11721	\texorpdfstring{Clock seam (\code{soc_top.sv})}{Clock seam ()}
+ds:ch:phase7-pll-plan:63-axi-lite-control-ring-map	docs/manual/ds/parts/01-architecture.tex	11737	AXI-Lite control-ring map
+ds:ch:phase7-pll-plan:64-rtl-bugs-found-fixed-by-the-verificationrtl-agents	docs/manual/ds/parts/01-architecture.tex	11752	\texorpdfstring{RTL bugs found + fixed (by the verification/\allowbreak{}RTL agents)}{RTL bugs found + fixed (by the verification/RTL agents)}
+ds:ch:phase7-pll-plan:65-cosim-results	docs/manual/ds/parts/01-architecture.tex	11773	Cosim results
+ds:ch:phase7-pll-plan:7-milestones	docs/manual/ds/parts/01-architecture.tex	11804	Milestones
+ds:ch:phase7-pll-plan:8-analog-agent-validation-this-phase-doubled-as-a-suite-test	docs/manual/ds/parts/01-architecture.tex	11853	Analog-agent validation (this phase doubled as a suite test)
+ds:ch:phase7-pll-plan:9-honest-sign-off-ledger-real-vs-indicative-vs-remaining	docs/manual/ds/parts/01-architecture.tex	11898	Honest sign-off ledger (real vs indicative vs remaining)
+ds:ch:phase7-pll-plan:how-to-use-this-document	docs/manual/ds/parts/01-architecture.tex	11422	How to use this document
 ds:ch:power-intent	docs/manual/ds/parts/chapters/power-intent.tex	3	Power intent
 ds:ch:power-intent:dec-facts	docs/manual/ds/parts/chapters/power-intent.tex	297	A checker that reads a generated facts file
 ds:ch:power-intent:dec-follow	docs/manual/ds/parts/chapters/power-intent.tex	283	The power intent follows the RTL
@@ -1686,77 +1686,77 @@ ds:ch:power-intent:map	docs/manual/ds/parts/chapters/power-intent.tex	304	Requir
 ds:ch:power-intent:scope	docs/manual/ds/parts/chapters/power-intent.tex	5	Scope
 ds:ch:power-intent:states	docs/manual/ds/parts/chapters/power-intent.tex	156	Power states
 ds:ch:power-intent:switches	docs/manual/ds/parts/chapters/power-intent.tex	217	Switches and retention
-ds:ch:reference-model	docs/manual/ds/parts/01-architecture.tex	14285	Reference Model Specification
-ds:ch:reference-model:ai-may-assist-with	docs/manual/ds/parts/01-architecture.tex	14849	AI MAY assist with
-ds:ch:reference-model:aihuman-responsibility	docs/manual/ds/parts/01-architecture.tex	14847	AI/Human Responsibility
-ds:ch:reference-model:class-gpukernelmodel	docs/manual/ds/parts/01-architecture.tex	14570	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
-ds:ch:reference-model:class-memorymodel	docs/manual/ds/parts/01-architecture.tex	14744	\texorpdfstring{Class: \code{MemoryModel}}{Class: }
-ds:ch:reference-model:class-rv32imodel	docs/manual/ds/parts/01-architecture.tex	14340	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
-ds:ch:reference-model:constructor	docs/manual/ds/parts/01-architecture.tex	14344	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
-ds:ch:reference-model:constructor-1	docs/manual/ds/parts/01-architecture.tex	14574	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
-ds:ch:reference-model:core-api	docs/manual/ds/parts/01-architecture.tex	14383	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
-ds:ch:reference-model:core-api-1	docs/manual/ds/parts/01-architecture.tex	14617	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
-ds:ch:reference-model:cpu-reference-model	docs/manual/ds/parts/01-architecture.tex	14335	CPU Reference Model
-ds:ch:reference-model:dependencies	docs/manual/ds/parts/01-architecture.tex	14881	Dependencies
-ds:ch:reference-model:design-principles	docs/manual/ds/parts/01-architecture.tex	14316	Design Principles
-ds:ch:reference-model:documentation-requirements	docs/manual/ds/parts/01-architecture.tex	14928	Documentation Requirements
-ds:ch:reference-model:example-unit-test	docs/manual/ds/parts/01-architecture.tex	14801	Example unit test
-ds:ch:reference-model:file-organization	docs/manual/ds/parts/01-architecture.tex	14831	File Organization
-ds:ch:reference-model:gpu-reference-model	docs/manual/ds/parts/01-architecture.tex	14565	GPU Reference Model
-ds:ch:reference-model:human-must	docs/manual/ds/parts/01-architecture.tex	14865	Human MUST
-ds:ch:reference-model:instruction-implementation	docs/manual/ds/parts/01-architecture.tex	14472	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
-ds:ch:reference-model:integration-with-cocotb-testbench	docs/manual/ds/parts/01-architecture.tex	14526	Integration with cocotb Testbench
-ds:ch:reference-model:integration-with-verification-plan	docs/manual/ds/parts/01-architecture.tex	14896	Integration with Verification Plan
-ds:ch:reference-model:memory-model	docs/manual/ds/parts/01-architecture.tex	14739	Memory Model
-ds:ch:reference-model:module-tbmodelsgpu-kernel-modelpy	docs/manual/ds/parts/01-architecture.tex	14568	\texorpdfstring{Module: \src{tb/models/gpu_kernel_model.py}}{Module: }
-ds:ch:reference-model:module-tbmodelsmemory-modelpy	docs/manual/ds/parts/01-architecture.tex	14742	\texorpdfstring{Module: \src{tb/models/memory_model.py}}{Module: }
-ds:ch:reference-model:module-tbmodelsrv32i-modelpy	docs/manual/ds/parts/01-architecture.tex	14338	\texorpdfstring{Module: \src{tb/models/rv32i_model.py}}{Module: }
-ds:ch:reference-model:overview	docs/manual/ds/parts/01-architecture.tex	14291	Overview
-ds:ch:reference-model:performance-considerations	docs/manual/ds/parts/01-architecture.tex	14914	Performance Considerations
-ds:ch:reference-model:references	docs/manual/ds/parts/01-architecture.tex	14958	References
-ds:ch:reference-model:state-representation	docs/manual/ds/parts/01-architecture.tex	14368	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
-ds:ch:reference-model:state-representation-1	docs/manual/ds/parts/01-architecture.tex	14595	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
-ds:ch:reference-model:test-strategy	docs/manual/ds/parts/01-architecture.tex	14785	Test strategy
-ds:ch:reference-model:testing-the-reference-models	docs/manual/ds/parts/01-architecture.tex	14780	Testing the Reference Models
-ds:ch:reference-model:usage-example	docs/manual/ds/parts/01-architecture.tex	14499	Usage Example
-ds:ch:reference-model:usage-example-1	docs/manual/ds/parts/01-architecture.tex	14703	Usage Example
-ds:ch:reference-model:version-control	docs/manual/ds/parts/01-architecture.tex	14944	Version Control
-ds:ch:reference-model:warp-execution	docs/manual/ds/parts/01-architecture.tex	14671	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
-ds:ch:reference-models	docs/manual/ds/parts/01-architecture.tex	14279	Reference models
-ds:ch:rtl-definition	docs/manual/ds/parts/01-architecture.tex	13712	RTL Interface Definitions
-ds:ch:rtl-definition:apb3-compliance-checklist	docs/manual/ds/parts/01-architecture.tex	14227	APB3 compliance checklist
-ds:ch:rtl-definition:apb3-slave-controlconfig-interface	docs/manual/ds/parts/01-architecture.tex	13995	Phase 4 (GPU-Lite Compute Engine)
-ds:ch:rtl-definition:apb3-slave-debug-interface	docs/manual/ds/parts/01-architecture.tex	13852	Phase 1 (Single-Cycle CPU)
-ds:ch:rtl-definition:axi4-lite-compliance-checklist	docs/manual/ds/parts/01-architecture.tex	14209	AXI4-Lite compliance checklist
-ds:ch:rtl-definition:axi4-lite-master-memory-interface	docs/manual/ds/parts/01-architecture.tex	13758	Phase 1 (Single-Cycle CPU)
-ds:ch:rtl-definition:axi4-lite-master-memory-interface-1	docs/manual/ds/parts/01-architecture.tex	13962	Phase 4 (GPU-Lite Compute Engine)
-ds:ch:rtl-definition:boot-configuration	docs/manual/ds/parts/01-architecture.tex	14162	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:clock-and-reset	docs/manual/ds/parts/01-architecture.tex	13738	Phase 1 (Single-Cycle CPU)
-ds:ch:rtl-definition:clock-and-reset-1	docs/manual/ds/parts/01-architecture.tex	13955	Phase 4 (GPU-Lite Compute Engine)
-ds:ch:rtl-definition:commit-interface-verification-observability	docs/manual/ds/parts/01-architecture.tex	13905	Phase 1 (Single-Cycle CPU)
-ds:ch:rtl-definition:cpu-ip-interface	docs/manual/ds/parts/01-architecture.tex	13732	CPU IP Interface
-ds:ch:rtl-definition:dft-test-access-sky130-scan-bead-j41m2-gh-244	docs/manual/ds/parts/01-architecture.tex	14128	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:external-apb-interface-apb3-master	docs/manual/ds/parts/01-architecture.tex	14097	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:external-interrupts	docs/manual/ds/parts/01-architecture.tex	14115	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:external-memory-interface-axi4-lite-master	docs/manual/ds/parts/01-architecture.tex	14077	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:gpu-ip-interface	docs/manual/ds/parts/01-architecture.tex	13949	GPU IP Interface
-ds:ch:rtl-definition:interface-protocol-compliance	docs/manual/ds/parts/01-architecture.tex	14207	Interface Protocol Compliance
-ds:ch:rtl-definition:interrupt-output	docs/manual/ds/parts/01-architecture.tex	14032	Phase 4 (GPU-Lite Compute Engine)
-ds:ch:rtl-definition:jtag-tap-sky130-dft-stage-1b-bead-j41m3-gh-244	docs/manual/ds/parts/01-architecture.tex	14146	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:peripheral-ip-interfaces	docs/manual/ds/parts/01-architecture.tex	14189	Peripheral IP Interfaces
-ds:ch:rtl-definition:phase-1-single-cycle-cpu	docs/manual/ds/parts/01-architecture.tex	13734	Phase 1 (Single-Cycle CPU)
-ds:ch:rtl-definition:phase-2-extensions	docs/manual/ds/parts/01-architecture.tex	13931	Phase 2+ Extensions
-ds:ch:rtl-definition:phase-4-extensions	docs/manual/ds/parts/01-architecture.tex	14055	Phase 4+ Extensions
-ds:ch:rtl-definition:phase-4-gpu-lite-compute-engine	docs/manual/ds/parts/01-architecture.tex	13951	Phase 4 (GPU-Lite Compute Engine)
-ds:ch:rtl-definition:phase-5-extensions	docs/manual/ds/parts/01-architecture.tex	14173	Phase 5+ Extensions
-ds:ch:rtl-definition:phase-5-soc-top-level	docs/manual/ds/parts/01-architecture.tex	14073	Phase 5 (SoC Top-Level)
-ds:ch:rtl-definition:protocol-standards	docs/manual/ds/parts/01-architecture.tex	13719	Protocol Standards
-ds:ch:rtl-definition:references	docs/manual/ds/parts/01-architecture.tex	14260	References
-ds:ch:rtl-definition:soc-integration-interface	docs/manual/ds/parts/01-architecture.tex	14071	SoC Integration Interface
-ds:ch:rtl-definition:spi-master-phase-5	docs/manual/ds/parts/01-architecture.tex	14196	SPI Master (Phase 5)
-ds:ch:rtl-definition:testing-requirements	docs/manual/ds/parts/01-architecture.tex	14243	Testing Requirements
-ds:ch:rtl-definition:timer-phase-5	docs/manual/ds/parts/01-architecture.tex	14202	Timer (Phase 5)
-ds:ch:rtl-definition:uart-phase-5	docs/manual/ds/parts/01-architecture.tex	14191	UART (Phase 5)
+ds:ch:reference-model	docs/manual/ds/parts/01-architecture.tex	14289	Reference Model Specification
+ds:ch:reference-model:ai-may-assist-with	docs/manual/ds/parts/01-architecture.tex	14853	AI MAY assist with
+ds:ch:reference-model:aihuman-responsibility	docs/manual/ds/parts/01-architecture.tex	14851	AI/Human Responsibility
+ds:ch:reference-model:class-gpukernelmodel	docs/manual/ds/parts/01-architecture.tex	14574	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
+ds:ch:reference-model:class-memorymodel	docs/manual/ds/parts/01-architecture.tex	14748	\texorpdfstring{Class: \code{MemoryModel}}{Class: }
+ds:ch:reference-model:class-rv32imodel	docs/manual/ds/parts/01-architecture.tex	14344	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
+ds:ch:reference-model:constructor	docs/manual/ds/parts/01-architecture.tex	14348	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
+ds:ch:reference-model:constructor-1	docs/manual/ds/parts/01-architecture.tex	14578	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
+ds:ch:reference-model:core-api	docs/manual/ds/parts/01-architecture.tex	14387	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
+ds:ch:reference-model:core-api-1	docs/manual/ds/parts/01-architecture.tex	14621	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
+ds:ch:reference-model:cpu-reference-model	docs/manual/ds/parts/01-architecture.tex	14339	CPU Reference Model
+ds:ch:reference-model:dependencies	docs/manual/ds/parts/01-architecture.tex	14885	Dependencies
+ds:ch:reference-model:design-principles	docs/manual/ds/parts/01-architecture.tex	14320	Design Principles
+ds:ch:reference-model:documentation-requirements	docs/manual/ds/parts/01-architecture.tex	14932	Documentation Requirements
+ds:ch:reference-model:example-unit-test	docs/manual/ds/parts/01-architecture.tex	14805	Example unit test
+ds:ch:reference-model:file-organization	docs/manual/ds/parts/01-architecture.tex	14835	File Organization
+ds:ch:reference-model:gpu-reference-model	docs/manual/ds/parts/01-architecture.tex	14569	GPU Reference Model
+ds:ch:reference-model:human-must	docs/manual/ds/parts/01-architecture.tex	14869	Human MUST
+ds:ch:reference-model:instruction-implementation	docs/manual/ds/parts/01-architecture.tex	14476	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
+ds:ch:reference-model:integration-with-cocotb-testbench	docs/manual/ds/parts/01-architecture.tex	14530	Integration with cocotb Testbench
+ds:ch:reference-model:integration-with-verification-plan	docs/manual/ds/parts/01-architecture.tex	14900	Integration with Verification Plan
+ds:ch:reference-model:memory-model	docs/manual/ds/parts/01-architecture.tex	14743	Memory Model
+ds:ch:reference-model:module-tbmodelsgpu-kernel-modelpy	docs/manual/ds/parts/01-architecture.tex	14572	\texorpdfstring{Module: \src{tb/models/gpu_kernel_model.py}}{Module: }
+ds:ch:reference-model:module-tbmodelsmemory-modelpy	docs/manual/ds/parts/01-architecture.tex	14746	\texorpdfstring{Module: \src{tb/models/memory_model.py}}{Module: }
+ds:ch:reference-model:module-tbmodelsrv32i-modelpy	docs/manual/ds/parts/01-architecture.tex	14342	\texorpdfstring{Module: \src{tb/models/rv32i_model.py}}{Module: }
+ds:ch:reference-model:overview	docs/manual/ds/parts/01-architecture.tex	14295	Overview
+ds:ch:reference-model:performance-considerations	docs/manual/ds/parts/01-architecture.tex	14918	Performance Considerations
+ds:ch:reference-model:references	docs/manual/ds/parts/01-architecture.tex	14962	References
+ds:ch:reference-model:state-representation	docs/manual/ds/parts/01-architecture.tex	14372	\texorpdfstring{Class: \code{RV32IModel}}{Class: }
+ds:ch:reference-model:state-representation-1	docs/manual/ds/parts/01-architecture.tex	14599	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
+ds:ch:reference-model:test-strategy	docs/manual/ds/parts/01-architecture.tex	14789	Test strategy
+ds:ch:reference-model:testing-the-reference-models	docs/manual/ds/parts/01-architecture.tex	14784	Testing the Reference Models
+ds:ch:reference-model:usage-example	docs/manual/ds/parts/01-architecture.tex	14503	Usage Example
+ds:ch:reference-model:usage-example-1	docs/manual/ds/parts/01-architecture.tex	14707	Usage Example
+ds:ch:reference-model:version-control	docs/manual/ds/parts/01-architecture.tex	14948	Version Control
+ds:ch:reference-model:warp-execution	docs/manual/ds/parts/01-architecture.tex	14675	\texorpdfstring{Class: \code{GPUKernelModel}}{Class: }
+ds:ch:reference-models	docs/manual/ds/parts/01-architecture.tex	14283	Reference models
+ds:ch:rtl-definition	docs/manual/ds/parts/01-architecture.tex	13716	RTL Interface Definitions
+ds:ch:rtl-definition:apb3-compliance-checklist	docs/manual/ds/parts/01-architecture.tex	14231	APB3 compliance checklist
+ds:ch:rtl-definition:apb3-slave-controlconfig-interface	docs/manual/ds/parts/01-architecture.tex	13999	Phase 4 (GPU-Lite Compute Engine)
+ds:ch:rtl-definition:apb3-slave-debug-interface	docs/manual/ds/parts/01-architecture.tex	13856	Phase 1 (Single-Cycle CPU)
+ds:ch:rtl-definition:axi4-lite-compliance-checklist	docs/manual/ds/parts/01-architecture.tex	14213	AXI4-Lite compliance checklist
+ds:ch:rtl-definition:axi4-lite-master-memory-interface	docs/manual/ds/parts/01-architecture.tex	13762	Phase 1 (Single-Cycle CPU)
+ds:ch:rtl-definition:axi4-lite-master-memory-interface-1	docs/manual/ds/parts/01-architecture.tex	13966	Phase 4 (GPU-Lite Compute Engine)
+ds:ch:rtl-definition:boot-configuration	docs/manual/ds/parts/01-architecture.tex	14166	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:clock-and-reset	docs/manual/ds/parts/01-architecture.tex	13742	Phase 1 (Single-Cycle CPU)
+ds:ch:rtl-definition:clock-and-reset-1	docs/manual/ds/parts/01-architecture.tex	13959	Phase 4 (GPU-Lite Compute Engine)
+ds:ch:rtl-definition:commit-interface-verification-observability	docs/manual/ds/parts/01-architecture.tex	13909	Phase 1 (Single-Cycle CPU)
+ds:ch:rtl-definition:cpu-ip-interface	docs/manual/ds/parts/01-architecture.tex	13736	CPU IP Interface
+ds:ch:rtl-definition:dft-test-access-sky130-scan-bead-j41m2-gh-244	docs/manual/ds/parts/01-architecture.tex	14132	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:external-apb-interface-apb3-master	docs/manual/ds/parts/01-architecture.tex	14101	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:external-interrupts	docs/manual/ds/parts/01-architecture.tex	14119	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:external-memory-interface-axi4-lite-master	docs/manual/ds/parts/01-architecture.tex	14081	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:gpu-ip-interface	docs/manual/ds/parts/01-architecture.tex	13953	GPU IP Interface
+ds:ch:rtl-definition:interface-protocol-compliance	docs/manual/ds/parts/01-architecture.tex	14211	Interface Protocol Compliance
+ds:ch:rtl-definition:interrupt-output	docs/manual/ds/parts/01-architecture.tex	14036	Phase 4 (GPU-Lite Compute Engine)
+ds:ch:rtl-definition:jtag-tap-sky130-dft-stage-1b-bead-j41m3-gh-244	docs/manual/ds/parts/01-architecture.tex	14150	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:peripheral-ip-interfaces	docs/manual/ds/parts/01-architecture.tex	14193	Peripheral IP Interfaces
+ds:ch:rtl-definition:phase-1-single-cycle-cpu	docs/manual/ds/parts/01-architecture.tex	13738	Phase 1 (Single-Cycle CPU)
+ds:ch:rtl-definition:phase-2-extensions	docs/manual/ds/parts/01-architecture.tex	13935	Phase 2+ Extensions
+ds:ch:rtl-definition:phase-4-extensions	docs/manual/ds/parts/01-architecture.tex	14059	Phase 4+ Extensions
+ds:ch:rtl-definition:phase-4-gpu-lite-compute-engine	docs/manual/ds/parts/01-architecture.tex	13955	Phase 4 (GPU-Lite Compute Engine)
+ds:ch:rtl-definition:phase-5-extensions	docs/manual/ds/parts/01-architecture.tex	14177	Phase 5+ Extensions
+ds:ch:rtl-definition:phase-5-soc-top-level	docs/manual/ds/parts/01-architecture.tex	14077	Phase 5 (SoC Top-Level)
+ds:ch:rtl-definition:protocol-standards	docs/manual/ds/parts/01-architecture.tex	13723	Protocol Standards
+ds:ch:rtl-definition:references	docs/manual/ds/parts/01-architecture.tex	14264	References
+ds:ch:rtl-definition:soc-integration-interface	docs/manual/ds/parts/01-architecture.tex	14075	SoC Integration Interface
+ds:ch:rtl-definition:spi-master-phase-5	docs/manual/ds/parts/01-architecture.tex	14200	SPI Master (Phase 5)
+ds:ch:rtl-definition:testing-requirements	docs/manual/ds/parts/01-architecture.tex	14247	Testing Requirements
+ds:ch:rtl-definition:timer-phase-5	docs/manual/ds/parts/01-architecture.tex	14206	Timer (Phase 5)
+ds:ch:rtl-definition:uart-phase-5	docs/manual/ds/parts/01-architecture.tex	14195	UART (Phase 5)
 ds:ch:sdc-timing-spec	docs/manual/ds/parts/02-constraints-and-power-intent.tex	9	SDC Timing Constraints Specification
 ds:ch:sdc-timing-spec:ai-may-assist-with	docs/manual/ds/parts/02-constraints-and-power-intent.tex	744	AI MAY assist with
 ds:ch:sdc-timing-spec:ai-must-not-decide	docs/manual/ds/parts/02-constraints-and-power-intent.tex	758	AI MUST NOT decide
@@ -1797,7 +1797,7 @@ ds:ch:sdc-timing-spec:timing-requirements-2	docs/manual/ds/parts/02-constraints-
 ds:ch:sdc-timing-spec:timing-requirements-3	docs/manual/ds/parts/02-constraints-and-power-intent.tex	447	Timing Requirements
 ds:ch:sdc-timing-spec:timing-requirements-4	docs/manual/ds/parts/02-constraints-and-power-intent.tex	501	Timing Requirements
 ds:ch:sdc-timing-spec:timing-verification-goals	docs/manual/ds/parts/02-constraints-and-power-intent.tex	22	Timing Verification Goals
-ds:ch:soc-integration	docs/manual/ds/parts/01-architecture.tex	7526	SoC integration
+ds:ch:soc-integration	docs/manual/ds/parts/01-architecture.tex	7530	SoC integration
 ds:ch:system-overview	docs/manual/ds/parts/01-architecture.tex	3	System overview
 ds:ch:timing-constraints	docs/manual/ds/parts/02-constraints-and-power-intent.tex	3	Timing constraints
 ds:ch:upf-power-spec	docs/manual/ds/parts/chapters/power-intent.tex	3	Power intent
@@ -1914,72 +1914,72 @@ ds:ch:verification-plan:waveform-viewing	docs/manual/ds/parts/04-verification-pl
 ds:ch:verification-plan:what-was-migrated	docs/manual/ds/parts/04-verification-plan.tex	1462	What Was Migrated
 ds:ch:verification-strategy	docs/manual/ds/parts/04-verification-plan.tex	3	Verification strategy
 ds:dec:crypto-key-observe	docs/manual/ds/parts/03-module-contracts.tex	4011	Key observe compactor
-ds:dec:key-design-decisions	docs/manual/ds/parts/01-architecture.tex	14981	Key Design Decisions (From Specifications)
-ds:dec:locked-phase5	docs/manual/ds/parts/01-architecture.tex	15029	Phase 5 SoC locked architecture decisions
-ds:dec:phase5-mmio-uncached	docs/manual/ds/parts/01-architecture.tex	8228	\texorpdfstring{PHASE5\_\allowbreak{}MMIO\_\allowbreak{}UNCACHED\_\allowbreak{}DECISION.md}{\cref{ds:dec:phase5-mmio-uncached}}
-ds:dec:phase5-mmio-uncached:1-problem-statement	docs/manual/ds/parts/01-architecture.tex	8239	Problem Statement
-ds:dec:phase5-mmio-uncached:2-memory-map-ground-truth	docs/manual/ds/parts/01-architecture.tex	8268	Memory Map Ground Truth
-ds:dec:phase5-mmio-uncached:3-decisions	docs/manual/ds/parts/01-architecture.tex	8301	Decisions
-ds:dec:phase5-mmio-uncached:4-summary-of-decisions	docs/manual/ds/parts/01-architecture.tex	8579	Summary of Decisions
-ds:dec:phase5-mmio-uncached:architecture-decision-cpu-d-cache-mmio-bypass-uncached-window	docs/manual/ds/parts/01-architecture.tex	8231	Architecture Decision: CPU D-Cache MMIO Bypass (Uncached Window)
-ds:dec:phase5-mmio-uncached:d-cache-maintenance-flush-invalidate-mechanism	docs/manual/ds/parts/01-architecture.tex	8616	D-Cache Maintenance (flush / invalidate) mechanism
-ds:dec:phase5-mmio-uncached:d1-problem-statement	docs/manual/ds/parts/01-architecture.tex	8625	D1. Problem Statement
-ds:dec:phase5-mmio-uncached:d2-decision-1-interface-csr-mapped-cache-control-flush-all-invalidate-all	docs/manual/ds/parts/01-architecture.tex	8659	D2. Decision 1 --- Interface: CSR-Mapped Cache Control (flush-all / invalidate-all)
-ds:dec:phase5-mmio-uncached:d3-decision-2-d-cache-fsm-additions	docs/manual/ds/parts/01-architecture.tex	8726	D3. Decision 2 --- D-Cache FSM Additions
-ds:dec:phase5-mmio-uncached:d4-decision-3-ordering-and-completion	docs/manual/ds/parts/01-architecture.tex	8847	D4. Decision 3 --- Ordering and Completion
-ds:dec:phase5-mmio-uncached:d5-decision-4-minimal-op-set-for-m9-and-cpu-gpu-launch	docs/manual/ds/parts/01-architecture.tex	8891	D5. Decision 4 --- Minimal Op Set for M9 and CPU-GPU Launch
-ds:dec:phase5-mmio-uncached:d6-decision-5-blast-radius-and-ppa	docs/manual/ds/parts/01-architecture.tex	8922	D6. Decision 5 --- Blast Radius and PPA
-ds:dec:phase5-mmio-uncached:d7-decision-6-firmware-and-verification-impact	docs/manual/ds/parts/01-architecture.tex	9033	D7. Decision 6 --- Firmware and Verification Impact
-ds:dec:phase5-mmio-uncached:d8-summary-of-d-cache-maintenance-decisions	docs/manual/ds/parts/01-architecture.tex	9120	D8. Summary of D-Cache Maintenance Decisions
-ds:dec:phase5-mmio-uncached:decision-1-uncached-window-bounds	docs/manual/ds/parts/01-architecture.tex	8303	Decision 1 --- Uncached Window Bounds
-ds:dec:phase5-mmio-uncached:decision-2-decode-and-bypass-location	docs/manual/ds/parts/01-architecture.tex	8335	Decision 2 --- Decode and Bypass Location
-ds:dec:phase5-mmio-uncached:decision-3-ordering-and-hazards	docs/manual/ds/parts/01-architecture.tex	8388	Decision 3 --- Ordering and Hazards
-ds:dec:phase5-mmio-uncached:decision-4-single-beat-axi-bursts-to-the-peripheral-bridge	docs/manual/ds/parts/01-architecture.tex	8424	Decision 4 --- Single-Beat AXI Bursts to the Peripheral Bridge
-ds:dec:phase5-mmio-uncached:decision-5-blast-radius	docs/manual/ds/parts/01-architecture.tex	8444	Decision 5 --- Blast Radius
-ds:dec:phase5-mmio-uncached:decision-6-verification-hook	docs/manual/ds/parts/01-architecture.tex	8532	Decision 6 --- Verification Hook
-ds:inv:strict-elaboration	docs/manual/ds/parts/01-architecture.tex	15159	Strict elaboration rule
-ds:inv:struct-member-select	docs/manual/ds/parts/01-architecture.tex	15143	Struct-member select rule
-ds:mm:memory-map	docs/manual/ds/parts/01-architecture.tex	11963	Memory Map Specification
-ds:mm:memory-map:address-alignment-requirements	docs/manual/ds/parts/01-architecture.tex	13507	Address Alignment Requirements
-ds:mm:memory-map:address-decode-testing	docs/manual/ds/parts/01-architecture.tex	13651	Address Decode Testing
-ds:mm:memory-map:address-space-32-bit	docs/manual/ds/parts/01-architecture.tex	11974	Address Space (32-bit)
-ds:mm:memory-map:alignment-testing	docs/manual/ds/parts/01-architecture.tex	13664	Alignment Testing
-ds:mm:memory-map:breakpoint-registers	docs/manual/ds/parts/01-architecture.tex	12299	CPU Debug Registers (APB3 Slave)
-ds:mm:memory-map:control-and-status-registers	docs/manual/ds/parts/01-architecture.tex	12167	CPU Debug Registers (APB3 Slave)
-ds:mm:memory-map:cpu-debug-registers-apb3-slave	docs/manual/ds/parts/01-architecture.tex	12159	CPU Debug Registers (APB3 Slave)
-ds:mm:memory-map:crypto-registers-phase-6b	docs/manual/ds/parts/01-architecture.tex	13141	Peripheral Registers (Phase 5)
-ds:mm:memory-map:debug-register-testing	docs/manual/ds/parts/01-architecture.tex	13674	Debug Register Testing
-ds:mm:memory-map:detailed-register-maps	docs/manual/ds/parts/01-architecture.tex	12157	Detailed Register Maps
-ds:mm:memory-map:general-purpose-registers	docs/manual/ds/parts/01-architecture.tex	12246	CPU Debug Registers (APB3 Slave)
-ds:mm:memory-map:global-memory-map-phase-5-soc	docs/manual/ds/parts/01-architecture.tex	11984	Global Memory Map (Phase 5 SoC)
-ds:mm:memory-map:gpio-registers-phase-6a	docs/manual/ds/parts/01-architecture.tex	12710	Peripheral Registers (Phase 5)
-ds:mm:memory-map:gpu-control-registers-apb3-slave	docs/manual/ds/parts/01-architecture.tex	12363	GPU Control Registers (APB3 Slave)
-ds:mm:memory-map:gpu-core-registers	docs/manual/ds/parts/01-architecture.tex	12370	GPU Control Registers (APB3 Slave)
-ds:mm:memory-map:i2c-registers-phase-6a-5	docs/manual/ds/parts/01-architecture.tex	12991	Peripheral Registers (Phase 5)
-ds:mm:memory-map:interrupt-hierarchy-phase-5	docs/manual/ds/parts/01-architecture.tex	13594	Interrupt Hierarchy (Phase 5)
-ds:mm:memory-map:memory-access-permissions-future	docs/manual/ds/parts/01-architecture.tex	13528	Memory Access Permissions (Future)
-ds:mm:memory-map:minimum-address-region	docs/manual/ds/parts/01-architecture.tex	11979	Minimum Address Region
-ds:mm:memory-map:npu-registers-phase-6c	docs/manual/ds/parts/01-architecture.tex	13345	Peripheral Registers (Phase 5)
-ds:mm:memory-map:overview	docs/manual/ds/parts/01-architecture.tex	11969	Overview
-ds:mm:memory-map:peripheral-registers-phase-5	docs/manual/ds/parts/01-architecture.tex	12646	Peripheral Registers (Phase 5)
-ds:mm:memory-map:phase-0-1-single-cpu-no-soc-integration	docs/manual/ds/parts/01-architecture.tex	12088	Phase 0-1: Single CPU (No SoC Integration)
-ds:mm:memory-map:phase-2-3-pipelined-cpu-with-caches	docs/manual/ds/parts/01-architecture.tex	12116	Phase 2-3: Pipelined CPU with Caches
-ds:mm:memory-map:phase-4-cpu-gpu-pre-soc-integration	docs/manual/ds/parts/01-architecture.tex	12132	Phase 4: CPU + GPU (Pre-SoC Integration)
-ds:mm:memory-map:phase-5-full-soc	docs/manual/ds/parts/01-architecture.tex	12153	Phase 5: Full SoC
-ds:mm:memory-map:phase-specific-maps	docs/manual/ds/parts/01-architecture.tex	12086	Phase-Specific Maps
-ds:mm:memory-map:pwm-registers-phase-6a-2	docs/manual/ds/parts/01-architecture.tex	12776	Peripheral Registers (Phase 5)
-ds:mm:memory-map:references	docs/manual/ds/parts/01-architecture.tex	13688	References
-ds:mm:memory-map:reserved-space	docs/manual/ds/parts/01-architecture.tex	12349	CPU Debug Registers (APB3 Slave)
-ds:mm:memory-map:reset-and-trap-vectors	docs/manual/ds/parts/01-architecture.tex	13475	Reset and Trap Vectors
-ds:mm:memory-map:reset-vector	docs/manual/ds/parts/01-architecture.tex	13477	Reset Vector
-ds:mm:memory-map:soc-interconnect-phase-5	docs/manual/ds/parts/01-architecture.tex	13542	SoC Interconnect (Phase 5)
-ds:mm:memory-map:spi-registers	docs/manual/ds/parts/01-architecture.tex	12668	Peripheral Registers (Phase 5)
-ds:mm:memory-map:testing-recommendations	docs/manual/ds/parts/01-architecture.tex	13649	Testing Recommendations
-ds:mm:memory-map:timer-registers	docs/manual/ds/parts/01-architecture.tex	12690	Peripheral Registers (Phase 5)
-ds:mm:memory-map:trap-vector	docs/manual/ds/parts/01-architecture.tex	13490	Trap Vector
-ds:mm:memory-map:trng-registers-phase-6a-4	docs/manual/ds/parts/01-architecture.tex	12918	Peripheral Registers (Phase 5)
-ds:mm:memory-map:uart-registers	docs/manual/ds/parts/01-architecture.tex	12648	Peripheral Registers (Phase 5)
-ds:mm:memory-map:wdt-registers-phase-6a-3	docs/manual/ds/parts/01-architecture.tex	12836	Peripheral Registers (Phase 5)
+ds:dec:key-design-decisions	docs/manual/ds/parts/01-architecture.tex	14985	Key Design Decisions (From Specifications)
+ds:dec:locked-phase5	docs/manual/ds/parts/01-architecture.tex	15033	Phase 5 SoC locked architecture decisions
+ds:dec:phase5-mmio-uncached	docs/manual/ds/parts/01-architecture.tex	8232	\texorpdfstring{PHASE5\_\allowbreak{}MMIO\_\allowbreak{}UNCACHED\_\allowbreak{}DECISION.md}{\cref{ds:dec:phase5-mmio-uncached}}
+ds:dec:phase5-mmio-uncached:1-problem-statement	docs/manual/ds/parts/01-architecture.tex	8243	Problem Statement
+ds:dec:phase5-mmio-uncached:2-memory-map-ground-truth	docs/manual/ds/parts/01-architecture.tex	8272	Memory Map Ground Truth
+ds:dec:phase5-mmio-uncached:3-decisions	docs/manual/ds/parts/01-architecture.tex	8305	Decisions
+ds:dec:phase5-mmio-uncached:4-summary-of-decisions	docs/manual/ds/parts/01-architecture.tex	8583	Summary of Decisions
+ds:dec:phase5-mmio-uncached:architecture-decision-cpu-d-cache-mmio-bypass-uncached-window	docs/manual/ds/parts/01-architecture.tex	8235	Architecture Decision: CPU D-Cache MMIO Bypass (Uncached Window)
+ds:dec:phase5-mmio-uncached:d-cache-maintenance-flush-invalidate-mechanism	docs/manual/ds/parts/01-architecture.tex	8620	D-Cache Maintenance (flush / invalidate) mechanism
+ds:dec:phase5-mmio-uncached:d1-problem-statement	docs/manual/ds/parts/01-architecture.tex	8629	D1. Problem Statement
+ds:dec:phase5-mmio-uncached:d2-decision-1-interface-csr-mapped-cache-control-flush-all-invalidate-all	docs/manual/ds/parts/01-architecture.tex	8663	D2. Decision 1 --- Interface: CSR-Mapped Cache Control (flush-all / invalidate-all)
+ds:dec:phase5-mmio-uncached:d3-decision-2-d-cache-fsm-additions	docs/manual/ds/parts/01-architecture.tex	8730	D3. Decision 2 --- D-Cache FSM Additions
+ds:dec:phase5-mmio-uncached:d4-decision-3-ordering-and-completion	docs/manual/ds/parts/01-architecture.tex	8851	D4. Decision 3 --- Ordering and Completion
+ds:dec:phase5-mmio-uncached:d5-decision-4-minimal-op-set-for-m9-and-cpu-gpu-launch	docs/manual/ds/parts/01-architecture.tex	8895	D5. Decision 4 --- Minimal Op Set for M9 and CPU-GPU Launch
+ds:dec:phase5-mmio-uncached:d6-decision-5-blast-radius-and-ppa	docs/manual/ds/parts/01-architecture.tex	8926	D6. Decision 5 --- Blast Radius and PPA
+ds:dec:phase5-mmio-uncached:d7-decision-6-firmware-and-verification-impact	docs/manual/ds/parts/01-architecture.tex	9037	D7. Decision 6 --- Firmware and Verification Impact
+ds:dec:phase5-mmio-uncached:d8-summary-of-d-cache-maintenance-decisions	docs/manual/ds/parts/01-architecture.tex	9124	D8. Summary of D-Cache Maintenance Decisions
+ds:dec:phase5-mmio-uncached:decision-1-uncached-window-bounds	docs/manual/ds/parts/01-architecture.tex	8307	Decision 1 --- Uncached Window Bounds
+ds:dec:phase5-mmio-uncached:decision-2-decode-and-bypass-location	docs/manual/ds/parts/01-architecture.tex	8339	Decision 2 --- Decode and Bypass Location
+ds:dec:phase5-mmio-uncached:decision-3-ordering-and-hazards	docs/manual/ds/parts/01-architecture.tex	8392	Decision 3 --- Ordering and Hazards
+ds:dec:phase5-mmio-uncached:decision-4-single-beat-axi-bursts-to-the-peripheral-bridge	docs/manual/ds/parts/01-architecture.tex	8428	Decision 4 --- Single-Beat AXI Bursts to the Peripheral Bridge
+ds:dec:phase5-mmio-uncached:decision-5-blast-radius	docs/manual/ds/parts/01-architecture.tex	8448	Decision 5 --- Blast Radius
+ds:dec:phase5-mmio-uncached:decision-6-verification-hook	docs/manual/ds/parts/01-architecture.tex	8536	Decision 6 --- Verification Hook
+ds:inv:strict-elaboration	docs/manual/ds/parts/01-architecture.tex	15163	Strict elaboration rule
+ds:inv:struct-member-select	docs/manual/ds/parts/01-architecture.tex	15147	Struct-member select rule
+ds:mm:memory-map	docs/manual/ds/parts/01-architecture.tex	11967	Memory Map Specification
+ds:mm:memory-map:address-alignment-requirements	docs/manual/ds/parts/01-architecture.tex	13511	Address Alignment Requirements
+ds:mm:memory-map:address-decode-testing	docs/manual/ds/parts/01-architecture.tex	13655	Address Decode Testing
+ds:mm:memory-map:address-space-32-bit	docs/manual/ds/parts/01-architecture.tex	11978	Address Space (32-bit)
+ds:mm:memory-map:alignment-testing	docs/manual/ds/parts/01-architecture.tex	13668	Alignment Testing
+ds:mm:memory-map:breakpoint-registers	docs/manual/ds/parts/01-architecture.tex	12303	CPU Debug Registers (APB3 Slave)
+ds:mm:memory-map:control-and-status-registers	docs/manual/ds/parts/01-architecture.tex	12171	CPU Debug Registers (APB3 Slave)
+ds:mm:memory-map:cpu-debug-registers-apb3-slave	docs/manual/ds/parts/01-architecture.tex	12163	CPU Debug Registers (APB3 Slave)
+ds:mm:memory-map:crypto-registers-phase-6b	docs/manual/ds/parts/01-architecture.tex	13145	Peripheral Registers (Phase 5)
+ds:mm:memory-map:debug-register-testing	docs/manual/ds/parts/01-architecture.tex	13678	Debug Register Testing
+ds:mm:memory-map:detailed-register-maps	docs/manual/ds/parts/01-architecture.tex	12161	Detailed Register Maps
+ds:mm:memory-map:general-purpose-registers	docs/manual/ds/parts/01-architecture.tex	12250	CPU Debug Registers (APB3 Slave)
+ds:mm:memory-map:global-memory-map-phase-5-soc	docs/manual/ds/parts/01-architecture.tex	11988	Global Memory Map (Phase 5 SoC)
+ds:mm:memory-map:gpio-registers-phase-6a	docs/manual/ds/parts/01-architecture.tex	12714	Peripheral Registers (Phase 5)
+ds:mm:memory-map:gpu-control-registers-apb3-slave	docs/manual/ds/parts/01-architecture.tex	12367	GPU Control Registers (APB3 Slave)
+ds:mm:memory-map:gpu-core-registers	docs/manual/ds/parts/01-architecture.tex	12374	GPU Control Registers (APB3 Slave)
+ds:mm:memory-map:i2c-registers-phase-6a-5	docs/manual/ds/parts/01-architecture.tex	12995	Peripheral Registers (Phase 5)
+ds:mm:memory-map:interrupt-hierarchy-phase-5	docs/manual/ds/parts/01-architecture.tex	13598	Interrupt Hierarchy (Phase 5)
+ds:mm:memory-map:memory-access-permissions-future	docs/manual/ds/parts/01-architecture.tex	13532	Memory Access Permissions (Future)
+ds:mm:memory-map:minimum-address-region	docs/manual/ds/parts/01-architecture.tex	11983	Minimum Address Region
+ds:mm:memory-map:npu-registers-phase-6c	docs/manual/ds/parts/01-architecture.tex	13349	Peripheral Registers (Phase 5)
+ds:mm:memory-map:overview	docs/manual/ds/parts/01-architecture.tex	11973	Overview
+ds:mm:memory-map:peripheral-registers-phase-5	docs/manual/ds/parts/01-architecture.tex	12650	Peripheral Registers (Phase 5)
+ds:mm:memory-map:phase-0-1-single-cpu-no-soc-integration	docs/manual/ds/parts/01-architecture.tex	12092	Phase 0-1: Single CPU (No SoC Integration)
+ds:mm:memory-map:phase-2-3-pipelined-cpu-with-caches	docs/manual/ds/parts/01-architecture.tex	12120	Phase 2-3: Pipelined CPU with Caches
+ds:mm:memory-map:phase-4-cpu-gpu-pre-soc-integration	docs/manual/ds/parts/01-architecture.tex	12136	Phase 4: CPU + GPU (Pre-SoC Integration)
+ds:mm:memory-map:phase-5-full-soc	docs/manual/ds/parts/01-architecture.tex	12157	Phase 5: Full SoC
+ds:mm:memory-map:phase-specific-maps	docs/manual/ds/parts/01-architecture.tex	12090	Phase-Specific Maps
+ds:mm:memory-map:pwm-registers-phase-6a-2	docs/manual/ds/parts/01-architecture.tex	12780	Peripheral Registers (Phase 5)
+ds:mm:memory-map:references	docs/manual/ds/parts/01-architecture.tex	13692	References
+ds:mm:memory-map:reserved-space	docs/manual/ds/parts/01-architecture.tex	12353	CPU Debug Registers (APB3 Slave)
+ds:mm:memory-map:reset-and-trap-vectors	docs/manual/ds/parts/01-architecture.tex	13479	Reset and Trap Vectors
+ds:mm:memory-map:reset-vector	docs/manual/ds/parts/01-architecture.tex	13481	Reset Vector
+ds:mm:memory-map:soc-interconnect-phase-5	docs/manual/ds/parts/01-architecture.tex	13546	SoC Interconnect (Phase 5)
+ds:mm:memory-map:spi-registers	docs/manual/ds/parts/01-architecture.tex	12672	Peripheral Registers (Phase 5)
+ds:mm:memory-map:testing-recommendations	docs/manual/ds/parts/01-architecture.tex	13653	Testing Recommendations
+ds:mm:memory-map:timer-registers	docs/manual/ds/parts/01-architecture.tex	12694	Peripheral Registers (Phase 5)
+ds:mm:memory-map:trap-vector	docs/manual/ds/parts/01-architecture.tex	13494	Trap Vector
+ds:mm:memory-map:trng-registers-phase-6a-4	docs/manual/ds/parts/01-architecture.tex	12922	Peripheral Registers (Phase 5)
+ds:mm:memory-map:uart-registers	docs/manual/ds/parts/01-architecture.tex	12652	Peripheral Registers (Phase 5)
+ds:mm:memory-map:wdt-registers-phase-6a-3	docs/manual/ds/parts/01-architecture.tex	12840	Peripheral Registers (Phase 5)
 ds:mod:aes128-core	docs/manual/ds/parts/03-module-contracts.tex	3671	\texttt{periph/aes128\_core.sv}
 ds:mod:apb-cdc-bridge	docs/manual/ds/parts/chapters/cdc.tex	197	\texttt{apb\_cdc\_bridge}
 ds:mod:apb4-register-bank	docs/manual/ds/parts/03-module-contracts.tex	561	\texttt{soc/apb4\_register\_bank.sv}
@@ -2462,9 +2462,9 @@ tm:ch:mod-power-management	docs/manual/tm/parts/chapters/power.tex	3	Power manag
 tm:ch:mod-power-management:soc	docs/manual/tm/parts/chapters/power.tex	456	SoC power integration
 tm:ch:mod-soc-fabric	docs/manual/tm/parts/01-module-reference.tex	443	SoC fabric
 tm:ch:pd-constraint-notes	docs/manual/tm/parts/02-physical-design.tex	6521	Constraint file notes
-tm:ch:pd-flow-script-notes	docs/manual/tm/parts/02-physical-design.tex	9088	PDN and flow script notes
-tm:ch:pd-macro-placement-notes	docs/manual/tm/parts/02-physical-design.tex	8761	Macro placement and pin order notes
-tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10512	pnr Makefile notes
+tm:ch:pd-flow-script-notes	docs/manual/tm/parts/02-physical-design.tex	9120	PDN and flow script notes
+tm:ch:pd-macro-placement-notes	docs/manual/tm/parts/02-physical-design.tex	8793	Macro placement and pin order notes
+tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10544	pnr Makefile notes
 tm:ch:proprietary-simulators	docs/manual/tm/parts/03-verification-infrastructure.tex	13958	Proprietary simulators
 tm:ch:sky130-flow	docs/manual/tm/parts/02-physical-design.tex	4410	Sky130 flow
 tm:ch:standing-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	79	Standing caveats
@@ -2859,7 +2859,7 @@ tm:mod:cdc-gray-fifo	docs/manual/tm/parts/chapters/cdc.tex	274	\texttt{cdc\_gray
 tm:mod:cdc-reset-sync	docs/manual/tm/parts/chapters/cdc.tex	181	\texttt{cdc\_reset\_sync}
 tm:mod:cdc-sync	docs/manual/tm/parts/chapters/cdc.tex	106	\texttt{cdc\_sync}
 tm:mod:cdc-sync:debug	docs/manual/tm/parts/chapters/cdc.tex	168	Debug, test and DFT
-tm:mod:cpu-reset-pc	docs/manual/tm/parts/02-physical-design.tex	9675	\texttt{tools/verif/cpu\_reset\_pc.py}
+tm:mod:cpu-reset-pc	docs/manual/tm/parts/02-physical-design.tex	9707	\texttt{tools/verif/cpu\_reset\_pc.py}
 tm:mod:crypto-accel	docs/manual/tm/parts/01-module-reference.tex	1685	\texttt{periph/crypto\_accel.sv}
 tm:mod:crypto-key-observe	docs/manual/tm/parts/01-module-reference.tex	1762	Key observe compactor and its proof
 tm:mod:dft-clk-switch	docs/manual/tm/parts/01-module-reference.tex	890	\texttt{soc/dft/dft\_clk\_switch.sv}
@@ -2870,7 +2870,7 @@ tm:mod:gpio-controller	docs/manual/tm/parts/01-module-reference.tex	1069	\texttt
 tm:mod:i2c-bit-engine	docs/manual/tm/parts/01-module-reference.tex	1144	\texttt{periph/i2c\_bit\_engine.sv}
 tm:mod:i2c-controller	docs/manual/tm/parts/01-module-reference.tex	1196	\texttt{periph/i2c\_controller.sv}
 tm:mod:interrupt-controller	docs/manual/tm/parts/01-module-reference.tex	1255	\texttt{periph/interrupt\_controller.sv}
-tm:mod:macro-param-check	docs/manual/tm/parts/02-physical-design.tex	9633	\texttt{tools/verif/check\_macro\_params.py}
+tm:mod:macro-param-check	docs/manual/tm/parts/02-physical-design.tex	9665	\texttt{tools/verif/check\_macro\_params.py}
 tm:mod:mbist-ctrl	docs/manual/tm/parts/01-module-reference.tex	939	\texttt{soc/dft/mbist\_ctrl.sv}
 tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1864	\texttt{npu/npu\_mac\_array.sv}
 tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1878	\texttt{npu/npu\_top.sv}
@@ -2908,20 +2908,20 @@ tm:part:tool-defects-and-standing-caveats	docs/manual/tm/parts/06-tool-defects-a
 tm:part:verification-infrastructure	docs/manual/tm/parts/03-verification-infrastructure.tex	1	Verification infrastructure
 tm:pd:asap7-coalescer-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	6529	\texttt{asap7/coalescer\_hls/constraints/asap7.sdc}
 tm:pd:asap7-coalescer-rtl-sdc	docs/manual/tm/parts/02-physical-design.tex	6563	\texttt{asap7/coalescer\_rtl/constraints/asap7.sdc}
-tm:pd:asap7-cpu-macro-placement-3014-cfg	docs/manual/tm/parts/02-physical-design.tex	8796	\texttt{asap7/cpu/macro\_placement\_3014.cfg}
-tm:pd:asap7-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8765	\texttt{asap7/cpu/macro\_placement.cfg}
+tm:pd:asap7-cpu-macro-placement-3014-cfg	docs/manual/tm/parts/02-physical-design.tex	8828	\texttt{asap7/cpu/macro\_placement\_3014.cfg}
+tm:pd:asap7-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8797	\texttt{asap7/cpu/macro\_placement.cfg}
 tm:pd:asap7-cpu-sdc	docs/manual/tm/parts/02-physical-design.tex	6597	\texttt{asap7/cpu/constraints/asap7.sdc}
-tm:pd:asap7-gpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8825	\texttt{asap7/gpu/macro\_placement.cfg}
+tm:pd:asap7-gpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8857	\texttt{asap7/gpu/macro\_placement.cfg}
 tm:pd:asap7-gpu-sdc	docs/manual/tm/parts/02-physical-design.tex	6768	\texttt{asap7/gpu/constraints/asap7\_gpu.sdc}
 tm:pd:asap7-hazard-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	6815	\texttt{asap7/hazard\_hls/constraints/asap7.sdc}
 tm:pd:asap7-hazard-rtl-sdc	docs/manual/tm/parts/02-physical-design.tex	6849	\texttt{asap7/hazard\_rtl/constraints/asap7.sdc}
-tm:pd:asap7-pdn-orfs-tcl	docs/manual/tm/parts/02-physical-design.tex	9120	\texttt{asap7/pdn\_asap7\_orfs.tcl}
-tm:pd:asap7-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9092	\texttt{asap7/pdn\_asap7.tcl}
-tm:pd:asap7-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8852	\texttt{asap7/soc/macro\_placement.cfg}
-tm:pd:asap7-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9179	\texttt{asap7/soc/pdn.tcl}
+tm:pd:asap7-pdn-orfs-tcl	docs/manual/tm/parts/02-physical-design.tex	9152	\texttt{asap7/pdn\_asap7\_orfs.tcl}
+tm:pd:asap7-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9124	\texttt{asap7/pdn\_asap7.tcl}
+tm:pd:asap7-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8884	\texttt{asap7/soc/macro\_placement.cfg}
+tm:pd:asap7-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9211	\texttt{asap7/soc/pdn.tcl}
 tm:pd:asap7-soc-phase5-multiclock-sdc	docs/manual/tm/parts/02-physical-design.tex	6982	\texttt{asap7/soc/constraints/phase5\_soc\_multiclock.sdc}
 tm:pd:asap7-soc-phase5-sdc	docs/manual/tm/parts/02-physical-design.tex	6885	\texttt{asap7/soc/constraints/phase5\_soc.sdc}
-tm:pd:asap7-template-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8921	\texttt{asap7/template/macro\_placement.cfg}
+tm:pd:asap7-template-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8953	\texttt{asap7/template/macro\_placement.cfg}
 tm:pd:asap7-template-sdc	docs/manual/tm/parts/02-physical-design.tex	7187	\texttt{asap7/template/constraints/asap7.sdc}
 tm:pd:asap7-valu-hls-comb-sdc	docs/manual/tm/parts/02-physical-design.tex	7355	\texttt{asap7/valu\_hls\_comb/constraints/asap7.sdc}
 tm:pd:asap7-valu-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	7321	\texttt{asap7/valu\_hls/constraints/asap7.sdc}
@@ -2943,7 +2943,7 @@ tm:pd:commercial-flow-comparison:5-history-arms-earlier-commercial-iterations-ju
 tm:pd:commercial-flow-comparison:6-lessons-by-tool	docs/manual/tm/parts/02-physical-design.tex	6166	Lessons by tool
 tm:pd:commercial-flow-comparison:7-open-items-and-follow-ups	docs/manual/tm/parts/02-physical-design.tex	6228	Open items and follow-ups
 tm:pd:commercial-flow-comparison:8-files	docs/manual/tm/parts/02-physical-design.tex	6282	Files
-tm:pd:config-vsrc-tcl	docs/manual/tm/parts/02-physical-design.tex	9212	\texttt{config/vsrc.tcl}
+tm:pd:config-vsrc-tcl	docs/manual/tm/parts/02-physical-design.tex	9244	\texttt{config/vsrc.tcl}
 tm:pd:constraints-index	docs/manual/tm/parts/02-physical-design.tex	2834	SDC Constraints Directory - File Index
 tm:pd:constraints-index:all-files	docs/manual/tm/parts/02-physical-design.tex	2843	All Files
 tm:pd:constraints-index:constraint-summary-at-a-glance	docs/manual/tm/parts/02-physical-design.tex	3005	Constraint Summary at a Glance
@@ -3037,10 +3037,10 @@ tm:pd:constraints-sdc-files-summary:synthesis-stage	docs/manual/tm/parts/02-phys
 tm:pd:constraints-sdc-files-summary:total-port-count	docs/manual/tm/parts/02-physical-design.tex	4074	Total Port Count
 tm:pd:constraints-sdc-files-summary:verification-checklist	docs/manual/tm/parts/02-physical-design.tex	4162	Verification Checklist
 tm:pd:constraints-sdc-files-summary:workflow-recommendations	docs/manual/tm/parts/02-physical-design.tex	4086	Workflow Recommendations
-tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10466	\texttt{freepdk45/gen\_via\_stubs.py}
-tm:pd:freepdk45-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8952	\texttt{freepdk45/macro\_placement.cfg}
+tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10498	\texttt{freepdk45/gen\_via\_stubs.py}
+tm:pd:freepdk45-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8984	\texttt{freepdk45/macro\_placement.cfg}
 tm:pd:freepdk45-sdc	docs/manual/tm/parts/02-physical-design.tex	8312	\texttt{freepdk45/constraints/freepdk45.sdc}
-tm:pd:librelane-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8989	\texttt{librelane/macro\_placement.cfg}
+tm:pd:librelane-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9021	\texttt{librelane/macro\_placement.cfg}
 tm:pd:librelane-patching	docs/manual/tm/parts/02-physical-design.tex	1232	Editing the shared LibreLane install --- evaluation
 tm:pd:librelane-patching:cons-and-real-risks	docs/manual/tm/parts/02-physical-design.tex	1354	Cons and real risks
 tm:pd:librelane-patching:finding-the-install-is-already-extensively-patched	docs/manual/tm/parts/02-physical-design.tex	1259	Finding: the install is already extensively patched
@@ -3048,7 +3048,7 @@ tm:pd:librelane-patching:pros-of-patching-for-a-post-rcx-repair-stage	docs/manua
 tm:pd:librelane-patching:recommendation	docs/manual/tm/parts/02-physical-design.tex	1395	Recommendation
 tm:pd:librelane-patching:the-cautionary-case-drttcl	docs/manual/tm/parts/02-physical-design.tex	1299	\texorpdfstring{The cautionary case: \code{drt.tcl}}{The cautionary case: }
 tm:pd:librelane-patching:the-question	docs/manual/tm/parts/02-physical-design.tex	1238	The question
-tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10520	\texttt{Makefile}
+tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10552	\texttt{Makefile}
 tm:pd:node-strategy	docs/manual/tm/parts/02-physical-design.tex	6309	Technology Node Strategy
 tm:pd:node-strategy:asap7-phase-23-sign-off-achieved-at-run-43-2026-05-20	docs/manual/tm/parts/02-physical-design.tex	6483	ASAP7 (Phase 2+3 sign-off achieved at Run 43, 2026-05-20)
 tm:pd:node-strategy:commercial-flows-pnrcommercial-sky130-only-indicative	docs/manual/tm/parts/02-physical-design.tex	6365	\texorpdfstring{Commercial flows (\src{pnr/commercial/}, Sky130 only, indicative)}{Commercial flows (, Sky130 only, indicative)}
@@ -3138,21 +3138,21 @@ tm:pd:rvb-fanout-fix:c2-approval-required	docs/manual/tm/parts/02-physical-desig
 tm:pd:rvb-fanout-fix:c3-verification-plan-once-an-option-is-approved-and-implemented	docs/manual/tm/parts/02-physical-design.tex	2497	C.3 Verification plan (once an option is approved and implemented)
 tm:pd:rvb-fanout-fix:c4-pd-re-run-scope	docs/manual/tm/parts/02-physical-design.tex	2531	C.4 PD re-run scope
 tm:pd:rvb-fanout-fix:d-explicitly-out-of-scope-for-this-study	docs/manual/tm/parts/02-physical-design.tex	2546	D. Explicitly out of scope for this study
-tm:pd:scripts-01-synth-tcl	docs/manual/tm/parts/02-physical-design.tex	9262	\texttt{scripts/01\_synth.tcl}
-tm:pd:scripts-02-floorplan-tcl	docs/manual/tm/parts/02-physical-design.tex	9287	\texttt{scripts/02\_floorplan.tcl}
-tm:pd:scripts-03-place-tcl	docs/manual/tm/parts/02-physical-design.tex	9322	\texttt{scripts/03\_place.tcl}
-tm:pd:scripts-04-cts-tcl	docs/manual/tm/parts/02-physical-design.tex	9347	\texttt{scripts/04\_cts.tcl}
-tm:pd:scripts-05-route-tcl	docs/manual/tm/parts/02-physical-design.tex	9373	\texttt{scripts/05\_route.tcl}
-tm:pd:scripts-06-parasitics-tcl	docs/manual/tm/parts/02-physical-design.tex	9410	\texttt{scripts/06\_parasitics.tcl}
-tm:pd:scripts-07-sta-tcl	docs/manual/tm/parts/02-physical-design.tex	9429	\texttt{scripts/07\_sta.tcl}
-tm:pd:scripts-08-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9468	\texttt{scripts/08\_power.tcl}
-tm:pd:scripts-asap7-macro-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9504	\texttt{scripts/asap7\_macro\_power.tcl}
-tm:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/tm/parts/02-physical-design.tex	9867	\texttt{scripts/check\_cdc\_timing\_sky130.tcl}
-tm:pd:scripts-check-cdc-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	9706	\texttt{scripts/check\_cdc\_timing.tcl}
-tm:pd:scripts-check-multiclock-sdc-tcl	docs/manual/tm/parts/02-physical-design.tex	9969	\texttt{scripts/check\_multiclock\_sdc.tcl}
-tm:pd:scripts-report-per-clock-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	10012	\texttt{scripts/report\_per\_clock\_timing.tcl}
-tm:pd:scripts-sta-load-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10027	\texttt{scripts/sta\_load\_sky130\_soc.tcl}
-tm:pd:scripts-sta-scan-queries-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10068	\texttt{scripts/sta\_scan\_queries\_sky130\_soc.tcl}
+tm:pd:scripts-01-synth-tcl	docs/manual/tm/parts/02-physical-design.tex	9294	\texttt{scripts/01\_synth.tcl}
+tm:pd:scripts-02-floorplan-tcl	docs/manual/tm/parts/02-physical-design.tex	9319	\texttt{scripts/02\_floorplan.tcl}
+tm:pd:scripts-03-place-tcl	docs/manual/tm/parts/02-physical-design.tex	9354	\texttt{scripts/03\_place.tcl}
+tm:pd:scripts-04-cts-tcl	docs/manual/tm/parts/02-physical-design.tex	9379	\texttt{scripts/04\_cts.tcl}
+tm:pd:scripts-05-route-tcl	docs/manual/tm/parts/02-physical-design.tex	9405	\texttt{scripts/05\_route.tcl}
+tm:pd:scripts-06-parasitics-tcl	docs/manual/tm/parts/02-physical-design.tex	9442	\texttt{scripts/06\_parasitics.tcl}
+tm:pd:scripts-07-sta-tcl	docs/manual/tm/parts/02-physical-design.tex	9461	\texttt{scripts/07\_sta.tcl}
+tm:pd:scripts-08-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9500	\texttt{scripts/08\_power.tcl}
+tm:pd:scripts-asap7-macro-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9536	\texttt{scripts/asap7\_macro\_power.tcl}
+tm:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/tm/parts/02-physical-design.tex	9899	\texttt{scripts/check\_cdc\_timing\_sky130.tcl}
+tm:pd:scripts-check-cdc-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	9738	\texttt{scripts/check\_cdc\_timing.tcl}
+tm:pd:scripts-check-multiclock-sdc-tcl	docs/manual/tm/parts/02-physical-design.tex	10001	\texttt{scripts/check\_multiclock\_sdc.tcl}
+tm:pd:scripts-report-per-clock-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	10044	\texttt{scripts/report\_per\_clock\_timing.tcl}
+tm:pd:scripts-sta-load-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10059	\texttt{scripts/sta\_load\_sky130\_soc.tcl}
+tm:pd:scripts-sta-scan-queries-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10100	\texttt{scripts/sta\_scan\_queries\_sky130\_soc.tcl}
 tm:pd:sky130-cdc-maxss	docs/manual/tm/parts/02-physical-design.tex	4898	Sky130 SoC CDC budget failure at the ss corners (bead j41m.5 / j41m.4)
 tm:pd:sky130-cdc-maxss:1-what-fails	docs/manual/tm/parts/02-physical-design.tex	4908	What fails
 tm:pd:sky130-cdc-maxss:2-why-hold-padding-on-the-crossing-not-wire-or-placement	docs/manual/tm/parts/02-physical-design.tex	4960	Why: hold padding on the crossing, not wire or placement
@@ -3163,8 +3163,8 @@ tm:pd:sky130-cdc-maxss:6-scan-mode-hold-the-approach-chosen-and-what-is-not-veri
 tm:pd:sky130-cdc-maxss:7-evidence-run-2026-10-17-14-07-01-read-only-one-sta-at-a-time	docs/manual/tm/parts/02-physical-design.tex	5173	\texorpdfstring{Evidence (RUN\_\allowbreak{}2026-10-17\_\allowbreak{}14-07-01, read-only; one STA at a time)}{Evidence (RUN\_2026-10-17\_14-07-01, read-only; one STA at a time)}
 tm:pd:sky130-cdc-maxss:8-re-harden-5-with-the-hold-exemption-run-2026-10-17-23-06-56-measured-2026-10-18	docs/manual/tm/parts/02-physical-design.tex	5232	\texorpdfstring{Re-harden \#5 with the hold exemption: RUN\_\allowbreak{}2026-10-17\_\allowbreak{}23-06-56 (measured, 2026-10-18)}{Re-harden \#5 with the hold exemption: RUN\_2026-10-17\_23-06-56 (measured, 2026-10-18)}
 tm:pd:sky130-cdc-maxss:scan-view-hold-on-the-34-pins-information-for-stage-2-not-a-passfail	docs/manual/tm/parts/02-physical-design.tex	5317	\texorpdfstring{Scan-view hold on the 34 pins (information for Stage 2, NOT a pass/\allowbreak{}fail)}{Scan-view hold on the 34 pins (information for Stage 2, NOT a pass/fail)}
-tm:pd:sky130-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9019	\texttt{sky130/cpu/macro\_placement.cfg}
-tm:pd:sky130-cpu-sdc	docs/manual/tm/parts/02-physical-design.tex	8327	\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}
+tm:pd:sky130-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9051	\texttt{sky130/cpu/macro\_placement.cfg}
+tm:pd:sky130-cpu-sdc	docs/manual/tm/parts/02-physical-design.tex	8359	\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}
 tm:pd:sky130-real-drc-lvs	docs/manual/tm/parts/02-physical-design.tex	4421	Sky130 (+FreePDK45) Harden + Real DRC/LVS --- Evaluation (pre-Phase-6 \#6)
 tm:pd:sky130-real-drc-lvs:1-findings	docs/manual/tm/parts/02-physical-design.tex	4433	Findings
 tm:pd:sky130-real-drc-lvs:2-why-go-and-why-staged	docs/manual/tm/parts/02-physical-design.tex	4475	Why GO (and why staged)
@@ -3178,12 +3178,13 @@ tm:pd:sky130-real-drc-lvs:stage-1-cpu-standalone-gh-103-bead-closed	docs/manual/
 tm:pd:sky130-real-drc-lvs:stage-2-cpu-macro-peripherals-soc-no-gpu-gh-104-bead-9t6-closed	docs/manual/tm/parts/02-physical-design.tex	4595	\texorpdfstring{Stage 2 --- CPU macro + peripherals SoC, no GPU (GH \#104, bead \code{9t6} closed)}{Stage 2 --- CPU macro + peripherals SoC, no GPU (GH \#104, bead closed)}
 tm:pd:sky130-real-drc-lvs:stage-2-re-harden-with-phase-6a-gpio-run-2026-09-26-00-07-59-2026-09-26-bead-00ef	docs/manual/tm/parts/02-physical-design.tex	4633	\texorpdfstring{Stage 2 re-harden with Phase 6a GPIO --- \code{RUN_2026-09-26_00-07-59} (2026-09-26, bead \code{00ef})}{Stage 2 re-harden with Phase 6a GPIO --- (2026-09-26, bead )}
 tm:pd:sky130-real-drc-lvs:stages-3-4-gpu-gh-105-106	docs/manual/tm/parts/02-physical-design.tex	4793	Stages 3 \& 4 --- GPU (GH \#105, \#106)
-tm:pd:sky130-soc-cdc-check-sdc	docs/manual/tm/parts/02-physical-design.tex	8562	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
-tm:pd:sky130-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9060	\texttt{sky130/soc/macro\_placement.cfg}
-tm:pd:sky130-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	10090	\texttt{sky130/soc/pdn.tcl}
-tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert	docs/manual/tm/parts/02-physical-design.tex	10144	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/scan\_insert.tcl}
-tm:pd:sky130-soc-plugin-librelane-cvt-tcl-wrap	docs/manual/tm/parts/02-physical-design.tex	10117	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/cvt\_wrap.tcl}
-tm:pd:sky130-soc-sdc	docs/manual/tm/parts/02-physical-design.tex	8409	\texttt{sky130/soc/constraints/sky130\_soc.sdc}
+tm:pd:sky130-soc-cdc-check-sdc	docs/manual/tm/parts/02-physical-design.tex	8594	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
+tm:pd:sky130-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9092	\texttt{sky130/soc/macro\_placement.cfg}
+tm:pd:sky130-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	10122	\texttt{sky130/soc/pdn.tcl}
+tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert	docs/manual/tm/parts/02-physical-design.tex	10176	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/scan\_insert.tcl}
+tm:pd:sky130-soc-plugin-librelane-cvt-tcl-wrap	docs/manual/tm/parts/02-physical-design.tex	10149	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/cvt\_wrap.tcl}
+tm:pd:sky130-soc-sdc	docs/manual/tm/parts/02-physical-design.tex	8441	\texttt{sky130/soc/constraints/sky130\_soc.sdc}
+tm:pd:sky130-sram-timing-views	docs/manual/tm/parts/02-physical-design.tex	8327	Sky130 SRAM timing views, clock target and read capture placement
 tm:suite:aes128-model	docs/manual/tm/parts/03-verification-infrastructure.tex	976	\texttt{tb/models/aes128\_model.py}
 tm:suite:bfm-i2c-slave	docs/manual/tm/parts/03-verification-infrastructure.tex	1287	\texttt{tb/cocotb/bfm/i2c\_slave.py}
 tm:suite:common-sim-portability-mk	docs/manual/tm/parts/03-verification-infrastructure.tex	1380	\texttt{tb/cocotb/common/sim\_portability.mk}
