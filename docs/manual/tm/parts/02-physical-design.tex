@@ -8366,6 +8366,14 @@ insertion delay is not known before routing. The PnR constraints \src{pnr/sky130
 read the sign-off SDC with a lower input minimum delay, so that the resizer adds the extra delay. The sign-off SDC is
 not changed by this. Hold is checked at every corner, and the checker error is deferred to the end of the flow.
 
+\textbf{LEF view.} \code{Magic.WriteLEF} parses the GDS of each macro. The bit cells of the OpenRAM macro hold mask
+add and mask drop shapes (GDS 22/21, 22/22, 33/42 and 33/43) and a boundary layer (235/0). The Magic technology file
+has no layer for them, so each one is a fatal read error. The older \code{EXTRA_GDS_FILES} form of the macro did not
+show them, because Magic reached its error limit on other messages first. The CPU flow replaces the step with
+\code{CVT.WriteLEF}, which reads the macro from its LEF view, as \code{Magic.DRC} and the SPICE extraction do. No
+message is filtered. The LEF that both ways write is the same file. The GDS stream-out copies the macro cells without
+a change, so the mask shapes stay in the layout.
+
 \section{\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}}\label{tm:pd:sky130-cpu-sdc}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.

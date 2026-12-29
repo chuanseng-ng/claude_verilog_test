@@ -50,6 +50,7 @@ from librelane.logging import info as _log_info
 from librelane.state import DesignFormat, State
 from librelane.steps import MetricsUpdate, Step, ViewsUpdate
 from librelane.steps.checker import NetlistAssignStatements
+from librelane.steps.magic import WriteLEF
 from librelane.steps.openroad import GlobalPlacement, OpenROADStep
 from librelane.steps.step import StepError
 
@@ -504,6 +505,17 @@ class CVTReleaseReadCapture(OpenROADStep):
 
     def get_script_path(self):
         return os.path.join(_TCL_DIR, "release_capture.tcl")
+
+
+@Step.factory.register()
+class CVTWriteLEF(WriteLEF):
+    """Magic.WriteLEF with each macro read from its LEF view (write_lef.tcl)."""
+
+    id = "CVT.WriteLEF"
+    name = "Write LEF (Magic, macros from their LEF)"
+
+    def get_script_path(self):
+        return os.path.join(_TCL_DIR, "write_lef.tcl")
 
 
 def _steps_with_scan() -> list:

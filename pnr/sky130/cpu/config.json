@@ -1,7 +1,10 @@
 {
     "meta": {
         "version": 2,
-        "flow": "CVTClassicScan"
+        "flow": "CVTClassicScan",
+        "substituting_steps": {
+            "Magic.WriteLEF": "CVT.WriteLEF"
+        }
     },
 
     "DESIGN_NAME": "rv32i_cpu_top",
@@ -133,6 +136,7 @@
         }
     },
 
+    "// WRITE_LEF_NOTE": "CVT.WriteLEF reads the SRAM from its LEF. The GDS read of Magic.WriteLEF fails on the mask add and drop layers of the bit cells. Nothing is filtered and no check is turned off.",
     "// CAPTURE_PLACE_NOTE": "Read data leaves the SRAM on pins at its bottom edge. The capture flops, the scan bypass mux, the MBIST AND2 and the rd_q flops of one SRAM are fixed in the free rows below it, before global placement (step CVT.PlaceReadCapture). The path to them has half a period.",
     "CVT_CAPTURE_PLACE": true,
 
