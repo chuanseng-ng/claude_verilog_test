@@ -168,7 +168,7 @@ def test_step_declares_both_switches_off_by_default():
     for var in ("CVT_SCAN_REORDER", "CVT_OBS_PLACE"):
         decl = re.findall(rf'Variable\(\s*"{var}",\s*bool,.*?default=(\w+)', src, re.S)
         assert decl == ["False"], var
-    assert "config_vars = Classic.config_vars + [_OBS_PLACE_VAR]" in src
+    assert "config_vars = Classic.config_vars + [_OBS_PLACE_VAR, _CAPTURE_PLACE_VAR]" in src
     assert '"CVT.PlaceObserveFlops": ["CVT_OBS_PLACE"]' in src
     assert "GlobalPlacement)" in src
 

@@ -1,0 +1,110 @@
+"""CVT.PlaceReadCapture: which cells belong to the read capture of an SRAM dout bit.
+
+The cone walk is plain Tcl over database objects, so it runs under tclsh with stand-in objects.
+Doc: tm:pd:sky130-sram-timing-views
+"""
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+PLUGIN = REPO / "pnr/sky130/soc/plugin"
+TCL = PLUGIN / "librelane_plugin_cvt_sky130/tcl/capture_place.tcl"
+TCLSH = shutil.which("tclsh")
+
+# Stand-ins: each object is a command. A net lists its pins; a pin knows its instance, term name and direction.
+FAKE_DB = r"""
+proc obj {name table} { proc $name {method args} [format {return [dict get {%s} $method]} $table] }
+proc cvt_plain_name {o} { $o getName }
+proc master {name} { obj m_$name [list getName $name isBlock 0]; return m_$name }
+proc net {name pins} { obj n_$name [list getName $name getITerms $pins] }
+proc inst {name mname pins} {
+    master $mname
+    set all {}
+    foreach {term dir netname} $pins {
+        set it i_${name}_$term
+        obj ${it}_t [list getName $term]
+        obj $it [list getMTerm ${it}_t getInst c_$name getNet n_$netname isInputSignal [expr {$dir eq "in"}] isOutputSignal [expr {$dir eq "out"}]]
+        lappend all $it
+    }
+    set body [format {if {$method eq "findITerm"} { set p i_%s_[lindex $args 0]; return [expr {[llength [info commands $p]] ? $p : "NULL"}] }
+        return [dict get {%s} $method]} $name [list getName $name getMaster m_$mname getITerms $all]]
+    proc c_$name {method args} $body
+}
+"""
+
+# dout -> bypass gate -> reset gate -> data_dout_r; dout -> MBIST AND2 -> rd_q; dout -> gate -> an unrelated flop;
+# dout -> diode. The scan data pin SCD of a capture flop must not count.
+NETLIST = r"""
+inst bypass sky130_fd_sc_hd__o21a_1 {A in dout  X out b}
+inst rstgate sky130_fd_sc_hd__o311a_1 {A in b  X out d}
+inst cap sky130_fd_sc_hd__sdfxtp_1 {D in d  Q out q_cap}
+inst and2 sky130_fd_sc_hd__and2_1 {A in dout  X out a}
+inst rd sky130_fd_sc_hd__sdfxtp_1 {D in a  Q out q_rd}
+inst other sky130_fd_sc_hd__and2_1 {A in dout  X out o}
+inst ff sky130_fd_sc_hd__dfxtp_1 {D in o  Q out q_other}
+inst scanonly sky130_fd_sc_hd__sdfxtp_1 {SCD in dout  Q out q_scan}
+inst diode sky130_fd_sc_hd__diode_2 {DIODE in dout}
+net dout {i_bypass_A i_and2_A i_other_A i_scanonly_SCD i_diode_DIODE}
+net b {i_rstgate_A}
+net d {i_cap_D}
+net a {i_rd_D}
+net o {i_ff_D}
+foreach {n real} {q_cap {u.data_dout_r[3]} q_rd {u.u_mbist_rd0.rd_q[3]} q_other {u.state_q} q_scan {u.data_dout_r[4]}} {
+    obj n_$n [list getName $real getITerms {}]
+}
+"""
+
+
+def _walk(depth: int) -> list:
+    source = TCL.read_text()
+    proc = source[source.index("proc cvt_walk") : source.index("proc cvt_place_capture")]
+    script = (
+        FAKE_DB
+        + NETLIST
+        + proc
+        + "set found [dict create]\n"
+        + rf"cvt_walk n_dout {depth} 0 {{(data_dout_r|tag_dout_r|u_mbist_rd\d\.rd_q)\[}} found"
+        + "\n"
+        + "puts [lsort [dict keys $found]]\n"
+    )
+    run = subprocess.run([TCLSH], input=script, capture_output=True, text=True, check=True)
+    return run.stdout.split()
+
+
+@pytest.mark.skipif(TCLSH is None, reason="needs tclsh")
+def test_cone_holds_the_capture_flops_and_the_gates_before_them():
+    assert _walk(4) == ["and2", "bypass", "cap", "rd", "rstgate"]
+
+
+@pytest.mark.skipif(TCLSH is None, reason="needs tclsh")
+def test_cone_stops_at_the_depth_limit():
+    assert _walk(1) == ["and2", "rd"]
+
+
+def test_default_regex_matches_the_capture_nets_of_the_netlist():
+    src = (PLUGIN / "cvt_scan_step.py").read_text()
+    rx = re.search(r'"Q net names of the read capture flops\.",\s*default=r"([^"]+)"', src).group(1)
+    for name in (
+        "u_core.u_icache.data_dout_r[1][9]",
+        "u_core.u_dcache.tag_dout_r[5]",
+        "u_core.u_icache.gen_data_sram[1].u_data_collar.g_cmp.u_mbist_rd0.rd_q[9]",
+    ):
+        assert re.search(rx, name), name
+    assert not re.search(rx, "u_core.u_icache.state_q[1]")
+
+
+def test_step_is_gated_and_off_by_default():
+    src = (PLUGIN / "cvt_scan_step.py").read_text()
+    assert '"CVT.PlaceReadCapture": ["CVT_CAPTURE_PLACE"]' in src
+    assert '"CVT.ReleaseReadCapture": ["CVT_CAPTURE_PLACE"]' in src
+    assert "CVTPlaceReadCapture, GlobalPlacement, CVTReleaseReadCapture]" in src
+    cpu = json.loads((REPO / "pnr/sky130/cpu/config.json").read_text())
+    soc = json.loads((REPO / "pnr/sky130/soc/config_rccal.json").read_text())
+    assert cpu["CVT_CAPTURE_PLACE"] is True
+    assert "CVT_CAPTURE_PLACE" not in soc

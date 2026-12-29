@@ -1,6 +1,6 @@
 """CVT.ScanInsert: netlist-level scan insertion as a project-local LibreLane step.
 
-The module also adds CVT.PlaceObserveFlops, which CVTClassicScan runs before global placement when CVT_OBS_PLACE is true.
+The module also adds CVT.PlaceObserveFlops, which CVTClassicScan runs before global placement when CVT_OBS_PLACE is true, and CVT.PlaceReadCapture (CVT_CAPTURE_PLACE).
 
 LibreLane has no DFT step.  This module adds one, plus a ``Classic`` subclass that runs it right after the synthesis
 checkers, so the scan flops exist before floorplan, placement, CTS and routing see the design.  Nothing in the shared
@@ -158,6 +158,13 @@ _OBS_PLACE_VAR = Variable(
     "CVT_OBS_PLACE",
     bool,
     "Fix the observe flops of each SRAM beside that SRAM before global placement.",
+    default=False,
+)
+
+_CAPTURE_PLACE_VAR = Variable(
+    "CVT_CAPTURE_PLACE",
+    bool,
+    "Fix the read capture cells of each SRAM in the rows below its data pins before global placement.",
     default=False,
 )
 
@@ -351,12 +358,52 @@ class CVTPlaceObserveFlops(OpenROADStep):
         return env
 
 
+@Step.factory.register()
+class CVTPlaceReadCapture(OpenROADStep):
+    """Fixes capture flops, scan bypass mux and MBIST read register of each SRAM beside its data pins."""
+
+    id = "CVT.PlaceReadCapture"
+    name = "Fixed placement of the SRAM read capture cells"
+
+    config_vars = OpenROADStep.config_vars + [
+        _CAPTURE_PLACE_VAR,
+        Variable(
+            "CVT_CAPTURE_QNET_REGEX",
+            str,
+            "Q net names of the read capture flops.",
+            default=r"(data_dout_r|tag_dout_r|u_mbist_rd\d\.rd_q)\[",
+        ),
+        Variable("CVT_CAPTURE_DEPTH", int, "Most combinational cells between a dout pin and a capture flop.", default=4),
+    ]
+
+    def get_script_path(self):
+        return os.path.join(_TCL_DIR, "capture_place.tcl")
+
+    def prepare_env(self, env, state):
+        env = super().prepare_env(env, state)
+        env["CVT_PROJ_TCL"] = _TCL_DIR
+        return env
+
+
+@Step.factory.register()
+class CVTReleaseReadCapture(OpenROADStep):
+    """Makes the cells of CVT.PlaceReadCapture movable again once global placement is done."""
+
+    id = "CVT.ReleaseReadCapture"
+    name = "Release of the SRAM read capture cells"
+
+    config_vars = OpenROADStep.config_vars + [_CAPTURE_PLACE_VAR]
+
+    def get_script_path(self):
+        return os.path.join(_TCL_DIR, "release_capture.tcl")
+
+
 def _steps_with_scan() -> list:
     steps = list(Classic.Steps)
     idx = steps.index(NetlistAssignStatements)
     steps = steps[: idx + 1] + [CVTScanInsert] + steps[idx + 1 :]
     idx = steps.index(GlobalPlacement)
-    return steps[:idx] + [CVTPlaceObserveFlops] + steps[idx:]
+    return steps[:idx] + [CVTPlaceObserveFlops, CVTPlaceReadCapture, GlobalPlacement, CVTReleaseReadCapture] + steps[idx + 1 :]
 
 
 @Flow.factory.register()
@@ -364,6 +411,11 @@ class CVTClassicScan(Classic):
     """Classic, plus CVT.ScanInsert right after Checker.NetlistAssignStatements (so scan flops exist from floorplan on)."""
 
     Steps = _steps_with_scan()
-    config_vars = Classic.config_vars + [_OBS_PLACE_VAR]
+    config_vars = Classic.config_vars + [_OBS_PLACE_VAR, _CAPTURE_PLACE_VAR]
     # A gated step takes no step number, so a run with the switch off has the same step directories as before.
-    gating_config_vars = {**Classic.gating_config_vars, "CVT.PlaceObserveFlops": ["CVT_OBS_PLACE"]}
+    gating_config_vars = {
+        **Classic.gating_config_vars,
+        "CVT.PlaceObserveFlops": ["CVT_OBS_PLACE"],
+        "CVT.PlaceReadCapture": ["CVT_CAPTURE_PLACE"],
+        "CVT.ReleaseReadCapture": ["CVT_CAPTURE_PLACE"],
+    }
