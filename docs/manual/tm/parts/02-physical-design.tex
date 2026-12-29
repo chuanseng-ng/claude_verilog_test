@@ -8365,6 +8365,11 @@ MBIST AND2 and the \code{rd_q} flops of each SRAM below its pins before global p
 global placement runs. \code{CVT.ReleaseReadCapture} then makes them movable, so that detailed placement and the
 resizer can size and legalize them.
 
+\textbf{SoC capture placement.} The SoC harden (\code{config_rccal.json}) runs the same step for the two 4~KB
+macros. On this macro \code{dout0} is on the bottom edge and \code{dout1}, the read port of the fabric SRAM, is on
+the top edge. The step places each cell outside the edge that holds the pin of its bit. The SoC list takes every
+flop within three gates of a read pin, so it does not depend on net names.
+
 \textbf{Scan ports.} \code{scan_en_i} and \code{scan_in_i} are timed like other inputs. The earlier false paths
 left the macro Liberty without setup and hold arcs on these pins, so the SoC flow could not see or repair them. The
 chip-level SDC of the CPU macro sets no case analysis, so the normal resizer already times the shift paths from flop
