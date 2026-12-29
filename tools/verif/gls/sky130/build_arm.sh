@@ -15,6 +15,9 @@
 #   NETLIST    gate netlist (default: gunzip of pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz)
 #   PDK_VLOG   sky130_fd_sc_hd/verilog dir of the PDK (functional models)
 #   VERILATOR_BIN / VERILATOR_ROOT   Verilator install (5.048 used)
+#   RESET_PC   8 hex digits. Unset: tools/verif/cpu_reset_pc.py gives it (rtl: from the CPU config;
+#              gate: the netlist must agree with that config). run_arm.sh puts the ROM at this address.
+# Doc: tm:mod:cpu-reset-pc
 set -euo pipefail
 ARM="$1"
 OUT="$2"
@@ -32,6 +35,12 @@ SRAM_MODEL="$RTL_ROOT/sim/sky130_sram_1kbyte_1rw1r_32x256_8.sv"
 TB="$HERE/tb_sky130_cpu_check.sv"
 
 mkdir -p "$OUT"
+rm -f "$OUT/reset_pc"
+if [ -z "${RESET_PC:-}" ]; then
+  RESET_ARGS=()
+  [ "$ARM" != gate ] || RESET_ARGS=(--netlist "${3:-${NETLIST:-/nobackup/claude_sim_build/dud4/rv32i_cpu_top.nl.v}}")
+  RESET_PC="$(python3 "$REPO/tools/verif/cpu_reset_pc.py" ${RESET_ARGS[@]+"${RESET_ARGS[@]}"})"
+fi
 # Optional probes: PROBE_FILE=<path from gen_probes.py> adds hierarchical taps
 # (ID/EX register + regfile storage) under the same names in both arms.
 PROBE=()
@@ -63,7 +72,7 @@ case "$ARM" in
       "$R/cpu/core/rv32i_core.sv" "$R/cpu/rv32i_cpu_top.sv"
       "$SRAM_MODEL" "$TB"
     )
-    "$VBIN" "${COMMON[@]}" +define+SRAM_SKY130 -I"$R/cpu/core" -I"$R/mem" -I"$R/soc" \
+    "$VBIN" "${COMMON[@]}" +define+SRAM_SKY130 "+define+CPU_RESET_PC=32'h$RESET_PC" -I"$R/cpu/core" -I"$R/mem" -I"$R/soc" \
       --Mdir "$OUT/obj" "${SRC[@]}" 2>&1 | tee "$OUT/build.log" | tail -5
     ;;
   gate)
@@ -79,4 +88,5 @@ case "$ARM" in
     ;;
   *) echo "usage: $0 rtl|gate <outdir> [netlist]" >&2; exit 2 ;;
 esac
+echo "$RESET_PC" > "$OUT/reset_pc"
 ls -la "$OUT/obj/Vtb"

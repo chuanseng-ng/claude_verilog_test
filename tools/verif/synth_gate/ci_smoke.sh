@@ -63,9 +63,13 @@ expect_gate 1 "x-driven-net.*j1b7_leaky.*READ" sky130-soc soc-leaky
 echo "negative controls OK (every injected defect failed the gate as required)"
 
 echo "== 3. generic-gate synthesis + gate-vs-RTL differential"
+# Both arms are built with the RESET_PC of the macro flow config, set with chparam as LibreLane does.
+RESET_PC="$(python3 "$REPO/tools/verif/cpu_reset_pc.py")"
+export RESET_PC
 cat > "$W/gen.ys" <<EOF
 read_verilog -sv -lib $STUB
 read_verilog -sv $W/sky130-cpu.sv2v.v
+chparam -set RESET_PC 32'h$RESET_PC rv32i_cpu_top
 hierarchy -check -top rv32i_cpu_top
 synth -flatten -top rv32i_cpu_top
 techmap
@@ -84,8 +88,8 @@ grep -E '^(trivial|ma7_straight|ma7_branch) ' "$W/progs/haltcyc.txt" > "$W/progs
 status=0
 while read -r name cyc; do
   mkdir -p "$W/rtl_arm/run" "$W/gate_run"
-  "$W/rtl_arm/obj/Vtb" +rom="$W/progs/$name.hex" +haltcyc="$cyc" +trace="$W/rtl_arm/run/$name.trc" > "$W/rtl_arm/run/$name.log" 2>&1 || true
-  "$W/gate_obj/Vtb" +rom="$W/progs/$name.hex" +haltcyc="$cyc" +trace="$W/gate_run/$name.trc" > "$W/gate_run/$name.log" 2>&1 || true
+  "$W/rtl_arm/obj/Vtb" +rom="$W/progs/$name.hex" +haltcyc="$cyc" +rom_base="$RESET_PC" +trace="$W/rtl_arm/run/$name.trc" > "$W/rtl_arm/run/$name.log" 2>&1 || true
+  "$W/gate_obj/Vtb" +rom="$W/progs/$name.hex" +haltcyc="$cyc" +rom_base="$RESET_PC" +trace="$W/gate_run/$name.trc" > "$W/gate_run/$name.log" 2>&1 || true
   if grep -q '^DONE' "$W/rtl_arm/run/$name.log" && grep -q '^DONE' "$W/gate_run/$name.log" \
      && diff <(grep -E '^(COMMIT|APBR|AXIW)' "$W/rtl_arm/run/$name.log") \
              <(grep -E '^(COMMIT|APBR|AXIW)' "$W/gate_run/$name.log") > /dev/null; then
