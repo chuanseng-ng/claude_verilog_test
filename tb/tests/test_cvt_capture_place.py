@@ -108,6 +108,35 @@ def test_step_is_gated_and_off_by_default():
     assert '"CVT.ReleaseReadCapture": ["CVT_CAPTURE_PLACE"]' in src
     assert "CVTPlaceReadCapture, GlobalPlacement, CVTReleaseReadCapture]" in src
     cpu = json.loads((REPO / "pnr/sky130/cpu/config.json").read_text())
-    soc = json.loads((REPO / "pnr/sky130/soc/config_rccal.json").read_text())
     assert cpu["CVT_CAPTURE_PLACE"] is True
-    assert "CVT_CAPTURE_PLACE" not in soc
+
+
+def _procs(script: str) -> list[str]:
+    assert TCLSH is not None
+    source = TCL.read_text()
+    procs = source[source.index("proc cvt_band") : source.index("proc cvt_place_capture")]
+    run = subprocess.run([TCLSH], input=procs + script, capture_output=True, text=True, check=True)
+    return run.stdout.split("\n")[:-1]
+
+
+@pytest.mark.skipif(TCLSH is None, reason="needs tclsh")
+def test_band_is_on_the_edge_of_the_pin():
+    """A 4 KB macro has dout0 on its bottom edge and dout1 on its top edge."""
+    out = _procs("puts [cvt_band 0 100 700 80 12]\nputs [cvt_band 773 100 773 80 12]\n")
+    assert out == ["20 100 88", "773 853 785"]
+
+
+@pytest.mark.skipif(TCLSH is None, reason="needs tclsh")
+def test_rows_band_keeps_only_rows_inside_the_band():
+    rows = "{{0 0 100 10 1 N} {0 90 100 10 1 FS} {0 200 100 10 1 N} {0 260 100 10 1 N}}"
+    out = _procs(f"puts [cvt_rows_band {rows} 10 200 250 50 0]\n")
+    assert out == ["{10 200 50 10 1 N}"]
+
+
+def test_soc_configs_place_the_capture_cells_of_the_sram_reads():
+    for name in ("config.json", "config_rccal.json"):
+        cfg = json.loads((REPO / "pnr/sky130/soc" / name).read_text())
+        if cfg["meta"]["flow"] != "CVTClassicScan":
+            continue
+        assert cfg["CVT_CAPTURE_PLACE"] is True, name
+        assert cfg["CVT_CAPTURE_DEPTH"] == 3, name
