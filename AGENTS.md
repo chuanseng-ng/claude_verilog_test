@@ -50,13 +50,12 @@ These caveats always apply. Read them before you quote any result.
   -0.125 ns at 40 MHz. Hold, LVS and routing DRC are clean. KLayout DRC is not part of this result.
 - Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
 - The stuck-at coverage gate is 99.0 % test coverage. The audited estimate for the fabric is 97.63 %, so the gate is open.
-  The CPU macro of 2026-12-25 has 99.67 % with unknown SRAM read data. This needs the falling-edge capture procedure;
-  with the normal procedure only, it has 97.92 %.
-- That CPU macro needs 22.0 ns at max_ss (one long net). Its input-port hold slack is -1.16 ns; the SoC flow must repair it.
-  No SoC harden has used it yet.
-- Sky130 timing uses one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
-  The CPU macro configuration now uses tt, ss and ff SRAM views with simulated read times and a 25 ns target.
-  The committed macro views and the SoC flow still use the old model (2026-12-29, `tm:pd:sky130-sram-timing-views`).
+  The replaced CPU macro of 2026-12-25 had 99.67 % with unknown SRAM read data. The present macro has no coverage result yet.
+- The present Sky130 CPU macro (2026-12-29, `tm:pd:sky130-cpu-macro-40mhz`) has a 25 ns target. Setup at max_ss is -0.67 ns,
+  which the owner accepted as a reported limit. 112 antenna nets and many slew violations are open. No SoC harden has used it yet.
+- Sky130 results from before 2026-12-29 use one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
+  The CPU macro now uses tt, ss and ff SRAM views with simulated read times.
+  The SoC flow still uses the old model (`tm:pd:sky130-sram-timing-views`).
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
 - The Sky130 CPU macro was re-hardened with sv2v. The older Synlig-built views were wrong.

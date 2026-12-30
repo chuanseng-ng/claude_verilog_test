@@ -8329,7 +8329,8 @@ Target: 400 MHz (2.500 ns) — 45nm predictive node, OpenRAM SRAM macros
 \textbf{Correction (2026-12-29).} The earlier Sky130 CPU results, including the 75~MHz figure, used the typical
 Liberty view of the 1~KB OpenRAM macro at all corners. That view comes from an analytical model. SPICE simulation of
 the extracted macro gives read times that are many times longer. Those results do not show the speed of the design.
-The CPU macro target is now 25~ns (40~MHz) with the corrected views. No layout has passed sign-off with them yet.
+The CPU macro target is now 25~ns (40~MHz) with the corrected views. The result is in
+\cref{tm:pd:sky130-cpu-macro-40mhz}.
 
 \textbf{Views.} \src{pnr/scripts/gen_sram_timing_libs.py} copies the PDK Liberty and changes the clock-to-data
 delay and output transition tables, the input hold constraints, the 0.04~ns transition limit and the operating
@@ -8373,6 +8374,51 @@ show them, because Magic reached its error limit on other messages first. The CP
 \code{CVT.WriteLEF}, which reads the macro from its LEF view, as \code{Magic.DRC} and the SPICE extraction do. No
 message is filtered. The LEF that both ways write is the same file. The GDS stream-out copies the macro cells without
 a change, so the mask shapes stay in the layout.
+
+\section{Sky130 CPU macro at 25 ns}\label{tm:pd:sky130-cpu-macro-40mhz}
+
+The committed CPU macro is from \code{RUN_2026-12-29_10-25-24}. It replaces the macro of
+\code{RUN_2026-12-25_08-28-37}. The old macro started at address 0 and not at the boot ROM, and its MBIST captured the
+read data on the falling clock edge, before the data of the simulated SRAM was available.
+
+\begin{tabular}{lrr}
+ & Replaced macro & New macro \\
+\hline
+Target clock period (ns) & 13.333 & 25 \\
+SRAM timing model & one typical view & tt, ss and ff views \\
+Reset PC & 0x0 & 0x1000 \\
+Flops & 5409 & 5717 \\
+Routing DRC, KLayout DRC, LVS & 0 & 0 \\
+Magic DRC outside the SRAM footprints, all nwell.4 & 3626 & 3600 \\
+Antenna nets & 96 & 112 \\
+Worst antenna ratio & 7.44 & 5.91 \\
+Max slew violators nom\_tt / max\_ss & 6,076 / 69,292 & 6,698 / 72,587 \\
+Max cap violators max\_ss & 324 & 72 \\
+Signal pins moved & -- & 0 of 503 \\
+\end{tabular}
+
+\textbf{Timing of the new macro.} Hold is clean at the nine corners; the worst slack is +0.17~ns. The worst setup slack
+is +5.60~ns at the typical corners and +8.05~ns at the fast corners. The slow corners fail by 0.25, 0.45 and 0.67~ns
+(min, nom, max) on four endpoints or fewer. At max\_ss the SRAM read needs a period of 26.34~ns, or about 37.9~MHz.
+The owner accepted the slow corner as a reported limit.
+
+\textbf{Limits.} Some nets have a slew outside the library tables, so the delay there is an extrapolation. The output
+transition of SRAM port~0 in the views is shorter than the simulated one (0.2~ns against 1.06~ns at tt), so the
+slow-corner miss can be larger. The antenna violations are open.
+
+\textbf{Magic nwell.4.} The rule needs a contacted N+ tap in each nwell. A KLayout check on the full GDS found a tap in
+all 2453 nwells, and no P diffusion is farther than 14~um from a tap. The errors are artefacts of the abstract views that
+Magic reads. This was a project check and not a foundry latch-up deck.
+
+\textbf{Read data after the clock edge.} The SRAM output is valid for a limited time after the next rising clock edge
+when the next operation is a read. The Liberty has no arc for this, so hold analysis does not cover it. A separate
+analysis compared the 616 capture paths with the simulated time at the nine corners. The smallest margin is +1.19~ns
+(max\_ff), or +0.84~ns with a 5~\% derate and 0.2~ns of uncertainty. Repeat this analysis for each new layout.
+
+\textbf{Netlist tests.} The routed netlist agrees with the RTL on the six programs of
+\src{tools/verif/gls/sky130/run_netlist_proof.sh}. In simulation without delays, MBIST finds all 360 injected faults, scan
+load, capture and unload have no mismatch, and the SoC with this macro boots from flash and through the UART.
+Recovery after a corrupted UART frame was not proven.
 
 \section{\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}}\label{tm:pd:sky130-cpu-sdc}
 
@@ -9699,8 +9745,8 @@ simulates the netlist from reset in three-valued logic and reads the PC on APB a
 
 A known difference needs a line in \src{tools/verif/macro_param_expected_mismatch.txt}. A line for a netlist
 holds the sha256 of the file. A line that no longer matches makes the check fail. So a change that adds new
-macro views must remove the line in the same change. The lines at present are the committed Sky130 netlist and
-the two ASAP7 CPU configs, which have no override.
+macro views must remove the line in the same change. The lines at present are the two ASAP7 CPU configs, which
+have no override.
 
 \textbf{The check fails closed.} If it finds an item that it cannot interpret, it stops with exit code 2.
 These items are errors:

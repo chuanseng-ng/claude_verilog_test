@@ -13951,9 +13951,7 @@ yosys netlists of the sv2v source gives the change from 5409 to 5717:
 \code{mb_x_bg_w}).
 \end{itemize}
 The netlist has no falling-edge flop. A netlist without the read-data registers has 5397 flops and is below the
-band. The committed Sky130 macro netlist has 5409 flops. The tool knows that netlist by the sha256 of its text and
-judges it against the centre 5409. Another netlist does not get that centre. When new macro views are committed,
-a test fails until the pinned value is removed.
+band. The committed Sky130 macro netlist has 5717 flops, and a test keeps it inside the band.
 
 \chapter{Proprietary simulators}\label{tm:ch:proprietary-simulators}
 
