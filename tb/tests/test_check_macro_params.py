@@ -218,11 +218,13 @@ def test_repository_passes() -> None:
 def test_repository_fails_without_the_expected_list(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The committed macro netlist still resets to 0, so an empty list must fail on it."""
+    """The ASAP7 CPU config has no override, so an empty list must fail on it."""
     empty = tmp_path / "none.txt"
     empty.write_text("", encoding="utf-8")
     assert check.main(["--expected", str(empty)]) == 1
-    assert f"FAIL: {NETLIST_REL}: RESET_PC is built as 0x0" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "FAIL: pnr/asap7/cpu/config.json: RESET_PC is built as 0x0" in out
+    assert f"FAIL: {NETLIST_REL}" not in out
 
 
 def test_repository_fails_without_the_config_override(tmp_path: Path) -> None:

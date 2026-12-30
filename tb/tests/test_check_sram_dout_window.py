@@ -22,7 +22,7 @@ NS = 1e-9
 
 
 def path(capture_ns, data_ns, *, clock="core_clk", edge="rise", endpoint="f/D"):
-    """SRAM clock insertion 1.0 ns; capture_ns is the capture clock arrival plus hold."""
+    """The SRAM clock insertion is fixed; capture_ns is the capture clock arrival plus hold."""
     return {
         "endpoint": endpoint,
         "startpoint": "u/dout0[0]",

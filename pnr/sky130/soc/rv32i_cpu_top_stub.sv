@@ -88,10 +88,8 @@ module rv32i_cpu_top #(
     input  logic [1:0]  scan_in_i,
     output logic [1:0]  scan_out_o,
 
-    // MBIST boundary (Doc: tm:ch:dft-architecture, CPU macro cache collars): 96 pins. The committed macro views
-    // (pnr/sky130/cpu/macro/rv32i_cpu_top.{lef,lib,nl.v.gz}) predate them; the SoC flow fails its macro pin
-    // match until the CPU macro is re-hardened with pnr/sky130/cpu/pin_order.cfg + pin_template.def as
-    // committed with this stub (soc_top MBIST_CPU = 1).
+    // MBIST boundary (Doc: tm:ch:dft-architecture, CPU macro cache collars): 96 pins, used when
+    // soc_top has MBIST_CPU = 1. The SoC flow needs macro views that have these pins.
     input  logic        mbist_run_i,
     input  logic [25:0] mbist_cfg_i,
     output logic [68:0] mbist_status_o
