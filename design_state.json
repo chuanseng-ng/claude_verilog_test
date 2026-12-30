@@ -2373,6 +2373,90 @@
       "constraint_ref": "dft.saf_coverage_pct"
     },
     {
+      "timestamp": "2026-12-25T02:31:38+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "escalate",
+      "confidence": "high",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "j41m.32 CPU macro view review: accept with conditions; standalone port hold and antenna violations remain; netlist proof not run; owner approval needed before any view replacement",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-25T03:08:29+08:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Scoped netlist proof of Sky130 CPU macro RUN_2026-12-24_14-08-22 against RTL 7d693e5c passed (programs 6/6, random 48/48, MBIST, scan, observe flops); zero-delay only, timing not covered; project coverage sign-off not claimed; macro replacement is the owner's decision.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-25T10:30:00+08:00",
+      "agent": "dft-orchestrator",
+      "stage": "atpg",
+      "decision": "escalate",
+      "confidence": "medium",
+      "failure_class": "coverage_gap",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "CPU macro stuck-at TC 99.666 % without SRAM input pins needs scan-shift credit (98.479 without) and computable SRAM read data (94.906 if unknown); closing the latter needs a test-mode RTL change or an SRAM-model pattern flow, owner decides",
+      "constraint_ref": "dft.saf_coverage_pct"
+    },
+    {
+      "timestamp": "2026-12-25T22:48:46+08:00",
+      "agent": "verification-orchestrator",
+      "stage": "regression_signoff",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Scoped netlist proof of Sky130 CPU macro RUN_2026-12-25_08-28-37: programs, MBIST, scan, observe and bypass-isolation checks pass; netlist-vs-RTL formal comparison inconclusive (3469 unproven points); adoption is the owner's decision; project coverage sign-off not measured",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-27T07:42:08+00:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "floorplan",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Scoped preparation only: Sky130 SoC harden configured on pd/soc-harden-bootrom (b07bf032), synthesis and scan insertion pass locally, Colab kit built; full harden NOT run and no sign-off claimed.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T06:48:42+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "synth_check",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "7dhp MBIST read-data register on branch rtl/mbist-dout-reg: lint clean, MBIST suites pass, CPU netlist identical; signoff not claimed (CDC, STA, full regression not run)",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T17:52:40+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Preparation only for the next Sky130 SoC harden (branch pd/soc-harden-bootrom 7c99bde3): analysis of the two last runs, scan-step tests, Changes record; no harden ran, no sign-off criterion was re-measured, sign-off stays not achieved",
+      "constraint_ref": null
+    },
+    {
       "timestamp": "2026-12-28T20:15:00+08:00",
       "agent": "physical-design-orchestrator",
       "stage": "floorplan",
@@ -2382,6 +2466,54 @@
       "retry_strategy": "none",
       "suggested_next_step": "proceed",
       "reason": "JTAG-side scan flow changes: scan insertion, checks and a dry run through PDN generation on the synthesized SoC netlist; no harden, no layout sign-off",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T20:58:18+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "cdc_rdc_analysis",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "PR 466 CI fixes on rtl/jtag-side-scan at 3c9ff3f3: CDC gate 0 unwaived, tests added, main merged; rtl signoff not claimed (CI and full regression pending)",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T21:30:00+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "cdc_rdc_analysis",
+      "decision": "escalate",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "escalate",
+      "reason": "crypto key observe compactor on branch rtl/crypto-key-observe: proof, crypto suite, lint and CDC pass; not signed off (no synth timing check); owner to review the added key write mux and the ungated scan_en_i",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T22:10:34+08:00",
+      "agent": "rtl-design-orchestrator",
+      "stage": "synth_check",
+      "decision": "escalate",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "escalate",
+      "reason": "Bead urho scan enable gate done on rtl/scan-en-mode-gate (tests, CDC, netlist leak check pass; no STA, no signoff); user decides on the ungated CPU macro scan_out_o[7:6] and on the pull request.",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-28T22:14:30+08:00",
+      "agent": "formal-orchestrator",
+      "stage": "fpv_run",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Independent review of the crypto key observe proof (f723316c alone and with 66e3fee0): no key leak found, gate-level proof passed; no RTL change, formal_signoff not set; combined glitch variant: running at hand-back, NOT DECIDED",
       "constraint_ref": null
     },
     {
@@ -2430,6 +2562,18 @@
       "retry_strategy": "none",
       "suggested_next_step": "escalate",
       "reason": "pre-harden checks on the merged netlist clean to post-CTS with a post-GRT smoke step; routed sign-off needs the harden, outside this task",
+      "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-29T02:29:16+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "proceed",
+      "confidence": "medium",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Colab kit soc130b prepared and dry-run for the SoC harden; harden NOT RUN, pd signoff stays false; launch waits for independent verification.",
       "constraint_ref": null
     },
     {
