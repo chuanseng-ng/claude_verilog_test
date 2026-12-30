@@ -73,16 +73,47 @@ def test_committed_views_match_the_pdk_source():
     assert gen.main(["--check", "--pdk-lib", str(Path(root) / gen.PDK_LIB)]) == 0
 
 
-@pytest.mark.parametrize("corner", list(gen.CORNERS))
+# Delays of the table loads from the SPICE runs of the extracted 4 KB macro: the largest read
+# of a port at tt and ss, the smallest at ff.
+SIM_4K = {
+    ("tt", 0): (5.51, 5.68, 8.87),
+    ("tt", 1): (5.86, 6.04, 9.21),
+    ("ss", 0): (10.98, 11.30, 16.83),
+    ("ss", 1): (11.89, 12.25, 17.76),
+    ("ff", 0): (3.29, 3.39, 5.58),
+    ("ff", 1): (3.41, 3.51, 5.71),
+}
+SIM_1K_PORT1 = {"tt": (4.77, 5.25, 8.41), "ss": (8.07, 10.29, 15.80), "ff": (2.77, 3.12, 5.30)}
+# Port 0 of the 1 KB macro: the CPU macro was built with these values. They must not move.
+KEPT_1K_PORT0 = {
+    "tt": [(4.84, 0.2), (5.00, 0.7), (8.10, 6.8)],
+    "ss": [(9.60, 0.5), (9.75, 1.5), (15.20, 9.0)],
+    "ff": [(2.90, 0.2), (3.00, 0.7), (4.86, 6.8)],
+}
+
+
+def _delays(macro, corner, port):
+    return [d[1] for d in gen.read_table(gen.TABLE, macro, corner)[port]]
+
+
+@pytest.mark.parametrize("corner", ["tt", "ss"])
 @pytest.mark.parametrize("port", [0, 1])
-def test_four_kbyte_values_are_the_one_kbyte_values_with_the_stated_margin(corner, port):
-    """The 4 KB macro is not simulated: ff is the 1 KB value, tt and ss add 25 %."""
-    small = gen.read_table(gen.TABLE, gen.MACRO, corner)[port]
-    large = gen.read_table(gen.TABLE, gen.MACRO_4K, corner)[port]
-    factor = 1.0 if corner == "ff" else 1.25
-    for (load_s, delay_s, slew_s), (load_l, delay_l, slew_l) in zip(small, large, strict=True):
-        assert (load_l, slew_l) == (load_s, slew_s)
-        assert delay_s * factor - 1e-9 <= delay_l <= delay_s * factor + 0.05
+def test_four_kbyte_setup_values_carry_ten_percent_over_the_simulation(corner, port):
+    for sim, used in zip(SIM_4K[corner, port], _delays(gen.MACRO_4K, corner, port), strict=True):
+        assert sim * 1.10 - 1e-9 <= used <= sim * 1.10 + 0.05
+
+
+@pytest.mark.parametrize("port", [0, 1])
+def test_four_kbyte_fast_values_are_not_later_than_the_simulation(port):
+    used = _delays(gen.MACRO_4K, "ff", port)
+    assert all(u <= s for u, s in zip(used, SIM_4K["ff", port], strict=True))
+
+
+@pytest.mark.parametrize("corner", list(gen.CORNERS))
+def test_one_kbyte_port1_is_the_simulation_and_port0_is_unchanged(corner):
+    assert _delays(gen.MACRO, corner, 1) == list(SIM_1K_PORT1[corner])
+    port0 = gen.read_table(gen.TABLE, gen.MACRO, corner)[0]
+    assert [(d[1], d[2]) for d in port0] == KEPT_1K_PORT0[corner]
 
 
 @pytest.mark.parametrize("corner", list(gen.CORNERS))

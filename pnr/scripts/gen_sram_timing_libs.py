@@ -11,7 +11,9 @@ script copies it and changes only:
   * the library name and the operating conditions.
 Input setup stays at the PDK value: the internal clock delay makes the real setup requirement
 smaller.
-The 4 KB values are assumed from the 1 KB simulation, not simulated.
+Both macros were simulated; the table says which margin each row has. The views cannot say how
+long dout stays valid after the next rising edge. pnr/scripts/sta_sram_dout_window.tcl and
+tools/verif/check_sram_dout_window.py check that on a layout.
 The source views are not changed. Doc: tm:pd:sky130-sram-timing-views
 
   python3 pnr/scripts/gen_sram_timing_libs.py            write the views
@@ -33,8 +35,8 @@ PDK_LIB = f"sky130A/libs.ref/sky130_sram_macros/lib/{MACRO}_TT_1p8V_25C.lib"
 MACRO_4K = "sky130_sram_4kbyte_1rw1r_32x1024_8"
 SRC_4K = REPO / f"pnr/sky130/soc/macro/{MACRO_4K}_TT_1p8V_25C.lib"
 # corner family: (voltage, temperature, internal clock delay in ns that is added to the input hold).
-# ff was not simulated; it takes the typical delay, which is larger than the real one (safe for
-# hold).
+# The fast corner takes the typical internal clock delay, which is larger than the real one (safe
+# for hold).
 CORNERS = {"tt": (1.80, 25, 0.35), "ss": (1.60, 100, 0.61), "ff": (1.95, -40, 0.35)}
 # Internal clock delay of the 4 KB macro: the 1 KB value plus 25 %, rounded up. Assumed.
 HOLD_4K = {"tt": 0.44, "ss": 0.77, "ff": 0.44}
