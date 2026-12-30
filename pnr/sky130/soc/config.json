@@ -67,7 +67,9 @@
             "gds":   ["dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8.gds"],
             "lef":   ["dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"],
             "lib":   {
-                "*": ["dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8_TT_1p8V_25C.lib"]
+                "*_tt_025C_1v80": ["dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_tt.lib"],
+                "*_ss_100C_1v60": ["dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_ss.lib"],
+                "*_ff_n40C_1v95": ["dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_ff.lib"]
             },
             "spice": ["dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8.sp"]
         }

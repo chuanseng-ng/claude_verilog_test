@@ -34,6 +34,11 @@
         6680,
         3080
     ],
+    "// CAPTURE_PLACE_NOTE": "Step CVT.PlaceReadCapture fixes the cells within three gates of a SRAM read pin, and the flops they feed, in the free rows beside that pin before global placement: below the macro for port 0, above it for port 1. Any flop counts, so the list needs no net names. Doc: tm:pd:sky130-sram-timing-views",
+    "CVT_CAPTURE_PLACE": true,
+    "CVT_CAPTURE_QNET_REGEX": ".",
+    "CVT_CAPTURE_DEPTH": 3,
+
     "MACRO_PLACEMENT_CFG": "dir::macro_placement.cfg",
     "FP_PDN_MULTILAYER": true,
     "FP_PDN_VWIDTH": 3.1,
@@ -107,8 +112,14 @@
                 "dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"
             ],
             "lib": {
-                "*": [
-                    "dir::macro/sky130_sram_4kbyte_1rw1r_32x1024_8_TT_1p8V_25C.lib"
+                "*_tt_025C_1v80": [
+                    "dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_tt.lib"
+                ],
+                "*_ss_100C_1v60": [
+                    "dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_ss.lib"
+                ],
+                "*_ff_n40C_1v95": [
+                    "dir::../sram_timing/sky130_sram_4kbyte_1rw1r_32x1024_8_ff.lib"
                 ]
             },
             "spice": [

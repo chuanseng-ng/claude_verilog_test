@@ -54,8 +54,8 @@ These caveats always apply. Read them before you quote any result.
 - The present Sky130 CPU macro (2026-12-29, `tm:pd:sky130-cpu-macro-40mhz`) has a 25 ns target. Setup at max_ss is -0.67 ns,
   which the owner accepted as a reported limit. 112 antenna nets and many slew violations are open. No SoC harden has used it yet.
 - Sky130 results from before 2026-12-29 use one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
-  The CPU macro now uses tt, ss and ff SRAM views with simulated read times.
-  The SoC flow still uses the old model (`tm:pd:sky130-sram-timing-views`).
+  The CPU macro and the SoC flow now use tt, ss and ff SRAM views with simulated read times (`tm:pd:sky130-sram-timing-views`).
+  No SoC harden has run with these views yet.
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
 - The Sky130 CPU macro was re-hardened with sv2v. The older Synlig-built views were wrong.

@@ -1,9 +1,10 @@
-# capture_place.tcl - Fixes the read capture cells of each SRAM in the rows below its data pins
+# capture_place.tcl - Fixes the read capture cells of each SRAM in the rows beside its data pins
 #
 # Scope: step CVT.PlaceReadCapture, between the DEF template and global placement (CVT_CAPTURE_PLACE true).
 # Contents: the cells of a read bit are the flops whose Q net name matches CVT_CAPTURE_QNET_REGEX and whose D pin
 #   is reached from a dout pin of the SRAM through at most CVT_CAPTURE_DEPTH combinational cells, and those cells.
-#   Each cell goes to the nearest free site below the pin of its bit. It is FIRM during global placement;
+#   Each cell goes to the nearest free site outside the macro edge that holds the pin of its bit (on the 4 KB macro
+#   dout0 is on the bottom edge and dout1 is on the top edge). It is FIRM during global placement;
 #   release_capture.tcl then makes it movable, so detailed placement and the resizer can size and legalize it.
 #   The SRAM launches read data on the falling edge, so the path to these flops has half a period.
 # Inputs: CVT_PROJ_TCL, CVT_CAPTURE_QNET_REGEX, CVT_CAPTURE_DEPTH. A macro with a dout pin and no capture flop fails
@@ -47,12 +48,19 @@ proc cvt_walk {net depth level qrx found} {
     return $hit
 }
 
-# The row parts in the band of height depth below the macro, cut to its width plus margin, on the site grid.
-proc cvt_rows_below {rows mx0 my0 mx1 margin depth} {
+# The band of height depth outside the macro edge that holds a pin at height py: {y_lo y_hi y_target}. A pin above
+# the middle of the macro is on its top edge.
+proc cvt_band {py my0 my1 depth target} {
+    if {2 * $py > $my0 + $my1} { return [list $my1 [expr {$my1 + $depth}] [expr {$my1 + $target}]] }
+    return [list [expr {$my0 - $depth}] $my0 [expr {$my0 - $target}]]
+}
+
+# The row parts in the band y_lo..y_hi, cut to the macro width plus margin, on the site grid.
+proc cvt_rows_band {rows mx0 y_lo y_hi mx1 margin} {
     set near {}
     foreach r $rows {
         lassign $r x0 y0 x1 h site orient
-        if {$y0 + $h > $my0 || $y0 < $my0 - $depth} continue
+        if {$y0 < $y_lo || $y0 + $h > $y_hi} continue
         set lo [expr {max($x0, $mx0 - $margin)}]
         set lo [expr {$x0 + (($lo - $x0 + $site - 1) / $site) * $site}]
         set hi [expr {min($x1, $mx1 + $margin)}]
@@ -91,21 +99,24 @@ proc cvt_place_capture {qrx depth {gap_sites 8}} {
             if {![regexp {^dout\d\[\d+\]$} [[$it getMTerm] getName]] || [$it getNet] eq "NULL"} continue
             set macro_has_dout 1
             set b [$it getBBox]
-            lappend bits [list [expr {([$b xMin] + [$b xMax]) / 2}] $it]
+            lappend bits [list [expr {([$b xMin] + [$b xMax]) / 2}] $it [expr {([$b yMin] + [$b yMax]) / 2}]]
         }
         if {!$macro_has_dout} continue
         lassign [cvt_box [$sram getBBox]] mx0 my0 mx1 my1
-        set near [cvt_rows_below $rows $mx0 $my0 $mx1 [expr {20 * $dbu}] [expr {80 * $dbu}]]
         set around {}
         foreach o $obstacles {
             lassign $o ox0 oy0 ox1 oy1
-            if {$oy1 > $my0 - 90 * $dbu && $oy0 < $my0 && $ox1 > $mx0 - 40 * $dbu && $ox0 < $mx1 + 40 * $dbu} { lappend around $o }
+            if {$oy1 > $my0 - 90 * $dbu && $oy0 < $my1 + 90 * $dbu && $ox1 > $mx0 - 40 * $dbu && $ox0 < $mx1 + 40 * $dbu} { lappend around $o }
         }
-        if {![llength $near]} { error "no standard cell row below [$sram getName]" }
         set n 0
         set far 0
         foreach bit [lsort -integer -index 0 $bits] {
-            lassign $bit px it
+            lassign $bit px it py
+            # the free rows outside the edge that holds this pin, for gates and for flops
+            lassign [cvt_band $py $my0 $my1 [expr {80 * $dbu}] [expr {4 * $dbu}]] ylo yhi gate_y
+            lassign [cvt_band $py $my0 $my1 [expr {80 * $dbu}] [expr {12 * $dbu}]] ylo yhi flop_y
+            set near [cvt_rows_band $rows $mx0 $ylo $yhi $mx1 [expr {20 * $dbu}]]
+            if {![llength $near]} { error "no standard cell row at a dout pin of [$sram getName]" }
             set found [dict create]
             cvt_walk [$it getNet] $depth 0 $qrx found
             # gates first (nearest to the pin), flops last
@@ -116,7 +127,7 @@ proc cvt_place_capture {qrx depth {gap_sites 8}} {
             foreach entry [lsort -integer -index 0 $list] {
                 lassign $entry level inst
                 set width [[$inst getMaster] getWidth]
-                set ty [expr {$my0 - ($level == 99 ? 12 : 4) * $dbu}]
+                set ty [expr {$level == 99 ? $flop_y : $gate_y}]
                 lassign [lindex [cvt_pick_sites $px $ty 1 $width $gap $near $around] 0] x y orient
                 $inst setOrient $orient
                 $inst setLocation $x $y
@@ -125,7 +136,7 @@ proc cvt_place_capture {qrx depth {gap_sites 8}} {
                 set box [cvt_box [$inst getBBox]]
                 lappend obstacles $box
                 lappend around $box
-                set far [expr {max($far, abs($x + $width / 2 - $px) + abs($y - $my0))}]
+                set far [expr {max($far, abs($x + $width / 2 - $px) + abs($y - $py))}]
                 incr n
                 if {$level == 99} { incr flops }
             }

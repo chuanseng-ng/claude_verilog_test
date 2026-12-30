@@ -8342,9 +8342,30 @@ falling clock edge to the data, so a path to a rising-edge capture flop has half
 The script adds it to the PDK hold value: 0.35~ns typical and fast, 0.61~ns slow. Setup stays at the PDK value,
 which is then pessimistic.
 
-\textbf{Missing data.} The 4~KB macro of the SoC was not simulated, so it has no corrected view. Port~1 was not
-simulated at the fast corner; its fast values are those of port~0 and are a lower bound. The fast output transition
-and the fast hold delay are the typical values. The CPU macro does not use port~1.
+\textbf{4~KB macro.} The SoC uses the 4~KB macro for the fabric SRAM and the NPU weight memory. SPICE of the
+extracted netlist shows that both ports read correctly at tt, ss and ff in nominal conditions. The netlist has the
+capacitance and coupling of the layout but no wire resistance, the row decoder is replaced by constants, and there is
+no mismatch analysis. At the slow corner the sense input of port~1 is small on the first read of a zero. The tt and ss
+read delays are the largest simulated read of each port plus 10~\% for what the simulation omits. The ff delays are
+the smallest simulated read without margin, because ff is the hold side. The internal clock delay in the input hold
+is the 1~KB value plus 25~\%. That value is an assumption, not a simulation result.
+
+\textbf{1~KB macro.} The first simulation tied the word lines of both ports together, so its port~1 values were far
+too slow. Port~1 now holds the later simulation, without margin. Port~0 is unchanged, because the CPU macro was built
+with it. At tt and ss its delay is at or above the later simulation at 5~fF and at most 0.07~ns below it at the larger
+loads. Its output transitions are also unchanged, although the later simulation is slower at 5~fF (0.69 to 1.06~ns at
+tt and 2.00~ns at ss, against 0.2 and 0.5~ns in the view).
+
+\textbf{Transitions.} The simulated transitions are 20 to 80~\% values. The Liberty thresholds are 10 and 90~\%. The
+views take the simulated values without scaling, so a slow edge is somewhat underestimated.
+
+\textbf{Data validity window.} When the next operation of a port is a read, dout leaves its value a short time after
+the next rising edge. The simulated times at 5~fF, to the 80~\% point, are 2.14 (ff), 3.38 (tt) and 7.57~ns (ss) for
+the 4~KB macro, and 1.54, 2.90 and 7.33~ns for the 1~KB macro. The capture flop samples at that edge. It is safe only
+if its clock arrives, with its hold time added, less than this time plus the minimum data delay after the SRAM clock.
+The Liberty has no rising arc, so STA hold does not see this. \src{pnr/scripts/sta_sram_dout_window.tcl} writes the
+earliest path from each dout pin and \src{tools/verif/check_sram_dout_window.py} checks every path. Run it on each
+sign-off layout at the three corners. No flow step runs it.
 
 \textbf{Slow corner.} A slow-corner read plus the logic behind it does not fit in half of 25~ns on every path.
 This is a reported limit, not a sign-off pass.
@@ -8356,6 +8377,11 @@ The step \code{CVT.PlaceReadCapture} (\code{CVT_CAPTURE_PLACE}) puts the capture
 MBIST AND2 and the \code{rd_q} flops of each SRAM below its pins before global placement. They are fixed while
 global placement runs. \code{CVT.ReleaseReadCapture} then makes them movable, so that detailed placement and the
 resizer can size and legalize them.
+
+\textbf{SoC capture placement.} The SoC harden (\code{config_rccal.json}) runs the same step for the two 4~KB
+macros. On this macro \code{dout0} is on the bottom edge and \code{dout1}, the read port of the fabric SRAM, is on
+the top edge. The step places each cell outside the edge that holds the pin of its bit. The SoC list takes every
+flop within three gates of a read pin, so it does not depend on net names.
 
 \textbf{Scan ports.} \code{scan_en_i} and \code{scan_in_i} are timed like other inputs. The earlier false paths
 left the macro Liberty without setup and hold arcs on these pins, so the SoC flow could not see or repair them. The
