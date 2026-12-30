@@ -3,8 +3,6 @@
 # A line that no longer matches makes the check fail, so remove it in the change that repairs the defect.
 # Doc: tm:mod:macro-param-check
 
-# The committed Sky130 CPU views predate the override. Remove with the views of the next CPU harden.
-pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz RESET_PC 0x0 0x1000 3b7bdc7b3d77cf25b08c46101e9a057cc24801873bef35385d75498c27ddd212
 # The ASAP7 CPU flow has no override. Its views were not rebuilt.
 pnr/asap7/cpu/config.json       RESET_PC 0x0 0x1000 -
 pnr/asap7/cpu/config_3014.json  RESET_PC 0x0 0x1000 -

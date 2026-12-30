@@ -81,20 +81,8 @@ def test_netlist_without_the_mbist_read_data_registers_fires(tmp_path):
     assert _run(tmp_path, _netlist(True, 5717 - 10 * 32)) == 1
 
 
-def _committed() -> bytes:
-    with gzip.open(REPO_ROOT / "pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz", "rb") as fh:
-        return fh.read()
-
-
-def test_committed_macro_netlist_is_judged_by_its_own_band(tmp_path, capsys):
-    """Fails when new macro views are committed: then remove the pinned netlist from the tool."""
+def test_committed_macro_netlist_is_inside_the_band(tmp_path):
     p = tmp_path / "committed.v"
-    p.write_bytes(_committed())
+    with gzip.open(REPO_ROOT / "pnr/sky130/cpu/macro/rv32i_cpu_top.nl.v.gz", "rb") as fh:
+        p.write_bytes(fh.read())
     assert census.main([str(p)]) == 0
-    assert "committed macro netlist" in capsys.readouterr().out
-
-
-def test_another_netlist_does_not_get_the_old_band(tmp_path):
-    p = tmp_path / "changed.v"
-    p.write_bytes(_committed() + b"\n")
-    assert census.main([str(p)]) == 1
