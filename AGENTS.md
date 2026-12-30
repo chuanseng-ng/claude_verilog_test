@@ -21,7 +21,7 @@ The books in `docs/manual/` are the source of truth. Refer to them. Do not rely 
 
 | Item | State | Note |
 | :--- | :---- | :--- |
-| Phase 0 to 2 | Done (2026-03-08) | Pipelined CPU reaches 75 MHz on Sky130 with real post-route SPEF. |
+| Phase 0 to 2 | Done (2026-03-08) | The 75 MHz Sky130 figure does not hold (corrected 2026-12-29, see caveats). |
 | Phase 3 caches | Done (2026-05-21) | The ASAP7 1418 MHz figure is unvalidated (see caveats). |
 | Phase 4 GPU | Done (2026-05-27) | All GPU tests pass. The ASAP7 GPU figures are unvalidated. |
 | Phase 5 SoC | Done (2026-06-24) | The latest ASAP7 timing point does not close at 1750 ps (see caveats). |
@@ -55,6 +55,8 @@ These caveats always apply. Read them before you quote any result.
 - That CPU macro needs 22.0 ns at max_ss (one long net). Its input-port hold slack is -1.16 ns; the SoC flow must repair it.
   No SoC harden has used it yet.
 - Sky130 timing uses one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
+  The CPU macro configuration now uses tt, ss and ff SRAM views with simulated read times and a 25 ns target.
+  The committed macro views and the SoC flow still use the old model (2026-12-29, `tm:pd:sky130-sram-timing-views`).
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
 - The Sky130 CPU macro was re-hardened with sv2v. The older Synlig-built views were wrong.

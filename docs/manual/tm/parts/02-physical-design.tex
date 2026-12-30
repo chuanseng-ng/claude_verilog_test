@@ -8324,6 +8324,56 @@ Target: 400 MHz (2.500 ns) — 45nm predictive node, OpenRAM SRAM macros
 
 \end{relocated}
 
+\section{Sky130 SRAM timing views, clock target and read capture placement}\label{tm:pd:sky130-sram-timing-views}
+
+\textbf{Correction (2026-12-29).} The earlier Sky130 CPU results, including the 75~MHz figure, used the typical
+Liberty view of the 1~KB OpenRAM macro at all corners. That view comes from an analytical model. SPICE simulation of
+the extracted macro gives read times that are many times longer. Those results do not show the speed of the design.
+The CPU macro target is now 25~ns (40~MHz) with the corrected views. No layout has passed sign-off with them yet.
+
+\textbf{Views.} \src{pnr/scripts/gen_sram_timing_libs.py} copies the PDK Liberty and changes the clock-to-data
+delay and output transition tables, the input hold constraints, the 0.04~ns transition limit and the operating
+conditions. The PDK is not changed. It writes one view per corner family into \src{pnr/sky130/sram_timing/}.
+The table \src{pnr/sky130/sram_timing/sram_access_times.csv} states the source of each value. The delay is from the
+falling clock edge to the data, so a path to a rising-edge capture flop has half a period.
+
+\textbf{Input hold.} The simulation shows a delay inside the macro between the clock pin and its input registers.
+The script adds it to the PDK hold value: 0.35~ns typical and fast, 0.61~ns slow. Setup stays at the PDK value,
+which is then pessimistic.
+
+\textbf{Missing data.} The 4~KB macro of the SoC was not simulated, so it has no corrected view. Port~1 was not
+simulated at the fast corner; its fast values are those of port~0 and are a lower bound. The fast output transition
+and the fast hold delay are the typical values. The CPU macro does not use port~1.
+
+\textbf{Slow corner.} A slow-corner read plus the logic behind it does not fit in half of 25~ns on every path.
+This is a reported limit, not a sign-off pass.
+
+\textbf{Capture placement.} The data pins of the macro are on its bottom edge. The bottom SRAM row was at the core
+edge, so one read net of the previous harden was routed several millimetres round the macro. The two SRAM rows are
+now 100~um higher, which leaves standard-cell rows below each of them and keeps the phase to the power grid.
+The step \code{CVT.PlaceReadCapture} (\code{CVT_CAPTURE_PLACE}) puts the capture flops, the scan bypass mux, the
+MBIST AND2 and the \code{rd_q} flops of each SRAM below its pins before global placement. They are fixed while
+global placement runs. \code{CVT.ReleaseReadCapture} then makes them movable, so that detailed placement and the
+resizer can size and legalize them.
+
+\textbf{Scan ports.} \code{scan_en_i} and \code{scan_in_i} are timed like other inputs. The earlier false paths
+left the macro Liberty without setup and hold arcs on these pins, so the SoC flow could not see or repair them. The
+chip-level SDC of the CPU macro sets no case analysis, so the normal resizer already times the shift paths from flop
+to flop. The scan view hold steps of the SoC flow are therefore not used in this macro.
+
+\textbf{Input hold.} Every routed hold failure of the earlier harden was a path from an input port. The clock
+insertion delay is not known before routing. The PnR constraints \src{pnr/sky130/cpu/constraints/sky130_cpu_pnr.sdc}
+read the sign-off SDC with a lower input minimum delay, so that the resizer adds the extra delay. The sign-off SDC is
+not changed by this. Hold is checked at every corner, and the checker error is deferred to the end of the flow.
+
+\textbf{LEF view.} \code{Magic.WriteLEF} parses the GDS of each macro. The bit cells of the OpenRAM macro hold mask
+add and mask drop shapes (GDS 22/21, 22/22, 33/42 and 33/43) and a boundary layer (235/0). The Magic technology file
+has no layer for them, so each one is a fatal read error. The older \code{EXTRA_GDS_FILES} form of the macro did not
+show them, because Magic reached its error limit on other messages first. The CPU flow replaces the step with
+\code{CVT.WriteLEF}, which reads the macro from its LEF view, as \code{Magic.DRC} and the SPICE extraction do. No
+message is filtered. The LEF that both ways write is the same file. The GDS stream-out copies the macro cells without
+a change, so the mask shapes stay in the layout.
+
 \section{\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}}\label{tm:pd:sky130-cpu-sdc}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
