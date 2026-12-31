@@ -2320,7 +2320,7 @@ tm:caveat:sky130-cpu-macro-sv2v	docs/manual/tm/parts/06-tool-defects-and-standin
 tm:caveat:sky130-single-sram-corner	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	221	Sky130 timing with one SRAM corner model
 tm:caveat:synlig-macro-views	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	83	Synlig macro views of ASAP7
 tm:ch:about	docs/manual/tm/parts/00-about.tex	5	About this book
-tm:ch:analog-pll	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13452	Analog PLL
+tm:ch:analog-pll	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13460	Analog PLL
 tm:ch:asap7-flow	docs/manual/tm/parts/02-physical-design.tex	5351	ASAP7 flow
 tm:ch:cdc-and-lint-checks	docs/manual/tm/parts/03-verification-infrastructure.tex	13291	CDC and lint checks
 tm:ch:commercial-flow-comparison	docs/manual/tm/parts/02-physical-design.tex	5359	Commercial flow comparison
@@ -2341,12 +2341,12 @@ tm:ch:dft-architecture:14-alternatives-not-exercised	docs/manual/tm/parts/04-dft
 tm:ch:dft-architecture:14-stage-1a-implementation-record-bead-j41m2-scan-ready-fabric-rtl	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2192	\texorpdfstring{Stage 1a implementation record (bead \code{j41m.2}): scan-ready fabric RTL}{Stage 1a implementation record (bead ): scan-ready fabric RTL}
 tm:ch:dft-architecture:141-ports-added-to-soc-top-and-the-internal-seam	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2201	\texorpdfstring{Ports added to \code{soc_top} and the internal seam}{Ports added to and the internal seam}
 tm:ch:dft-architecture:1410-cpu-macro-scantest-boundary-sky130-half-bead-j41m4-rtl-step-only	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2607	\texorpdfstring{CPU macro scan/test boundary, Sky130 half (bead \code{j41m.4}, RTL step only)}{CPU macro scan/test boundary, Sky130 half (bead , RTL step only)}
-tm:ch:dft-architecture:1410-crypto-scan-wipe-hardware-zeroize-on-scan-entry-and-exit-bead-j41m6-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4725	\texorpdfstring{Crypto scan wipe: hardware zeroize on scan entry and exit (bead \code{j41m.6}, 2026-10-17)}{Crypto scan wipe: hardware zeroize on scan entry and exit (bead , 2026-10-17)}
+tm:ch:dft-architecture:1410-crypto-scan-wipe-hardware-zeroize-on-scan-entry-and-exit-bead-j41m6-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4733	\texorpdfstring{Crypto scan wipe: hardware zeroize on scan entry and exit (bead \code{j41m.6}, 2026-10-17)}{Crypto scan wipe: hardware zeroize on scan entry and exit (bead , 2026-10-17)}
 tm:ch:dft-architecture:1411-pd-re-harden-for-the-cpu-macro-scan-boundary-and-the-cpu-clk-i-sdc-beads-j41m4-pd-step-j41m5-2026-10-16	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2765	\texorpdfstring{PD re-harden for the CPU macro scan boundary and the \code{cpu_clk_i} SDC (beads \code{j41m.4} PD step + \code{j41m.5}, 2026-10-16)}{PD re-harden for the CPU macro scan boundary and the SDC (beads PD step + , 2026-10-16)}
 tm:ch:dft-architecture:1412-stage-2-scan-insertion-method-port-reuse-cpu-macro-result-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2920	\texorpdfstring{Stage 2 scan insertion: method, port reuse, CPU macro result (bead \code{j41m.8}, 2026-10-26)}{Stage 2 scan insertion: method, port reuse, CPU macro result (bead , 2026-10-26)}
 tm:ch:dft-architecture:1413-stage-2-soc-harden-with-scan-run-2026-10-26-09-59-03-vs-run-2026-10-25-08-28-45-bead-j41m8-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2995	\texorpdfstring{Stage 2 SoC harden with scan: \code{RUN_2026-10-26_09-59-03} vs \code{RUN_2026-10-25_08-28-45} (bead \code{j41m.8}, 2026-10-26)}{Stage 2 SoC harden with scan: vs (bead , 2026-10-26)}
 tm:ch:dft-architecture:1414-scan-en-is-withheld-until-the-crypto-scan-entry-wipe-is-applied-bead-j41m17-user-decision-2026-10-26	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3186	\texorpdfstring{\code{scan_en} is withheld until the crypto scan-entry wipe is applied (bead \code{j41m.17}, user decision 2026-10-26)}{is withheld until the crypto scan-entry wipe is applied (bead , user decision 2026-10-26)}
-tm:ch:dft-architecture:14141-re-harden-with-the-crypto-scan-en-withhold-and-scan-out-o-gating-run-2026-10-27-05-40-27-vs-run-2026-10-26-09-59-03-bead-j41m17-2026-10-27	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3390	\texorpdfstring{Re-harden with the crypto \code{scan_en} withhold and \code{scan_out_o} gating: \code{RUN_2026-10-27_05-40-27} vs \code{RUN_2026-10-26_09-59-03} (bead \code{j41m.17}, 2026-10-27)}{Re-harden with the crypto withhold and gating: vs (bead , 2026-10-27)}
+tm:ch:dft-architecture:14141-re-harden-with-the-crypto-scan-en-withhold-and-scan-out-o-gating-run-2026-10-27-05-40-27-vs-run-2026-10-26-09-59-03-bead-j41m17-2026-10-27	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3398	\texorpdfstring{Re-harden with the crypto \code{scan_en} withhold and \code{scan_out_o} gating: \code{RUN_2026-10-27_05-40-27} vs \code{RUN_2026-10-26_09-59-03} (bead \code{j41m.17}, 2026-10-27)}{Re-harden with the crypto withhold and gating: vs (bead , 2026-10-27)}
 tm:ch:dft-architecture:142-what-each-scope-item-became	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2267	What each scope item became
 tm:ch:dft-architecture:143-findings-the-mask-does-not-close	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2331	Findings the mask does not close
 tm:ch:dft-architecture:144-scan-port-contract-for-stage-2-insertion-a-the-openroad-behaviour-is-untested	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2363	Scan port contract for Stage 2 insertion {[}A: the OpenROAD behaviour is untested{]}
@@ -2356,61 +2356,61 @@ tm:ch:dft-architecture:147-checks-added	docs/manual/tm/parts/04-dft-fpga-hls-and
 tm:ch:dft-architecture:148-stage-1a-done-not-done	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2471	Stage 1a done / not done
 tm:ch:dft-architecture:149-gap-closure-results-2026-10-10-after-the-implementing-agent-ran-out-of-turns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	2513	Gap-closure results (2026-10-10, after the implementing agent ran out of turns)
 tm:ch:dft-architecture:15-slotting-into-librelane-as-a-project-local-plugin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	358	Slotting into LibreLane as a project-local plugin
-tm:ch:dft-architecture:15-stage-1b-specification-and-implementation-record-bead-j41m3-jtag-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3808	\texorpdfstring{Stage 1b specification and implementation record (bead \code{j41m.3}): JTAG TAP}{Stage 1b specification and implementation record (bead ): JTAG TAP}
-tm:ch:dft-architecture:151-modules-and-ports	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3819	Modules and ports
-tm:ch:dft-architecture:152-tap-rules-ieee-11491-where-implemented	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3859	TAP rules (IEEE 1149.1 where implemented)
-tm:ch:dft-architecture:153-instruction-map-private-codes-frozen-by-user-decision-2026-10-11-q-op-do-not-renumber	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3910	Instruction map (private codes; FROZEN by user decision 2026-10-11, Q-OP: do not renumber)
-tm:ch:dft-architecture:154-what-the-tap-drives-and-how-it-combines-with-the-1a-pins	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3965	What the TAP drives, and how it combines with the 1a pins
-tm:ch:dft-architecture:155-clockreset-treatment-and-the-declared-crossings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4091	\texorpdfstring{Clock/\allowbreak{}reset treatment and the declared crossings}{Clock/reset treatment and the declared crossings}
-tm:ch:dft-architecture:156-documented-deviations-from-ieee-11491-and-from-section-9	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4302	Documented deviations from IEEE 1149.1 and from section 9
-tm:ch:dft-architecture:157-tests-and-checks-required-of-this-stage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4340	Tests and checks required of this stage
-tm:ch:dft-architecture:158-implementation-record-2026-10-11-pr-270	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4353	Implementation record (2026-10-11, PR \#270)
-tm:ch:dft-architecture:159-q-clk-change-record-2026-10-11-glitch-free-test-clock-switch-supersedes-the-plain-mux-statements-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4476	Q-CLK change record (2026-10-11): glitch-free test-clock switch, supersedes the "plain mux" statements above
-tm:ch:dft-architecture:1591-user-decisions-of-2026-10-12-and-the-tester-contract-stated-plainly	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4548	User decisions of 2026-10-12 and the tester contract (stated plainly)
-tm:ch:dft-architecture:1592-cdc-snitch-bad-magic-on-the-two-handshake-synchronisers-investigation-2026-10-12	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4580	\texorpdfstring{cdc\_\allowbreak{}snitch \texttt{BAD\ magic} on the two handshake synchronisers: investigation (2026-10-12)}{cdc\_snitch on the two handshake synchronisers: investigation (2026-10-12)}
-tm:ch:dft-architecture:16-stage-4-specification-beads-j41m14-mbist-j41m10-control-word-crossing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4849	\texorpdfstring{Stage 4 specification (beads \code{j41m.14} MBIST, \code{j41m.10} control-word crossing)}{Stage 4 specification (beads MBIST, control-word crossing)}
-tm:ch:dft-architecture:160-user-decisions-of-2026-10-17-and-what-this-stage-lands	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4859	User decisions of 2026-10-17 and what this stage lands
-tm:ch:dft-architecture:161-memory-inventory-reconciled-with-the-beads-x12-r-re-checked-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4905	Memory inventory, reconciled with the bead\textquotesingle s "x12" {[}R, re-checked 2026-10-17{]}
-tm:ch:dft-architecture:1610-implementation-record-2026-10-18-pr-306	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5633	Implementation record (2026-10-18, PR \#306)
-tm:ch:dft-architecture:1611-cpu-macro-cache-collars-rtl-step-bead-c54a-2026-10-18-pr-313	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5682	\texorpdfstring{CPU-macro cache collars: RTL step (bead \code{c54a}, 2026-10-18, PR \#313)}{CPU-macro cache collars: RTL step (bead , 2026-10-18, PR \#313)}
-tm:ch:dft-architecture:1612-cpu-macro-collar-local-compare-bead-c54a-2026-10-23	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5828	\texorpdfstring{CPU-macro collar-local compare (bead \code{c54a}, 2026-10-23)}{CPU-macro collar-local compare (bead , 2026-10-23)}
-tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5947	Parallel evaluation of Siemens Tessent MemoryBIST (pointer)
-tm:ch:dft-architecture:162-algorithms-encoding-and-architecture-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4970	Algorithms, encoding and architecture decision
-tm:ch:dft-architecture:163-smarchchkb-family-evaluation-decision-d1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5120	SMarchCHKB-family evaluation (decision D1)
-tm:ch:dft-architecture:164-controller-and-collar-interfaces	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5160	Controller and collar interfaces
-tm:ch:dft-architecture:165-tap-registers-control-word-crossing-j41m10-folded-in	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5211	TAP registers, control word, crossing (j41m.10 folded in)
-tm:ch:dft-architecture:166-clocking-scan-mode-pmu	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5412	\texorpdfstring{Clocking, scan\_\allowbreak{}mode, PMU}{Clocking, scan\_mode, PMU}
-tm:ch:dft-architecture:167-cpu-macro-cache-collars-design-proposal-re-harden-need	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5456	CPU-macro cache collars: design, proposal, re-harden need
-tm:ch:dft-architecture:168-verification-required-of-this-stage-non-negotiable-per-the-bead	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5536	Verification required of this stage (non-negotiable per the bead)
-tm:ch:dft-architecture:169-area-m-2026-10-18	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5571	Area {[}M, 2026-10-18{]}
-tm:ch:dft-architecture:17-tessent-scan-atpg-evaluation-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5958	Tessent scan + ATPG evaluation (pointer)
-tm:ch:dft-architecture:18-stage-3-atpg-tool-spike-record-bead-j41m15-2026-10-28	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5970	\texorpdfstring{Stage 3 ATPG tool spike record (bead \code{j41m.15}, 2026-10-28)}{Stage 3 ATPG tool spike record (bead , 2026-10-28)}
-tm:ch:dft-architecture:181-what-quaigh-006-does-step-0-r-quaigh-006srcatpgrs-simfaultrs-equivrs-cmdrs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6003	\texorpdfstring{What Quaigh 0.0.6 does (Step 0) {[}R: \code{quaigh-0.0.6/src/atpg.rs}, \code{sim/fault.rs}, \code{equiv.rs}, \code{cmd.rs}{]}}{What Quaigh 0.0.6 does (Step 0) {[}R: , , , {]}}
-tm:ch:dft-architecture:1810-cell-pin-re-grade	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6743	Cell-pin re-grade (bead \code{j41m.20}, 2026-11-17)
-tm:ch:dft-architecture:1811-untestable-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6821	Audit of the proven-untestable faults (bead \code{j41m.25}, 2026-11-27)
-tm:ch:dft-architecture:1812-scan-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6919	Pattern mapping and gate-level scan replay (bead \code{j41m.19}, 2026-11-28)
-tm:ch:dft-architecture:1813-scan-entry-exclude	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6991	Scan-entry flops excluded from scan (bead \code{j41m.27}, 2026-11-28)
-tm:ch:dft-architecture:1814-chain2-cause	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7067	Cause of the chain 2 flush errors (bead \code{j41m.29}, 2026-11-28)
-tm:ch:dft-architecture:1815-race-free-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7116	Race-free replay and chain test (bead \code{j41m.29}, 2026-11-28)
-tm:ch:dft-architecture:1816-capture-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7178	Capture replay, good machine (bead \code{j41m.19}, 2026-11-28)
-tm:ch:dft-architecture:1817-setup-analysis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7225	Setup loss of the re-harden (bead \code{j41m.31}, 2026-11-28)
-tm:ch:dft-architecture:1818-tap-entry	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7290	TAP scan entry in the replay (bead \code{j41m.30}, 2026-11-29)
-tm:ch:dft-architecture:1819-reset-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7356	Scan-mode reset audit (bead \code{j41m.28}, 2026-11-29)
-tm:ch:dft-architecture:182-method-rm	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6059	Method {[}R/M{]}
-tm:ch:dft-architecture:1820-cut-reset-pin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7403	Reset-tree faults and the cut model (bead \code{j41m.26}, 2026-11-29)
-tm:ch:dft-architecture:1821-sram-obs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7469	SRAM input observe flops (bead \code{j41m.21}, 2026-11-29)
-tm:ch:dft-architecture:1822-cpu-rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7555	ATPG rung of the CPU macro (bead \code{j41m.24}, 2026-12-23, corrected 2026-12-24)
-tm:ch:dft-architecture:1823-flat-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7746	Flat ATPG of the SoC with the CPU macro (bead \code{j41m.19}, 2026-12-23)
-tm:ch:dft-architecture:1824-mbist-rdreg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7946	MBIST read data: one register beside each SoC-fabric SRAM
-tm:ch:dft-architecture:1825-mbist-abort	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7973	MBIST abort and restart
-tm:ch:dft-architecture:1826-fabric-read-bypass	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7989	Read-data bypass on the SoC-fabric SRAMs
-tm:ch:dft-architecture:183-ladder-m-each-metricsjson-and-qreportjson-under-nobackupclaude-sim-buildj41m15rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6125	\texorpdfstring{Ladder {[}M: each \code{metrics.json} and \code{q/report.json} under \code{/nobackup/claude_sim_build/j41m15/<rung>/}{]}}{Ladder {[}M: each and under {]}}
-tm:ch:dft-architecture:184-exclusion-manifest-m-fabricexclusionsjson-hold-mask-1028json	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6216	\texorpdfstring{Exclusion manifest {[}M \code{fabric/exclusions.json}, \code{hold_mask_1028.json}{]}}{Exclusion manifest {[}M , {]}}
-tm:ch:dft-architecture:185-sanity-checks	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6292	Sanity checks
-tm:ch:dft-architecture:186-delta-against-tessent-9417-test-9325-fault-tessent-atpg-flowmd-42-43-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6378	\texorpdfstring{Delta against Tessent (94.17 \% test / 93.25 \% fault, \code{TESSENT_ATPG_FLOW.md} (\cref{tm:flow:tessent-atpg}) 4.2, 4.3) {[}A{]}}{Delta against Tessent (94.17 \% test / 93.25 \% fault, 4.2, 4.3) {[}A{]}}
-tm:ch:dft-architecture:187-limits-and-what-was-not-done-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6447	Limits and what was not done {[}A unless noted{]}
-tm:ch:dft-architecture:188-proposed-restated-target-not-adopted-the-owner-decides	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6499	Proposed restated target (NOT adopted: the owner decides)
-tm:ch:dft-architecture:189-patched-quaigh-fabric-result-bead-j41m18-2026-10-29	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6545	\texorpdfstring{Patched Quaigh: fabric result (bead \code{j41m.18}, 2026-10-29)}{Patched Quaigh: fabric result (bead , 2026-10-29)}
+tm:ch:dft-architecture:15-stage-1b-specification-and-implementation-record-bead-j41m3-jtag-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3816	\texorpdfstring{Stage 1b specification and implementation record (bead \code{j41m.3}): JTAG TAP}{Stage 1b specification and implementation record (bead ): JTAG TAP}
+tm:ch:dft-architecture:151-modules-and-ports	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3827	Modules and ports
+tm:ch:dft-architecture:152-tap-rules-ieee-11491-where-implemented	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3867	TAP rules (IEEE 1149.1 where implemented)
+tm:ch:dft-architecture:153-instruction-map-private-codes-frozen-by-user-decision-2026-10-11-q-op-do-not-renumber	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3918	Instruction map (private codes; FROZEN by user decision 2026-10-11, Q-OP: do not renumber)
+tm:ch:dft-architecture:154-what-the-tap-drives-and-how-it-combines-with-the-1a-pins	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3973	What the TAP drives, and how it combines with the 1a pins
+tm:ch:dft-architecture:155-clockreset-treatment-and-the-declared-crossings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4099	\texorpdfstring{Clock/\allowbreak{}reset treatment and the declared crossings}{Clock/reset treatment and the declared crossings}
+tm:ch:dft-architecture:156-documented-deviations-from-ieee-11491-and-from-section-9	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4310	Documented deviations from IEEE 1149.1 and from section 9
+tm:ch:dft-architecture:157-tests-and-checks-required-of-this-stage	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4348	Tests and checks required of this stage
+tm:ch:dft-architecture:158-implementation-record-2026-10-11-pr-270	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4361	Implementation record (2026-10-11, PR \#270)
+tm:ch:dft-architecture:159-q-clk-change-record-2026-10-11-glitch-free-test-clock-switch-supersedes-the-plain-mux-statements-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4484	Q-CLK change record (2026-10-11): glitch-free test-clock switch, supersedes the "plain mux" statements above
+tm:ch:dft-architecture:1591-user-decisions-of-2026-10-12-and-the-tester-contract-stated-plainly	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4556	User decisions of 2026-10-12 and the tester contract (stated plainly)
+tm:ch:dft-architecture:1592-cdc-snitch-bad-magic-on-the-two-handshake-synchronisers-investigation-2026-10-12	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4588	\texorpdfstring{cdc\_\allowbreak{}snitch \texttt{BAD\ magic} on the two handshake synchronisers: investigation (2026-10-12)}{cdc\_snitch on the two handshake synchronisers: investigation (2026-10-12)}
+tm:ch:dft-architecture:16-stage-4-specification-beads-j41m14-mbist-j41m10-control-word-crossing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4857	\texorpdfstring{Stage 4 specification (beads \code{j41m.14} MBIST, \code{j41m.10} control-word crossing)}{Stage 4 specification (beads MBIST, control-word crossing)}
+tm:ch:dft-architecture:160-user-decisions-of-2026-10-17-and-what-this-stage-lands	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4867	User decisions of 2026-10-17 and what this stage lands
+tm:ch:dft-architecture:161-memory-inventory-reconciled-with-the-beads-x12-r-re-checked-2026-10-17	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4913	Memory inventory, reconciled with the bead\textquotesingle s "x12" {[}R, re-checked 2026-10-17{]}
+tm:ch:dft-architecture:1610-implementation-record-2026-10-18-pr-306	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5641	Implementation record (2026-10-18, PR \#306)
+tm:ch:dft-architecture:1611-cpu-macro-cache-collars-rtl-step-bead-c54a-2026-10-18-pr-313	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5690	\texorpdfstring{CPU-macro cache collars: RTL step (bead \code{c54a}, 2026-10-18, PR \#313)}{CPU-macro cache collars: RTL step (bead , 2026-10-18, PR \#313)}
+tm:ch:dft-architecture:1612-cpu-macro-collar-local-compare-bead-c54a-2026-10-23	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5836	\texorpdfstring{CPU-macro collar-local compare (bead \code{c54a}, 2026-10-23)}{CPU-macro collar-local compare (bead , 2026-10-23)}
+tm:ch:dft-architecture:1613-parallel-evaluation-of-siemens-tessent-memorybist-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5955	Parallel evaluation of Siemens Tessent MemoryBIST (pointer)
+tm:ch:dft-architecture:162-algorithms-encoding-and-architecture-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4978	Algorithms, encoding and architecture decision
+tm:ch:dft-architecture:163-smarchchkb-family-evaluation-decision-d1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5128	SMarchCHKB-family evaluation (decision D1)
+tm:ch:dft-architecture:164-controller-and-collar-interfaces	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5168	Controller and collar interfaces
+tm:ch:dft-architecture:165-tap-registers-control-word-crossing-j41m10-folded-in	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5219	TAP registers, control word, crossing (j41m.10 folded in)
+tm:ch:dft-architecture:166-clocking-scan-mode-pmu	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5420	\texorpdfstring{Clocking, scan\_\allowbreak{}mode, PMU}{Clocking, scan\_mode, PMU}
+tm:ch:dft-architecture:167-cpu-macro-cache-collars-design-proposal-re-harden-need	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5464	CPU-macro cache collars: design, proposal, re-harden need
+tm:ch:dft-architecture:168-verification-required-of-this-stage-non-negotiable-per-the-bead	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5544	Verification required of this stage (non-negotiable per the bead)
+tm:ch:dft-architecture:169-area-m-2026-10-18	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5579	Area {[}M, 2026-10-18{]}
+tm:ch:dft-architecture:17-tessent-scan-atpg-evaluation-pointer	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5966	Tessent scan + ATPG evaluation (pointer)
+tm:ch:dft-architecture:18-stage-3-atpg-tool-spike-record-bead-j41m15-2026-10-28	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	5978	\texorpdfstring{Stage 3 ATPG tool spike record (bead \code{j41m.15}, 2026-10-28)}{Stage 3 ATPG tool spike record (bead , 2026-10-28)}
+tm:ch:dft-architecture:181-what-quaigh-006-does-step-0-r-quaigh-006srcatpgrs-simfaultrs-equivrs-cmdrs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6011	\texorpdfstring{What Quaigh 0.0.6 does (Step 0) {[}R: \code{quaigh-0.0.6/src/atpg.rs}, \code{sim/fault.rs}, \code{equiv.rs}, \code{cmd.rs}{]}}{What Quaigh 0.0.6 does (Step 0) {[}R: , , , {]}}
+tm:ch:dft-architecture:1810-cell-pin-re-grade	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6751	Cell-pin re-grade (bead \code{j41m.20}, 2026-11-17)
+tm:ch:dft-architecture:1811-untestable-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6829	Audit of the proven-untestable faults (bead \code{j41m.25}, 2026-11-27)
+tm:ch:dft-architecture:1812-scan-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6927	Pattern mapping and gate-level scan replay (bead \code{j41m.19}, 2026-11-28)
+tm:ch:dft-architecture:1813-scan-entry-exclude	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6999	Scan-entry flops excluded from scan (bead \code{j41m.27}, 2026-11-28)
+tm:ch:dft-architecture:1814-chain2-cause	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7075	Cause of the chain 2 flush errors (bead \code{j41m.29}, 2026-11-28)
+tm:ch:dft-architecture:1815-race-free-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7124	Race-free replay and chain test (bead \code{j41m.29}, 2026-11-28)
+tm:ch:dft-architecture:1816-capture-replay	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7186	Capture replay, good machine (bead \code{j41m.19}, 2026-11-28)
+tm:ch:dft-architecture:1817-setup-analysis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7233	Setup loss of the re-harden (bead \code{j41m.31}, 2026-11-28)
+tm:ch:dft-architecture:1818-tap-entry	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7298	TAP scan entry in the replay (bead \code{j41m.30}, 2026-11-29)
+tm:ch:dft-architecture:1819-reset-audit	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7364	Scan-mode reset audit (bead \code{j41m.28}, 2026-11-29)
+tm:ch:dft-architecture:182-method-rm	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6067	Method {[}R/M{]}
+tm:ch:dft-architecture:1820-cut-reset-pin	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7411	Reset-tree faults and the cut model (bead \code{j41m.26}, 2026-11-29)
+tm:ch:dft-architecture:1821-sram-obs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7477	SRAM input observe flops (bead \code{j41m.21}, 2026-11-29)
+tm:ch:dft-architecture:1822-cpu-rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7563	ATPG rung of the CPU macro (bead \code{j41m.24}, 2026-12-23, corrected 2026-12-24)
+tm:ch:dft-architecture:1823-flat-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7754	Flat ATPG of the SoC with the CPU macro (bead \code{j41m.19}, 2026-12-23)
+tm:ch:dft-architecture:1824-mbist-rdreg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7954	MBIST read data: one register beside each SoC-fabric SRAM
+tm:ch:dft-architecture:1825-mbist-abort	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7981	MBIST abort and restart
+tm:ch:dft-architecture:1826-fabric-read-bypass	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	7997	Read-data bypass on the SoC-fabric SRAMs
+tm:ch:dft-architecture:183-ladder-m-each-metricsjson-and-qreportjson-under-nobackupclaude-sim-buildj41m15rung	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6133	\texorpdfstring{Ladder {[}M: each \code{metrics.json} and \code{q/report.json} under \code{/nobackup/claude_sim_build/j41m15/<rung>/}{]}}{Ladder {[}M: each and under {]}}
+tm:ch:dft-architecture:184-exclusion-manifest-m-fabricexclusionsjson-hold-mask-1028json	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6224	\texorpdfstring{Exclusion manifest {[}M \code{fabric/exclusions.json}, \code{hold_mask_1028.json}{]}}{Exclusion manifest {[}M , {]}}
+tm:ch:dft-architecture:185-sanity-checks	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6300	Sanity checks
+tm:ch:dft-architecture:186-delta-against-tessent-9417-test-9325-fault-tessent-atpg-flowmd-42-43-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6386	\texorpdfstring{Delta against Tessent (94.17 \% test / 93.25 \% fault, \code{TESSENT_ATPG_FLOW.md} (\cref{tm:flow:tessent-atpg}) 4.2, 4.3) {[}A{]}}{Delta against Tessent (94.17 \% test / 93.25 \% fault, 4.2, 4.3) {[}A{]}}
+tm:ch:dft-architecture:187-limits-and-what-was-not-done-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6455	Limits and what was not done {[}A unless noted{]}
+tm:ch:dft-architecture:188-proposed-restated-target-not-adopted-the-owner-decides	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6507	Proposed restated target (NOT adopted: the owner decides)
+tm:ch:dft-architecture:189-patched-quaigh-fabric-result-bead-j41m18-2026-10-29	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	6553	\texorpdfstring{Patched Quaigh: fabric result (bead \code{j41m.18}, 2026-10-29)}{Patched Quaigh: fabric result (bead , 2026-10-29)}
 tm:ch:dft-architecture:1a-summary	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	101	1a. Summary
 tm:ch:dft-architecture:2-atpg-tool-coverage-target-pattern-export	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	447	ATPG tool, coverage target, pattern export
 tm:ch:dft-architecture:21-coverage-goal-decision-8-a-goal-not-a-commitment-a	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	450	Coverage goal (decision 8: a GOAL, not a commitment) {[}A{]}
@@ -2441,11 +2441,11 @@ tm:ch:dft-architecture:93-clocking-domains-reset	docs/manual/tm/parts/04-dft-fpg
 tm:ch:dft-architecture:94-the-taps-own-flops	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1796	The TAP\textquotesingle s own flops
 tm:ch:dft-architecture:95-raw-ports-on-the-core-macro-decisions-6-and-7	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1804	Raw ports on the core macro (decisions 6 and 7)
 tm:ch:dft-architecture:96-throughput-and-at-speed-with-parallel-ports-decision-7-a-unless-noted	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	1837	Throughput and at-speed with parallel ports (decision 7) {[}A unless noted{]}
-tm:ch:dft-architecture:pin-scan-jtag	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4026	Pin scan of the JTAG-side and held MBIST flops
+tm:ch:dft-architecture:pin-scan-jtag	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	4034	Pin scan of the JTAG-side and held MBIST flops
 tm:ch:flow-overview	docs/manual/tm/parts/02-physical-design.tex	3	Flow overview
-tm:ch:fpga-prototyping	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9426	FPGA prototyping
+tm:ch:fpga-prototyping	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9434	FPGA prototyping
 tm:ch:freepdk45-flow	docs/manual/tm/parts/02-physical-design.tex	5355	FreePDK45 flow
-tm:ch:high-level-synthesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11594	High-level synthesis
+tm:ch:high-level-synthesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11602	High-level synthesis
 tm:ch:mod-cdc-primitives	docs/manual/tm/parts/chapters/cdc.tex	3	Clock-domain crossing
 tm:ch:mod-cdc-primitives:constraints	docs/manual/tm/parts/chapters/cdc.tex	72	Timing constraints and CDC checks
 tm:ch:mod-cdc-primitives:instances	docs/manual/tm/parts/chapters/cdc.tex	37	Instances in the design
@@ -2462,14 +2462,14 @@ tm:ch:mod-power-management	docs/manual/tm/parts/chapters/power.tex	3	Power manag
 tm:ch:mod-power-management:soc	docs/manual/tm/parts/chapters/power.tex	456	SoC power integration
 tm:ch:mod-soc-fabric	docs/manual/tm/parts/01-module-reference.tex	443	SoC fabric
 tm:ch:pd-constraint-notes	docs/manual/tm/parts/02-physical-design.tex	6521	Constraint file notes
-tm:ch:pd-flow-script-notes	docs/manual/tm/parts/02-physical-design.tex	9217	PDN and flow script notes
-tm:ch:pd-macro-placement-notes	docs/manual/tm/parts/02-physical-design.tex	8890	Macro placement and pin order notes
-tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10646	pnr Makefile notes
+tm:ch:pd-flow-script-notes	docs/manual/tm/parts/02-physical-design.tex	9228	PDN and flow script notes
+tm:ch:pd-macro-placement-notes	docs/manual/tm/parts/02-physical-design.tex	8901	Macro placement and pin order notes
+tm:ch:pd-makefile-notes	docs/manual/tm/parts/02-physical-design.tex	10658	pnr Makefile notes
 tm:ch:proprietary-simulators	docs/manual/tm/parts/03-verification-infrastructure.tex	13956	Proprietary simulators
 tm:ch:sky130-flow	docs/manual/tm/parts/02-physical-design.tex	4410	Sky130 flow
 tm:ch:standing-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	79	Standing caveats
 tm:ch:synthesis-undefined-value-gate	docs/manual/tm/parts/03-verification-infrastructure.tex	13494	Synthesis undefined-value gate
-tm:ch:tessent-flows	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8071	Tessent flows
+tm:ch:tessent-flows	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8079	Tessent flows
 tm:ch:test-benches-and-suites	docs/manual/tm/parts/03-verification-infrastructure.tex	3	Test benches and suites
 tm:ch:tool-defects	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	334	Tool defects
 tm:ch:tool-defects-and-caveats	docs/manual/tm/parts/06-tool-defects-and-standing-caveats.tex	3	Tool defects and caveats
@@ -2500,76 +2500,76 @@ tm:dec:agent-improvement-proposal:priority	docs/manual/tm/parts/05-decisions.tex
 tm:dec:agent-improvement-proposal:proposed-changes	docs/manual/tm/parts/05-decisions.tex	4427	Proposed changes
 tm:dec:agent-improvement-proposal:the-finding-that-matters-most	docs/manual/tm/parts/05-decisions.tex	4330	The finding that matters most
 tm:dec:agent-improvement-proposal:what-happened	docs/manual/tm/parts/05-decisions.tex	4287	What happened
-tm:dec:cpp-to-rtl-hls-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11605	C++ → SystemVerilog (HLS) Flow Evaluation \& RTL-Generation Approach Decision
-tm:dec:cpp-to-rtl-hls-evaluation:1-memory-coalescer-equivalent-with-a-6-control-path-latency-penalty	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12029	\texorpdfstring{\code{memory_coalescer} --- equivalent, with a 6× control-path latency penalty}{--- equivalent, with a 6× control-path latency penalty}
-tm:dec:cpp-to-rtl-hls-evaluation:2-rv32i-hazard-unit-the-control-pole-substituted-and-doubly-negative	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12055	\texorpdfstring{\code{rv32i_hazard_unit} --- the control pole, substituted and doubly negative}{--- the control pole, substituted and doubly negative}
-tm:dec:cpp-to-rtl-hls-evaluation:3-rv32i-cache-arbiter-outside-the-expressible-domain	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12098	\texorpdfstring{\code{rv32i_cache_arbiter} --- outside the expressible domain}{--- outside the expressible domain}
-tm:dec:cpp-to-rtl-hls-evaluation:backlog-item-empirical-confirmation-pilot	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11806	Backlog item --- Empirical confirmation pilot
-tm:dec:cpp-to-rtl-hls-evaluation:baseline-fsm-arm-valu-hls-use-synligtrue-warning-resolved-2026-09-18-confirmed-corrupt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13126	\texorpdfstring{Baseline FSM arm (\code{valu_hls}, \code{USE_SYNLIG:true}) --- \warn{} RESOLVED 2026-09-18: \textbf{CONFIRMED CORRUPT}}{Baseline FSM arm (, ) --- RESOLVED 2026-09-18: CONFIRMED CORRUPT}
-tm:dec:cpp-to-rtl-hls-evaluation:bug-1-found-and-fixed-synth-share-resources-left-enabled	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12600	\texorpdfstring{Bug 1 (found and fixed): \code{SYNTH_SHARE_RESOURCES} left enabled}{Bug 1 (found and fixed): left enabled}
-tm:dec:cpp-to-rtl-hls-evaluation:bug-2-found-not-fixed-the-post-fix-netlist-still-discards-most-of-rs2-i	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12627	\texorpdfstring{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of \code{rs2_i}}{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of }
-tm:dec:cpp-to-rtl-hls-evaluation:comparison-table-rtl-and-hls-only-comb-excluded-per-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12697	\texorpdfstring{Comparison table (\code{rtl} and \code{hls} only --- \code{comb} excluded per above)}{Comparison table ( and only --- excluded per above)}
-tm:dec:cpp-to-rtl-hls-evaluation:corrected-comb-metrics-run-2026-09-15-15-06-29-use-synligfalse-sv2v	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12995	\texorpdfstring{Corrected comb metrics (\code{RUN_2026-09-15_15-06-29}, \code{USE_SYNLIG:false} + sv2v)}{Corrected comb metrics (, + sv2v)}
-tm:dec:cpp-to-rtl-hls-evaluation:cpugpu-hand-rtl-exposure-verdict-not-exposed-to-this-specific-construct	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13290	CPU/GPU hand-RTL exposure verdict: NOT exposed to this specific construct
-tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12371	Effect on the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12535	Effect on the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:gh-119-egt-follow-up-the-combinational-candidate-ppa-attempt-is-invalid-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12573	\texorpdfstring{GH \#119 \code{egt} follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}{GH \#119 follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}
-tm:dec:cpp-to-rtl-hls-evaluation:gh-119-gcd-follow-up-comb-candidate-root-caused-synlig-and-fixed-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12849	\texorpdfstring{GH \#119 \code{gcd} follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}{GH \#119 follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}
-tm:dec:cpp-to-rtl-hls-evaluation:method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12198	Method
-tm:dec:cpp-to-rtl-hls-evaluation:method-the-reference-rtl-body-was-withheld	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11976	Method: the reference RTL body was withheld
-tm:dec:cpp-to-rtl-hls-evaluation:original-superseded-verdict-inconclusive-not-re-fixed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13260	Original (superseded) verdict: INCONCLUSIVE, not re-fixed
-tm:dec:cpp-to-rtl-hls-evaluation:part-1-available-open-source-chls-systemverilog-tools	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11655	Part 1 --- Available open-source C++/HLS → (System)Verilog tools
-tm:dec:cpp-to-rtl-hls-evaluation:part-2-why-not-for-this-projects-core-quality-ppa-timing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11724	Part 2 --- Why not for this project\textquotesingle s core (quality / PPA / timing)
-tm:dec:cpp-to-rtl-hls-evaluation:recommended-approach-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11618	Recommended Approach (decision)
-tm:dec:cpp-to-rtl-hls-evaluation:references	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11769	References
-tm:dec:cpp-to-rtl-hls-evaluation:result-1-the-coalescer-hls-won-on-speed-and-that-was-not-the-hypothesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12268	\texorpdfstring{Result 1 --- the coalescer: HLS \emph{won} on speed, and that was not the hypothesis}{Result 1 --- the coalescer: HLS won on speed, and that was not the hypothesis}
-tm:dec:cpp-to-rtl-hls-evaluation:result-2-the-hazard-unit-regression-on-every-axis-that-matters	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12303	Result 2 --- the hazard unit: regression on every axis that matters
-tm:dec:cpp-to-rtl-hls-evaluation:result-3-netlist-quality-undriven-wires-only-in-the-hls-arms	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12327	Result 3 --- netlist quality: undriven wires, only in the HLS arms
-tm:dec:cpp-to-rtl-hls-evaluation:results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11987	Results
-tm:dec:cpp-to-rtl-hls-evaluation:setup	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12587	Setup
-tm:dec:cpp-to-rtl-hls-evaluation:stage-1-results-the-pilot-was-run-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11938	Stage 1 results --- the pilot was run (2026-09-07)
-tm:dec:cpp-to-rtl-hls-evaluation:stage-2-results-the-ppa-table-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12189	Stage 2 results --- the PPA table (2026-09-07)
-tm:dec:cpp-to-rtl-hls-evaluation:stage-2-what-it-may-and-may-not-claim	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12164	Stage 2 --- what it may and may not claim
-tm:dec:cpp-to-rtl-hls-evaluation:stage-3-results-the-datapath-pole-2026-09-07-bead-gg8	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12402	\texorpdfstring{Stage 3 results --- the datapath pole (2026-09-07, bead \code{gg8})}{Stage 3 results --- the datapath pole (2026-09-07, bead )}
-tm:dec:cpp-to-rtl-hls-evaluation:the-fsm-is-structural-not-an-authoring-or-clock-artifact	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12512	The FSM is structural, not an authoring or clock artifact
-tm:dec:cpp-to-rtl-hls-evaluation:the-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12210	The table
-tm:dec:cpp-to-rtl-hls-evaluation:the-table-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12418	The table
-tm:dec:cpp-to-rtl-hls-evaluation:two-caveats-both-cutting-in-the-hls-arms-favour	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12463	Two caveats, both cutting in the HLS arm\textquotesingle s favour
-tm:dec:cpp-to-rtl-hls-evaluation:verdict	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12822	Verdict
-tm:dec:cpp-to-rtl-hls-evaluation:verification	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12558	Verification
-tm:dec:cpp-to-rtl-hls-evaluation:what-must-not-be-read-into-this-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12352	What must not be read into this table
-tm:dec:cpp-to-rtl-hls-evaluation:what-this-does-to-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12121	What this does to the recommendation
-tm:dec:cpp-to-rtl-hls-evaluation:what-was-pinned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11950	What was pinned
-tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-comb-mandatory-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13075	\texorpdfstring{Worst-arc decomposition (\code{comb}, mandatory per the}{Worst-arc decomposition (, mandatory per the}
-tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-mandatory-before-quoting-any-fmax-ratio-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12772	Worst-arc decomposition (mandatory before quoting any fmax ratio, per the
-tm:dec:fpga-board-selection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9437	\texorpdfstring{FPGA board selection (bead \code{hlrm}, GH \#245)}{FPGA board selection (bead , GH \#245)}
-tm:dec:fpga-board-selection:1-how-much-fpga-the-design-needs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9447	How much FPGA the design needs
-tm:dec:fpga-board-selection:2-candidates-with-singapore-price-and-stock	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9516	Candidates, with Singapore price and stock
-tm:dec:fpga-board-selection:3-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9572	Recommendation
-tm:dec:fpga-board-selection:4-second-clock-source-add-on	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9602	Second clock source (add-on)
-tm:dec:fpga-board-selection:5-clock-speed-sanity-check-tool-availability-checked-2026-10-14	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9669	Clock-speed sanity check: tool availability (checked 2026-10-14)
-tm:dec:fpga-board-selection:measured-artix-7-xc7a200t-vivado-20261	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9944	Measured: Artix-7 XC7A200T (Vivado 2026.1)
-tm:dec:fpga-board-selection:measured-ecp5-lower-bound-2026-10-14-cpu-only-build-post-place-and-route	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9727	Measured: ECP5 lower bound (2026-10-14, CPU-only build, post place-and-route)
-tm:dec:fpga-board-selection:measured-kintex-7-xc7k325t-2-vivado-20261-the-genesys-2-part-bead-hlrm1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10412	\texorpdfstring{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead \code{hlrm.1})}{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead )}
-tm:dec:fpga-board-selection:sources	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10720	Sources
-tm:dec:fpga-stage0-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10780	\texorpdfstring{FPGA Stage 0 evaluation (bead \code{hlrm}, GH \#245, PR \#279)}{FPGA Stage 0 evaluation (bead , GH \#245, PR \#279)}
-tm:dec:fpga-stage0-evaluation:1-method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10788	Method
-tm:dec:fpga-stage0-evaluation:10-what-was-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11574	What was NOT verified
-tm:dec:fpga-stage0-evaluation:2-results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10880	Results
-tm:dec:fpga-stage0-evaluation:21-resource-table-measured-yosys-062-stat-json-flatten-no-pr	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10884	\texorpdfstring{Resource table (measured: yosys 0.62 \code{stat} / JSON, \code{-flatten}, no P\&R)}{Resource table (measured: yosys 0.62 / JSON, , no P\&R)}
-tm:dec:fpga-stage0-evaluation:22-which-memories-inferred-block-ram-measured-mapping-memory-lines-in-the-logs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10943	\texorpdfstring{Which memories inferred block RAM (measured: \texttt{mapping\ memory\ .\allowbreak{}.\allowbreak{}.\allowbreak{}} lines in the logs)}{Which memories inferred block RAM (measured: lines in the logs)}
-tm:dec:fpga-stage0-evaluation:23-blackboxes-undefined-modules	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11001	Blackboxes / undefined modules
-tm:dec:fpga-stage0-evaluation:24-latches-measured-latch-inferred-lines	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11012	\texorpdfstring{Latches (measured: \texttt{Latch\ inferred} lines)}{Latches (measured: lines)}
-tm:dec:fpga-stage0-evaluation:25-fmax-not-measured-ecp5-lower-bound-measured-later	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11026	fmax: NOT MEASURED (ECP5 lower bound measured later)
-tm:dec:fpga-stage0-evaluation:3-the-fpga-arms-what-was-written-by-whom-what-each-infers	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11083	The FPGA arms (what was written, by whom, what each infers)
-tm:dec:fpga-stage0-evaluation:4-non-fpga-identity-proof	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11151	Non-FPGA identity proof
-tm:dec:fpga-stage0-evaluation:5-regression-with-the-fpga-define	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11214	Regression with the FPGA define
-tm:dec:fpga-stage0-evaluation:6-clock-gating-no-arm-written-decision-needed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11310	Clock gating: no arm written (decision needed)
-tm:dec:fpga-stage0-evaluation:7-what-does-not-map-to-an-fpga-or-maps-only-conditionally	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11365	What does not map to an FPGA (or maps only conditionally)
-tm:dec:fpga-stage0-evaluation:8-device-class-sizing-inference-from-vendor-datasheet-figures-as-i-remember-them-verify-before-buying	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11423	Device-class sizing (INFERENCE from vendor datasheet figures as I remember them; verify before buying)
-tm:dec:fpga-stage0-evaluation:9-board-options-and-go-no-go-options-for-the-user-not-a-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11485	Board options and go / no-go (options for the user, not a decision)
-tm:dec:fpga-stage0-evaluation:open-human-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11540	Open human decisions
-tm:dec:fpga-stage0-evaluation:tool-versions-and-where-they-came-from	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10834	Tool versions and where they came from
+tm:dec:cpp-to-rtl-hls-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11613	C++ → SystemVerilog (HLS) Flow Evaluation \& RTL-Generation Approach Decision
+tm:dec:cpp-to-rtl-hls-evaluation:1-memory-coalescer-equivalent-with-a-6-control-path-latency-penalty	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12037	\texorpdfstring{\code{memory_coalescer} --- equivalent, with a 6× control-path latency penalty}{--- equivalent, with a 6× control-path latency penalty}
+tm:dec:cpp-to-rtl-hls-evaluation:2-rv32i-hazard-unit-the-control-pole-substituted-and-doubly-negative	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12063	\texorpdfstring{\code{rv32i_hazard_unit} --- the control pole, substituted and doubly negative}{--- the control pole, substituted and doubly negative}
+tm:dec:cpp-to-rtl-hls-evaluation:3-rv32i-cache-arbiter-outside-the-expressible-domain	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12106	\texorpdfstring{\code{rv32i_cache_arbiter} --- outside the expressible domain}{--- outside the expressible domain}
+tm:dec:cpp-to-rtl-hls-evaluation:backlog-item-empirical-confirmation-pilot	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11814	Backlog item --- Empirical confirmation pilot
+tm:dec:cpp-to-rtl-hls-evaluation:baseline-fsm-arm-valu-hls-use-synligtrue-warning-resolved-2026-09-18-confirmed-corrupt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13134	\texorpdfstring{Baseline FSM arm (\code{valu_hls}, \code{USE_SYNLIG:true}) --- \warn{} RESOLVED 2026-09-18: \textbf{CONFIRMED CORRUPT}}{Baseline FSM arm (, ) --- RESOLVED 2026-09-18: CONFIRMED CORRUPT}
+tm:dec:cpp-to-rtl-hls-evaluation:bug-1-found-and-fixed-synth-share-resources-left-enabled	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12608	\texorpdfstring{Bug 1 (found and fixed): \code{SYNTH_SHARE_RESOURCES} left enabled}{Bug 1 (found and fixed): left enabled}
+tm:dec:cpp-to-rtl-hls-evaluation:bug-2-found-not-fixed-the-post-fix-netlist-still-discards-most-of-rs2-i	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12635	\texorpdfstring{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of \code{rs2_i}}{Bug 2 (found, NOT fixed): the post-fix netlist still discards most of }
+tm:dec:cpp-to-rtl-hls-evaluation:comparison-table-rtl-and-hls-only-comb-excluded-per-above	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12705	\texorpdfstring{Comparison table (\code{rtl} and \code{hls} only --- \code{comb} excluded per above)}{Comparison table ( and only --- excluded per above)}
+tm:dec:cpp-to-rtl-hls-evaluation:corrected-comb-metrics-run-2026-09-15-15-06-29-use-synligfalse-sv2v	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13003	\texorpdfstring{Corrected comb metrics (\code{RUN_2026-09-15_15-06-29}, \code{USE_SYNLIG:false} + sv2v)}{Corrected comb metrics (, + sv2v)}
+tm:dec:cpp-to-rtl-hls-evaluation:cpugpu-hand-rtl-exposure-verdict-not-exposed-to-this-specific-construct	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13298	CPU/GPU hand-RTL exposure verdict: NOT exposed to this specific construct
+tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12379	Effect on the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:effect-on-the-recommendation-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12543	Effect on the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:gh-119-egt-follow-up-the-combinational-candidate-ppa-attempt-is-invalid-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12581	\texorpdfstring{GH \#119 \code{egt} follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}{GH \#119 follow-up --- the combinational-candidate PPA attempt is INVALID (2026-09-15)}
+tm:dec:cpp-to-rtl-hls-evaluation:gh-119-gcd-follow-up-comb-candidate-root-caused-synlig-and-fixed-2026-09-15	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12857	\texorpdfstring{GH \#119 \code{gcd} follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}{GH \#119 follow-up --- comb candidate root-caused (Synlig) and fixed (2026-09-15)}
+tm:dec:cpp-to-rtl-hls-evaluation:method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12206	Method
+tm:dec:cpp-to-rtl-hls-evaluation:method-the-reference-rtl-body-was-withheld	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11984	Method: the reference RTL body was withheld
+tm:dec:cpp-to-rtl-hls-evaluation:original-superseded-verdict-inconclusive-not-re-fixed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13268	Original (superseded) verdict: INCONCLUSIVE, not re-fixed
+tm:dec:cpp-to-rtl-hls-evaluation:part-1-available-open-source-chls-systemverilog-tools	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11663	Part 1 --- Available open-source C++/HLS → (System)Verilog tools
+tm:dec:cpp-to-rtl-hls-evaluation:part-2-why-not-for-this-projects-core-quality-ppa-timing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11732	Part 2 --- Why not for this project\textquotesingle s core (quality / PPA / timing)
+tm:dec:cpp-to-rtl-hls-evaluation:recommended-approach-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11626	Recommended Approach (decision)
+tm:dec:cpp-to-rtl-hls-evaluation:references	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11777	References
+tm:dec:cpp-to-rtl-hls-evaluation:result-1-the-coalescer-hls-won-on-speed-and-that-was-not-the-hypothesis	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12276	\texorpdfstring{Result 1 --- the coalescer: HLS \emph{won} on speed, and that was not the hypothesis}{Result 1 --- the coalescer: HLS won on speed, and that was not the hypothesis}
+tm:dec:cpp-to-rtl-hls-evaluation:result-2-the-hazard-unit-regression-on-every-axis-that-matters	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12311	Result 2 --- the hazard unit: regression on every axis that matters
+tm:dec:cpp-to-rtl-hls-evaluation:result-3-netlist-quality-undriven-wires-only-in-the-hls-arms	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12335	Result 3 --- netlist quality: undriven wires, only in the HLS arms
+tm:dec:cpp-to-rtl-hls-evaluation:results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11995	Results
+tm:dec:cpp-to-rtl-hls-evaluation:setup	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12595	Setup
+tm:dec:cpp-to-rtl-hls-evaluation:stage-1-results-the-pilot-was-run-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11946	Stage 1 results --- the pilot was run (2026-09-07)
+tm:dec:cpp-to-rtl-hls-evaluation:stage-2-results-the-ppa-table-2026-09-07	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12197	Stage 2 results --- the PPA table (2026-09-07)
+tm:dec:cpp-to-rtl-hls-evaluation:stage-2-what-it-may-and-may-not-claim	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12172	Stage 2 --- what it may and may not claim
+tm:dec:cpp-to-rtl-hls-evaluation:stage-3-results-the-datapath-pole-2026-09-07-bead-gg8	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12410	\texorpdfstring{Stage 3 results --- the datapath pole (2026-09-07, bead \code{gg8})}{Stage 3 results --- the datapath pole (2026-09-07, bead )}
+tm:dec:cpp-to-rtl-hls-evaluation:the-fsm-is-structural-not-an-authoring-or-clock-artifact	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12520	The FSM is structural, not an authoring or clock artifact
+tm:dec:cpp-to-rtl-hls-evaluation:the-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12218	The table
+tm:dec:cpp-to-rtl-hls-evaluation:the-table-1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12426	The table
+tm:dec:cpp-to-rtl-hls-evaluation:two-caveats-both-cutting-in-the-hls-arms-favour	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12471	Two caveats, both cutting in the HLS arm\textquotesingle s favour
+tm:dec:cpp-to-rtl-hls-evaluation:verdict	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12830	Verdict
+tm:dec:cpp-to-rtl-hls-evaluation:verification	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12566	Verification
+tm:dec:cpp-to-rtl-hls-evaluation:what-must-not-be-read-into-this-table	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12360	What must not be read into this table
+tm:dec:cpp-to-rtl-hls-evaluation:what-this-does-to-the-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12129	What this does to the recommendation
+tm:dec:cpp-to-rtl-hls-evaluation:what-was-pinned	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11958	What was pinned
+tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-comb-mandatory-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	13083	\texorpdfstring{Worst-arc decomposition (\code{comb}, mandatory per the}{Worst-arc decomposition (, mandatory per the}
+tm:dec:cpp-to-rtl-hls-evaluation:worst-arc-decomposition-mandatory-before-quoting-any-fmax-ratio-per-the	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	12780	Worst-arc decomposition (mandatory before quoting any fmax ratio, per the
+tm:dec:fpga-board-selection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9445	\texorpdfstring{FPGA board selection (bead \code{hlrm}, GH \#245)}{FPGA board selection (bead , GH \#245)}
+tm:dec:fpga-board-selection:1-how-much-fpga-the-design-needs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9455	How much FPGA the design needs
+tm:dec:fpga-board-selection:2-candidates-with-singapore-price-and-stock	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9524	Candidates, with Singapore price and stock
+tm:dec:fpga-board-selection:3-recommendation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9580	Recommendation
+tm:dec:fpga-board-selection:4-second-clock-source-add-on	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9610	Second clock source (add-on)
+tm:dec:fpga-board-selection:5-clock-speed-sanity-check-tool-availability-checked-2026-10-14	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9677	Clock-speed sanity check: tool availability (checked 2026-10-14)
+tm:dec:fpga-board-selection:measured-artix-7-xc7a200t-vivado-20261	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9952	Measured: Artix-7 XC7A200T (Vivado 2026.1)
+tm:dec:fpga-board-selection:measured-ecp5-lower-bound-2026-10-14-cpu-only-build-post-place-and-route	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9735	Measured: ECP5 lower bound (2026-10-14, CPU-only build, post place-and-route)
+tm:dec:fpga-board-selection:measured-kintex-7-xc7k325t-2-vivado-20261-the-genesys-2-part-bead-hlrm1	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10420	\texorpdfstring{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead \code{hlrm.1})}{Measured: Kintex-7 XC7K325T-2 (Vivado 2026.1), the Genesys 2 part (bead )}
+tm:dec:fpga-board-selection:sources	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10728	Sources
+tm:dec:fpga-stage0-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10788	\texorpdfstring{FPGA Stage 0 evaluation (bead \code{hlrm}, GH \#245, PR \#279)}{FPGA Stage 0 evaluation (bead , GH \#245, PR \#279)}
+tm:dec:fpga-stage0-evaluation:1-method	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10796	Method
+tm:dec:fpga-stage0-evaluation:10-what-was-not-verified	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11582	What was NOT verified
+tm:dec:fpga-stage0-evaluation:2-results	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10888	Results
+tm:dec:fpga-stage0-evaluation:21-resource-table-measured-yosys-062-stat-json-flatten-no-pr	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10892	\texorpdfstring{Resource table (measured: yosys 0.62 \code{stat} / JSON, \code{-flatten}, no P\&R)}{Resource table (measured: yosys 0.62 / JSON, , no P\&R)}
+tm:dec:fpga-stage0-evaluation:22-which-memories-inferred-block-ram-measured-mapping-memory-lines-in-the-logs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10951	\texorpdfstring{Which memories inferred block RAM (measured: \texttt{mapping\ memory\ .\allowbreak{}.\allowbreak{}.\allowbreak{}} lines in the logs)}{Which memories inferred block RAM (measured: lines in the logs)}
+tm:dec:fpga-stage0-evaluation:23-blackboxes-undefined-modules	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11009	Blackboxes / undefined modules
+tm:dec:fpga-stage0-evaluation:24-latches-measured-latch-inferred-lines	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11020	\texorpdfstring{Latches (measured: \texttt{Latch\ inferred} lines)}{Latches (measured: lines)}
+tm:dec:fpga-stage0-evaluation:25-fmax-not-measured-ecp5-lower-bound-measured-later	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11034	fmax: NOT MEASURED (ECP5 lower bound measured later)
+tm:dec:fpga-stage0-evaluation:3-the-fpga-arms-what-was-written-by-whom-what-each-infers	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11091	The FPGA arms (what was written, by whom, what each infers)
+tm:dec:fpga-stage0-evaluation:4-non-fpga-identity-proof	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11159	Non-FPGA identity proof
+tm:dec:fpga-stage0-evaluation:5-regression-with-the-fpga-define	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11222	Regression with the FPGA define
+tm:dec:fpga-stage0-evaluation:6-clock-gating-no-arm-written-decision-needed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11318	Clock gating: no arm written (decision needed)
+tm:dec:fpga-stage0-evaluation:7-what-does-not-map-to-an-fpga-or-maps-only-conditionally	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11373	What does not map to an FPGA (or maps only conditionally)
+tm:dec:fpga-stage0-evaluation:8-device-class-sizing-inference-from-vendor-datasheet-figures-as-i-remember-them-verify-before-buying	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11431	Device-class sizing (INFERENCE from vendor datasheet figures as I remember them; verify before buying)
+tm:dec:fpga-stage0-evaluation:9-board-options-and-go-no-go-options-for-the-user-not-a-decision	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11493	Board options and go / no-go (options for the user, not a decision)
+tm:dec:fpga-stage0-evaluation:open-human-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	11548	Open human decisions
+tm:dec:fpga-stage0-evaluation:tool-versions-and-where-they-came-from	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	10842	Tool versions and where they came from
 tm:dec:m10-l2	docs/manual/tm/parts/05-decisions.tex	224	Phase 5 M10 --- L2 Cache Decision Analysis
 tm:dec:m10-l2:1-what-was-measured	docs/manual/tm/parts/05-decisions.tex	240	What was measured
 tm:dec:m10-l2:10-final-decision-2026-06-21-no-go-on-l2-and-2-way-keep-direct-mapped	docs/manual/tm/parts/05-decisions.tex	757	Final Decision (2026-06-21) --- NO-GO on L2 and 2-way; keep direct-mapped
@@ -2603,24 +2603,24 @@ tm:dec:peripheral-bus:the-4-simple-peripherals-are-apb-equivalent	docs/manual/tm
 tm:dec:peripheral-bus:the-ring-carries-two-different-classes-of-slave	docs/manual/tm/parts/05-decisions.tex	877	The ring carries two different classes of slave
 tm:dec:peripheral-bus:which-axi4-lite-features-are-genuinely-used	docs/manual/tm/parts/05-decisions.tex	921	Which AXI4-Lite features are genuinely used
 tm:dec:scan-en-scan-mode	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	3224	\texorpdfstring{\code{scan_en} is withheld until the crypto scan-entry wipe is applied (bead \code{j41m.17}, user decision 2026-10-26)}{is withheld until the crypto scan-entry wipe is applied (bead , user decision 2026-10-26)}
-tm:dec:tessent-mbist-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8646	Siemens Tessent MemoryBIST vs the in-house MBIST (parallel evaluation)
-tm:dec:tessent-mbist-evaluation:1-what-was-built	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8664	What was built
-tm:dec:tessent-mbist-evaluation:10-reproducing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9412	Reproducing
-tm:dec:tessent-mbist-evaluation:2-memory-library-what-is-in-the-tcd-and-what-was-assumed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8737	Memory library: what is in the TCD and what was assumed
-tm:dec:tessent-mbist-evaluation:3-comparison-tessent-vs-in-house	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8809	Comparison, Tessent vs in-house
-tm:dec:tessent-mbist-evaluation:4-rules-violations-and-warnings-triaged	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8933	Rules, violations and warnings triaged
-tm:dec:tessent-mbist-evaluation:5-simulation-and-fault-injection-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9014	Simulation and fault-injection results {[}M{]}
-tm:dec:tessent-mbist-evaluation:51-fault-free-simulation-on-vcs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9016	Fault-free simulation on VCS
-tm:dec:tessent-mbist-evaluation:52-fault-injection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9057	Fault injection
-tm:dec:tessent-mbist-evaluation:53-retention	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9180	Retention
-tm:dec:tessent-mbist-evaluation:6-area	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9215	Area
-tm:dec:tessent-mbist-evaluation:61-method-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9217	Method {[}M{]}
-tm:dec:tessent-mbist-evaluation:62-results-um2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9232	Results (um2)
-tm:dec:tessent-mbist-evaluation:7-integration-findings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9307	Integration findings
-tm:dec:tessent-mbist-evaluation:71-soc-top-as-the-tessent-target	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9310	\texorpdfstring{\code{soc_top} as the Tessent target}{as the Tessent target}
-tm:dec:tessent-mbist-evaluation:72-access-to-the-existing-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9333	Access to the existing TAP
-tm:dec:tessent-mbist-evaluation:8-not-done-and-limits	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9345	Not done, and limits
-tm:dec:tessent-mbist-evaluation:9-recommendation-the-decision-is-the-users	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9374	Recommendation (the decision is the user\textquotesingle s)
+tm:dec:tessent-mbist-evaluation	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8654	Siemens Tessent MemoryBIST vs the in-house MBIST (parallel evaluation)
+tm:dec:tessent-mbist-evaluation:1-what-was-built	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8672	What was built
+tm:dec:tessent-mbist-evaluation:10-reproducing	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9420	Reproducing
+tm:dec:tessent-mbist-evaluation:2-memory-library-what-is-in-the-tcd-and-what-was-assumed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8745	Memory library: what is in the TCD and what was assumed
+tm:dec:tessent-mbist-evaluation:3-comparison-tessent-vs-in-house	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8817	Comparison, Tessent vs in-house
+tm:dec:tessent-mbist-evaluation:4-rules-violations-and-warnings-triaged	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8941	Rules, violations and warnings triaged
+tm:dec:tessent-mbist-evaluation:5-simulation-and-fault-injection-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9022	Simulation and fault-injection results {[}M{]}
+tm:dec:tessent-mbist-evaluation:51-fault-free-simulation-on-vcs	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9024	Fault-free simulation on VCS
+tm:dec:tessent-mbist-evaluation:52-fault-injection	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9065	Fault injection
+tm:dec:tessent-mbist-evaluation:53-retention	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9188	Retention
+tm:dec:tessent-mbist-evaluation:6-area	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9223	Area
+tm:dec:tessent-mbist-evaluation:61-method-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9225	Method {[}M{]}
+tm:dec:tessent-mbist-evaluation:62-results-um2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9240	Results (um2)
+tm:dec:tessent-mbist-evaluation:7-integration-findings	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9315	Integration findings
+tm:dec:tessent-mbist-evaluation:71-soc-top-as-the-tessent-target	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9318	\texorpdfstring{\code{soc_top} as the Tessent target}{as the Tessent target}
+tm:dec:tessent-mbist-evaluation:72-access-to-the-existing-tap	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9341	Access to the existing TAP
+tm:dec:tessent-mbist-evaluation:8-not-done-and-limits	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9353	Not done, and limits
+tm:dec:tessent-mbist-evaluation:9-recommendation-the-decision-is-the-users	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	9382	Recommendation (the decision is the user\textquotesingle s)
 tm:dec:xezim	docs/manual/tm/parts/05-decisions.tex	1051	\texorpdfstring{Xezim evaluation: secondary compile + simulation tool (bead \code{qd9l})}{Xezim evaluation: secondary compile + simulation tool (bead )}
 tm:dec:xezim-0-11-5	docs/manual/tm/parts/05-decisions.tex	1694	xezim vs VCS vs Xcelium - evaluation (IN PROGRESS)
 tm:dec:xezim-0-11-5:a10-performance-first-attempt-is-not-usable-sim-compare-outperftxt-summarize-perfpy	docs/manual/tm/parts/05-decisions.tex	2277	\texorpdfstring{A10 performance: first attempt is NOT usable (\texttt{\$SIM\_\allowbreak{}COMPARE\_\allowbreak{}OUT/\allowbreak{}perf/\allowbreak{}*.\allowbreak{}txt}, \code{summarize_perf.py})}{A10 performance: first attempt is NOT usable (, )}
@@ -2834,19 +2834,19 @@ tm:flow:synth-undef-gate:report	docs/manual/tm/parts/03-verification-infrastruct
 tm:flow:synth-undef-gate:sv2v-function-temporaries-on-the-soc-bead-j1b7	docs/manual/tm/parts/03-verification-infrastructure.tex	13622	\texorpdfstring{sv2v function temporaries on the SoC (bead \code{j1b7})}{sv2v function temporaries on the SoC (bead )}
 tm:flow:synth-undef-gate:the-rule-func-temp-dead-init	docs/manual/tm/parts/03-verification-infrastructure.tex	13656	\texorpdfstring{The rule \code{func-temp-dead-init}}{The rule }
 tm:flow:synth-undef-gate:what-the-gate-does-not-cover	docs/manual/tm/parts/03-verification-infrastructure.tex	13880	What the gate does not cover
-tm:flow:tessent-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8078	Tessent scan insertion + ATPG evaluation flow (Sky130 SoC fabric)
-tm:flow:tessent-atpg:1-how-to-run	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8093	How to run
-tm:flow:tessent-atpg:2-flow-and-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8122	Flow and decisions
-tm:flow:tessent-atpg:3-cell-library-liberty-import-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8196	Cell library (Liberty import) {[}M{]}
-tm:flow:tessent-atpg:4-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8246	Results {[}M{]}
-tm:flow:tessent-atpg:41-scan-insertion-and-drc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8248	Scan insertion and DRC
-tm:flow:tessent-atpg:42-coverage-and-patterns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8312	Coverage and patterns
-tm:flow:tessent-atpg:43-where-the-stuck-at-coverage-goes-583-not-detected	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8366	Where the stuck-at coverage goes (5.83 \% not detected)
-tm:flow:tessent-atpg:5-pattern-verification-vcs-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8425	Pattern verification (VCS) {[}M{]}
-tm:flow:tessent-atpg:6-runtime-and-memory-m-reportsruntimetxt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8468	\texorpdfstring{Runtime and memory {[}M \code{reports/runtime.txt}{]}}{Runtime and memory {[}M {]}}
-tm:flow:tessent-atpg:7-testability-findings-proposals-no-rtl-changed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8475	Testability findings (proposals; no RTL changed)
-tm:flow:tessent-atpg:8-notes-on-tooling-for-the-next-person	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8535	Notes on tooling (for the next person)
-tm:flow:tessent-atpg:9-gap-list-toward-real-stage-2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8583	Gap list toward real Stage 2
+tm:flow:tessent-atpg	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8086	Tessent scan insertion + ATPG evaluation flow (Sky130 SoC fabric)
+tm:flow:tessent-atpg:1-how-to-run	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8101	How to run
+tm:flow:tessent-atpg:2-flow-and-decisions	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8130	Flow and decisions
+tm:flow:tessent-atpg:3-cell-library-liberty-import-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8204	Cell library (Liberty import) {[}M{]}
+tm:flow:tessent-atpg:4-results-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8254	Results {[}M{]}
+tm:flow:tessent-atpg:41-scan-insertion-and-drc	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8256	Scan insertion and DRC
+tm:flow:tessent-atpg:42-coverage-and-patterns	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8320	Coverage and patterns
+tm:flow:tessent-atpg:43-where-the-stuck-at-coverage-goes-583-not-detected	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8374	Where the stuck-at coverage goes (5.83 \% not detected)
+tm:flow:tessent-atpg:5-pattern-verification-vcs-m	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8433	Pattern verification (VCS) {[}M{]}
+tm:flow:tessent-atpg:6-runtime-and-memory-m-reportsruntimetxt	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8476	\texorpdfstring{Runtime and memory {[}M \code{reports/runtime.txt}{]}}{Runtime and memory {[}M {]}}
+tm:flow:tessent-atpg:7-testability-findings-proposals-no-rtl-changed	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8483	Testability findings (proposals; no RTL changed)
+tm:flow:tessent-atpg:8-notes-on-tooling-for-the-next-person	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8543	Notes on tooling (for the next person)
+tm:flow:tessent-atpg:9-gap-list-toward-real-stage-2	docs/manual/tm/parts/04-dft-fpga-hls-and-analog.tex	8591	Gap list toward real Stage 2
 tm:mod:aes128-core	docs/manual/tm/parts/01-module-reference.tex	1611	\texttt{periph/aes128\_core.sv}
 tm:mod:apb-cdc-bridge	docs/manual/tm/parts/chapters/cdc.tex	403	\texttt{apb\_cdc\_bridge}
 tm:mod:apb-interconnect	docs/manual/tm/parts/01-module-reference.tex	487	\texttt{soc/apb\_interconnect.sv}
@@ -2859,7 +2859,7 @@ tm:mod:cdc-gray-fifo	docs/manual/tm/parts/chapters/cdc.tex	274	\texttt{cdc\_gray
 tm:mod:cdc-reset-sync	docs/manual/tm/parts/chapters/cdc.tex	181	\texttt{cdc\_reset\_sync}
 tm:mod:cdc-sync	docs/manual/tm/parts/chapters/cdc.tex	106	\texttt{cdc\_sync}
 tm:mod:cdc-sync:debug	docs/manual/tm/parts/chapters/cdc.tex	168	Debug, test and DFT
-tm:mod:cpu-reset-pc	docs/manual/tm/parts/02-physical-design.tex	9804	\texttt{tools/verif/cpu\_reset\_pc.py}
+tm:mod:cpu-reset-pc	docs/manual/tm/parts/02-physical-design.tex	9815	\texttt{tools/verif/cpu\_reset\_pc.py}
 tm:mod:crypto-accel	docs/manual/tm/parts/01-module-reference.tex	1685	\texttt{periph/crypto\_accel.sv}
 tm:mod:crypto-key-observe	docs/manual/tm/parts/01-module-reference.tex	1762	Key observe compactor and its proof
 tm:mod:dft-clk-switch	docs/manual/tm/parts/01-module-reference.tex	890	\texttt{soc/dft/dft\_clk\_switch.sv}
@@ -2870,7 +2870,7 @@ tm:mod:gpio-controller	docs/manual/tm/parts/01-module-reference.tex	1069	\texttt
 tm:mod:i2c-bit-engine	docs/manual/tm/parts/01-module-reference.tex	1144	\texttt{periph/i2c\_bit\_engine.sv}
 tm:mod:i2c-controller	docs/manual/tm/parts/01-module-reference.tex	1196	\texttt{periph/i2c\_controller.sv}
 tm:mod:interrupt-controller	docs/manual/tm/parts/01-module-reference.tex	1255	\texttt{periph/interrupt\_controller.sv}
-tm:mod:macro-param-check	docs/manual/tm/parts/02-physical-design.tex	9762	\texttt{tools/verif/check\_macro\_params.py}
+tm:mod:macro-param-check	docs/manual/tm/parts/02-physical-design.tex	9773	\texttt{tools/verif/check\_macro\_params.py}
 tm:mod:mbist-ctrl	docs/manual/tm/parts/01-module-reference.tex	939	\texttt{soc/dft/mbist\_ctrl.sv}
 tm:mod:npu-mac-array	docs/manual/tm/parts/01-module-reference.tex	1864	\texttt{npu/npu\_mac\_array.sv}
 tm:mod:npu-top	docs/manual/tm/parts/01-module-reference.tex	1878	\texttt{npu/npu\_top.sv}
@@ -2908,20 +2908,20 @@ tm:part:tool-defects-and-standing-caveats	docs/manual/tm/parts/06-tool-defects-a
 tm:part:verification-infrastructure	docs/manual/tm/parts/03-verification-infrastructure.tex	1	Verification infrastructure
 tm:pd:asap7-coalescer-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	6529	\texttt{asap7/coalescer\_hls/constraints/asap7.sdc}
 tm:pd:asap7-coalescer-rtl-sdc	docs/manual/tm/parts/02-physical-design.tex	6563	\texttt{asap7/coalescer\_rtl/constraints/asap7.sdc}
-tm:pd:asap7-cpu-macro-placement-3014-cfg	docs/manual/tm/parts/02-physical-design.tex	8925	\texttt{asap7/cpu/macro\_placement\_3014.cfg}
-tm:pd:asap7-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8894	\texttt{asap7/cpu/macro\_placement.cfg}
+tm:pd:asap7-cpu-macro-placement-3014-cfg	docs/manual/tm/parts/02-physical-design.tex	8936	\texttt{asap7/cpu/macro\_placement\_3014.cfg}
+tm:pd:asap7-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8905	\texttt{asap7/cpu/macro\_placement.cfg}
 tm:pd:asap7-cpu-sdc	docs/manual/tm/parts/02-physical-design.tex	6597	\texttt{asap7/cpu/constraints/asap7.sdc}
-tm:pd:asap7-gpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8954	\texttt{asap7/gpu/macro\_placement.cfg}
+tm:pd:asap7-gpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8965	\texttt{asap7/gpu/macro\_placement.cfg}
 tm:pd:asap7-gpu-sdc	docs/manual/tm/parts/02-physical-design.tex	6768	\texttt{asap7/gpu/constraints/asap7\_gpu.sdc}
 tm:pd:asap7-hazard-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	6815	\texttt{asap7/hazard\_hls/constraints/asap7.sdc}
 tm:pd:asap7-hazard-rtl-sdc	docs/manual/tm/parts/02-physical-design.tex	6849	\texttt{asap7/hazard\_rtl/constraints/asap7.sdc}
-tm:pd:asap7-pdn-orfs-tcl	docs/manual/tm/parts/02-physical-design.tex	9249	\texttt{asap7/pdn\_asap7\_orfs.tcl}
-tm:pd:asap7-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9221	\texttt{asap7/pdn\_asap7.tcl}
-tm:pd:asap7-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8981	\texttt{asap7/soc/macro\_placement.cfg}
-tm:pd:asap7-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9308	\texttt{asap7/soc/pdn.tcl}
+tm:pd:asap7-pdn-orfs-tcl	docs/manual/tm/parts/02-physical-design.tex	9260	\texttt{asap7/pdn\_asap7\_orfs.tcl}
+tm:pd:asap7-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9232	\texttt{asap7/pdn\_asap7.tcl}
+tm:pd:asap7-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	8992	\texttt{asap7/soc/macro\_placement.cfg}
+tm:pd:asap7-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	9319	\texttt{asap7/soc/pdn.tcl}
 tm:pd:asap7-soc-phase5-multiclock-sdc	docs/manual/tm/parts/02-physical-design.tex	6982	\texttt{asap7/soc/constraints/phase5\_soc\_multiclock.sdc}
 tm:pd:asap7-soc-phase5-sdc	docs/manual/tm/parts/02-physical-design.tex	6885	\texttt{asap7/soc/constraints/phase5\_soc.sdc}
-tm:pd:asap7-template-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9050	\texttt{asap7/template/macro\_placement.cfg}
+tm:pd:asap7-template-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9061	\texttt{asap7/template/macro\_placement.cfg}
 tm:pd:asap7-template-sdc	docs/manual/tm/parts/02-physical-design.tex	7187	\texttt{asap7/template/constraints/asap7.sdc}
 tm:pd:asap7-valu-hls-comb-sdc	docs/manual/tm/parts/02-physical-design.tex	7355	\texttt{asap7/valu\_hls\_comb/constraints/asap7.sdc}
 tm:pd:asap7-valu-hls-sdc	docs/manual/tm/parts/02-physical-design.tex	7321	\texttt{asap7/valu\_hls/constraints/asap7.sdc}
@@ -2943,7 +2943,7 @@ tm:pd:commercial-flow-comparison:5-history-arms-earlier-commercial-iterations-ju
 tm:pd:commercial-flow-comparison:6-lessons-by-tool	docs/manual/tm/parts/02-physical-design.tex	6166	Lessons by tool
 tm:pd:commercial-flow-comparison:7-open-items-and-follow-ups	docs/manual/tm/parts/02-physical-design.tex	6228	Open items and follow-ups
 tm:pd:commercial-flow-comparison:8-files	docs/manual/tm/parts/02-physical-design.tex	6282	Files
-tm:pd:config-vsrc-tcl	docs/manual/tm/parts/02-physical-design.tex	9341	\texttt{config/vsrc.tcl}
+tm:pd:config-vsrc-tcl	docs/manual/tm/parts/02-physical-design.tex	9352	\texttt{config/vsrc.tcl}
 tm:pd:constraints-index	docs/manual/tm/parts/02-physical-design.tex	2834	SDC Constraints Directory - File Index
 tm:pd:constraints-index:all-files	docs/manual/tm/parts/02-physical-design.tex	2843	All Files
 tm:pd:constraints-index:constraint-summary-at-a-glance	docs/manual/tm/parts/02-physical-design.tex	3005	Constraint Summary at a Glance
@@ -3037,10 +3037,10 @@ tm:pd:constraints-sdc-files-summary:synthesis-stage	docs/manual/tm/parts/02-phys
 tm:pd:constraints-sdc-files-summary:total-port-count	docs/manual/tm/parts/02-physical-design.tex	4074	Total Port Count
 tm:pd:constraints-sdc-files-summary:verification-checklist	docs/manual/tm/parts/02-physical-design.tex	4162	Verification Checklist
 tm:pd:constraints-sdc-files-summary:workflow-recommendations	docs/manual/tm/parts/02-physical-design.tex	4086	Workflow Recommendations
-tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10600	\texttt{freepdk45/gen\_via\_stubs.py}
-tm:pd:freepdk45-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9081	\texttt{freepdk45/macro\_placement.cfg}
+tm:pd:freepdk45-gen-via-stubs-py	docs/manual/tm/parts/02-physical-design.tex	10612	\texttt{freepdk45/gen\_via\_stubs.py}
+tm:pd:freepdk45-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9092	\texttt{freepdk45/macro\_placement.cfg}
 tm:pd:freepdk45-sdc	docs/manual/tm/parts/02-physical-design.tex	8312	\texttt{freepdk45/constraints/freepdk45.sdc}
-tm:pd:librelane-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9118	\texttt{librelane/macro\_placement.cfg}
+tm:pd:librelane-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9129	\texttt{librelane/macro\_placement.cfg}
 tm:pd:librelane-patching	docs/manual/tm/parts/02-physical-design.tex	1232	Editing the shared LibreLane install --- evaluation
 tm:pd:librelane-patching:cons-and-real-risks	docs/manual/tm/parts/02-physical-design.tex	1354	Cons and real risks
 tm:pd:librelane-patching:finding-the-install-is-already-extensively-patched	docs/manual/tm/parts/02-physical-design.tex	1259	Finding: the install is already extensively patched
@@ -3048,7 +3048,7 @@ tm:pd:librelane-patching:pros-of-patching-for-a-post-rcx-repair-stage	docs/manua
 tm:pd:librelane-patching:recommendation	docs/manual/tm/parts/02-physical-design.tex	1395	Recommendation
 tm:pd:librelane-patching:the-cautionary-case-drttcl	docs/manual/tm/parts/02-physical-design.tex	1299	\texorpdfstring{The cautionary case: \code{drt.tcl}}{The cautionary case: }
 tm:pd:librelane-patching:the-question	docs/manual/tm/parts/02-physical-design.tex	1238	The question
-tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10654	\texttt{Makefile}
+tm:pd:makefile	docs/manual/tm/parts/02-physical-design.tex	10666	\texttt{Makefile}
 tm:pd:node-strategy	docs/manual/tm/parts/02-physical-design.tex	6309	Technology Node Strategy
 tm:pd:node-strategy:asap7-phase-23-sign-off-achieved-at-run-43-2026-05-20	docs/manual/tm/parts/02-physical-design.tex	6483	ASAP7 (Phase 2+3 sign-off achieved at Run 43, 2026-05-20)
 tm:pd:node-strategy:commercial-flows-pnrcommercial-sky130-only-indicative	docs/manual/tm/parts/02-physical-design.tex	6365	\texorpdfstring{Commercial flows (\src{pnr/commercial/}, Sky130 only, indicative)}{Commercial flows (, Sky130 only, indicative)}
@@ -3138,21 +3138,21 @@ tm:pd:rvb-fanout-fix:c2-approval-required	docs/manual/tm/parts/02-physical-desig
 tm:pd:rvb-fanout-fix:c3-verification-plan-once-an-option-is-approved-and-implemented	docs/manual/tm/parts/02-physical-design.tex	2497	C.3 Verification plan (once an option is approved and implemented)
 tm:pd:rvb-fanout-fix:c4-pd-re-run-scope	docs/manual/tm/parts/02-physical-design.tex	2531	C.4 PD re-run scope
 tm:pd:rvb-fanout-fix:d-explicitly-out-of-scope-for-this-study	docs/manual/tm/parts/02-physical-design.tex	2546	D. Explicitly out of scope for this study
-tm:pd:scripts-01-synth-tcl	docs/manual/tm/parts/02-physical-design.tex	9391	\texttt{scripts/01\_synth.tcl}
-tm:pd:scripts-02-floorplan-tcl	docs/manual/tm/parts/02-physical-design.tex	9416	\texttt{scripts/02\_floorplan.tcl}
-tm:pd:scripts-03-place-tcl	docs/manual/tm/parts/02-physical-design.tex	9451	\texttt{scripts/03\_place.tcl}
-tm:pd:scripts-04-cts-tcl	docs/manual/tm/parts/02-physical-design.tex	9476	\texttt{scripts/04\_cts.tcl}
-tm:pd:scripts-05-route-tcl	docs/manual/tm/parts/02-physical-design.tex	9502	\texttt{scripts/05\_route.tcl}
-tm:pd:scripts-06-parasitics-tcl	docs/manual/tm/parts/02-physical-design.tex	9539	\texttt{scripts/06\_parasitics.tcl}
-tm:pd:scripts-07-sta-tcl	docs/manual/tm/parts/02-physical-design.tex	9558	\texttt{scripts/07\_sta.tcl}
-tm:pd:scripts-08-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9597	\texttt{scripts/08\_power.tcl}
-tm:pd:scripts-asap7-macro-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9633	\texttt{scripts/asap7\_macro\_power.tcl}
-tm:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/tm/parts/02-physical-design.tex	9996	\texttt{scripts/check\_cdc\_timing\_sky130.tcl}
-tm:pd:scripts-check-cdc-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	9835	\texttt{scripts/check\_cdc\_timing.tcl}
-tm:pd:scripts-check-multiclock-sdc-tcl	docs/manual/tm/parts/02-physical-design.tex	10103	\texttt{scripts/check\_multiclock\_sdc.tcl}
-tm:pd:scripts-report-per-clock-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	10146	\texttt{scripts/report\_per\_clock\_timing.tcl}
-tm:pd:scripts-sta-load-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10161	\texttt{scripts/sta\_load\_sky130\_soc.tcl}
-tm:pd:scripts-sta-scan-queries-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10202	\texttt{scripts/sta\_scan\_queries\_sky130\_soc.tcl}
+tm:pd:scripts-01-synth-tcl	docs/manual/tm/parts/02-physical-design.tex	9402	\texttt{scripts/01\_synth.tcl}
+tm:pd:scripts-02-floorplan-tcl	docs/manual/tm/parts/02-physical-design.tex	9427	\texttt{scripts/02\_floorplan.tcl}
+tm:pd:scripts-03-place-tcl	docs/manual/tm/parts/02-physical-design.tex	9462	\texttt{scripts/03\_place.tcl}
+tm:pd:scripts-04-cts-tcl	docs/manual/tm/parts/02-physical-design.tex	9487	\texttt{scripts/04\_cts.tcl}
+tm:pd:scripts-05-route-tcl	docs/manual/tm/parts/02-physical-design.tex	9513	\texttt{scripts/05\_route.tcl}
+tm:pd:scripts-06-parasitics-tcl	docs/manual/tm/parts/02-physical-design.tex	9550	\texttt{scripts/06\_parasitics.tcl}
+tm:pd:scripts-07-sta-tcl	docs/manual/tm/parts/02-physical-design.tex	9569	\texttt{scripts/07\_sta.tcl}
+tm:pd:scripts-08-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9608	\texttt{scripts/08\_power.tcl}
+tm:pd:scripts-asap7-macro-power-tcl	docs/manual/tm/parts/02-physical-design.tex	9644	\texttt{scripts/asap7\_macro\_power.tcl}
+tm:pd:scripts-check-cdc-timing-sky130-tcl	docs/manual/tm/parts/02-physical-design.tex	10007	\texttt{scripts/check\_cdc\_timing\_sky130.tcl}
+tm:pd:scripts-check-cdc-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	9846	\texttt{scripts/check\_cdc\_timing.tcl}
+tm:pd:scripts-check-multiclock-sdc-tcl	docs/manual/tm/parts/02-physical-design.tex	10114	\texttt{scripts/check\_multiclock\_sdc.tcl}
+tm:pd:scripts-report-per-clock-timing-tcl	docs/manual/tm/parts/02-physical-design.tex	10157	\texttt{scripts/report\_per\_clock\_timing.tcl}
+tm:pd:scripts-sta-load-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10172	\texttt{scripts/sta\_load\_sky130\_soc.tcl}
+tm:pd:scripts-sta-scan-queries-sky130-soc-tcl	docs/manual/tm/parts/02-physical-design.tex	10213	\texttt{scripts/sta\_scan\_queries\_sky130\_soc.tcl}
 tm:pd:sky130-cdc-maxss	docs/manual/tm/parts/02-physical-design.tex	4898	Sky130 SoC CDC budget failure at the ss corners (bead j41m.5 / j41m.4)
 tm:pd:sky130-cdc-maxss:1-what-fails	docs/manual/tm/parts/02-physical-design.tex	4908	What fails
 tm:pd:sky130-cdc-maxss:2-why-hold-padding-on-the-crossing-not-wire-or-placement	docs/manual/tm/parts/02-physical-design.tex	4960	Why: hold padding on the crossing, not wire or placement
@@ -3164,7 +3164,7 @@ tm:pd:sky130-cdc-maxss:7-evidence-run-2026-10-17-14-07-01-read-only-one-sta-at-a
 tm:pd:sky130-cdc-maxss:8-re-harden-5-with-the-hold-exemption-run-2026-10-17-23-06-56-measured-2026-10-18	docs/manual/tm/parts/02-physical-design.tex	5232	\texorpdfstring{Re-harden \#5 with the hold exemption: RUN\_\allowbreak{}2026-10-17\_\allowbreak{}23-06-56 (measured, 2026-10-18)}{Re-harden \#5 with the hold exemption: RUN\_2026-10-17\_23-06-56 (measured, 2026-10-18)}
 tm:pd:sky130-cdc-maxss:scan-view-hold-on-the-34-pins-information-for-stage-2-not-a-passfail	docs/manual/tm/parts/02-physical-design.tex	5317	\texorpdfstring{Scan-view hold on the 34 pins (information for Stage 2, NOT a pass/\allowbreak{}fail)}{Scan-view hold on the 34 pins (information for Stage 2, NOT a pass/fail)}
 tm:pd:sky130-cpu-macro-40mhz	docs/manual/tm/parts/02-physical-design.tex	8404	Sky130 CPU macro at 25 ns
-tm:pd:sky130-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9148	\texttt{sky130/cpu/macro\_placement.cfg}
+tm:pd:sky130-cpu-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9159	\texttt{sky130/cpu/macro\_placement.cfg}
 tm:pd:sky130-cpu-sdc	docs/manual/tm/parts/02-physical-design.tex	8449	\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}
 tm:pd:sky130-real-drc-lvs	docs/manual/tm/parts/02-physical-design.tex	4421	Sky130 (+FreePDK45) Harden + Real DRC/LVS --- Evaluation (pre-Phase-6 \#6)
 tm:pd:sky130-real-drc-lvs:1-findings	docs/manual/tm/parts/02-physical-design.tex	4433	Findings
@@ -3179,11 +3179,12 @@ tm:pd:sky130-real-drc-lvs:stage-1-cpu-standalone-gh-103-bead-closed	docs/manual/
 tm:pd:sky130-real-drc-lvs:stage-2-cpu-macro-peripherals-soc-no-gpu-gh-104-bead-9t6-closed	docs/manual/tm/parts/02-physical-design.tex	4595	\texorpdfstring{Stage 2 --- CPU macro + peripherals SoC, no GPU (GH \#104, bead \code{9t6} closed)}{Stage 2 --- CPU macro + peripherals SoC, no GPU (GH \#104, bead closed)}
 tm:pd:sky130-real-drc-lvs:stage-2-re-harden-with-phase-6a-gpio-run-2026-09-26-00-07-59-2026-09-26-bead-00ef	docs/manual/tm/parts/02-physical-design.tex	4633	\texorpdfstring{Stage 2 re-harden with Phase 6a GPIO --- \code{RUN_2026-09-26_00-07-59} (2026-09-26, bead \code{00ef})}{Stage 2 re-harden with Phase 6a GPIO --- (2026-09-26, bead )}
 tm:pd:sky130-real-drc-lvs:stages-3-4-gpu-gh-105-106	docs/manual/tm/parts/02-physical-design.tex	4793	Stages 3 \& 4 --- GPU (GH \#105, \#106)
-tm:pd:sky130-soc-cdc-check-sdc	docs/manual/tm/parts/02-physical-design.tex	8684	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
-tm:pd:sky130-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9189	\texttt{sky130/soc/macro\_placement.cfg}
-tm:pd:sky130-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	10224	\texttt{sky130/soc/pdn.tcl}
-tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert	docs/manual/tm/parts/02-physical-design.tex	10278	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/scan\_insert.tcl}
-tm:pd:sky130-soc-plugin-librelane-cvt-tcl-wrap	docs/manual/tm/parts/02-physical-design.tex	10251	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/cvt\_wrap.tcl}
+tm:pd:sky130-soc-cdc-check-sdc	docs/manual/tm/parts/02-physical-design.tex	8695	\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}
+tm:pd:sky130-soc-macro-placement-cfg	docs/manual/tm/parts/02-physical-design.tex	9200	\texttt{sky130/soc/macro\_placement.cfg}
+tm:pd:sky130-soc-pdn-tcl	docs/manual/tm/parts/02-physical-design.tex	10235	\texttt{sky130/soc/pdn.tcl}
+tm:pd:sky130-soc-plugin-librelane-cvt-tcl-scan-insert	docs/manual/tm/parts/02-physical-design.tex	10289	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/scan\_insert.tcl}
+tm:pd:sky130-soc-plugin-librelane-cvt-tcl-wrap	docs/manual/tm/parts/02-physical-design.tex	10262	\texttt{sky130/soc/plugin/librelane\_plugin\_cvt\_sky130/tcl/cvt\_wrap.tcl}
+tm:pd:sky130-soc-scan-view-sdc	docs/manual/tm/parts/02-physical-design.tex	8684	\texttt{sky130/soc/constraints/sky130\_soc\_scan\_view.sdc}
 tm:pd:sky130-soc-sdc	docs/manual/tm/parts/02-physical-design.tex	8531	\texttt{sky130/soc/constraints/sky130\_soc.sdc}
 tm:pd:sky130-sram-timing-views	docs/manual/tm/parts/02-physical-design.tex	8327	Sky130 SRAM timing views, clock target and read capture placement
 tm:suite:aes128-model	docs/manual/tm/parts/03-verification-infrastructure.tex	976	\texttt{tb/models/aes128\_model.py}

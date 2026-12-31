@@ -5,7 +5,9 @@ usage: make_scan_analysis_sdc.py [--scan-mode] OUT.sdc [REPO_SDC]
 
 --scan-mode writes the pin-scan view instead: scan_mode_i = 1, tck_i = 0, trst_ni = 0, a clock on
 scan_clk_i, and no asynchronous clock groups (one tester clock drives all). Read it with
-CVT_SDC_SCAN_VIEW=1.
+CVT_SDC_SCAN_VIEW=1. The view ends with the text of
+pnr/sky130/soc/constraints/sky130_soc_scan_view.sdc: scan_en_i is timed, the static scan-enable sources and the
+TDO outputs have exceptions.
 
 The repo SDC (pnr/sky130/soc/constraints/sky130_soc.sdc) takes scan_out_o out of timing with
 ``set_false_path -to [get_ports scan_out_o]`` (functional-mode constraint), so the flow STA never times the new
@@ -15,6 +17,10 @@ pnr/scripts/sta_load_sky130_soc.tcl together with pnr/scripts/sta_scan_gate_path
 """
 import sys
 from pathlib import Path
+
+SCAN_VIEW_SDC = (
+    Path(__file__).resolve().parents[2] / "pnr/sky130/soc/constraints/sky130_soc_scan_view.sdc"
+)
 
 FALSE_PATH = "if {[llength [get_ports -quiet scan_out_o]] > 0} { set_false_path -to [get_ports scan_out_o] }"
 
@@ -29,7 +35,7 @@ def make_scan_mode(src_text: str) -> str:
     out = src_text
     for old, new in (
         (CASE, "{scan_mode_i 1 scan_rst_ni 1 tck_i 0 trst_ni 0}"),
-        (FROM, "{scan_mode_i scan_en_i scan_rst_ni scan_in_i}"),
+        (FROM, "{scan_mode_i scan_rst_ni scan_in_i}"),
         (GROUPS, "# ANALYSIS-ONLY: clock groups removed, one tester clock"),
     ):
         if out.count(old) != 1:
@@ -39,8 +45,8 @@ def make_scan_mode(src_text: str) -> str:
         "\n# ANALYSIS-ONLY: the test clock of pin scan\n"
         "create_clock -name scan_clk -period $clock_period [get_ports scan_clk_i]\n"
         "set_clock_uncertainty -setup 0.300 [get_clocks scan_clk]\n"
-        "set_clock_uncertainty -hold  0.150 [get_clocks scan_clk]\n"
-    )
+        "set_clock_uncertainty -hold  0.150 [get_clocks scan_clk]\n\n"
+    ) + SCAN_VIEW_SDC.read_text(encoding="utf-8")
 
 
 def make(src_text: str) -> str:
