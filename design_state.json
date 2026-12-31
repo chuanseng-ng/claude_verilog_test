@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-31T07:42:36+08:00",
+  "updated_at": "2027-01-01T02:13:20+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2647,6 +2647,30 @@
       "suggested_next_step": "escalate",
       "reason": "SoC post-checks of RUN_2026-12-30_11-29-48: max_ss setup -3.691 ns, CDC payload budget unbound, scan view setup fails, DRC and max-cap open; KLayout DRC BEOL not run (6G cap). Owner decides on the SRAM view limit, the CDC script fix and the next harden.",
       "constraint_ref": "clock.clk_mhz"
+    },
+    {
+      "timestamp": "2026-12-31T22:29:51+08:00",
+      "agent": "dft-orchestrator",
+      "stage": "atpg",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "CPU macro RUN_2026-12-29_10-25-24: cut built (328164 faults, chains 2859/2858, no falling-edge flop); ATPG running as user service cpu40-atpg; no coverage figure yet; dft signoff stays false (dft.saf_coverage_pct not measured).",
+      "constraint_ref": "dft.saf_coverage_pct"
+    },
+    {
+      "timestamp": "2027-01-01T02:13:20+08:00",
+      "agent": "dft-orchestrator",
+      "stage": "atpg",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "CPU macro RUN_2026-12-29_10-25-24 alone: stuck-at test coverage 99.546 % (95 % 99.514-99.547) with SRAM read data unknown and SRAM input pins not observed, gate 99.0 % met (97.443 % without scan-shift credit); 64-pattern netlist replay 0 mismatches; dft signoff stays false (fabric gate, BIST and JTAG not evaluated here).",
+      "constraint_ref": "dft.saf_coverage_pct"
     }
   ],
   "fix_requests": [
@@ -3887,6 +3911,15 @@
     "scan_coverage_pct": null,
     "atpg_fault_coverage_pct": 98.51,
     "signoff": false,
-    "scandef": null
+    "scandef": null,
+    "cpu_macro": {
+      "run": "RUN_2026-12-29_10-25-24",
+      "atpg_test_coverage_pct": 99.546,
+      "no_shift_credit_pct": 97.443,
+      "gate_pct": 99.0,
+      "gate_met": true,
+      "patterns": "/nobackup/claude_sim_build/cpu40_atpg/atpg/b_nobb.test",
+      "measured_at": "2027-01-01T02:13:20+08:00"
+    }
   }
 }

@@ -577,6 +577,12 @@ macro of run \code{RUN_2026-12-25_08-28-37}, with unknown SRAM read data
 and both capture procedures (18.22). The fabric condition stays open at
 97.63 \%.
 
+\textbf{Update 2027-01-01: the replacement CPU macro also meets condition (2).}
+The macro of run \code{RUN_2026-12-29_10-25-24} has \textbf{99.55 \%} (95 \%
+interval 99.51 to 99.55) with unknown SRAM read data (18.22). It has no
+falling-edge flop, so the normal capture is the only procedure. The
+falling-edge procedure stays in the rule for a macro that has such flops.
+
 \textbf{Fabric with unknown SRAM read data, 2026-12-27 {[}M{]}.} The value of
 97.63 \% assumes that a tester sees the SRAM input pins and knows the SRAM read
 data. The table grades the same 31,934 patterns without these assumptions:
@@ -7749,6 +7755,44 @@ fault in that buffer. The coverage value includes this.
 The rung treats the macro pins as free inputs and observed outputs, but
 in the SoC the fabric drives and reads them; 18.23 covers that case for the
 macro of \code{RUN_2026-10-26_05-39-04}. The SoC with the new macro is not measured.
+
+\textbf{CPU macro with the 25 ns target, 2027-01-01 {[}M{]}.} This macro
+(\code{RUN_2026-12-29_10-25-24}, \cref{tm:pd:sky130-cpu-macro-40mhz}) replaces the
+macro of \code{RUN_2026-12-25_08-28-37}. The old patterns do not apply to it. The
+memory self-test captures the read data on the rising edge, so the macro has no
+falling-edge flop. All 5,717 flops are on two chains (2,859 and 2,858). The cut has
+328,164 faults. ATPG gives 10,462 patterns. One run takes less than 3 hours and 1 GB.
+
+\begin{tabular}{lr}
+condition & test coverage \\
+\midrule
+SRAM read data unknown, SRAM input pins not observed (of record) & \textbf{99.55 \%} \\
+the same, without the credit for the scan-shift path & 97.44 \% \\
+SRAM read data known, SRAM input pins not observed & 99.74 \% \\
+SRAM read data known, SRAM input pins observed & 99.92 \% \\
+\end{tabular}
+
+The 95 \% interval of the first row is 99.51 to 99.55 \%. The gate of 99.0 \% is
+\textbf{met}. 1,456 faults count as not detected: 619 need known SRAM read data, 570 show
+only at SRAM input pins, and 267 have no result from the ATPG. The gate permits
+about 3,200.
+
+The value depends on a chain test. It gives credit for 17,151 faults on the scan
+data and scan enable pins, and for an estimated 6,737 faults on the wires and
+buffers of the shift path. A chain test cannot see a scan enable pin that is
+stuck at 1. The capture patterns detect all 6,168 of these faults, so
+none of them needs the credit. A chain-test pattern set does not exist yet.
+
+7,792 faults that need \code{scan_mode_i} 0 are not in the value. The rule excludes them
+as untestable. If they counted as not detected, the value would be about
+97.2 \% {[}A{]}.
+
+Replay of 64 patterns on the gate netlist with random SRAM read data has 0
+mismatches. With \code{scan_mode_i} 0 as a control it has 1,546. All 44 injected
+faults that the ATPG detects are seen. The audit of 546 untestable faults finds no
+wrong one, and its control finds 50 of 50 detected faults testable. The replay has
+zero delay. In the SoC netlist, \code{scan_rst_ni} controls the reset pin of the macro
+in scan mode.
 
 \subsection{Flat ATPG of the SoC with the CPU macro (bead
 \code{j41m.19}, 2026-12-23)}\label{tm:ch:dft-architecture:1823-flat-atpg}
