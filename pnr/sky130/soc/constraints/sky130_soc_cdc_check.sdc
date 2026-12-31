@@ -66,6 +66,18 @@ if {[info exists ::env(CVT_SDC_SCAN_VIEW)] && $::env(CVT_SDC_SCAN_VIEW) eq "1"} 
     puts "INFO: CDC-FUNCTIONAL-VIEW: case analysis 0 on scan_mode_i, scan_en_i and [llength $_ts] driver pin(s) of u_dft_ctrl.tap_serial"
 }
 
+# 2c. A lock-up latch (dft_lockup) closes only in pin scan mode, where both sides run on one test clock and no clock crossing
+#     exists. The MBIST payload crosses clock domains with the latch open. The case value says so in the scan view too, where no
+#     case value on scan_mode_i opens it; in the functional view it repeats what that case value already gives.
+set _lockup_gates {}
+foreach _c [get_cells -quiet -hierarchical -filter "ref_name =~ sky130_fd_sc_hd__dlxtp*"] {
+    if {[string match "*u_lockup*" [string map {"\\" ""} [get_full_name $_c]]]} {
+        lappend _lockup_gates {*}[get_pins -of_objects $_c -filter {name == GATE}]
+    }
+}
+foreach _p $_lockup_gates { set_case_analysis 1 $_p }
+puts "INFO: CDC-LOCKUP: [llength $_lockup_gates] lock-up latch gate pin(s) held open"
+
 ###############################################################################
 # Coverage guard + helper procs
 ###############################################################################
@@ -338,6 +350,37 @@ proc cdc_mb_apply_sync {group inst_token val launch_excl to_clk description cons
     return $_applied
 }
 
+# Capture D pins of $dst_clk registers in the fan-out of $qpins, and the number of latches passed on the way.
+# get_fanout -endpoints_only stops at a latch D pin. A lock-up latch (dft_lockup) sits between the FIFO read data and the holding
+# register and is open in every mode but pin scan, so the walk goes on from the latch output. A latch is never a capture.
+proc cdc_mb_capture_dpins {qpins dst_clk} {
+    set _dst [cdc_regs_on_clock $dst_clk]
+    set _lat [dict create]
+    foreach c [all_registers -level_sensitive -cells] { dict set _lat [get_full_name $c] 1 }
+    set _passed [dict create]
+    set _dpins {}
+    set _from $qpins
+    while {[llength $_from] > 0} {
+        set _next {}
+        foreach _e [get_fanout -from $_from -endpoints_only -flat] {
+            if {[catch {get_property $_e lib_pin_name} _lp]} { continue }   ;# a port, not a pin
+            if {$_lp ne "D"} { continue }
+            set _c [get_cells -of_objects $_e]
+            set _name [get_full_name $_c]
+            if {[dict exists $_lat $_name]} {
+                if {![dict exists $_passed $_name]} {
+                    dict set _passed $_name 1
+                    lappend _next {*}[get_pins -of_objects $_c -filter {direction == output}]
+                }
+            } elseif {[dict exists $_dst $_name]} {
+                lappend _dpins $_e
+            }
+        }
+        set _from $_next
+    }
+    return [list [lsort -unique $_dpins] [dict size $_passed]]
+}
+
 # mem_q -> ctl_q payload. Launch = the flops behind the `u_fifo*mem_q*` nets (the FIFO storage, found by NAME because
 # yosys keeps the storage nets but renames/merges the bus nets after the holding register: ctl_w[26:1] comes back
 # as core_cfg_w). Capture = every destination-domain register D pin in the fan-out of those flops (the holding
@@ -369,14 +412,7 @@ proc cdc_mb_apply_data {group inst_token val dst_clk description} {
         lappend ::cdc_exception_misses "${description} launch"
         return 0
     }
-    set _dpins {}
-    foreach _e [get_fanout -from $_qpins -endpoints_only -flat] {
-        if {[catch {get_property $_e lib_pin_name} _lp]} { continue }   ;# a port, not a pin
-        if {$_lp ne "D"} { continue }
-        set _c [get_cells -of_objects $_e]
-        if {[dict exists $_dst [get_full_name $_c]]} { lappend _dpins $_e }
-    }
-    set _dpins [lsort -unique $_dpins]
+    lassign [cdc_mb_capture_dpins $_qpins $dst_clk] _dpins _nlatch
     if {[llength $_dpins] == 0} {
         puts "ERROR: CDC-EXCEPTION-MISS: ${description} -- no ${dst_clk} register D pin in the fan-out of the mem_q flops. NOT applied."
         lappend ::cdc_exception_misses "${description} capture"
@@ -386,7 +422,7 @@ proc cdc_mb_apply_data {group inst_token val dst_clk description} {
     dict lappend ::cdc_groups $group {*}$_dpins
     dict lappend ::cdc_group_from $group {*}$_launch
     dict set ::cdc_group_budget $group $val
-    puts "INFO: MBIST-XING: $group: [llength $_launch] mem_q launch flops -> [llength $_dpins] ${dst_clk} D pins."
+    puts "INFO: MBIST-XING: $group: [llength $_launch] mem_q launch flops -> $_nlatch latch(es) -> [llength $_dpins] ${dst_clk} D pins."
     return [llength $_dpins]
 }
 

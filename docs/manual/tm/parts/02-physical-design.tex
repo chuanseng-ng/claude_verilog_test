@@ -8880,6 +8880,13 @@ sides pin-qualified the later declaration wins, as the ASAP7 file documents.
 
 \end{relocated}
 
+\subsection*{Lock-up latches in the payload path of the self-test crossings}
+A lock-up latch (\code{dft_lockup}) is between the read data of the FIFO and the holding register in \code{mbist_xing}. A fan-out query of OpenSTA stops at the data pin of a latch. A netlist with these latches therefore gave no capture flop, and the check reported an exception that did not bind. The procedure \code{cdc_mb_capture_dpins} now continues from the output of each latch. It stops at the data pin of a flop of the destination clock. A latch is never a capture point.
+
+The latch closes only in pin scan mode. That mode has one test clock and no clock crossing, so the payload budget applies with the latch open. The SDC sets the case value 1 on the gate pin of each lock-up latch. In the functional view, \code{scan_mode_i} at 0 already gives that value. In the scan view (\code{CVT_SDC_SCAN_VIEW}), no case value opens the latch: without the gate pin value, the holding flops had no timed path from the storage flops, and OpenSTA stopped with a segmentation fault later in the run. With the latch open, OpenSTA times the path through the latch, and the budget applies to the full path from the storage flop to the holding flop.
+
+The sign-off file \code{sky130_soc.sdc} has no maximum-delay budget for a clock crossing. The three clocks are asynchronous groups there, so the implementation does not limit the delay of this path. Only this check measures the delay. The sign-off file has a hold exemption for the same flops, and that exemption also continues through the latch.
+
 \chapter{Macro placement and pin order notes}\label{tm:ch:pd-macro-placement-notes}
 
 This chapter holds comment text that was removed from the macro placement files.
@@ -10087,6 +10094,11 @@ code, so every path ends in an explicit `exit`.
 \end{textblock}
 
 \end{relocated}
+
+\subsection*{Each capture flop needs a timed path}
+For each group, the script also requests one path for each capture flop. Each flop must have a path that has the budget of the group. A structural match is not sufficient, because a closed latch gives a fan-out and no timed path. The line \code{CDC-BOUND} gives the number of capture flops and the number of flops that are under the budget. A difference is a finding.
+
+Three changed inputs prove that the check can fail. A smaller budget (\code{CDC_CHECK_MBIST_BUDGET_NS}) gives violated groups. A wrong expected bit count gives an exception that does not bind. A case value that closes the lock-up latches gives capture flops with no timed path.
 
 \section{\texttt{scripts/check\_multiclock\_sdc.tcl}}\label{tm:pd:scripts-check-multiclock-sdc-tcl}
 
