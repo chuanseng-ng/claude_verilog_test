@@ -114,6 +114,39 @@ if {[catch {read_sdc $CHECK_SDC} _sdc_err]} {
 # worst slack; the budget actually applied is READ BACK from the worst path's "max_delay"
 # line, because a non-empty match proves a name matched, not that the exception bound.
 #----------------------------------------------------------------
+# A match by name is not a timed path: every capture pin of a group needs a path that carries the group's budget.
+# A structural fan-out can reach a flop that no path times (for example behind a closed latch).
+proc cdc_group_bound_check {group pins fromcells want} {
+    set rpt [file join $::REPORTS_DIR cdc_${group}.endpoints.rpt]
+    if {[llength $fromcells] > 0} {
+        report_checks -from $fromcells -to $pins -path_delay max -format full -group_count 2000 -endpoint_count 1 -digits 3 > $rpt
+    } else {
+        report_checks -to $pins -path_delay max -format full -group_count 2000 -endpoint_count 1 -digits 3 > $rpt
+    }
+    set bound [dict create]
+    set inst ""
+    set fh [open $rpt r]
+    while {[gets $fh line] >= 0} {
+        if {[regexp {^Endpoint:\s+(\S+)} $line -> ep]} {
+            set inst [string map {"\\" ""} $ep]
+        } elseif {[regexp {(-?[0-9]+\.[0-9]+)\s+-?[0-9]+\.[0-9]+\s+max_delay} $line -> md] && abs($md - $want) <= 1e-3} {
+            dict set bound $inst 1
+        }
+    }
+    close $fh
+    set all [dict create]
+    set missing 0
+    foreach p $pins {
+        set name [string map {"\\" ""} [get_full_name [get_cells -of_objects $p]]]
+        dict set all $name 1
+    }
+    foreach name [dict keys $all] { if {![dict exists $bound $name]} { incr missing } }
+    if {$missing > 0} {
+        cdc_record_finding "group $group: $missing of [dict size $all] capture flops have no timed path under the $want ns budget (see $rpt)"
+    }
+    puts "CDC-BOUND $group flops=[dict size $all] under_budget=[expr {[dict size $all] - $missing}]"
+}
+
 proc cdc_group_report {group} {
     set pins [expr {[dict exists $::cdc_groups $group] ? [dict get $::cdc_groups $group] : {}}]
     if {[llength $pins] == 0} {
@@ -136,6 +169,7 @@ proc cdc_group_report {group} {
     }
     set fh [open $rpt_tab r]; set tab [read $fh]; close $fh
     set fh [open $rpt_full r]; set full [read $fh]; close $fh
+    cdc_group_bound_check $group $pins $fromcells $want
 
     set worst ""
     set n 0
