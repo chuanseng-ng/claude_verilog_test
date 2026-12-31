@@ -150,7 +150,7 @@ cell (sky130_sram_1kbyte_1rw1r_32x256_8){
     bus(dout0){
         bus_type  : data; 
         direction  : output; 
-        max_capacitance : 0.027559999999999998;  
+        max_capacitance : 0.85;  
         min_capacitance : 0.0017224999999999999;  
         memory_read(){ 
             address : addr0; 
@@ -397,7 +397,7 @@ cell (sky130_sram_1kbyte_1rw1r_32x256_8){
     bus(dout1){
         bus_type  : data; 
         direction  : output; 
-        max_capacitance : 0.027559999999999998;  
+        max_capacitance : 0.85;  
         min_capacitance : 0.0017224999999999999;  
         memory_read(){ 
             address : addr1; 
