@@ -46,16 +46,17 @@ These caveats always apply. Read them before you quote any result.
 - The latest ASAP7 SoC point is setup WNS -727.37 ps at 1750 ps. Hold is clean.
   The point predates the Phase 6 and DFT RTL. It is not a measurement of the present RTL.
 - The old ASAP7 SoC power figures count zero power for the two hard macros.
-- The latest Sky130 SoC harden (`RUN_2026-11-28_02-25-03`) does not close setup: max_ss is -0.376 ns and nom_ss is
-  -0.125 ns at 40 MHz. Hold, LVS and routing DRC are clean. KLayout DRC is not part of this result.
+- The Sky130 SoC reference layout (`RUN_2026-12-30_11-29-48`, `tm:pd:sky130-soc-40mhz`) meets 40 MHz at the typical and fast
+  corners only. The slow corner needs 32.4 ns (max_ss -3.69 ns). Hold, LVS and routing DRC are clean. KLayout DRC has 4 accepted
+  errors in the 4 KB SRAM. 350 antenna nets, 862 slew and 7 load violations are open. It is not a sign-off for manufacture.
 - Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
 - The stuck-at coverage gate is 99.0 % test coverage. The audited estimate for the fabric is 97.63 %, so the gate is open.
   The replaced CPU macro of 2026-12-25 had 99.67 % with unknown SRAM read data. The present macro has no coverage result yet.
 - The present Sky130 CPU macro (2026-12-29, `tm:pd:sky130-cpu-macro-40mhz`) has a 25 ns target. Setup at max_ss is -0.67 ns,
-  which the owner accepted as a reported limit. 112 antenna nets and many slew violations are open. No SoC harden has used it yet.
+  which the owner accepted as a reported limit. 112 antenna nets and many slew violations are open. The SoC reference layout uses it.
 - Sky130 results from before 2026-12-29 use one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
   The CPU macro and the SoC flow now use tt, ss and ff SRAM views with simulated read times (`tm:pd:sky130-sram-timing-views`).
-  No SoC harden has run with these views yet.
+  The SoC reference layout is the first SoC harden with these views.
 - The Sky130 Magic DRC counts carry a waiver for the SRAM footprints. One Sky130 SoC harden did not run KLayout DRC.
 - Commercial flows in `pnr/commercial/` are indicative. No arm meets sign-off.
 - The Sky130 CPU macro was re-hardened with sv2v. The older Synlig-built views were wrong.

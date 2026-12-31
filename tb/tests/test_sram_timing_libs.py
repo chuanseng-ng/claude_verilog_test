@@ -45,6 +45,17 @@ def test_committed_view_hold_and_transition_limits(corner):
     assert f"library (sky130_sram_1kbyte_1rw1r_32x256_8_{corner}_lib)" in text
 
 
+@pytest.mark.parametrize("macro", [gen.MACRO, gen.MACRO_4K])
+@pytest.mark.parametrize("corner", list(gen.CORNERS))
+def test_dout_load_limit_is_the_largest_simulated_load(macro, corner):
+    text = gen.view_path(corner, macro).read_text()
+    data = gen.read_table(gen.TABLE, macro, corner)
+    for port in (0, 1):
+        block = text.partition(f"bus(dout{port})")[2].partition("bus(")[0]
+        assert re.findall(r"max_capacitance\s*:\s*([\d.]+)", block) == [f"{data[port][-1][0]:g}"]
+    assert len(re.findall(r"max_capacitance", text)) == 2
+
+
 def test_slow_read_is_slower_than_typical_and_fast_is_fastest():
     delay = {c: gen.read_table(gen.TABLE, gen.MACRO, c)[0][1][1] for c in gen.CORNERS}
     assert delay["ff"] < delay["tt"] < delay["ss"]

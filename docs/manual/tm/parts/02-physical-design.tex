@@ -8333,7 +8333,7 @@ The CPU macro target is now 25~ns (40~MHz) with the corrected views. The result 
 \cref{tm:pd:sky130-cpu-macro-40mhz}.
 
 \textbf{Views.} \src{pnr/scripts/gen_sram_timing_libs.py} copies the PDK Liberty and changes the clock-to-data
-delay and output transition tables, the input hold constraints, the 0.04~ns transition limit and the operating
+delay and output transition tables, the output load limit, the input hold constraints, the 0.04~ns transition limit and the operating
 conditions. The PDK is not changed. It writes one view per corner family into \src{pnr/sky130/sram_timing/}.
 The table \src{pnr/sky130/sram_timing/sram_access_times.csv} states the source of each value. The delay is from the
 falling clock edge to the data, so a path to a rising-edge capture flop has half a period.
@@ -8444,7 +8444,65 @@ analysis compared the 616 capture paths with the simulated time at the nine corn
 \textbf{Netlist tests.} The routed netlist agrees with the RTL on the six programs of
 \src{tools/verif/gls/sky130/run_netlist_proof.sh}. In simulation without delays, MBIST finds all 360 injected faults, scan
 load, capture and unload have no mismatch, and the SoC with this macro boots from flash and through the UART.
-Recovery after a corrupted UART frame was not proven.
+Recovery after a corrupted UART frame is proven on the SoC netlist of \cref{tm:pd:sky130-soc-40mhz}.
+
+\section{Sky130 SoC reference layout with the 25 ns CPU macro}\label{tm:pd:sky130-soc-40mhz}
+
+The reference layout of the Sky130 SoC is \code{RUN_2026-12-30_11-29-48}. It uses the CPU macro of
+\cref{tm:pd:sky130-cpu-macro-40mhz} and the simulated SRAM views of \cref{tm:pd:sky130-sram-timing-views}. The owner
+accepted it as the reference and not as a sign-off for manufacture. The layout files are not in the repository.
+
+\begin{tabular}{lr}
+Item & Result \\
+\hline
+Setup at 25~ns, typical and fast corners & 0 violations \\
+Setup at 25~ns, slow corners (min, nom, max) & -3.67, -3.68, -3.69~ns \\
+Period that the slow corner needs & 32.38~ns (30.9~MHz) \\
+Hold, nine corners & 0 violations, worst +0.25~ns \\
+Routing DRC, LVS & 0 \\
+KLayout DRC & 4, all in the 4~KB SRAM macro \\
+Magic DRC (nwell.4 / met4.4a) & 11,665 / 32 \\
+Antenna nets & 350 \\
+Max slew violators nom\_tt / max\_ss & 134 / 862 \\
+Max cap violators, standard cells, slow corners only & 7 \\
+\end{tabular}
+
+\textbf{Slow corner.} The limit is the half-cycle path from the fabric SRAM to its capture flops. A run at 33~ns is
+clean at the three slow corners. After the SRAM paths, the next limit is a full-cycle path into the CPU macro, at about
+26.6~ns.
+
+\textbf{Load limits.} The seven standard-cell nets are up to 35~\% over their limit. One is the output of the
+reference clock mux of the CPU PLL, which has an owner waiver. Antenna diodes that the flow adds after the last repair
+step carry much of the load. The SRAM \code{dout} pins were over the limit of the analytical view, which is the end of its table. The
+views now give the largest simulated load, 0.85~pF. The largest load on a \code{dout} pin is 0.05~pF.
+
+\textbf{Slew.} 156 of the 862 pins are SRAM pins, where the simulated output transition is itself above the limit of the
+view. The other pins are below 2.1~ns, which is inside the range of the standard-cell tables.
+
+\textbf{KLayout DRC.} The full deck needs more memory than the host has. The deck was run in parts with its rules
+unchanged: the transistor layers in one run, each routing layer in its own run, and the contact, via and li.5 rules in
+overlapping windows. The four errors (m2.2, m3.2 and two of via2.2) are in the generated SRAM cells and are the ones that the
+owner accepted before. The grid and angle rules were replaced by a direct test of each shape and placement. Controls with a
+tightened rule or a planted shape were found.
+
+\textbf{Magic errors.} The met4.4a errors are at unconnected SRAM pins, where Magic reads the abstract view. For nwell.4,
+each standard cell has a tap within 13.2~um in its own or a connected well row. The inside of the macros was not part of that test, so it is likely
+but not proven that these errors are artefacts.
+
+\textbf{Read data after the clock edge.} All 384 capture paths pass at the nine corners. The smallest margin is
++1.80~ns (max\_ff).
+
+\textbf{Clock crossings.} The CDC check passes at the nine corners, with the MBIST payload paths through the lock-up
+latches included.
+
+\textbf{Netlist tests.} In simulation without delays, the routed netlist boots from flash, through the UART and with the
+self-test strap, and recovers after one corrupted UART frame. The eight scan chains hold 25,714 flops and have no mismatch. MBIST
+finds all injected CPU SRAM faults and gives no false fail after an abort. A comparison with the sv2v source over 194,135 steps has no
+difference at the pins. No bit that depends on the AES key leaves the crypto unit through scan. Copies of the key in CPU and
+bus registers stay readable through scan until software overwrites them.
+
+\textbf{For the next harden.} Repair the load after the antenna diodes are added, place the root buffer next to the
+reference clock mux, and try diode insertion during global placement for the antenna nets.
 
 \section{\texttt{sky130/cpu/constraints/sky130\_cpu.sdc}}\label{tm:pd:sky130-cpu-sdc}
 
