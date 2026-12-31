@@ -6,8 +6,8 @@ usage: make_scan_analysis_sdc.py [--scan-mode] OUT.sdc [REPO_SDC]
 --scan-mode writes the pin-scan view instead: scan_mode_i = 1, tck_i = 0, trst_ni = 0, a clock on
 scan_clk_i, and no asynchronous clock groups (one tester clock drives all). Read it with
 CVT_SDC_SCAN_VIEW=1. The view ends with the text of
-pnr/sky130/soc/constraints/sky130_soc_scan_view.sdc: scan_en_i is timed, the static scan-enable sources and the
-TDO outputs have exceptions.
+pnr/sky130/soc/constraints/sky130_soc_scan_view.sdc: scan_en_i is timed, the static scan-enable
+sources and the TDO outputs have exceptions.
 
 The repo SDC (pnr/sky130/soc/constraints/sky130_soc.sdc) takes scan_out_o out of timing with
 ``set_false_path -to [get_ports scan_out_o]`` (functional-mode constraint), so the flow STA never times the new
