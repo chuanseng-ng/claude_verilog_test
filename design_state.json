@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2026-12-30T08:50:10+08:00",
+  "updated_at": "2026-12-31T07:42:36+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2635,6 +2635,18 @@
       "suggested_next_step": "escalate",
       "reason": "SoC kit rebuilt with SRAM arcs from simulation; not launched. STA on the last layout: tt -1.11 ns, ss -13.11 ns, so ss cannot close at 25 ns. No sign-off criterion was run.",
       "constraint_ref": null
+    },
+    {
+      "timestamp": "2026-12-31T07:42:36+08:00",
+      "agent": "physical-design-orchestrator",
+      "stage": "signoff",
+      "decision": "escalate",
+      "confidence": "high",
+      "failure_class": "timing",
+      "retry_strategy": "refine",
+      "suggested_next_step": "escalate",
+      "reason": "SoC post-checks of RUN_2026-12-30_11-29-48: max_ss setup -3.691 ns, CDC payload budget unbound, scan view setup fails, DRC and max-cap open; KLayout DRC BEOL not run (6G cap). Owner decides on the SRAM view limit, the CDC script fix and the next harden.",
+      "constraint_ref": "clock.clk_mhz"
     }
   ],
   "fix_requests": [
@@ -3087,10 +3099,10 @@
     }
   ],
   "pd": {
-    "gds": "pnr/sky130/soc/runs/RUN_2026-07-30_06-42-17/54-magic-streamout/soc_top.gds",
+    "gds": "/nobackup/sky130_soc_runs/RUN_2026-12-30_11-29-48/58-magic-streamout/soc_top.gds",
     "util_pct": 37.9,
-    "wns_ns": 0.24,
-    "drc_violations": 9085,
+    "wns_ns": -3.691,
+    "drc_violations": 11697,
     "lvs_errors": 0,
     "antenna_violations": 120,
     "signoff": false,
