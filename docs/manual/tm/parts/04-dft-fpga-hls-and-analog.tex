@@ -3296,6 +3296,14 @@ test-clock edges counted from the first edge after the mode change.
   the first shift; recommended, not enforced by hardware), then raise
   \code{scan_en_i}. Hardware guarantee: a shift can never occur at edges
   1 to 3, whatever the tester drives.
+
+  \textbf{Spare edge or pause (slow corner).} At edge 3 the scan
+  enable gate opens. When \code{scan_en_i} is already 1 at that point,
+  the scan enable tree rises after edge 3 and needs up to 28~ns at the
+  slow corner of the Sky130 SoC. The first shift edge then comes too
+  early at a 25~ns period. Keep \code{scan_en_i} at 0 through edge 4, or
+  stop the test clock for 28~ns or more after edge 3 before the first
+  shift. See \cref{tm:pd:sky130-soc-scan-view-sdc}.
 \item
   \textbf{TAP (serial).} After the \code{SCAN} instruction is updated,
   the test clock exists only in Capture-DR and Shift-DR. Do

@@ -8739,6 +8739,17 @@ sky130_soc.sdc — Timing constraints for SoC Stage 2 (Sky130A, 40 MHz)
 
 \end{relocated}
 
+\section{\texttt{sky130/soc/constraints/sky130\_soc\_scan\_view.sdc}}\label{tm:pd:sky130-soc-scan-view-sdc}
+The script \code{make_scan_analysis_sdc.py --scan-mode} builds the pin-scan view from \code{sky130_soc.sdc} and appends this file to it. \code{CVT.ScanHoldPostCTS}, \code{CVT.ScanHoldPostGRT} and \code{scan_view_sta.py} use that view. The functional flow does not read the file. Each block stops the run when its object is not in the netlist, so the view needs a netlist with scan chains.
+
+\paragraph{The \code{scan_en_i} pin.} The scan view times this pin. The constraint file of the functional view makes it a false path, and the scan view did the same before. The input delay is the variable \code{scan_en_delay_ns}, the time from a rising edge of \code{scan_clk_i} to the change of \code{scan_en_i}. Its value is 0. The check is edge to edge: a rising-edge flop captures one period after the change, and a falling-edge flop captures half a period after it. The pin has no hold check, because the tester holds it around each capture edge.
+
+The check covers a tester that changes \code{scan_en_i} with the rising edge. A tester that changes it while the clock is low gives a rising-edge flop only half a period. That case needs the full-cycle rule of \cref{tm:ch:dft-architecture}, or a clock pause. The full-cycle rule is not a timing exception here, because the hardware does not enforce it and no tester program exists.
+
+\paragraph{The static sources.} The flops \code{scan_s1_q}, \code{scan_s2_q} and \code{scan_prev_q} of \code{crypto_accel} are on no scan chain. They load \code{scan_mode_i}, so they hold 1 during shift and capture. Their paths to the scan enable pins are false paths in this view. Only \code{scan_prev_q} changes a scan enable, and only at scan entry. The tester protocol keeps \code{scan_en_i} at 0 through the spare edge, so that change does not reach a scan enable pin. The other paths from these flops stay timed.
+
+\paragraph{The TDO outputs.} The output delay of \code{tdo_o} and \code{tdo_oe_o} is a budget against TCK. The functional view checks it. In pin scan, the flops behind these pins have the clock \code{scan_clk}, and a check of that launch against the TCK budget has no meaning. The view makes the path from \code{scan_clk} to the two pins a false path. The value of the output delay and the TCK period are placeholders.
+
 \section{\texttt{sky130/soc/constraints/sky130\_soc\_cdc\_check.sdc}}\label{tm:pd:sky130-soc-cdc-check-sdc}
 
 This section holds comment text that was in the source file. The text is unchanged. Each line has no leading comment marker and no indentation.
@@ -10554,6 +10565,7 @@ in the scan view or in the view without case analysis.
 The scan enable tree of the JTAG flops is slow: at the slow corner its delay from a core flop to a falling-edge flop
 exceeds half of a 25~ns period by 4.0~ns.
 Keep \code{scan_en_i} stable for a full tester cycle before the next clock edge.
+The scan view checks the pin edge to edge (\cref{tm:pd:sky130-soc-scan-view-sdc}).
 
 Clock arrival in the scan view at the typical and the slow corner, in ns:
 
