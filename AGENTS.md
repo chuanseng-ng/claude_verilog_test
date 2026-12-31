@@ -51,7 +51,8 @@ These caveats always apply. Read them before you quote any result.
   errors in the 4 KB SRAM. 350 antenna nets, 862 slew and 7 load violations are open. It is not a sign-off for manufacture.
 - Every Sky130 CPU and SoC result from before the sv2v re-harden of 2026-10-11 wrapped a faulty CPU macro.
 - The stuck-at coverage gate is 99.0 % test coverage. The audited estimate for the fabric is 97.63 %, so the gate is open.
-  The replaced CPU macro of 2026-12-25 had 99.67 % with unknown SRAM read data. The present macro has no coverage result yet.
+  The present CPU macro (2026-12-29) has 99.55 % with unknown SRAM read data and meets the gate. The value assumes a chain test,
+  and no chain-test pattern set exists yet. Without that credit it is 97.44 %.
 - The present Sky130 CPU macro (2026-12-29, `tm:pd:sky130-cpu-macro-40mhz`) has a 25 ns target. Setup at max_ss is -0.67 ns,
   which the owner accepted as a reported limit. 112 antenna nets and many slew violations are open. The SoC reference layout uses it.
 - Sky130 results from before 2026-12-29 use one SRAM corner model (nom_tt only). "Clean at 9 corners" means 9 labels on one model.
