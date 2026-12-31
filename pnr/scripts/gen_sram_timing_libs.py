@@ -7,6 +7,8 @@ script copies it and changes only:
   * the clk -> dout delay and output transition tables, from sram_access_times.csv;
   * the input hold constraints: PDK value plus the internal clock delay of the macro (CORNERS
     below);
+  * max_capacitance of dout: the largest load of the table. The typical view gives the end of its
+    own table there, which is not an electrical limit;
   * max_transition 0.04 -> 0.5 (no sky130_fd_sc_hd driver can meet 0.04);
   * the library name and the operating conditions.
 Input setup stays at the PDK value: the internal clock delay makes the real setup requirement
@@ -86,7 +88,13 @@ def _port_tables(block, data, port):
         block = _sub(
             name + r"\(CELL_TABLE\)\s*\{.*?\}", lambda _: new, block, 1, f"dout{port} {name}"
         )
-    return block
+    return _sub(
+        r"(max_capacitance\s*:\s*)[\d.]+",
+        lambda m: f"{m.group(1)}{loads[-1]:g}",
+        block,
+        1,
+        f"dout{port} max_capacitance",
+    )
 
 
 def _add_hold(text, delay):
