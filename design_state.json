@@ -2,7 +2,7 @@
   "format_version": "1.5",
   "design_name": "phase5_soc",
   "created_at": "2026-05-31T00:00:00Z",
-  "updated_at": "2027-01-01T02:13:20+08:00",
+  "updated_at": "2027-01-01T13:21:02+08:00",
   "rtl": {
     "top_module": "soc_top",
     "files": [
@@ -2671,6 +2671,18 @@
       "suggested_next_step": "proceed",
       "reason": "CPU macro RUN_2026-12-29_10-25-24 alone: stuck-at test coverage 99.546 % (95 % 99.514-99.547) with SRAM read data unknown and SRAM input pins not observed, gate 99.0 % met (97.443 % without scan-shift credit); 64-pattern netlist replay 0 mismatches; dft signoff stays false (fabric gate, BIST and JTAG not evaluated here).",
       "constraint_ref": "dft.saf_coverage_pct"
+    },
+    {
+      "timestamp": "2027-01-01T13:21:02+08:00",
+      "agent": "dft-orchestrator",
+      "stage": "atpg",
+      "decision": "proceed",
+      "confidence": "high",
+      "failure_class": "none",
+      "retry_strategy": "none",
+      "suggested_next_step": "proceed",
+      "reason": "Chain-test pattern set made and proven. CPU macro RUN_2026-12-29_10-25-24: all 21,811 credited faults detected, test coverage restated from 99.546 to 99.543 % (316857/318313), gate 99.0 % met; without chain-test credit 92.691 %. SoC RUN_2026-12-30_11-29-48: 25,567 of 25,714 SCE stuck-at-0 proven, 16,926 of 16,926 shift-path faults detected, 63 synchronizer SCE faults not detected. Fabric value of record not restated; dft signoff stays false.",
+      "constraint_ref": "dft.saf_coverage_pct"
     }
   ],
   "fix_requests": [
@@ -3914,12 +3926,13 @@
     "scandef": null,
     "cpu_macro": {
       "run": "RUN_2026-12-29_10-25-24",
-      "atpg_test_coverage_pct": 99.546,
-      "no_shift_credit_pct": 97.443,
+      "atpg_test_coverage_pct": 99.543,
+      "no_shift_credit_pct": 98.079,
       "gate_pct": 99.0,
       "gate_met": true,
       "patterns": "/nobackup/claude_sim_build/cpu40_atpg/atpg/b_nobb.test",
-      "measured_at": "2027-01-01T02:13:20+08:00"
+      "measured_at": "2027-01-01T13:21:02+08:00",
+      "no_chain_test_credit_pct": 92.691
     }
   }
 }

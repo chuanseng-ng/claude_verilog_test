@@ -7914,7 +7914,8 @@ tree. The value does not count them.
 removes the filler cells and replaces 56 lock-up latches by buffers.
 \begin{itemize}
 \item
-  Good machine: 0 mismatches in 33,694 compared bits.
+  Good machine: 0 mismatches in 33,694 compared bits. The routed netlist without
+  this preparation gives the same result.
 \item
   Negative control without the scan entry pulses: 7 mismatches in 33,694 bits. Each one is a bit that the good machine does not
   know, at the first one or two compared bits of chains 0, 1, 4 and 5. The key wipe
@@ -7937,6 +7938,13 @@ removes the filler cells and replaces 56 lock-up latches by buffers.
   Check of the proof on the gate netlist with Verilator: a Verilator model of the SoC with fault selects was not practical. After 15
   minutes only 3 of 226 source files were compiled. Thus no Verilator check of the
   SoC proof exists.
+\item
+  Check of the proof with the two-value fault simulation (random initial state, one
+  seed): it detects all 25,567 proven scan enable stuck-at-0 faults. It also
+  detects the faults of the 32 crypto flops and of the 52 falling-edge flops. One
+  initial state is not a proof, so they stay unproven. It detects none of the 63
+  synchronizer faults and none of 100 scan enable stuck-at-1 faults. Capture
+  patterns must detect the 63 synchronizer faults. This is not checked.
 \end{itemize}
 
 A chain test cannot detect a scan enable that is stuck at 1, because such a flop
