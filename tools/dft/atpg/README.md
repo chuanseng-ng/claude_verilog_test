@@ -162,3 +162,34 @@ What changed after these findings:
 - The flush errors came from a race in the zero-delay replay, not from the netlist. `replay_netlist.py --race-free` removes the race. All 6 chains flush cleanly with the scan bypass off (TM 18.14, 18.15).
 - 64 random capture patterns agree with `quaigh simulate` (TM 18.16).
 - TAP entry works: the replay reads the correct IDCODE and the flush is clean after TAP entry (TM 18.18).
+
+## Scan chain-test patterns and their proof
+
+| File | Role |
+|---|---|
+| `chain_test.py` | traces the chains, their lengths and inversions in a flat netlist; writes a per-cycle pattern file (inputs, expected scan-out, masks); makes the `funcgrade/fsim` stimulus; compares the good machine.  `--preset macro` or `soc` selects the pin protocol |
+| `chain_excite.py` | proves, from a good-machine evaluation, which scan data and scan enable pin faults of each flop the pattern detects; gives the shift length that each flop needs.  Needs the Liberty file |
+
+Pytest: `tb/tests/test_dft_chain_test.py`.  Manual: `tm:ch:dft-architecture:chain-test`.
+
+The pattern files are large and are not in the repository.  Generate them again from the post-fill netlists
+(`$CPU` and `$SOC` are the `*.nl.v` files of the two runs, `$LIB` is the Sky130 HD `tt_025C_1v80` Liberty file):
+
+```bash
+python3 netlist_prep.py $CPU cpu_prep.v --exclusions cpu_excl.json --keep-unscanned
+python3 netlist_prep.py $SOC soc_prep.v --exclusions soc_excl.json --keep-unscanned
+python3 flatten_netlist.py soc_prep.v cpu_prep.v --out soc_flat.v
+
+python3 chain_test.py gen --netlist cpu_prep.v --preset macro --random 3000 --out cpu.chain
+python3 chain_test.py gen --netlist soc_flat.v --preset soc --random 3700 --out soc.chain
+python3 chain_excite.py --netlist cpu_prep.v --preset macro --pattern cpu.chain --liberty $LIB --out cpu_proof.json
+python3 chain_excite.py --netlist soc_flat.v --preset soc --pattern soc.chain --liberty $LIB --out soc_proof.json
+
+python3 chain_test.py stim --pattern soc.chain --good good.stim --grade grade.stim --model m/model.txt
+./fsim m/model.txt good.stim ids.txt res 1          # see ../funcgrade/README.md for the model and fsim
+python3 chain_test.py check --pattern soc.chain --good-trace res.good
+```
+
+The random length must be long enough for the proof: `chain_excite.py` prints `pulses`, the least number of shift
+pulses that keeps every proof, and the header of the pattern file gives the number that it has.  After a netlist
+change, do the proof again.  The tester protocol is in the manual section.  The pattern file has no TAP scan variant.

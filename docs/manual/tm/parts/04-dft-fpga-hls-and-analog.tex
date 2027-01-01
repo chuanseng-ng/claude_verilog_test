@@ -578,8 +578,8 @@ and both capture procedures (18.22). The fabric condition stays open at
 97.63 \%.
 
 \textbf{Update 2027-01-01: the replacement CPU macro also meets condition (2).}
-The macro of run \code{RUN_2026-12-29_10-25-24} has \textbf{99.55 \%} (95 \%
-interval 99.51 to 99.55) with unknown SRAM read data (18.22). It has no
+The macro of run \code{RUN_2026-12-29_10-25-24} has \textbf{99.54 \%} with
+unknown SRAM read data (\cref{tm:ch:dft-architecture:chain-test}). It has no
 falling-edge flop, so the normal capture is the only procedure. The
 falling-edge procedure stays in the rule for a macro that has such flops.
 
@@ -7766,22 +7766,25 @@ falling-edge flop. All 5,717 flops are on two chains (2,859 and 2,858). The cut 
 \begin{tabular}{lr}
 condition & test coverage \\
 \midrule
-SRAM read data unknown, SRAM input pins not observed (of record) & \textbf{99.55 \%} \\
-the same, without the credit for the scan-shift path & 97.44 \% \\
+SRAM read data unknown, SRAM input pins not observed (of record) & \textbf{99.54 \%} \\
+the same, without the credit for the scan-shift path & 98.08 \% \\
 SRAM read data known, SRAM input pins not observed & 99.74 \% \\
 SRAM read data known, SRAM input pins observed & 99.92 \% \\
 \end{tabular}
 
-The 95 \% interval of the first row is 99.51 to 99.55 \%. The gate of 99.0 \% is
+The first row and the second row are the exact values of
+\cref{tm:ch:dft-architecture:chain-test}. The other rows use the estimate of the
+shift-path faults. The gate of 99.0 \% is
 \textbf{met}. 1,456 faults count as not detected: 619 need known SRAM read data, 570 show
 only at SRAM input pins, and 267 have no result from the ATPG. The gate permits
 about 3,200.
 
 The value depends on a chain test. It gives credit for 17,151 faults on the scan
-data and scan enable pins, and for an estimated 6,737 faults on the wires and
-buffers of the shift path. A chain test cannot see a scan enable pin that is
-stuck at 1. The capture patterns detect all 6,168 of these faults, so
-none of them needs the credit. A chain-test pattern set does not exist yet.
+data and scan enable pins, and for 4,660 faults on the wires and buffers of the
+shift path. A chain test cannot see a scan enable pin that is stuck at 1. The
+capture patterns detect all 6,168 of these faults, so none of them needs the
+credit. \Cref{tm:ch:dft-architecture:chain-test} gives the pattern set and the
+proof of the credit.
 
 7,792 faults that need \code{scan_mode_i} 0 are not in the value. The rule excludes them
 as untestable. If they counted as not detected, the value would be about
@@ -7793,6 +7796,166 @@ faults that the ATPG detects are seen. The audit of 546 untestable faults finds 
 wrong one, and its control finds 50 of 50 detected faults testable. The replay has
 zero delay. In the SoC netlist, \code{scan_rst_ni} controls the reset pin of the macro
 in scan mode.
+
+\subsection{Chain-test pattern set and its proof
+(2027-01-01)}\label{tm:ch:dft-architecture:chain-test}
+
+\textbf{Purpose.} The coverage value of the CPU macro (18.22) gives credit for
+faults on the scan path. This section gives the pattern set that earns the credit,
+and shows which faults it detects.
+
+\textbf{Method.} \code{tools/dft/atpg/chain_test.py} traces the chains in the
+gate netlist. It takes the chain lengths and the inversions from the netlist. Each
+chain gets 64 bits of the sequence \code{0011}, then pseudo-random bits. The
+sequence with period 4 alone cannot show a latency error of four stages.
+
+A fault on the scan data pin or on the scan enable pin of one flop changes only
+the value that this flop captures. Assume that the device gives every compared
+bit. Then each flop has the value that the good machine has. Thus one shift pulse
+in which the good machine gives the data pin a known value that differs from the
+scan data proves a detection of the scan enable stuck at 0. This is true for each
+initial state. \code{tools/dft/atpg/chain_excite.py} evaluates the good machine for
+all pulses and applies this rule to each flop. The scan data stuck at 0 or at 1
+needs the two values on the scan data. A fault on a wire or a buffer of the shift
+path holds the scan data of one flop, so the same rule covers it.
+
+\textbf{Assumptions of the proof.} The tester compares every bit that the mask
+selects, and all of them match. The device has one stuck-at fault. The netlist has
+no delay. The read data of the SRAMs and the state of the flops that are not on a
+chain are unknown, so they prove nothing.
+
+\textbf{Pattern files.}
+
+\begin{tabular}{lrr}
+ & CPU macro & SoC \\
+\midrule
+chains & 2 & 8 \\
+longest chain & 2,859 & 3,662 \\
+random bits & 3,000 & 3,700 \\
+tester cycles & 5,931 & 7,438 \\
+shift pulses that the proof needs & 5,332 & 7,028 \\
+\end{tabular}
+
+The chains of the SoC have 3,662, 3,662, 3,662, 3,662, 3,659, 1,690, 2,859 and
+2,858 flops. No chain has an inversion. The first patterns had 8,649 and 11,062
+cycles. The shorter patterns prove the same faults. The files are not in the
+repository. The README of \code{tools/dft/atpg} gives the commands that make them.
+
+\textbf{Tester protocol.} The pattern file gives it cycle by cycle. In one cycle
+the tester drives the inputs with the clock low, compares the outputs that the
+mask selects, and then gives the clock pulse if the cycle has one.
+\begin{itemize}
+\item
+  SoC: \code{trst_ni} is 0 from before \code{scan_mode_i} rises until after it
+  falls, and \code{tck_i} is 0. The clock is \code{scan_clk_i}.
+\item
+  SoC: after \code{scan_mode_i} rises, the tester gives three clock pulses with
+  \code{scan_en_i} 0 for the key wipe, and one spare pulse.
+\item
+  Before each load, the tester gives one clock pulse with the scan reset low.
+\item
+  \code{scan_en_i} changes only in a cycle without a clock pulse.
+\end{itemize}
+
+\textbf{Results on the CPU macro {[}M{]}.} The macro is that of run
+\code{RUN_2026-12-29_10-25-24}.
+\begin{itemize}
+\item
+  Good machine: 0 mismatches in fault simulation and in Verilator on the gate
+  netlist (6,129 compared bits).
+\item
+  Negative control: the expected bits of a chain with one more stage give
+  3,082 mismatches.
+\item
+  The proof covers all 5,717 scan enable stuck-at-0 faults and all 11,434 scan
+  data faults. Fault simulation with three values detects all scan data faults
+  and all 4,660 shift-path faults, but only 4,045 of the scan enable faults. A
+  flop that holds its value stays unknown in that simulation.
+\item
+  Check of the proof on the gate netlist with Verilator, random initial state:
+  210 injected faults. It detects all 60 faults of the scan enable that only the
+  proof detects, and all 70 sampled faults that fault simulation detects. It
+  detects 0 of 60 logic faults that are expected to stay undetected. It also
+  detects 20 faults of the scan enable tree that the three-value simulation
+  misses.
+\item
+  A two-value fault simulation, with random initial state and random SRAM read
+  data, detects all 5,717 scan enable stuck-at-0 faults with two seeds.
+\end{itemize}
+
+\textbf{Coverage of the CPU macro {[}M{]}.} The fault list and the gate do not
+change. A credited fault without a detection counts as not detected.
+
+\begin{tabular}{lr}
+item & faults \\
+\midrule
+detected by the capture patterns & 295,046 \\
+scan data and scan enable faults, proven & 17,151 \\
+shift-path faults, detected and proven & 4,660 \\
+\textbf{detected} & \textbf{316,857} \\
+need known SRAM read data & 619 \\
+show only at SRAM input pins & 570 \\
+no result from the ATPG & 267 \\
+\textbf{counted} & \textbf{318,313} \\
+\end{tabular}
+
+The test coverage is 316,857 / 318,313 = \textbf{99.543 \%}. The gate of 99.0 \%
+is \textbf{met}. Without the credit for the shift path it is 98.079 \%, and without
+any chain-test credit 92.691 \%.
+
+This value replaces 99.55 \%. That value used an estimate of 6,737 shift-path
+faults from a sample. The same rule on all faults gives 4,660. The sample had 60
+and 54 \% of such faults in two classes that have 40 and 39 \%. The chain test
+also detects 4 faults without an ATPG result and 656 faults on the scan enable
+tree. The value does not count them.
+
+\textbf{Results on the SoC {[}M{]}.} The netlist is that of run
+\code{RUN_2026-12-30_11-29-48} with the CPU macro netlist in it. The preparation
+removes the filler cells and replaces 56 lock-up latches by buffers.
+\begin{itemize}
+\item
+  Good machine: 0 mismatches in 33,694 compared bits. The routed netlist without
+  this preparation gives the same result.
+\item
+  Negative control without the scan entry pulses: 7 mismatches in 33,694 bits. Each one is a bit that the good machine does not
+  know, at the first one or two compared bits of chains 0, 1, 4 and 5. The key wipe
+  then runs in the first shift pulses and destroys the first bits of the
+  sequence. The later shift pulses complete the entry. Thus this control is weak:
+  the chain test shows a missing entry only in the first bits of some chains.
+\item
+  The proof covers the scan data faults of all 25,714 flops, and the scan enable
+  stuck at 0 of 25,567 flops. The other 147 flops are: 63 synchronizer stages
+  whose data pin is equal to their scan data; 32 observe flops of the crypto block
+  whose data is never known; and 52 falling-edge flops of the JTAG and memory
+  self-test registers, for which the proof makes no claim. Fault simulation with three values detects 43 of the 52 falling-edge flops.
+\item
+  Fault simulation of all 16,926 shift-path faults: it detects all of them.
+\item
+  Fault simulation of a seeded sample of 400 credited faults: it detects all 219 scan data faults, all 61 shift-path faults and 63 of 120
+  scan enable faults. The proof covers the other 57. It detects 0 of 100 scan
+  enable stuck-at-1 faults.
+\item
+  Check of the proof on the gate netlist with Verilator: a Verilator model of the SoC with fault selects was not practical. After 15
+  minutes only 3 of 226 source files were compiled. Thus no Verilator check of the
+  SoC proof exists.
+\item
+  Check of the proof with the two-value fault simulation (random initial state, one
+  seed): it detects all 25,567 proven scan enable stuck-at-0 faults. It also
+  detects the faults of the 32 crypto flops and of the 52 falling-edge flops. One
+  initial state is not a proof, so they stay unproven. It detects none of the 63
+  synchronizer faults and none of 100 scan enable stuck-at-1 faults. Capture
+  patterns must detect the 63 synchronizer faults. This is not checked.
+\end{itemize}
+
+A chain test cannot detect a scan enable that is stuck at 1, because such a flop
+always shifts. Thus the chain test does nothing for the 62 faults of this type in
+the fabric value. This section does not restate the fabric value of record
+(97.63 \%, an older netlist). It shows which part of the scan-path credit is
+proven on the present netlist.
+
+\textbf{Limits.} The proof and the simulations have zero delay. They do not show
+the timing of the shift. The pattern set has no variant that enters scan through
+the test access port. No tester ran the patterns.
 
 \subsection{Flat ATPG of the SoC with the CPU macro (bead
 \code{j41m.19}, 2026-12-23)}\label{tm:ch:dft-architecture:1823-flat-atpg}
