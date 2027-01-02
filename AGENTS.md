@@ -209,7 +209,9 @@ bd prime                 # full command reference
 ## 9. Commits and pull requests
 
 - An agent can write RTL, tests, flows and documents.
-- A human approves each specification, each architecture decision, each hard-macro change and each merge.
+- A human approves each specification, each architecture decision and each hard-macro change.
+- An agent can merge its own pull request when every CI check has passed. A pull request that replaces a CPU or GPU macro file
+  needs the approval of the owner before the merge.
 - When a task needs one of these approvals, stop and ask the owner.
 - Never commit to `main`. Create a branch. Open a pull request.
 - Write the commit subject as `[Category] Brief description`.
